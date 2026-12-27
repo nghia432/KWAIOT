@@ -284,15 +284,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .w-card.w-no-title .sw-pump-svg{max-width:64px;max-height:74%;}
 
 /* Visible bounding box ONLY while in Edit Mode */
-.grid-board.editing{overscroll-behavior-y:auto;}
-.grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
-.grid-board.editing .w-card *{touch-action:pan-y;}
-.grid-board.editing .w-resize{touch-action:none;}
+.grid-board.editing{overscroll-behavior:none;}
+.grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.grid-board.editing .w-card *{touch-action:none;}
 .grid-board.editing .w-edit-ctrls,.grid-board.editing .w-edit-ctrls *{touch-action:manipulation;}
-html.is-dragging-widget .grid-board.editing .w-card,
-html.is-dragging-widget .grid-board.editing .w-card *,
-body.is-dragging-widget .grid-board.editing .w-card,
-body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!important;}
 .grid-board.editing .w-card .w-body{pointer-events:none;user-select:none;-webkit-user-select:none;}
 .grid-board.editing .w-card.protected-vis{border:1.5px dashed #F59E0B;background:rgba(255,251,235,.95);}
 .w-card.dragging{z-index:35;box-shadow:0 16px 36px rgba(2,132,199,.28)!important;border-color:#0284C7!important;background:rgba(255,255,255,.97)!important;opacity:.95;transition:none!important;user-select:none;touch-action:none;cursor:grabbing!important;}
@@ -639,7 +634,7 @@ body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!importan
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.21 APK</span>
+          <span class="badge badge-sky">v5.20 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -703,7 +698,7 @@ body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!importan
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.21</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.20</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -1741,9 +1736,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.21": ["Version v5.21", "版本 v5.21", "Version v5.21"],
-  "Làm mới trang": ["Reload page", "刷新页面", "Actualiser"],
-  "Tải lại giao diện & giữ trạng thái hiện tại": ["Refresh UI & keep current view", "刷新界面并保留当前视图", "Rafraîchir l'interface"],
+  "Phiên bản v5.20": ["Version v5.20", "版本 v5.20", "Version v5.20"],
   "Sao chép nhanh Widget": ["Quick duplicate Widget", "快速复制组件", "Dupliquer le widget"],
   "Để trống nếu muốn ẩn tiêu đề": ["Leave empty to hide title", "留空以隐藏标题", "Laisser vide pour masquer le titre"],
   "Sắp xếp các trạm": ["Sort stations", "排序泵站", "Trier les stations"],
@@ -2663,18 +2656,6 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-window.reloadAppPage = function(){
-  try{ saveActiveViewState(); }catch(_){}
-  try{ saveChartCacheNow(); }catch(_){}
-  try{ saveSession({force:true}); }catch(_){}
-  try{
-    const url = new URL(window.location.href);
-    url.searchParams.set("_r", String(Date.now()));
-    window.location.replace(url.toString());
-  }catch(_){
-    window.location.reload();
-  }
-};
 window.logout = function(){
   addAudit("Đăng xuất", currentUser ? currentUser.name : "");
   clearSession();
@@ -3102,16 +3083,6 @@ window.openHeaderSettingsMenu = function(){
   }
 
   items += `
-    <button type="button" class="hub-item" onclick="closeModal();reloadAppPage();">
-      <span class="hub-item-left">
-        <span class="hub-ico" style="background:#E0F2FE;color:#0284C7;font-size:16px;">↻</span>
-        <span>
-          <span>Làm mới trang</span>
-          <span class="hub-sub">Tải lại giao diện &amp; giữ trạng thái hiện tại</span>
-        </span>
-      </span>
-      <span style="color:#94A3B8;font-weight:800;">›</span>
-    </button>
     <button type="button" class="hub-item" onclick="closeModal();openLangModal();">
       <span class="hub-item-left">
         <span class="hub-ico">${getLangBadge()}</span>
@@ -3646,19 +3617,27 @@ function renderGridBoard(){
     }
   });
 
-  // Bind drag (entire card in Edit Mode!) & resize pointer listeners while allowing normal vertical page scroll
+  // Bind drag (entire card in Edit Mode!) & resize pointer listeners + non-passive touch guards to block Pull-to-Refresh
   if(isEditing){
+    const blockTouchScroll = ev=>{
+      if(ev.target.closest(".w-edit-ctrls")) return;
+      if(ev.cancelable) ev.preventDefault();
+    };
     board.querySelectorAll(".w-card").forEach(el=>{
       el.onpointerdown = e=>{
         if(e.target.closest(".w-edit-ctrls") || e.target.closest(".w-resize")) return;
         startGridInteraction(e, el.dataset.wid, "drag");
       };
+      el.addEventListener("touchstart", blockTouchScroll, { passive: false });
+      el.addEventListener("touchmove", blockTouchScroll, { passive: false });
     });
     board.querySelectorAll("[data-resize-wid]").forEach(el=>{
       el.onpointerdown = e=>{
         e.stopPropagation();
         startGridInteraction(e, el.dataset.resizeWid, "resize");
       };
+      el.addEventListener("touchstart", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
+      el.addEventListener("touchmove", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
     });
   }
   applyI18nToDom(board);
@@ -3682,44 +3661,22 @@ function startGridInteraction(e, wid, mode){
   const startScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   let lastClientX = startX, lastClientY = startY;
   let active = true;
-  let engaged = (mode === "resize" || e.pointerType !== "touch");
-  let holdTimer = null;
   let autoScrollRaf = null;
   let baseBoardH = parseInt(board.style.height, 10) || board.offsetHeight || 460;
 
   const orig = {x:w.x, y:w.y, w:w.w, h:w.h};
   let cur = {...orig};
-  let ph = null;
 
-  function engageDrag(){
-    if(engaged || !active) return;
-    engaged = true;
-    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-    try{ card.setPointerCapture(e.pointerId); }catch(err){}
-    card.classList.add("dragging");
-    document.documentElement.classList.add("is-dragging-widget");
-    document.body.classList.add("is-dragging-widget");
-    ph = document.createElement("div");
-    ph.className = "drop-placeholder";
-    ph.innerHTML = `<span class="drop-size-tag">${cur.w}×${cur.h} ô</span>`;
-    board.appendChild(ph);
-    updatePh();
-    autoScrollRaf = requestAnimationFrame(autoScrollStep);
-  }
-
-  if(engaged){
-    engageDrag();
-  } else {
-    // Giữ yên ngón tay ~180ms để kéo Widget; nếu vuốt dọc nhanh sẽ nhường cho trang cuộn mượt
-    holdTimer = setTimeout(()=>{ if(active && !engaged) engageDrag(); }, 180);
-  }
+  try{ card.setPointerCapture(e.pointerId); }catch(err){}
+  card.classList.add("dragging");
+  document.documentElement.classList.add("is-dragging-widget");
+  document.body.classList.add("is-dragging-widget");
   const ph = document.createElement("div");
   ph.className = "drop-placeholder";
   ph.innerHTML = `<span class="drop-size-tag">${cur.w}×${cur.h} ô</span>`;
   board.appendChild(ph);
 
   function updatePh(){
-    if(!ph) return;
     ph.style.left = Math.round(cur.x * cell + GAP/2) + "px";
     ph.style.top = Math.round(cur.y * cell + GAP/2) + "px";
     ph.style.width = Math.max(24, Math.round(cur.w * cell - GAP)) + "px";
@@ -3772,41 +3729,23 @@ function startGridInteraction(e, wid, mode){
     autoScrollRaf = requestAnimationFrame(autoScrollStep);
   }
 
+  updatePh();
+  autoScrollRaf = requestAnimationFrame(autoScrollStep);
+
   function onMove(ev){
     if(!active) return;
+    if(ev.cancelable) ev.preventDefault();
     lastClientX = ev.clientX;
     lastClientY = ev.clientY;
-    if(!engaged){
-      const dx = Math.abs(lastClientX - startX);
-      const dy = Math.abs(lastClientY - startY);
-      if(dx > 10){
-        engageDrag();
-      } else if(dy > 10){
-        // Người dùng đang vuốt dọc để cuộn danh sách Widget -> hủy kéo, nhường cho trình duyệt cuộn mượt
-        active = false;
-        if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("touchmove", onTouchMoveBlock);
-        window.removeEventListener("pointerup", onUp);
-        window.removeEventListener("pointercancel", onUp);
-        window.removeEventListener("blur", onUp);
-        return;
-      } else {
-        return;
-      }
-    }
-    if(ev.cancelable) ev.preventDefault();
     applyPosition();
   }
   function onTouchMoveBlock(ev){
-    if(!active || !engaged) return;
+    if(!active) return;
     if(ev.cancelable) ev.preventDefault();
   }
   function onUp(ev){
     if(!active) return;
     active = false;
-    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-    const wasEngaged = engaged;
     const cancelled = (ev && ev.type === "pointercancel") || (ev && ev.type === "blur");
     if(autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
     window.removeEventListener("pointermove", onMove);
@@ -3818,9 +3757,7 @@ function startGridInteraction(e, wid, mode){
     document.body.classList.remove("is-dragging-widget");
     try{ if(card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId); }catch(_){}
     card.classList.remove("dragging");
-    if(ph){ ph.remove(); ph = null; }
-
-    if(!wasEngaged) return;
+    ph.remove();
 
     if(!cancelled){
       w.x = cur.x; w.y = cur.y; w.w = cur.w; w.h = cur.h;

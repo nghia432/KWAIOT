@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=523">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=523">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=523">
+<link rel="manifest" href="manifest.json?v=524">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=524">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=524">
 <style>
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
@@ -23,7 +23,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
-html.is-dragging-widget,body.is-dragging-widget{overscroll-behavior:none!important;touch-action:none!important;}
+html.edit-mode-active,body.edit-mode-active{overscroll-behavior-y:none!important;overscroll-behavior:none!important;}
+html.is-dragging-widget,body.is-dragging-widget{overscroll-behavior:none!important;touch-action:none!important;user-select:none;-webkit-user-select:none;}
 button,input,select,textarea{font-family:inherit;font-size:14px;}
 button{cursor:pointer;border:none;background:none;color:inherit;}
 input,select,textarea{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);outline:none;width:100%;transition:border-color .18s,box-shadow .18s;}
@@ -285,18 +286,29 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .w-card.w-no-title .sw-pump-svg{max-width:64px;max-height:74%;}
 
 /* Visible bounding box ONLY while in Edit Mode */
-.grid-board.editing{overscroll-behavior-y:auto;}
-.grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
-.grid-board.editing .w-card *{touch-action:pan-y;}
-.grid-board.editing .w-resize{touch-action:none;}
-.grid-board.editing .w-edit-ctrls,.grid-board.editing .w-edit-ctrls *{touch-action:manipulation;}
-html.is-dragging-widget .grid-board.editing .w-card,
-html.is-dragging-widget .grid-board.editing .w-card *,
-body.is-dragging-widget .grid-board.editing .w-card,
-body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!important;}
+.grid-board.editing{overscroll-behavior:none;touch-action:pan-y;}
+.grid-board.editing .w-card{background:rgba(255,255,255,.95);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.grid-board.editing .w-card.w-tiny{touch-action:none;cursor:grab;}
+.grid-board.editing .w-card > .w-head:not(.w-head-float),
+.grid-board.editing .w-card > .w-head:not(.w-head-float) .w-title-wrap,
+.grid-board.editing .w-card > .w-head:not(.w-head-float) .w-title-wrap *,
+.grid-board.editing .w-card > .w-head:not(.w-head-float) .w-pin,
+.grid-board.editing .w-drag-pill,
+.grid-board.editing .w-resize{touch-action:none!important;cursor:grab;}
+.grid-board.editing .w-card > .w-head:not(.w-head-float){min-height:28px;padding:4px 6px;background:rgba(2,132,199,.10);border-bottom:1px solid rgba(2,132,199,.16);}
+.grid-board.editing .w-drag-grip{display:inline-flex;align-items:center;justify-content:center;color:#0284C7;font-size:13px;font-weight:900;letter-spacing:-1px;line-height:1;padding-right:2px;flex-shrink:0;}
+.grid-board:not(.editing) .w-drag-grip,
+.grid-board:not(.editing) .w-drag-pill{display:none!important;}
+.grid-board.editing .w-drag-pill{position:absolute;top:2px;left:2px;z-index:15;display:inline-flex;align-items:center;justify-content:center;gap:2px;height:22px;padding:0 6px;border-radius:6px;background:rgba(2,132,199,.92);color:#fff;font-size:11px;font-weight:900;letter-spacing:-.5px;box-shadow:0 2px 6px rgba(2,132,199,.32);border:1px solid rgba(255,255,255,.55);}
+.grid-board.editing .w-xs .w-drag-pill{top:auto;bottom:2px;left:2px;height:18px;padding:0 5px;font-size:10px;}
+.grid-board.editing .w-tiny .w-drag-pill{display:none!important;}
+.grid-board.editing .w-resize{width:24px;height:24px;cursor:nwse-resize;}
+.grid-board.editing .w-xs .w-resize{width:20px;height:20px;}
+.grid-board.editing .w-edit-ctrls,.grid-board.editing .w-edit-ctrls *{touch-action:manipulation!important;cursor:pointer;}
 .grid-board.editing .w-card .w-body{pointer-events:none;user-select:none;-webkit-user-select:none;}
+.grid-board.editing .impeller-spin,.grid-board.editing .tank-wave-anim,.grid-board.editing .beacon-on{animation:none!important;}
 .grid-board.editing .w-card.protected-vis{border:1.5px dashed #F59E0B;background:rgba(255,251,235,.95);}
-.w-card.dragging{z-index:35;box-shadow:0 16px 36px rgba(2,132,199,.28)!important;border-color:#0284C7!important;background:rgba(255,255,255,.97)!important;opacity:.95;transition:none!important;user-select:none;touch-action:none;cursor:grabbing!important;}
+.w-card.dragging{z-index:35;box-shadow:0 14px 32px rgba(2,132,199,.30)!important;border-color:#0284C7!important;background:rgba(255,255,255,.98)!important;opacity:.96;transition:none!important;will-change:transform;user-select:none;touch-action:none!important;cursor:grabbing!important;}
 
 .w-head{display:flex;align-items:center;justify-content:space-between;padding:5px 7px 2px;gap:3px;flex-shrink:0;}
 .w-title-wrap{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;flex:1;text-align:center;}
@@ -640,7 +652,7 @@ body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!importan
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.23 APK</span>
+          <span class="badge badge-sky">v5.24 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -704,7 +716,7 @@ body.is-dragging-widget .grid-board.editing .w-card *{touch-action:none!importan
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.23</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.24</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -1601,7 +1613,7 @@ const I18N_DICT = {
 
   // Station View & Edit Toolbar
   "LƯỚI Ô VUÔNG (12×N)": ["SQUARE GRID (12×N)", "方格布局 (12×N)", "GRILLE CARRÉE (12×N)"],
-  "Giữ nhẹ Widget để kéo • Vuốt dọc để cuộn • Kéo góc ↘ đổi cỡ": ["Drag widget to move • Drag corner ↘ to resize (min 1×1)", "拖动组件移动 • 拖动右下角 ↘ 调整大小（最小 1×1）", "Glisser pour déplacer • Coin ↘ redimensionner (min 1×1)"],
+  "Kéo thanh đầu / ⋮⋮ để di chuyển • Vuốt thân/trống để cuộn • Kéo ↘ đổi cỡ": ["Drag widget to move • Drag corner ↘ to resize (min 1×1)", "拖动组件移动 • 拖动右下角 ↘ 调整大小（最小 1×1）", "Glisser pour déplacer • Coin ↘ redimensionner (min 1×1)"],
   "+ Thêm Widget": ["+ Add Widget", "+ 添加组件", "+ Ajouter widget"],
   "+ Tab": ["+ Tab", "+ 标签页", "+ Onglet"],
   "+ Thêm Tab": ["+ Add Tab", "+ 添加标签", "+ Ajouter onglet"],
@@ -1742,7 +1754,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.23": ["Version v5.23", "版本 v5.23", "Version v5.23"],
+  "Phiên bản v5.24": ["Version v5.24", "版本 v5.24", "Version v5.24"],
   "Đổi mật khẩu tài khoản": ["Change account password", "修改账号密码", "Changer le mot de passe"],
   "Cập nhật mật khẩu đăng nhập của bạn": ["Update your login password", "更新您的登录密码", "Mettre à jour votre mot de passe"],
   "🔑 Đổi mật khẩu": ["🔑 Password", "🔑 修改密码", "🔑 Mot de passe"],
@@ -2206,7 +2218,7 @@ function showToast(msg, actionObj=null){
   const waitMs = (actionObj && actionObj.duration) ? actionObj.duration : (actionObj ? 4500 : 2600);
   el._t = setTimeout(()=>el.classList.remove("show", "has-action"), waitMs);
 }
-function addAudit(action, detail="", stationObj=null, branchObj=null){
+function addAudit(action, detail="", stationObj=null, branchObj=null, skipSave=false){
   const entry = {
     id: uid("log"),
     time: Date.now(),
@@ -2218,7 +2230,7 @@ function addAudit(action, detail="", stationObj=null, branchObj=null){
   };
   state.auditLogs.unshift(entry);
   if(state.auditLogs.length > 500) state.auditLogs.length = 500;
-  saveState();
+  if(!skipSave) saveState();
   if(state.config.mode==="firebase") fbPushAudit(entry);
 }
 
@@ -2786,6 +2798,7 @@ window.logout = function(){
   editMode = false;
   activeStationId = null;
   activeTabId = null;
+  syncEditModeBodyClass();
   stopBackgroundLoop();
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
@@ -3192,8 +3205,20 @@ window.saveUserProfile = async function(){
   showToast("Đã lưu tên & Avatar thành công!");
 };
 
+let isDraggingWidgetNow = false;
+function syncEditModeBodyClass(){
+  const on = !!(currentUser && activeStationId && editMode && canEdit() && !isMember());
+  document.documentElement.classList.toggle("edit-mode-active", on);
+  document.body.classList.toggle("edit-mode-active", on);
+  if(!on){
+    document.documentElement.classList.remove("is-dragging-widget");
+    document.body.classList.remove("is-dragging-widget");
+  }
+}
+
 function renderApp(){
   if(!currentUser) return;
+  syncEditModeBodyClass();
   const displayName = currentUser.name || currentUser.username || "User";
   const userEl = document.getElementById("topUserName");
   if(userEl) userEl.textContent = displayName;
@@ -3655,6 +3680,7 @@ function renderStationView(){
   const info = getStation(activeStationId);
   if(!info){ closeStation(); return; }
   const st = info.station;
+  syncEditModeBodyClass();
   updateTopEspStatus();
 
   // Edit Toolbar
@@ -3710,7 +3736,13 @@ window.selectStationTab = function(tid){
 window.toggleEditMode = function(){
   if(!canEdit() || isMember()) return;
   editMode = !editMode;
-  if(!editMode) saveState(true);
+  syncEditModeBodyClass();
+  if(!editMode){
+    saveState(true);
+    if(state.config.mode === "firebase" && activeStationId){
+      fbPollActiveStation();
+    }
+  }
   renderStationView();
   renderTopActions();
 };
@@ -3875,6 +3907,7 @@ function renderGridBoard(){
       <div class="w-card ${protCls} ${szCls} ${inlineTitleCls} ${noTitleCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;">
         ${hasTitle ? `
         <div class="w-head" data-drag-wid="${w.id}">
+          <span class="w-drag-grip" aria-hidden="true">⋮⋮</span>
           <div class="w-title-wrap">
             ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>`}
             <span class="w-title">${esc(w.title)}</span>
@@ -3886,7 +3919,8 @@ function renderGridBoard(){
             <button type="button" class="w-ctrl-btn del" title="Xóa Widget" onclick="deleteWidget('${w.id}')">✕</button>
           </div>
         </div>` : `
-        <div class="w-head w-head-float" data-drag-wid="${w.id}">
+        <div class="w-drag-pill" data-drag-wid="${w.id}" title="Kéo để di chuyển Widget">⋮⋮</div>
+        <div class="w-head w-head-float">
           <div class="w-edit-ctrls" onclick="event.stopPropagation()">
             <button type="button" class="w-ctrl-btn copy" title="Sao chép nhanh Widget" onclick="duplicateWidget('${w.id}')">${renderIcon('copy',11,'#0284C7')}</button>
             <button type="button" class="w-ctrl-btn" title="Cấu hình Widget" onclick="openEditWidgetModal('${w.id}')">⚙</button>
@@ -3914,21 +3948,42 @@ function renderGridBoard(){
     }
   });
 
-  // Bind drag (entire card in Edit Mode!) & resize pointer listeners while allowing normal vertical page scroll
+  // Bind instant drag handles (touch-action:none) + resize corners; body stays pan-y for smooth mobile scroll
   if(isEditing){
+    const guardTouch = ev=>{
+      if(ev.target.closest(".w-edit-ctrls")) return;
+      ev.stopPropagation();
+      if(ev.cancelable) ev.preventDefault();
+    };
+    board.querySelectorAll("[data-drag-wid]").forEach(el=>{
+      el.onpointerdown = e=>{
+        if(e.target.closest(".w-edit-ctrls")) return;
+        e.stopPropagation();
+        startGridInteraction(e, el.dataset.dragWid, "drag");
+      };
+      el.addEventListener("touchstart", guardTouch, { passive: false });
+      el.addEventListener("touchmove", guardTouch, { passive: false });
+    });
     board.querySelectorAll(".w-card").forEach(el=>{
       el.onpointerdown = e=>{
-        if(e.target.closest(".w-edit-ctrls") || e.target.closest(".w-resize")) return;
-        startGridInteraction(e, el.dataset.wid, "drag");
+        if(e.target.closest(".w-edit-ctrls") || e.target.closest(".w-resize") || e.target.closest("[data-drag-wid]")) return;
+        // Trên máy tính (chuột) hoặc Widget siêu nhỏ 1×1: kéo được từ mọi vị trí trên thẻ
+        if(e.pointerType !== "touch" || el.classList.contains("w-tiny")){
+          startGridInteraction(e, el.dataset.wid, "drag");
+        }
       };
+      if(el.classList.contains("w-tiny")){
+        el.addEventListener("touchstart", guardTouch, { passive: false });
+        el.addEventListener("touchmove", guardTouch, { passive: false });
+      }
     });
     board.querySelectorAll("[data-resize-wid]").forEach(el=>{
       el.onpointerdown = e=>{
         e.stopPropagation();
         startGridInteraction(e, el.dataset.resizeWid, "resize");
       };
-      el.addEventListener("touchstart", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
-      el.addEventListener("touchmove", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
+      el.addEventListener("touchstart", guardTouch, { passive: false });
+      el.addEventListener("touchmove", guardTouch, { passive: false });
     });
   }
   applyI18nToDom(board);
@@ -3936,8 +3991,7 @@ function renderGridBoard(){
 
 function startGridInteraction(e, wid, mode){
   if(e.target.closest(".w-edit-ctrls")) return;
-  const immediateEngage = (mode === "resize" || e.pointerType !== "touch");
-  if(immediateEngage && e.cancelable) e.preventDefault();
+  if(e.cancelable) e.preventDefault();
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -3947,48 +4001,45 @@ function startGridInteraction(e, wid, mode){
 
   const board = document.getElementById("gridBoard");
   const card = board.querySelector(`[data-wid="${wid}"]`);
+  if(!card) return;
   const cell = getCellSize(board);
 
   const startX = e.clientX, startY = e.clientY;
-  let startScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  const startScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   let lastClientX = startX, lastClientY = startY;
   let active = true;
-  let engaged = false;
-  let holdTimer = null;
+  let frameScheduled = false;
   let autoScrollRaf = null;
   let baseBoardH = parseInt(board.style.height, 10) || board.offsetHeight || 460;
 
-  const orig = {x:w.x, y:w.y, w:w.w, h:w.h};
-  let cur = {...orig};
-  let ph = null;
+  const orig = { x: w.x, y: w.y, w: w.w, h: w.h };
+  const cur = { x: w.x, y: w.y, w: w.w, h: w.h };
+  let lastPhKey = "";
 
-  function engageDrag(){
-    if(engaged || !active) return;
-    engaged = true;
-    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-    startScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    try{ card.setPointerCapture(e.pointerId); }catch(err){}
-    try{ if(e.pointerType === "touch" && navigator.vibrate) navigator.vibrate(12); }catch(_){}
-    card.classList.add("dragging");
-    document.documentElement.classList.add("is-dragging-widget");
-    document.body.classList.add("is-dragging-widget");
-    ph = document.createElement("div");
-    ph.className = "drop-placeholder";
-    ph.innerHTML = `<span class="drop-size-tag">${cur.w}×${cur.h} ô</span>`;
-    board.appendChild(ph);
-    updatePh();
-    autoScrollRaf = requestAnimationFrame(autoScrollStep);
-  }
+  const captureEl = (e.currentTarget && e.currentTarget.setPointerCapture) ? e.currentTarget : card;
+  try{ captureEl.setPointerCapture(e.pointerId); }catch(_){}
+  isDraggingWidgetNow = true;
+  card.classList.add("dragging");
+  document.documentElement.classList.add("is-dragging-widget");
+  document.body.classList.add("is-dragging-widget");
+
+  const ph = document.createElement("div");
+  ph.className = "drop-placeholder";
+  const phTag = document.createElement("span");
+  phTag.className = "drop-size-tag";
+  phTag.textContent = `${cur.w}×${cur.h} ô`;
+  ph.appendChild(phTag);
+  board.appendChild(ph);
 
   function updatePh(){
-    if(!ph) return;
+    const key = `${cur.x},${cur.y},${cur.w},${cur.h}`;
+    if(key === lastPhKey) return;
+    lastPhKey = key;
     ph.style.left = Math.round(cur.x * cell + GAP/2) + "px";
     ph.style.top = Math.round(cur.y * cell + GAP/2) + "px";
     ph.style.width = Math.max(24, Math.round(cur.w * cell - GAP)) + "px";
     ph.style.height = Math.max(24, Math.round(cur.h * cell - GAP)) + "px";
-    const tag = ph.querySelector(".drop-size-tag");
-    if(tag) tag.textContent = `${cur.w}×${cur.h} ô`;
-    // Tự động mở rộng chiều cao lưới khi kéo Widget xuống sâu phía dưới
+    if(mode === "resize") phTag.textContent = `${cur.w}×${cur.h} ô`;
     const needH = Math.round((cur.y + cur.h + 5) * cell);
     if(needH > baseBoardH){
       baseBoardH = needH;
@@ -3997,80 +4048,83 @@ function startGridInteraction(e, wid, mode){
   }
 
   function applyPosition(){
+    frameScheduled = false;
+    if(!active) return;
     const curScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const dx = lastClientX - startX;
     const dy = (lastClientY - startY) + (curScrollY - startScrollY);
-    if(mode==="drag"){
-      const nx = Math.max(0, Math.min(GRID_COLS - orig.w, orig.x + Math.round(dx / cell)));
-      const ny = Math.max(0, orig.y + Math.round(dy / cell));
-      cur.x = nx; cur.y = ny;
-      card.style.left = Math.round(orig.x * cell + GAP/2 + dx) + "px";
-      card.style.top = Math.round(orig.y * cell + GAP/2 + dy) + "px";
-    }else{
-      const nw = Math.max(1, Math.min(GRID_COLS - orig.x, orig.w + Math.round(dx / cell)));
-      const nh = Math.max(1, Math.min(14, orig.h + Math.round(dy / cell)));
-      cur.w = nw; cur.h = nh;
-      card.style.width = Math.max(24, Math.round(nw * cell - GAP)) + "px";
-      card.style.height = Math.max(24, Math.round(nh * cell - GAP)) + "px";
+    if(mode === "drag"){
+      cur.x = Math.max(0, Math.min(GRID_COLS - orig.w, orig.x + Math.round(dx / cell)));
+      cur.y = Math.max(0, orig.y + Math.round(dy / cell));
+      card.style.transform = `translate3d(${Math.round(dx)}px,${Math.round(dy)}px,0)`;
+    } else {
+      cur.w = Math.max(1, Math.min(GRID_COLS - orig.x, orig.w + Math.round(dx / cell)));
+      cur.h = Math.max(1, Math.min(14, orig.h + Math.round(dy / cell)));
+      card.style.width = Math.max(24, Math.round(cur.w * cell - GAP)) + "px";
+      card.style.height = Math.max(24, Math.round(cur.h * cell - GAP)) + "px";
     }
     updatePh();
   }
 
-  // Tự động cuộn trang mượt khi kéo chạm mép trên hoặc mép dưới màn hình điện thoại
-  function autoScrollStep(){
-    if(!active) return;
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    const edge = 90;
-    let speed = 0;
-    if(lastClientY > vh - edge){
-      speed = Math.min(18, Math.ceil(((lastClientY - (vh - edge)) / edge) * 16));
-    } else if(lastClientY < edge + 40){
-      speed = -Math.min(18, Math.ceil((((edge + 40) - lastClientY) / edge) * 16));
+  function scheduleApply(){
+    if(!frameScheduled){
+      frameScheduled = true;
+      requestAnimationFrame(applyPosition);
     }
+  }
+
+  function getEdgeScrollSpeed(){
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const edge = 72;
+    if(lastClientY > vh - edge){
+      return Math.min(16, Math.ceil(((lastClientY - (vh - edge)) / edge) * 14));
+    }
+    if(lastClientY < edge + 48 && (window.scrollY || 0) > 0){
+      return -Math.min(16, Math.ceil((((edge + 48) - lastClientY) / edge) * 14));
+    }
+    return 0;
+  }
+
+  function autoScrollTick(){
+    if(!active){ autoScrollRaf = null; return; }
+    const speed = getEdgeScrollSpeed();
     if(speed !== 0){
       window.scrollBy(0, speed);
       applyPosition();
+      autoScrollRaf = requestAnimationFrame(autoScrollTick);
+    } else {
+      autoScrollRaf = null;
     }
-    autoScrollRaf = requestAnimationFrame(autoScrollStep);
   }
+
+  function ensureAutoScroll(){
+    if(!autoScrollRaf && getEdgeScrollSpeed() !== 0){
+      autoScrollRaf = requestAnimationFrame(autoScrollTick);
+    }
+  }
+
+  updatePh();
 
   function onMove(ev){
     if(!active) return;
+    if(ev.cancelable) ev.preventDefault();
     lastClientX = ev.clientX;
     lastClientY = ev.clientY;
-    if(!engaged){
-      const dx = Math.abs(lastClientX - startX);
-      const dy = Math.abs(lastClientY - startY);
-      if(dx > 10){
-        engageDrag();
-      } else if(dy > 10){
-        // Người dùng đang vuốt dọc để cuộn danh sách Widget -> hủy kéo, nhường cho trình duyệt cuộn mượt
-        active = false;
-        if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("touchmove", onTouchMoveBlock);
-        window.removeEventListener("pointerup", onUp);
-        window.removeEventListener("pointercancel", onUp);
-        window.removeEventListener("blur", onUp);
-        return;
-      } else {
-        return;
-      }
-    }
-    if(ev.cancelable) ev.preventDefault();
-    applyPosition();
+    scheduleApply();
+    ensureAutoScroll();
   }
+
   function onTouchMoveBlock(ev){
-    if(!active || !engaged) return;
+    if(!active) return;
     if(ev.cancelable) ev.preventDefault();
   }
+
   function onUp(ev){
     if(!active) return;
     active = false;
-    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
-    const wasEngaged = engaged;
+    isDraggingWidgetNow = false;
     const cancelled = (ev && ev.type === "pointercancel") || (ev && ev.type === "blur");
-    if(autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    if(autoScrollRaf){ cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("touchmove", onTouchMoveBlock);
     window.removeEventListener("pointerup", onUp);
@@ -4078,34 +4132,52 @@ function startGridInteraction(e, wid, mode){
     window.removeEventListener("blur", onUp);
     document.documentElement.classList.remove("is-dragging-widget");
     document.body.classList.remove("is-dragging-widget");
-    try{ if(card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId); }catch(_){}
+    try{ if(captureEl.hasPointerCapture && captureEl.hasPointerCapture(e.pointerId)) captureEl.releasePointerCapture(e.pointerId); }catch(_){}
+    card.style.transform = "";
     card.classList.remove("dragging");
-    if(ph){ ph.remove(); ph = null; }
+    ph.remove();
 
-    if(!wasEngaged) return;
-
-    if(!cancelled){
-      w.x = cur.x; w.y = cur.y; w.w = cur.w; w.h = cur.h;
-      resolveCollisions(tab.widgets, w);
-      saveState(true);
-      addAudit(mode==="drag"?"Di chuyển Widget":"Đổi cỡ Widget", `${w.title || w.pin || w.type} (${w.w}×${w.h} ô)`);
+    const changed = !cancelled && (cur.x !== orig.x || cur.y !== orig.y || cur.w !== orig.w || cur.h !== orig.h);
+    if(!changed){
+      if(mode === "resize"){
+        card.style.width = Math.max(24, Math.round(orig.w * cell - GAP)) + "px";
+        card.style.height = Math.max(24, Math.round(orig.h * cell - GAP)) + "px";
+      }
+      return;
     }
-    renderGridBoard();
+
+    w.x = cur.x; w.y = cur.y; w.w = cur.w; w.h = cur.h;
+    resolveCollisions(tab.widgets, w);
+
+    if(mode === "drag"){
+      // Cập nhật tọa độ tại chỗ (<1ms) không phá hủy DOM hay vẽ lại toàn bộ Canvas
+      let maxRow = 10;
+      tab.widgets.forEach(item=>{
+        if(item.y + item.h > maxRow) maxRow = item.y + item.h;
+        const el = board.querySelector(`[data-wid="${item.id}"]`);
+        if(el){
+          el.style.left = Math.round(item.x * cell + GAP/2) + "px";
+          el.style.top = Math.round(item.y * cell + GAP/2) + "px";
+        }
+      });
+      board.style.height = Math.round((maxRow + 3) * cell) + "px";
+    } else {
+      renderGridBoard();
+    }
+
+    // Lưu trạng thái không đồng bộ (chỉ ghi 1 lần duy nhất) để khung hình thả tay mượt 60fps
+    setTimeout(()=>{
+      addAudit(mode==="drag"?"Di chuyển Widget":"Đổi cỡ Widget", `${w.title || w.pin || w.type} (${w.w}×${w.h} ô)`, null, null, true);
+      saveState(true);
+    }, 30);
   }
+
   window.addEventListener("pointermove", onMove, { passive: false });
   window.addEventListener("touchmove", onTouchMoveBlock, { passive: false });
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
   window.addEventListener("blur", onUp);
-
-  if(immediateEngage){
-    engageDrag();
-  } else {
-    // Giữ yên ngón tay ~160ms (hoặc kéo ngang > 10px) để kéo Widget; vuốt dọc nhanh sẽ cuộn trang mượt
-    holdTimer = setTimeout(()=>{ if(active && !engaged) engageDrag(); }, 160);
-  }
 }
-
 function overlaps(a, b){
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
@@ -5904,6 +5976,7 @@ function startBackgroundLoop(){
       }
       return;
     }
+    if(isDraggingWidgetNow || (activeStationId && editMode)) return;
     if(state.config.mode==="firebase"){
       fbPollActiveStation();
       // Round-robin background alert check for other stations every ~11s

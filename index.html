@@ -117,6 +117,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 @media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:8px 10px;}}
 .alert-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#EF4444;border:1.5px solid #0D3B66;}
 .topbar-user-wrap{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+.topbar-avatar-btn{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid rgba(186,230,253,.58);background:rgba(255,255,255,.12);overflow:hidden;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.24);cursor:pointer;transition:transform .15s,border-color .15s;}
+.topbar-avatar-btn:active{transform:scale(.94);border-color:#38BDF8;}
+.topbar-avatar-btn img,.topbar-avatar-btn svg{width:100%;height:100%;display:block;object-fit:cover;}
+.user-av-circle{border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;font-weight:900;border:1.5px solid rgba(125,211,252,.45);}
+.user-av-circle img,.user-av-circle svg{width:100%;height:100%;display:block;object-fit:cover;}
+.topbar-title-click{cursor:pointer;}
+.hub-group{background:#F8FAFC;border:1px solid var(--border);border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;}
+.hub-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.hub-group-title{font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#0369A1;display:flex;align-items:center;gap:6px;}
+.hub-group-branch{font-size:11px;font-weight:700;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+.hub-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.hub-group-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#0F172A;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;text-align:center;}
+.hub-group-btn:active{transform:scale(.97);}
+.hub-group-btn.emerald{background:#10B981;border-color:#059669;color:#fff;}
+.hub-group-btn.sky{background:#F0F9FF;border-color:#7DD3FC;color:#0369A1;}
+.hub-group-btn.dashed{background:#ECFDF5;border:1px dashed #10B981;color:#059669;}
+.av-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px;}
+@media(max-width:420px){.av-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}}
+.av-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:12px;border:2px solid var(--border);background:#fff;cursor:pointer;transition:all .15s;}
+.av-opt:active{transform:scale(.95);}
+.av-opt.active{border-color:#0284C7;background:#F0F9FF;box-shadow:0 0 0 3px rgba(2,132,199,.16);}
+.av-opt-circle{width:46px;height:46px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,23,42,.12);}
+.av-opt-circle svg{width:100%;height:100%;display:block;}
+.av-opt-lbl{font-size:9.5px;font-weight:700;color:#475569;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .topbar-esp-row{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;min-width:0;max-width:100%;}
 .esp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;transition:all .2s;}
 .esp-dot.online{background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.28),0 0 8px #10B981;animation:pulseDot 1.8s infinite;}
@@ -533,7 +557,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.3 APK</span>
+          <span class="badge badge-sky">v5.4 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -589,12 +613,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 <div id="appView" class="hidden">
   <header class="topbar">
     <div class="topbar-row">
-      <div class="flex gap-8" style="min-width:0;flex:1;">
+      <div class="flex gap-8" style="min-width:0;flex:1;align-items:center;">
         <button id="btnBackHome" class="btn-icon hidden" onclick="closeStation()" title="Quay lại danh sách trạm">←</button>
+        <button type="button" id="topUserAvatarBtn" class="topbar-avatar-btn" onclick="openProfileModal()" title="Đổi tên &amp; Avatar"></button>
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
-            <div class="topbar-title" id="topUserName">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.3</span>
+            <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.4</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -2058,11 +2083,13 @@ window.handleLogin = async function(){
         if(profile && profile.active === false) throw new Error("Tài khoản này đã bị Admin khóa.");
         const hasOtherUsers = allFbUsers && Object.keys(allFbUsers).length > 0;
         const resolvedRole = (profile && profile.role) ? profile.role : (hasOtherUsers ? "member" : "admin");
+        const localProf = getLocalSavedProfile(localUid, uVal);
         currentUser = {
           id: localUid,
           username: uVal,
           email: uVal,
-          name: (profile && profile.name) || uVal.split("@")[0],
+          name: (profile && profile.name) || (localProf && localProf.name) || uVal.split("@")[0],
+          avatar: (profile && profile.avatar) || (localProf && localProf.avatar) || "",
           role: resolvedRole,
           active: true,
           allowedBranches: (profile && profile.allowedBranches) || state.branches.map(b=>b.id)
@@ -2139,10 +2166,253 @@ window.logout = function(){
 };
 
 /* ==================== MAIN RENDERING ==================== */
+
+/* ==================== WATER SUPPLY AVATAR PACK & USER PROFILE ==================== */
+const WATER_AVATARS = [
+  {
+    id: "water_drop",
+    label: "Giọt nước",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="av1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0C4A6E"/></linearGradient><linearGradient id="av1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#av1)"/><path d="M32 11 C32 11 16 29 16 40 C16 48.8 23.2 55 32 55 C40.8 55 48 48.8 48 40 C48 29 32 11 32 11 Z" fill="url(#av1d)"/><path d="M24 39 C24 34 27 29 30 25" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/><path d="M19 45 Q26 42 32 45 T45 45" stroke="#0369A1" stroke-width="2" fill="none" opacity="0.45"/></svg>`
+  },
+  {
+    id: "engineer",
+    label: "Kỹ sư nước",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#0F3A60"/><path d="M13 60 C15 47 22 43 32 43 C42 43 49 47 51 60 Z" fill="#0284C7"/><path d="M26 43 L32 52 L38 43 Z" fill="#E0F2FE"/><circle cx="32" cy="30" r="10.5" fill="#FDE68A"/><path d="M19 26 C19 17 25 12 32 12 C39 12 45 17 45 26 Z" fill="#F59E0B"/><rect x="16" y="24" width="32" height="4.5" rx="2.2" fill="#FBBF24"/><rect x="29.5" y="12.5" width="5" height="11" rx="2" fill="#FEF3C7"/><circle cx="28.5" cy="31" r="1.4" fill="#1E293B"/><circle cx="35.5" cy="31" r="1.4" fill="#1E293B"/><path d="M28.5 35.5 Q32 38 35.5 35.5" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M46 47 C46 47 42 52 42 55 C42 57.2 43.8 59 46 59 C48.2 59 50 57.2 50 55 C50 52 46 47 46 47 Z" fill="#38BDF8"/></svg>`
+  },
+  {
+    id: "pump",
+    label: "Máy bơm",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#0B2545"/><rect x="11" y="25" width="42" height="14" rx="4" fill="#0369A1"/><rect x="8" y="22" width="5" height="20" rx="2" fill="#38BDF8"/><rect x="51" y="22" width="5" height="20" rx="2" fill="#38BDF8"/><circle cx="32" cy="32" r="16" fill="#0284C7" stroke="#BAE6FD" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#E0F2FE"/><path d="M32 19 C36 22 36 26 32 28 M45 32 C42 36 38 36 36 32 M32 45 C28 42 28 38 32 36 M19 32 C22 28 26 28 28 32" stroke="#E0F2FE" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>`
+  },
+  {
+    id: "gauge",
+    label: "Áp lực bar",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#1E3A5F"/><circle cx="32" cy="32" r="22" fill="#F8FAFC" stroke="#38BDF8" stroke-width="3.5"/><path d="M17 36 A16 16 0 0 1 26 18" stroke="#10B981" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M28 17 A16 16 0 0 1 40 19" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M42 21 A16 16 0 0 1 47 36" stroke="#EF4444" stroke-width="4" stroke-linecap="round" fill="none"/><line x1="32" y1="34" x2="41" y2="22" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="3.8" fill="#0F172A"/><text x="32" y="47" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0369A1" font-family="sans-serif">BAR</text></svg>`
+  },
+  {
+    id: "tower",
+    label: "Đài nước",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="av5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#0369A1"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#av5)"/><path d="M22 31 L18 54 M42 31 L46 54 M32 32 L32 54" stroke="#E0F2FE" stroke-width="2.8" stroke-linecap="round"/><path d="M20 42 L44 42 M19 49 L45 49" stroke="#BAE6FD" stroke-width="2.2"/><path d="M19 20 C19 14 25 11 32 11 C39 11 45 14 45 20 L45 27 C45 31 39 33 32 33 C25 33 19 31 19 27 Z" fill="#F8FAFC"/><rect x="19" y="20" width="26" height="5" fill="#0284C7"/><path d="M12 54 Q22 50 32 54 T52 54 L52 64 L12 64 Z" fill="#0C4A6E"/></svg>`
+  },
+  {
+    id: "valve",
+    label: "Van nước",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#0D3B66"/><rect x="8" y="34" width="48" height="12" rx="3" fill="#38BDF8"/><rect x="24" y="31" width="16" height="18" rx="3" fill="#0284C7" stroke="#E0F2FE" stroke-width="2"/><rect x="29.5" y="19" width="5" height="13" fill="#CBD5E1"/><rect x="16" y="15" width="32" height="5.5" rx="2.7" fill="#EF4444"/><circle cx="32" cy="17.8" r="3.5" fill="#FCA5A5"/><rect x="8" y="31" width="5" height="18" rx="1.5" fill="#BAE6FD"/><rect x="51" y="31" width="5" height="18" rx="1.5" fill="#BAE6FD"/></svg>`
+  },
+  {
+    id: "plant",
+    label: "Nhà máy",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#064E3B"/><rect x="14" y="25" width="16" height="22" rx="2" fill="#E0F2FE"/><rect x="30" y="31" width="20" height="16" rx="2" fill="#BAE6FD"/><path d="M14 25 L22 17 L30 25 Z" fill="#38BDF8"/><rect x="18" y="30" width="4" height="5" rx="1" fill="#0284C7"/><rect x="24" y="30" width="4" height="5" rx="1" fill="#0284C7"/><rect x="34" y="35" width="5" height="5" rx="1" fill="#0369A1"/><rect x="42" y="35" width="5" height="5" rx="1" fill="#0369A1"/><path d="M8 47 Q16 43 24 47 T40 47 T56 47 L56 64 L8 64 Z" fill="#0EA5E9"/><path d="M10 53 Q20 49 30 53 T54 53" stroke="#E0F2FE" stroke-width="2.2" fill="none"/></svg>`
+  },
+  {
+    id: "iot_drop",
+    label: "IoT Nước",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#071A33"/><path d="M20 20 A18 18 0 0 1 44 20" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24.5 25 A12 12 0 0 1 39.5 25" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 25 C32 25 20 38 20 45.5 C20 52 25.4 57 32 57 C38.6 57 44 52 44 45.5 C44 38 32 25 32 25 Z" fill="#10B981"/><circle cx="32" cy="46" r="4" fill="#ECFDF5"/><circle cx="28" cy="40" r="1.8" fill="#A7F3D0"/></svg>`
+  },
+  {
+    id: "operator",
+    label: "Vận hành",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#1E293B"/><path d="M13 60 C15 47 22 43 32 43 C42 43 49 47 51 60 Z" fill="#10B981"/><rect x="21" y="45" width="4" height="15" fill="#BEF264"/><rect x="39" y="45" width="4" height="15" fill="#BEF264"/><circle cx="32" cy="29" r="10.5" fill="#FED7AA"/><path d="M20 26 C20 18 25 13 32 13 C39 13 44 18 44 26 Z" fill="#0284C7"/><rect x="18" y="24" width="28" height="4" rx="2" fill="#38BDF8"/><circle cx="28.5" cy="30" r="1.4" fill="#0F172A"/><circle cx="35.5" cy="30" r="1.4" fill="#0F172A"/><path d="M29 34.5 Q32 37 35 34.5" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`
+  },
+  {
+    id: "shield",
+    label: "An toàn",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#0C4A6E"/><path d="M32 10 L50 17 L50 32 C50 44 42 52 32 56 C22 52 14 44 14 32 L14 17 Z" fill="#0284C7" stroke="#BAE6FD" stroke-width="2.6"/><path d="M32 20 C32 20 23 31 23 37 C23 42 27 46 32 46 C37 46 41 42 41 37 C41 31 32 20 32 20 Z" fill="#E0F2FE"/><path d="M27.5 36.5 L30.8 39.8 L37 33" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
+  }
+];
+
+function getInitials(name){
+  const parts = String(name || "U").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return "U";
+  if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function renderUserAvatarHtml(avatarVal, displayName, sizePx=36){
+  const av = String(avatarVal || "").trim();
+  if(av.startsWith("data:image/") || av.startsWith("http://") || av.startsWith("https://")){
+    return `<img src="${esc(av)}" alt="Avatar" style="width:${sizePx}px;height:${sizePx}px;object-fit:cover;border-radius:50%;display:block;">`;
+  }
+  if(av.startsWith("preset:")){
+    const pid = av.slice(7);
+    const found = WATER_AVATARS.find(a=>a.id===pid);
+    if(found) return found.svg;
+  }
+  const fz = Math.max(11, Math.round(sizePx * 0.38));
+  return `<span style="width:${sizePx}px;height:${sizePx}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#fff;font-size:${fz}px;font-weight:900;letter-spacing:.3px;">${esc(getInitials(displayName))}</span>`;
+}
+
+function pickAvatarFromPhone(callback){
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "image/*";
+  inp.onchange = ()=>{
+    const file = inp.files && inp.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const size = 240;
+        const side = Math.min(img.width, img.height);
+        const sx = Math.round((img.width - side) / 2);
+        const sy = Math.round((img.height - side) / 2);
+        const c = document.createElement("canvas");
+        c.width = size; c.height = size;
+        c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        callback(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+let tempProfileAvatar = "";
+
+function getLocalSavedProfile(uidKey, emailOrUser){
+  if(!state.userProfiles || typeof state.userProfiles !== "object") return null;
+  if(uidKey && state.userProfiles[uidKey]) return state.userProfiles[uidKey];
+  if(emailOrUser && state.userProfiles[emailOrUser]) return state.userProfiles[emailOrUser];
+  return null;
+}
+
+window.openProfileModal = function(){
+  if(!currentUser) return;
+  tempProfileAvatar = String(currentUser.avatar || "");
+  const roleLabel = currentUser.role==="admin" ? "Admin" : (currentUser.role==="collaborator" ? "Cộng tác viên" : "Member");
+  const curName = currentUser.name || currentUser.username || "User";
+  const presetsHtml = WATER_AVATARS.map(a=>{
+    const val = "preset:" + a.id;
+    const isAct = tempProfileAvatar === val;
+    return `
+      <button type="button" class="av-opt ${isAct?'active':''}" data-av="${val}" onclick="selectProfileAvatar('${val}')">
+        <span class="av-opt-circle">${a.svg}</span>
+        <span class="av-opt-lbl">${esc(a.label)}</span>
+      </button>`;
+  }).join("");
+
+  showModal("👤 Đổi tên & Avatar", `
+    <div style="display:flex;align-items:center;gap:12px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:14px;padding:12px;margin-bottom:12px;">
+      <div id="profAvatarPreview" class="user-av-circle" style="width:62px;height:62px;border-width:2.5px;border-color:#38BDF8;">
+        ${renderUserAvatarHtml(tempProfileAvatar, curName, 62)}
+      </div>
+      <div style="min-width:0;flex:1;">
+        <div id="profNamePreview" style="font-size:15px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(curName)}</div>
+        <div style="font-size:11px;color:#64748B;margin-top:2px;">${esc(currentUser.email || currentUser.username || "")}</div>
+        <span class="badge badge-sky" style="margin-top:4px;display:inline-block;">${esc(roleLabel)}</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Tên hiển thị trên ứng dụng</label>
+      <input id="profNameIn" value="${esc(curName)}" placeholder="VD: Nguyễn Trọng Nghĩa" oninput="updateProfilePreviewName(this.value)">
+    </div>
+
+    <div class="input-group">
+      <label>Chọn ảnh đại diện từ điện thoại</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" style="flex:1;color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="chooseAvatarFromPhone()">📷 Chọn ảnh từ điện thoại</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="selectProfileAvatar('')">Dùng chữ cái</button>
+      </div>
+    </div>
+
+    <div class="input-group" style="margin-bottom:0;">
+      <label>Hoặc chọn Avatar ngành Cấp nước có sẵn</label>
+      <div class="av-grid" id="waterAvGrid">${presetsHtml}</div>
+    </div>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+    <button type="button" class="btn btn-emerald" onclick="saveUserProfile()">Lưu hồ sơ</button>
+  `);
+};
+
+window.updateProfilePreviewName = function(val){
+  const el = document.getElementById("profNamePreview");
+  const clean = String(val || "").trim() || (currentUser && currentUser.username) || "User";
+  if(el) el.textContent = clean;
+  if(!tempProfileAvatar){
+    const pv = document.getElementById("profAvatarPreview");
+    if(pv) pv.innerHTML = renderUserAvatarHtml("", clean, 62);
+  }
+};
+
+window.selectProfileAvatar = function(avVal){
+  tempProfileAvatar = String(avVal || "");
+  document.querySelectorAll("#waterAvGrid .av-opt").forEach(btn=>{
+    btn.classList.toggle("active", btn.getAttribute("data-av") === tempProfileAvatar);
+  });
+  const pv = document.getElementById("profAvatarPreview");
+  const nameVal = (document.getElementById("profNameIn")?.value || "").trim() || (currentUser && currentUser.name) || "User";
+  if(pv) pv.innerHTML = renderUserAvatarHtml(tempProfileAvatar, nameVal, 62);
+};
+
+window.chooseAvatarFromPhone = function(){
+  pickAvatarFromPhone(dataUrl=>{
+    tempProfileAvatar = dataUrl;
+    document.querySelectorAll("#waterAvGrid .av-opt").forEach(b=>b.classList.remove("active"));
+    const pv = document.getElementById("profAvatarPreview");
+    const nameVal = (document.getElementById("profNameIn")?.value || "").trim() || (currentUser && currentUser.name) || "User";
+    if(pv) pv.innerHTML = renderUserAvatarHtml(tempProfileAvatar, nameVal, 62);
+    showToast("Đã tải & cắt vuông ảnh đại diện!");
+  });
+};
+
+window.saveUserProfile = async function(){
+  if(!currentUser) return;
+  const newName = (document.getElementById("profNameIn")?.value || "").trim();
+  if(!newName) return showToast("Vui lòng nhập tên hiển thị!");
+
+  currentUser.name = newName;
+  currentUser.avatar = tempProfileAvatar;
+
+  if(!state.userProfiles || typeof state.userProfiles !== "object") state.userProfiles = {};
+  const profObj = { name: newName, avatar: tempProfileAvatar, updatedAt: Date.now() };
+  if(currentUser.id) state.userProfiles[currentUser.id] = profObj;
+  if(currentUser.email) state.userProfiles[currentUser.email] = profObj;
+  if(currentUser.username) state.userProfiles[currentUser.username] = profObj;
+
+  const uRec = (state.users || []).find(u =>
+    u.id === currentUser.id
+    || (currentUser.email && u.email === currentUser.email)
+    || (currentUser.username && u.username === currentUser.username)
+  );
+  if(uRec){
+    uRec.name = newName;
+    uRec.avatar = tempProfileAvatar;
+  }
+
+  saveState(false);
+  saveSession({force: true});
+  if(state.config.mode === "firebase" && currentUser.id){
+    try{
+      await fbRequest(`/users/${currentUser.id}`, "PATCH", {
+        id: currentUser.id,
+        name: newName,
+        avatar: tempProfileAvatar,
+        username: currentUser.username || "",
+        email: currentUser.email || "",
+        role: currentUser.role || "member",
+        active: currentUser.active !== false,
+        allowedBranches: currentUser.allowedBranches || []
+      });
+    }catch(e){}
+  }
+
+  addAudit("Cập nhật hồ sơ", `Đổi tên/avatar: ${newName}`);
+  closeModal();
+  renderApp();
+  showToast("Đã lưu tên & Avatar thành công!");
+};
+
 function renderApp(){
   if(!currentUser) return;
+  const displayName = currentUser.name || currentUser.username || "User";
   const userEl = document.getElementById("topUserName");
-  if(userEl) userEl.textContent = currentUser.name || currentUser.username || "User";
+  if(userEl) userEl.textContent = displayName;
+  const avBtn = document.getElementById("topUserAvatarBtn");
+  if(avBtn) avBtn.innerHTML = renderUserAvatarHtml(currentUser.avatar, displayName, 36);
 
   if(activeStationId){
     document.getElementById("homeScreen").classList.add("hidden");
@@ -2175,7 +2445,27 @@ window.openHeaderSettingsMenu = function(){
   if(!currentUser) return;
   const roleLabel = currentUser.role==="admin" ? "Admin" : trStr(currentUser.role==="collaborator" ? "Cộng tác viên" : "Member");
   const curLang = LANG_META[getAppLang()] || LANG_META.vi;
+  const curBr = getBranch(activeBranchId) || visibleBranches()[0] || null;
+  const hasAnyStation = allStations().length > 0;
   let items = "";
+
+  if(canEdit()){
+    const curBrIdSafe = curBr ? curBr.id : "";
+    const ensureBrJs = curBrIdSafe ? `activeBranchId='${curBrIdSafe}';` : "";
+    items += `
+      <div class="hub-group">
+        <div class="hub-group-head">
+          <span class="hub-group-title">${renderIcon('building',14,'#0369A1')} Quản lý Chi nhánh &amp; Trạm</span>
+          ${curBr ? `<span class="hub-group-branch">${esc(curBr.name)}</span>` : ""}
+        </div>
+        <div class="hub-group-grid">
+          <button type="button" class="hub-group-btn emerald" onclick="closeModal();${ensureBrJs}openAddStationModal();">+ Thêm Trạm</button>
+          ${hasAnyStation ? `<button type="button" class="hub-group-btn sky" onclick="closeModal();${ensureBrJs}openCopyFromOtherBranchModal();">📋 Copy Trạm</button>` : `<button type="button" class="hub-group-btn sky" disabled style="opacity:.45;cursor:not-allowed;">📋 Copy Trạm</button>`}
+          ${curBr ? `<button type="button" class="hub-group-btn" onclick="closeModal();openBranchModal('${curBr.id}');">✏️ Sửa CN</button>` : ""}
+          <button type="button" class="hub-group-btn dashed" onclick="closeModal();openBranchModal();">+ Thêm CN</button>
+        </div>
+      </div>`;
+  }
 
   if(activeStationId && canEdit()){
     items += `
@@ -2294,15 +2584,23 @@ window.openHeaderSettingsMenu = function(){
   const connTxt = state.config.mode==="firebase" ? "Firebase Cloud" : "Demo";
 
   showModal("⚙ Cài đặt", `
-    <div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <div style="min-width:0;">
-        <div style="font-size:13px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(currentUser.name)} <span style="font-weight:700;color:#64748B;">(${esc(roleLabel)})</span></div>
-        ${stBadge}
+    <div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+        <div class="user-av-circle" style="width:42px;height:42px;cursor:pointer;" onclick="closeModal();openProfileModal();">
+          ${renderUserAvatarHtml(currentUser.avatar, currentUser.name || currentUser.username, 42)}
+        </div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:13px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(currentUser.name)} <span style="font-weight:700;color:#64748B;">(${esc(roleLabel)})</span></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap;">
+            <span class="badge badge-sky" style="font-size:10px;">${connTxt}</span>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;border-color:#7DD3FC;color:#0369A1;background:#fff;" onclick="closeModal();openProfileModal();">✏️ Đổi tên &amp; Avatar</button>
+          </div>
+          ${stBadge}
+        </div>
       </div>
-      <span class="badge badge-sky">${connTxt}</span>
     </div>
     <div class="settings-hub-list">${items}</div>
-  `, `<button class="btn btn-ghost" onclick="closeModal()">Đóng</button>`);
+  `, `<button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>`);
 };
 
 /* ==================== HOME VIEW (BRANCHES & STATIONS) ==================== */
@@ -2431,9 +2729,6 @@ function renderHomeView(){
       ${renderIcon(b.icon,16,b.id===activeBranchId?'#0369A1':'#64748B')}
       <span>${esc(b.name)}</span>
     </button>`).join("");
-  if(canEdit()){
-    bHtml += `<button class="branch-pill" style="background:#ECFDF5;color:#059669;border:1px dashed #10B981;" onclick="openBranchModal()">+ Chi nhánh</button>`;
-  }
   bar.innerHTML = bHtml;
 
   const br = getBranch(activeBranchId);
@@ -2452,15 +2747,10 @@ function renderHomeView(){
 
   titleEl.textContent = br.name;
   subEl.textContent = `${br.stations.length} trạm bơm đang quản lý`;
-  const hasAnyStation = allStations().length > 0;
-  btnsEl.innerHTML = canEdit() ? `
-    <button class="btn btn-outline btn-sm" onclick="openBranchModal('${br.id}')">Sửa CN</button>
-    ${hasAnyStation ? `<button class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#BAE6FD;background:#F0F9FF;" onclick="openCopyFromOtherBranchModal()">📋 Copy Trạm</button>` : ""}
-    <button class="btn btn-emerald btn-sm" onclick="openAddStationModal()">+ Thêm Trạm</button>
-  ` : "";
+  btnsEl.innerHTML = "";
 
   if(!br.stations.length){
-    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;"><button class="btn btn-emerald" onclick="openAddStationModal()">+ Thêm Trạm Mới</button>${hasAnyStation?`<button class="btn btn-outline" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="openCopyFromOtherBranchModal()">📋 Copy từ CN khác</button>`:""}</div>`:''}</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:#0369A1;">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
     return;
   }
 
@@ -6043,7 +6333,7 @@ window.openUsersModal = function(){
     }).filter(Boolean).join(", ") || "Chưa gán CN";
     return `
     <tr>
-      <td><b>${esc(u.name)}</b><div style="font-size:10px;color:#64748B;">${esc(u.username)} • ${esc(u.email||'')}</div><div style="font-size:10px;color:#0369A1;margin-top:2px;">CN: ${esc(brNames)}</div></td>
+      <td><div style="display:flex;align-items:center;gap:8px;"><div class="user-av-circle" style="width:30px;height:30px;">${renderUserAvatarHtml(u.avatar, u.name, 30)}</div><div><b>${esc(u.name)}</b><div style="font-size:10px;color:#64748B;">${esc(u.username)} • ${esc(u.email||'')}</div><div style="font-size:10px;color:#0369A1;margin-top:2px;">CN: ${esc(brNames)}</div></div></div></td>
       <td><span class="badge ${u.role==='admin'?'badge-amber':(u.role==='collaborator'?'badge-sky':'badge-slate')}">${u.role==='admin'?'Admin':(u.role==='collaborator'?'CTV':'Member')}</span></td>
       <td><span class="badge ${u.active?'badge-emerald':'badge-red'}">${u.active?'Mở':'Khóa'}</span></td>
       <td>
@@ -6340,10 +6630,13 @@ async function silentRefreshFirebaseAuth(sess){
         logout();
         return;
       }
-      if(p && p.role){
-        currentUser.role = p.role;
+      if(p){
+        if(p.role) currentUser.role = p.role;
         if(p.allowedBranches) currentUser.allowedBranches = p.allowedBranches;
+        if(p.name) currentUser.name = p.name;
+        if(typeof p.avatar === "string" && p.avatar) currentUser.avatar = p.avatar;
         saveSession({force:true});
+        renderApp();
       }
     }
     await fbPullConfig(true);

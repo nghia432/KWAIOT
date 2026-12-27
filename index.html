@@ -171,6 +171,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-press-unit{font-size:12.5px;font-weight:800;color:#0369A1;}
 .st-press-hero.low .st-press-unit{color:#B45309;}
 .st-press-hero.high .st-press-unit{color:#B91C1C;}
+.st-dot-corner-wrap{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.st-pin-led7{padding:9px 8px;border-radius:12px;background:#090F1A;border:2px solid #1E293B;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.st-pin-led7 .st-led-lbl{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#94A3B8;}
+.st-pin-led7 .st-led-num{font-family:"Courier New",monospace;font-size:26px;font-weight:900;line-height:1.05;letter-spacing:1.5px;color:#22C55E;text-shadow:0 0 10px rgba(34,197,94,.65);}
+.st-pin-led7.low .st-led-num{color:#FBBF24;text-shadow:0 0 10px rgba(251,191,36,.65);}
+.st-pin-led7.high .st-led-num{color:#F87171;text-shadow:0 0 10px rgba(248,113,113,.7);}
+.st-pin-led7 .st-led-unit{font-size:11px;font-weight:700;margin-left:2px;opacity:.85;}
+.st-pin-bar{padding:9px 10px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:5px;}
+.st-pin-bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px;}
+.st-pin-bar-lbl{font-size:9.5px;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.4px;}
+.st-pin-bar-val{font-size:19px;font-weight:900;color:#0284C7;line-height:1;}
+.st-pin-bar.low .st-pin-bar-val{color:#D97706;}
+.st-pin-bar.high .st-pin-bar-val{color:#DC2626;}
+.st-pin-bar-track{width:100%;height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;}
+.st-pin-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#0284C7);transition:width .25s;}
+.st-pin-bar.low .st-pin-bar-fill{background:linear-gradient(90deg,#FBBF24,#D97706);}
+.st-pin-bar.high .st-pin-bar-fill{background:linear-gradient(90deg,#F87171,#DC2626);}
+.st-pin-arc{padding:4px 4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.st-pin-min{padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.st-pin-min-lbl{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#64748B;}
+.st-pin-min-val{font-size:30px;font-weight:900;line-height:1.05;color:#0284C7;margin-top:2px;}
+.st-pin-min.low .st-pin-min-val{color:#D97706;}
+.st-pin-min.high .st-pin-min-val{color:#DC2626;}
+.st-pin-min-unit{font-size:12px;font-weight:800;margin-left:2px;opacity:.8;}
 
 /* Station Tabs */
 .st-tabs-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--border);scrollbar-width:none;}
@@ -497,7 +521,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v4.5 APK</span>
+          <span class="badge badge-sky">v4.7 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1131,11 +1155,11 @@ const I18N_DICT = {
   "Tên trạm mới": ["New Station Name", "新泵站名称", "Nom de la nouvelle station"],
   "Sao chép toàn bộ quy tắc cảnh báo của trạm gốc": ["Also copy all alert rules from source station", "同时复制原泵站的所有警报规则", "Copier aussi toutes les règles d'alerte"],
   "Sao chép & Tạo trạm": ["Clone & Create Station", "复制并创建泵站", "Dupliquer et créer"],
-  "Chân Pin Áp lực hiển thị trên thẻ trạm": ["Pressure Pin shown on Station Card", "主界面卡片显示的水压引脚", "Broche de pression sur la carte"],
-  "Đơn vị áp lực": ["Pressure Unit", "压力单位", "Unité de pression"],
-  "Ngưỡng đổi màu áp lực trên thẻ trạm": ["Card Pressure Color Thresholds", "卡片水压变色阈值", "Seuils de couleur de pression"],
-  "Ngưỡng áp thấp (Vàng, ≤)": ["Low Threshold (Yellow, ≤)", "低压阈值（黄色 ≤）", "Seuil bas (Jaune, ≤)"],
-  "Ngưỡng áp cao (Đỏ, ≥)": ["High Threshold (Red, ≥)", "高压阈值（红色 ≥）", "Seuil haut (Rouge, ≥)"],
+  "Chân Pin hiển thị": ["Pressure Pin shown on Station Card", "主界面卡片显示的水压引脚", "Broche de pression sur la carte"],
+  "Đơn vị": ["Pressure Unit", "压力单位", "Unité de pression"],
+  "Thông số chính hiển thị trên thẻ trạm": ["Card Pressure Color Thresholds", "卡片水压变色阈值", "Seuils de couleur de pression"],
+  "Ngưỡng thấp (Vàng, ≤)": ["Low Threshold (Yellow, ≤)", "低压阈值（黄色 ≤）", "Seuil bas (Jaune, ≤)"],
+  "Ngưỡng cao (Đỏ, ≥)": ["High Threshold (Red, ≥)", "高压阈值（红色 ≥）", "Seuil haut (Rouge, ≥)"],
   "Các chân V hiển thị trên cùng biểu đồ (Multi-Pin)": ["V Pins Shown on This Chart (Multi-Pin)", "同一图表显示的多个 V 引脚", "Broches V affichées sur ce graphique"],
   "Tự chia tỉ lệ riêng từng kênh (khi ghép nhiều đơn vị: bar, A, %)": ["Auto-scale each channel separately (mixing bar, A, %)", "按通道独立缩放（混合 bar、A、% 时推荐）", "Échelle automatique par canal (bar, A, %)"],
   "Mẫu: Áp lực + Ampe + Mực nước": ["Preset: Pressure + Amps + Level", "模板：水压 + 电流 + 水位", "Modèle : Pression + A + Niveau"],
@@ -1152,7 +1176,7 @@ const I18N_DICT = {
   "1 tháng": ["1M", "1个月", "1 mois"],
   "6 tháng": ["6M", "6个月", "6 mois"],
   "Giữ tay trên biểu đồ để xem lại giá trị cũ": ["Hold on chart to inspect past values", "长按图表查看历史数值", "Maintenir sur le graphique pour inspecter"],
-  "Ngưỡng áp thấp phải nhỏ hơn ngưỡng áp cao!": ["Low pressure threshold must be less than high threshold!", "低压阈值必须小于高压阈值！", "Le seuil bas doit être inférieur au seuil haut !"],
+  "Ngưỡng thấp phải nhỏ hơn ngưỡng cao!": ["Low pressure threshold must be less than high threshold!", "低压阈值必须小于高压阈值！", "Le seuil bas doit être inférieur au seuil haut !"],
   "Sao chép từ trạm đã có (Giữ nguyên toàn bộ Widget)": ["Clone from existing station (Keep all widgets)", "从现有泵站复制（保留所有组件）", "Dupliquer une station existante"],
   "THỂ TÍCH": ["VOLUME", "当前水量", "VOLUME"],
   "DUNG TÍCH": ["CAPACITY", "总容量", "CAPACITÉ"],
@@ -2263,8 +2287,16 @@ window.openHeaderSettingsMenu = function(){
 };
 
 /* ==================== HOME VIEW (BRANCHES & STATIONS) ==================== */
+const STATION_PIN_STYLES = [
+  { id:"card",    label:"Thẻ màu nổi" },
+  { id:"arc",     label:"Đồng hồ cung 180°" },
+  { id:"led7",    label:"LED 7 thanh" },
+  { id:"bar",     label:"Thanh đo mức" },
+  { id:"minimal", label:"Tối giản (Số lớn)" }
+];
+
 function getStationPressureInfo(st){
-  if(!st) return { pin:"V10", val:0, unit:"bar", low:0.5, high:4.5 };
+  if(!st) return { pin:"V10", val:0, unit:"bar", low:0.5, high:4.5, style:"card", label:"ÁP LỰC" };
   let pin = String(st.pressurePin || "").trim().toUpperCase();
   let unit = String(st.pressureUnit || "").trim() || "bar";
   if(!pin && Array.isArray(st.tabs)){
@@ -2287,7 +2319,65 @@ function getStationPressureInfo(st){
   const highNum = (st.pressureHigh !== undefined && st.pressureHigh !== "" && st.pressureHigh !== null) ? Number(st.pressureHigh) : 4.5;
   const low  = (!isNaN(lowNum)  && isFinite(lowNum))  ? lowNum  : 0.5;
   const high = (!isNaN(highNum) && isFinite(highNum)) ? highNum : 4.5;
-  return { pin, val: (isNaN(num) || !isFinite(num)) ? 0 : num, unit, low, high };
+  const style = String(st.pressureStyle || "card");
+  const label = (st.pressureLabel !== undefined) ? String(st.pressureLabel).trim() : "ÁP LỰC";
+  return { pin, val: (isNaN(num) || !isFinite(num)) ? 0 : num, unit, low, high, style, label };
+}
+
+function renderStationPinDisplay(pInfo){
+  const pVal = pInfo.val;
+  const pr = pVal.toFixed(1);
+  const pTone = pVal >= pInfo.high ? "high" : (pVal <= pInfo.low ? "low" : "");
+  const titleAttr = `${esc(pInfo.pin)}: ≤${pInfo.low} (Vàng) | ≥${pInfo.high} (Đỏ)`;
+  const maxRef = Math.max(pInfo.high * 1.15, pVal, 1);
+  const pct = Math.max(0, Math.min(100, (pVal / maxRef) * 100));
+
+  if(pInfo.style === "led7"){
+    return `
+      <div class="st-pin-led7 ${pTone}" title="${titleAttr}">
+        <div class="st-led-lbl">${esc(pInfo.label)}</div>
+        <div class="st-led-num">${pr}<span class="st-led-unit">${esc(pInfo.unit)}</span></div>
+      </div>`;
+  }
+  if(pInfo.style === "bar"){
+    return `
+      <div class="st-pin-bar ${pTone}" title="${titleAttr}">
+        <div class="st-pin-bar-top">
+          <span class="st-pin-bar-lbl">${esc(pInfo.label)}</span>
+          <span class="st-pin-bar-val">${pr} <span style="font-size:10px;font-weight:700;">${esc(pInfo.unit)}</span></span>
+        </div>
+        <div class="st-pin-bar-track"><div class="st-pin-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+      </div>`;
+  }
+  if(pInfo.style === "arc"){
+    const arcColor = pTone === "high" ? "#DC2626" : (pTone === "low" ? "#D97706" : "#0284C7");
+    const dash = Math.round((pct / 100) * 141.4);
+    return `
+      <div class="st-pin-arc" title="${titleAttr}">
+        <svg viewBox="0 0 120 74" style="width:100%;max-width:128px;height:auto;display:block;">
+          <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="${arcColor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} 150"/>
+          <text x="60" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#64748B">${esc(pInfo.label)}</text>
+          <text x="60" y="63" text-anchor="middle" font-size="18" font-weight="900" fill="${arcColor}">${pr} <tspan font-size="10" font-weight="700" fill="#475569">${esc(pInfo.unit)}</tspan></text>
+        </svg>
+      </div>`;
+  }
+  if(pInfo.style === "minimal"){
+    return `
+      <div class="st-pin-min ${pTone}" title="${titleAttr}">
+        <div class="st-pin-min-lbl">${esc(pInfo.label)}</div>
+        <div class="st-pin-min-val">${pr}<span class="st-pin-min-unit">${esc(pInfo.unit)}</span></div>
+      </div>`;
+  }
+  // Default: card
+  return `
+    <div class="st-press-hero ${pTone}" title="${titleAttr}">
+      <div class="st-press-lbl">${renderIcon('gauge',11,'currentColor')} ${esc(pInfo.label)}</div>
+      <div class="st-press-val-row">
+        <span class="st-press-num">${pr}</span>
+        <span class="st-press-unit">${esc(pInfo.unit)}</span>
+      </div>
+    </div>`;
 }
 
 function deepCloneTabs(tabs){
@@ -2355,28 +2445,21 @@ function renderHomeView(){
 
   grid.innerHTML = br.stations.map(st=>{
     const pInfo = getStationPressureInfo(st);
-    const pVal = pInfo.val;
-    const pr = pVal.toFixed(1);
-    const pTone = pVal >= pInfo.high ? "high" : (pVal <= pInfo.low ? "low" : "");
+    const noIcon = !!(st.icon && st.icon.kind === "none");
+    const dotHtml = `<span class="st-dot ${st.online?'online':'offline'}" title="${st.online?'Online':'Offline'}"></span>`;
     return `
       <div class="station-card" onclick="openStation('${st.id}')">
-        <div class="st-top-row" style="${(st.icon && st.icon.kind==='none')?'justify-content:flex-end;margin-bottom:-4px;':''}">
-          ${(st.icon && st.icon.kind==='none') ? "" : `<div class="st-icon-wrap">${renderIcon(st.icon,19,'#0284C7')}</div>`}
+        <div class="st-top-row">
+          ${noIcon ? `<div class="st-dot-corner-wrap">${dotHtml}</div>` : `<div class="st-icon-wrap">${renderIcon(st.icon,19,'#0284C7')}</div>`}
           <div class="st-actions" onclick="event.stopPropagation()">
             <button class="st-mini-btn" title="Cài đặt trạm" onclick="openStationMenuModal('${st.id}')">${renderIcon('settings',15,'#475569')}</button>
           </div>
         </div>
         <div class="st-name-row">
-          <span class="st-dot ${st.online?'online':'offline'}" title="${st.online?'Online':'Offline'}"></span>
+          ${noIcon ? "" : dotHtml}
           <div class="st-name">${esc(st.name)}</div>
         </div>
-        <div class="st-press-hero ${pTone}" title="${esc(pInfo.pin)}: ≤${pInfo.low} (Vàng) | ≥${pInfo.high} (Đỏ)">
-          <div class="st-press-lbl">${renderIcon('gauge',11,'currentColor')} ÁP LỰC</div>
-          <div class="st-press-val-row">
-            <span class="st-press-num">${pr}</span>
-            <span class="st-press-unit">${esc(pInfo.unit)}</span>
-          </div>
-        </div>
+        ${renderStationPinDisplay(pInfo)}
       </div>`;
   }).join("");
   applyI18nToDom(document.getElementById("homeScreen"));
@@ -4396,14 +4479,21 @@ window.openAddStationModal = function(){
       </select>
     </div>
     <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;">
-      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Ngưỡng đổi màu áp lực trên thẻ trạm</div>
+      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
       <div class="flex gap-8" style="margin-bottom:8px;">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Chân Pin Áp lực hiển thị trên thẻ trạm</label><input id="stPressPinIn" value="V10" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
-        <div class="input-group" style="flex:0.6;margin-bottom:0;"><label style="font-size:11px;">Đơn vị áp lực</label><input id="stPressUnitIn" value="bar" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="stPressLblIn" value="ÁP LỰC" placeholder="VD: Áp lực, Ampe, Hz" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="stPressPinIn" value="V10" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="stPressUnitIn" value="bar" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <label style="font-size:11px;">Kiểu hiển thị trên thẻ</label>
+        <select id="stPressStyleIn" style="padding:6px 8px;font-size:12px;font-weight:700;">
+          ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}">${s.label}</option>`).join("")}
+        </select>
       </div>
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng áp thấp (Vàng, ≤)</label><input id="stPressLowIn" type="number" step="0.1" value="0.5" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng áp cao (Đỏ, ≥)</label><input id="stPressHighIn" type="number" step="0.1" value="4.5" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng thấp (Vàng, ≤)</label><input id="stPressLowIn" type="number" step="0.1" value="0.5" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng cao (Đỏ, ≥)</label><input id="stPressHighIn" type="number" step="0.1" value="4.5" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
       </div>
     </div>
     ${buildIconPickerHtml({kind:"icon",name:"factory"})}
@@ -4435,6 +4525,10 @@ window.onAddStationTplChange = function(val){
   if(pUnit) pUnit.value = pInfo.unit;
   if(pLow) pLow.value = pInfo.low;
   if(pHigh) pHigh.value = pInfo.high;
+  const pStyle = document.getElementById("stPressStyleIn");
+  const pLbl = document.getElementById("stPressLblIn");
+  if(pStyle) pStyle.value = pInfo.style;
+  if(pLbl) pLbl.value = pInfo.label;
 };
 window.createNewStation = function(){
   const br = getBranch(activeBranchId);
@@ -4451,7 +4545,7 @@ window.createNewStation = function(){
   const lowNum  = (rawLow !== undefined && rawLow !== "") ? Number(rawLow) : 0.5;
   const highNum = (rawHigh !== undefined && rawHigh !== "") ? Number(rawHigh) : 4.5;
   if(isNaN(lowNum) || isNaN(highNum) || lowNum >= highNum){
-    return showToast("Ngưỡng áp thấp phải nhỏ hơn ngưỡng áp cao!");
+    return showToast("Ngưỡng thấp phải nhỏ hơn ngưỡng cao!");
   }
 
   let useTabs = (tpl === "4tab");
@@ -4480,6 +4574,8 @@ window.createNewStation = function(){
     id: uid("st"), deviceId, name, icon: tempIcon,
     useTabs, tabs,
     pressurePin, pressureUnit, pressureLow, pressureHigh,
+    pressureStyle: String(document.getElementById("stPressStyleIn")?.value || "card"),
+    pressureLabel: String(document.getElementById("stPressLblIn")?.value || "").trim(),
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase", heartbeat: 1,
     alertRules,
@@ -4527,14 +4623,21 @@ window.openCloneStationModal = function(srcStId){
       <div id="clDevIdMsg" style="font-size:11px;margin-top:4px;color:#059669;">✓ Hợp lệ — ESP8266 mang mã "${esc(sugId)}" sẽ chạy độc lập.</div>
     </div>
     <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;">
-      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Ngưỡng đổi màu áp lực trên thẻ trạm</div>
+      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
       <div class="flex gap-8" style="margin-bottom:8px;">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Chân Pin Áp lực hiển thị trên thẻ trạm</label><input id="clPressPinIn" value="${esc(pInfo.pin)}" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
-        <div class="input-group" style="flex:0.6;margin-bottom:0;"><label style="font-size:11px;">Đơn vị áp lực</label><input id="clPressUnitIn" value="${esc(pInfo.unit)}" style="padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="clPressLblIn" value="${esc(pInfo.label)}" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="clPressPinIn" value="${esc(pInfo.pin)}" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="clPressUnitIn" value="${esc(pInfo.unit)}" style="padding:6px 8px;font-size:12px;"></div>
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <label style="font-size:11px;">Kiểu hiển thị trên thẻ</label>
+        <select id="clPressStyleIn" style="padding:6px 8px;font-size:12px;font-weight:700;">
+          ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}" ${pInfo.style===s.id?'selected':''}>${s.label}</option>`).join("")}
+        </select>
       </div>
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng áp thấp (Vàng, ≤)</label><input id="clPressLowIn" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng áp cao (Đỏ, ≥)</label><input id="clPressHighIn" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng thấp (Vàng, ≤)</label><input id="clPressLowIn" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng cao (Đỏ, ≥)</label><input id="clPressHighIn" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
       </div>
     </div>
     <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);padding:9px 10px;border-radius:10px;margin-bottom:0;">
@@ -4585,7 +4688,7 @@ window.confirmCloneStation = function(srcStId){
   const pressLow  = (rawLow !== undefined && rawLow !== "") ? Number(rawLow) : srcP.low;
   const pressHigh = (rawHigh !== undefined && rawHigh !== "") ? Number(rawHigh) : srcP.high;
   if(isNaN(pressLow) || isNaN(pressHigh) || pressLow >= pressHigh){
-    return showToast("Ngưỡng áp thấp phải nhỏ hơn ngưỡng áp cao!");
+    return showToast("Ngưỡng thấp phải nhỏ hơn ngưỡng cao!");
   }
   const clonedTabs = deepCloneTabs(src.tabs);
   const wCnt = clonedTabs.reduce((sum,t)=>sum + ((t.widgets&&t.widgets.length)||0), 0);
@@ -4601,6 +4704,8 @@ window.confirmCloneStation = function(srcStId){
     pressureUnit: pressUnit,
     pressureLow: pressLow,
     pressureHigh: pressHigh,
+    pressureStyle: String(document.getElementById("clPressStyleIn")?.value || srcP.style || "card"),
+    pressureLabel: String(document.getElementById("clPressLblIn")?.value || "").trim(),
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase",
     heartbeat: 1,
@@ -4664,7 +4769,7 @@ window.openStationMenuModal = function(stId){
         <span class="hub-item-left">
           <span class="hub-ico" style="background:#F1F5F9;color:#334155;">${renderIcon('settings',17,'#334155')}</span>
           <span>
-            <span>Sửa tên, ID &amp; Ngưỡng áp lực</span>
+            <span>Sửa tên, ID &amp; Thông số hiển thị</span>
             <span class="hub-sub">${esc(pInfo.pin)} (${esc(pInfo.unit)}) • Vàng ≤${pInfo.low} | Đỏ ≥${pInfo.high}</span>
           </span>
         </span>
@@ -4696,14 +4801,21 @@ window.openEditStationModal = function(stId){
     <div class="input-group"><label>Tên trạm</label><input id="edStName" value="${esc(st.name)}"></div>
     <div class="input-group"><label>Device ID (ESP8266)</label><input id="edStDev" value="${esc(st.deviceId)}" style="font-family:monospace;"></div>
     <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;">
-      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Ngưỡng đổi màu áp lực trên thẻ trạm</div>
+      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
       <div class="flex gap-8" style="margin-bottom:8px;">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Chân Pin Áp lực hiển thị trên thẻ trạm</label><input id="edStPressPin" value="${esc(pInfo.pin)}" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
-        <div class="input-group" style="flex:0.6;margin-bottom:0;"><label style="font-size:11px;">Đơn vị áp lực</label><input id="edStPressUnit" value="${esc(pInfo.unit)}" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="edStPressLbl" value="${esc(pInfo.label)}" placeholder="VD: Áp lực, Ampe, Hz" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="edStPressPin" value="${esc(pInfo.pin)}" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="edStPressUnit" value="${esc(pInfo.unit)}" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <label style="font-size:11px;">Kiểu hiển thị trên thẻ</label>
+        <select id="edStPressStyle" style="padding:6px 8px;font-size:12px;font-weight:700;">
+          ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}" ${pInfo.style===s.id?'selected':''}>${s.label}</option>`).join("")}
+        </select>
       </div>
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng áp thấp (Vàng, ≤)</label><input id="edStPressLow" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng áp cao (Đỏ, ≥)</label><input id="edStPressHigh" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng thấp (Vàng, ≤)</label><input id="edStPressLow" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng cao (Đỏ, ≥)</label><input id="edStPressHigh" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
       </div>
     </div>
     ${buildIconPickerHtml(st.icon)}
@@ -4722,7 +4834,7 @@ window.saveEditStation = function(stId){
   const lowNum  = (rawLow !== undefined && rawLow !== "") ? Number(rawLow) : 0.5;
   const highNum = (rawHigh !== undefined && rawHigh !== "") ? Number(rawHigh) : 4.5;
   if(isNaN(lowNum) || isNaN(highNum) || lowNum >= highNum){
-    return showToast("Ngưỡng áp thấp phải nhỏ hơn ngưỡng áp cao!");
+    return showToast("Ngưỡng thấp phải nhỏ hơn ngưỡng cao!");
   }
   info.station.name = document.getElementById("edStName").value.trim() || info.station.name;
   info.station.deviceId = slugifyDeviceId(document.getElementById("edStDev").value) || info.station.deviceId;
@@ -4730,6 +4842,8 @@ window.saveEditStation = function(stId){
   info.station.pressureUnit = String(document.getElementById("edStPressUnit")?.value || "").trim() || "bar";
   info.station.pressureLow = lowNum;
   info.station.pressureHigh = highNum;
+  info.station.pressureStyle = String(document.getElementById("edStPressStyle")?.value || "card");
+  info.station.pressureLabel = String(document.getElementById("edStPressLbl")?.value || "").trim();
   info.station.icon = tempIcon;
   saveState(true); closeModal(); renderHomeView();
 };

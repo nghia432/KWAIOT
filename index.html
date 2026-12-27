@@ -515,7 +515,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
           </div>
           <div class="glass-card">
             <span style="font-size:20px;">🔔</span>
-            <div><b style="font-size:13px;">Cảnh Báo Mất Áp / Mất Dòng 24/7</b><div style="font-size:11px;color:#BAE6FD;">Còi hú, rung điện thoại, thông báo gốc &amp; Telegram Bot.</div></div>
+            <div><b style="font-size:13px;">Cảnh Báo Mất Áp / Mất Dòng 24/7</b><div style="font-size:11px;color:#BAE6FD;">Âm thanh nhẹ nhàng (mặc định tắt), rung điện thoại &amp; Telegram Bot.</div></div>
           </div>
         </div>
       </div>
@@ -533,7 +533,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.1 APK</span>
+          <span class="badge badge-sky">v5.3 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -594,7 +594,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title" id="topUserName">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.1</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.3</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -868,7 +868,7 @@ function createInitialState(){
       unlockPin: "1234",
       telegramToken: "",
       telegramChatId: "",
-      soundOn: true,
+      soundOn: false,
       vibrateOn: true,
       notifyOn: false
     },
@@ -923,6 +923,10 @@ let hiddenUnlocked = false;
 let loginMode = state.config.mode || "demo";
 let sirenOsc = null, sirenCtx = null, sirenTimer = null;
 let lastAlertAt = {};
+let alertHoldSince = {};
+let lastPumpPinSnap = {};
+let pumpSwapGraceUntil = {};
+let manualStopGraceUntil = {};
 let pollTimer = null;
 
 const SESSION_KEY = "kwa_iot_auto_session_v3";
@@ -2203,7 +2207,7 @@ window.openHeaderSettingsMenu = function(){
         <span class="hub-ico" style="background:#FEE2E2;color:#DC2626;">${renderIcon('bell',17,'#DC2626')}</span>
         <span>
           <span>Cảnh báo điện thoại</span>
-          <span class="hub-sub">Còi báo, rung &amp; Telegram theo từng trạm</span>
+          <span class="hub-sub">Âm thanh nhẹ nhàng, rung &amp; Telegram</span>
         </span>
       </span>
       <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -4351,20 +4355,24 @@ function playSiren(){
   try{
     stopSiren();
     const AC = window.AudioContext || window.webkitAudioContext;
-    sirenCtx = new AC();
-    sirenOsc = sirenCtx.createOscillator();
-    const gain = sirenCtx.createGain();
-    sirenOsc.type = "sawtooth";
-    sirenOsc.frequency.value = 780;
-    gain.gain.value = 0.14;
-    sirenOsc.connect(gain); gain.connect(sirenCtx.destination);
-    sirenOsc.start();
-    let high = true;
-    sirenTimer = setInterval(()=>{
-      if(sirenOsc) sirenOsc.frequency.setValueAtTime(high?980:640, sirenCtx.currentTime);
-      high = !high;
-    }, 320);
-    setTimeout(stopSiren, 6000);
+    const ctx = new AC();
+    sirenCtx = ctx;
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25]; // Âm chuông nhẹ nhàng C5 -> E5
+    notes.forEach((freq, i)=>{
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.22);
+      gain.gain.setValueAtTime(0.0001, now + i * 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + i * 0.22 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.22);
+      osc.stop(now + i * 0.22 + 0.68);
+    });
+    sirenTimer = setTimeout(stopSiren, 1200);
   }catch(e){}
 }
 function stopSiren(){
@@ -4412,9 +4420,21 @@ function checkStationAlerts(st, branch){
       st.pins.V4 = Number(st.pins.V8||0) > maxAmp ? 1 : 0;
     }
   }
+  // Theo dõi đổi bơm (V1..V6) để tạm hoãn cảnh báo chớp nhoáng 45 giây
+  const pumpPins = ["V1","V2","V3","V4","V5","V6"];
+  const snap = pumpPins.map(p => String(Number(st.pins && st.pins[p] || 0))).join("|");
+  if(lastPumpPinSnap[st.id] !== undefined && lastPumpPinSnap[st.id] !== snap){
+    pumpSwapGraceUntil[st.id] = now + 45000;
+    if(snap === "0|0|0|0|0|0"){
+      manualStopGraceUntil[st.id] = now + 180000;
+    }
+  }
+  lastPumpPinSnap[st.id] = snap;
+
   const rules = ensureStationAlerts(st);
   rules.filter(r=>r.enabled).forEach(r=>{
     const pumpPin = String(r.pumpPin || "V1").toUpperCase();
+    const anyPumpOn = pumpPins.some(p => Number(st.pins && st.pins[p]) > 0);
     if(r.requirePumpOn && !Number(st.pins[pumpPin])) return;
     const rawVal = st.pins[r.pin];
     if(rawVal === undefined || rawVal === null || rawVal === "") return;
@@ -4426,9 +4446,31 @@ function checkStationAlerts(st, branch){
              || (r.cond==="gt" && v > thr)
              || (r.cond==="eq" && Math.abs(v - thr) < 0.0001)
              || (r.cond==="neq" && Math.abs(v - thr) >= 0.0001);
-    const cdMs = Math.max(5, Number(r.cooldownSec || 25)) * 1000;
     const key = st.id + "_" + r.id;
-    if(hit && (!lastAlertAt[key] || now - lastAlertAt[key] > cdMs)){
+
+    // Nếu người vận hành tắt bơm thì bỏ qua cảnh báo tụt/mất áp lực
+    if(r.cond === "lt" && !anyPumpOn && (now < (manualStopGraceUntil[st.id] || 0) || !r.requirePumpOn)){
+      delete alertHoldSince[key];
+      return;
+    }
+    // Đang đổi bơm thì giữ bộ đếm trễ để tránh báo giả
+    if(now < (pumpSwapGraceUntil[st.id] || 0)){
+      return;
+    }
+
+    if(!hit){
+      delete alertHoldSince[key];
+      return;
+    }
+    if(!alertHoldSince[key]){
+      alertHoldSince[key] = now;
+      return;
+    }
+    const holdMs = Math.max(5, Number(r.delaySec != null ? r.delaySec : 30)) * 1000;
+    if(now - alertHoldSince[key] < holdMs) return;
+
+    const cdMs = Math.max(5, Number(r.cooldownSec || 25)) * 1000;
+    if(!lastAlertAt[key] || now - lastAlertAt[key] > cdMs){
       lastAlertAt[key] = now;
       const unitTxt = r.unit ? " " + r.unit : "";
       const valStr = Number.isInteger(v) ? String(v) : v.toFixed(1);
@@ -5994,20 +6036,27 @@ window.saveTgCfg = function(){
 /* ---- 8. USERS & RBAC MANAGEMENT (ADMIN ONLY) ---- */
 window.openUsersModal = function(){
   if(!isAdmin()) return;
-  const rows = state.users.map(u=>`
+  const rows = state.users.map(u=>{
+    const brNames = (u.allowedBranches || []).map(bid=>{
+      const b = state.branches.find(x=>x.id===bid);
+      return b ? b.name : null;
+    }).filter(Boolean).join(", ") || "Chưa gán CN";
+    return `
     <tr>
-      <td><b>${esc(u.name)}</b><div style="font-size:10px;color:#64748B;">${esc(u.username)} • ${esc(u.email||'')}</div></td>
+      <td><b>${esc(u.name)}</b><div style="font-size:10px;color:#64748B;">${esc(u.username)} • ${esc(u.email||'')}</div><div style="font-size:10px;color:#0369A1;margin-top:2px;">CN: ${esc(brNames)}</div></td>
       <td><span class="badge ${u.role==='admin'?'badge-amber':(u.role==='collaborator'?'badge-sky':'badge-slate')}">${u.role==='admin'?'Admin':(u.role==='collaborator'?'CTV':'Member')}</span></td>
       <td><span class="badge ${u.active?'badge-emerald':'badge-red'}">${u.active?'Mở':'Khóa'}</span></td>
       <td>
         ${u.id!==currentUser.id ? `
-          <div class="flex gap-6">
-            <button class="btn btn-ghost btn-sm" onclick="toggleUserRole('${u.id}')" title="Đổi Member/CTV">${u.role==='collaborator'?'Hạ Member':'Lên CTV'}</button>
-            <button class="btn btn-outline btn-sm" onclick="toggleUserActive('${u.id}')">${u.active?'Khóa':'Mở'}</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">✕</button>
+          <div class="flex gap-6" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="openEditUserBranchesModal('${u.id}')">Sửa CN</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleUserRole('${u.id}')" title="Đổi Member/CTV">${u.role==='collaborator'?'Hạ Member':'Lên CTV'}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleUserActive('${u.id}')">${u.active?'Khóa':'Mở'}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">✕</button>
           </div>` : `<span style="font-size:11px;color:#94A3B8;">Bạn</span>`}
       </td>
-    </tr>`).join("");
+    </tr>`;
+  }).join("");
 
   showModal("👥 Quản lý Thành viên & Phân quyền", `
     <div style="overflow-x:auto;margin-bottom:14px;">
@@ -6031,11 +6080,54 @@ window.openUsersModal = function(){
           ${state.branches.map(b=>`<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" class="nuBrChk" value="${b.id}" checked style="width:auto;">${esc(b.name)}</label>`).join("")}
         </div>
       </div>
-      <button class="btn btn-emerald btn-sm" onclick="createNewUser()">+ Tạo tài khoản</button>
+      <button type="button" class="btn btn-emerald btn-sm" onclick="createNewUser(event)">+ Tạo tài khoản</button>
     </div>
-  `, `<button class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
+  `, `<button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
 };
-window.createNewUser = async function(){
+
+window.openEditUserBranchesModal = function(uidStr){
+  if(!isAdmin()) return;
+  const u = state.users.find(x=>x.id===uidStr);
+  if(!u) return;
+  const curAllowed = Array.isArray(u.allowedBranches) ? u.allowedBranches : [];
+  showModal(`✏️ Phân quyền trạm cho ${u.name}`, `
+    <div style="font-size:12px;color:#475569;margin-bottom:10px;">Chọn chi nhánh mà <b>${esc(u.name)}</b> được phép xem và vận hành:</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      ${state.branches.map(b=>`
+        <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;font-size:13px;cursor:pointer;">
+          <input type="checkbox" class="euBrChk" value="${b.id}" ${curAllowed.includes(b.id)?'checked':''} style="width:auto;">
+          <b>${esc(b.name)}</b>
+          <span style="margin-left:auto;font-size:11px;color:#64748B;">${(b.stations||[]).length} trạm</span>
+        </label>`).join("")}
+    </div>
+    <div class="input-group" style="margin-bottom:0;">
+      <label>Vai trò</label>
+      <select id="euRoleSel">
+        <option value="member" ${u.role==='member'?'selected':''}>Member (Vận hành)</option>
+        <option value="collaborator" ${u.role==='collaborator'?'selected':''}>Cộng tác viên (Hỗ trợ ĐH)</option>
+      </select>
+    </div>
+  `, `<button type="button" class="btn btn-ghost" onclick="openUsersModal()">Quay lại</button><button type="button" class="btn btn-emerald" onclick="saveEditUserBranches('${u.id}')">Lưu thay đổi</button>`);
+};
+
+window.saveEditUserBranches = function(uidStr){
+  const u = state.users.find(x=>x.id===uidStr);
+  if(!u) return;
+  const allowedBranches = Array.from(document.querySelectorAll(".euBrChk:checked")).map(x=>x.value);
+  const role = document.getElementById("euRoleSel")?.value || u.role;
+  u.allowedBranches = allowedBranches;
+  u.role = role;
+  saveState(true);
+  if(state.config.mode==="firebase" && state.config.fbUrl){
+    fbRequest(`/users/${u.id}`, "PATCH", {role, allowedBranches}).catch(()=>{});
+  }
+  addAudit("Sửa phân quyền", `${u.name} → ${role} (${allowedBranches.length} CN)`);
+  openUsersModal();
+  showToast("Đã cập nhật phân quyền cho " + u.name);
+};
+window.createNewUser = async function(ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  if(ev && ev.stopPropagation) ev.stopPropagation();
   const name = document.getElementById("nuName").value.trim();
   const username = document.getElementById("nuUser").value.trim();
   const pass = document.getElementById("nuPass").value.trim();
@@ -6259,6 +6351,18 @@ async function silentRefreshFirebaseAuth(sess){
   }catch(e){}
 }
 
+function clearStationTerminalsOnBoot(){
+  try{
+    (state.branches || []).forEach(br=>{
+      (br.stations || []).forEach(st=>{
+        if(!st || !st.pins) return;
+        Object.keys(st.pins).forEach(k=>{
+          if(Array.isArray(st.pins[k])) st.pins[k] = [];
+        });
+      });
+    });
+  }catch(e){}
+}
 async function bootApp(){
   // Restore persisted language (default: vi)
   let savedLang = null;
@@ -6310,6 +6414,7 @@ async function bootApp(){
 
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("appView").classList.remove("hidden");
+        clearStationTerminalsOnBoot();
         renderApp();
         startBackgroundLoop();
         if(state.config.mode === "firebase"){

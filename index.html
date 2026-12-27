@@ -173,7 +173,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 /* Station Grid */
 .main-content{flex:1;padding:12px;max-width:1200px;width:100%;margin:0 auto;}
 .station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
-.station-card{background:#fff;border-radius:18px;padding:12px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,23,42,.06);position:relative;cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:transform .14s,box-shadow .18s;}
+.station-card{background:#fff;border-radius:18px;padding:12px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,23,42,.06);position:relative;cursor:pointer;display:flex;flex-direction:column;gap:9px;contain:layout style;transition:transform .14s,box-shadow .18s;}
 .station-card:active{transform:scale(.975);}
 .station-card:hover{box-shadow:0 8px 24px rgba(15,23,42,.1);}
 .st-top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;}
@@ -249,7 +249,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .drop-size-tag{background:#0284C7;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(2,132,199,.35);}
 
 /* Frameless clean widgets when NOT editing (xóa nền widget khi đã chỉnh sửa) */
-.w-card{position:absolute;background:transparent;border-radius:12px;border:1px solid transparent;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;transition:left .14s,top .14s,width .14s,height .14s,background .18s,border-color .18s,box-shadow .18s;}
+.w-card{position:absolute;background:transparent;border-radius:12px;border:1px solid transparent;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;contain:layout style;transition:left .14s,top .14s,width .14s,height .14s,background .18s,border-color .18s,box-shadow .18s;}
 .w-card.protected-vis{background:transparent;border-color:transparent;}
 .grid-board:not(.editing) .w-pin{display:none;}
 .grid-board:not(.editing) .w-head{padding:2px 4px 1px;justify-content:center;}
@@ -345,7 +345,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .sw-rocker .rk-o{background:#EF4444;color:#fff;} .sw-rocker.on .rk-o{background:#F1F5F9;color:#94A3B8;}
 .sw-rocker .rk-i{background:#F1F5F9;color:#94A3B8;} .sw-rocker.on .rk-i{background:#10B981;color:#fff;}
 @keyframes spinImpeller{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-.impeller-spin{transform-origin:50px 50px;animation:spinImpeller 0.75s linear infinite;}
+.impeller-spin{transform-origin:50px 50px;animation:spinImpeller 0.75s linear infinite;will-change:transform;}
 
 /* LED */
 .led-orb{width:34px;height:34px;border-radius:50%;background:#CBD5E1;border:2px solid #94A3B8;transition:all .2s;}
@@ -585,7 +585,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.10 APK</span>
+          <span class="badge badge-sky">v5.12 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -647,7 +647,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.10</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.12</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -674,7 +674,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
     <div id="editToolbar" class="edit-toolbar hidden"></div>
     <div id="stationTabsBar" class="st-tabs-bar hidden"></div>
     <div class="grid-board-wrap">
-      <div id="hiddenNoticeBar" class="hidden" style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;padding:8px 12px;border-radius:11px;font-size:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;"></div>
       <div id="gridBoard" class="grid-board"></div>
     </div>
   </div>
@@ -1028,8 +1027,10 @@ let autoPushTimer = null;
 let fbRefreshToken = null;
 
 /* Dual persistent storage (localStorage + IndexedDB) for Android WebView reliability */
+let _idbPromise = null;
 function idbOpen(){
-  return new Promise((resolve, reject)=>{
+  if(_idbPromise) return _idbPromise;
+  _idbPromise = new Promise((resolve, reject)=>{
     try{
       if(!window.indexedDB) return reject(new Error("no idb"));
       const req = indexedDB.open("kwa_iot_studio_db", 1);
@@ -1037,34 +1038,40 @@ function idbOpen(){
         const db = e.target.result;
         if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
       };
-      req.onsuccess = e=>resolve(e.target.result);
-      req.onerror = ()=>reject(req.error);
-    }catch(err){ reject(err); }
+      req.onsuccess = e=>{
+        const db = e.target.result;
+        db.onclose = ()=>{ _idbPromise = null; };
+        db.onversionchange = ()=>{ try{ db.close(); }catch(_){} _idbPromise = null; };
+        resolve(db);
+      };
+      req.onerror = ()=>{ _idbPromise = null; reject(req.error); };
+    }catch(err){ _idbPromise = null; reject(err); }
   });
+  return _idbPromise;
 }
 function idbSet(k, v){
   return idbOpen().then(db=>new Promise((res, rej)=>{
     const tx = db.transaction("kv", "readwrite");
     tx.objectStore("kv").put(v, k);
-    tx.oncomplete = ()=>{ db.close(); res(); };
-    tx.onerror = ()=>{ db.close(); rej(tx.error); };
-  })).catch(()=>{});
+    tx.oncomplete = ()=>res();
+    tx.onerror = ()=>rej(tx.error);
+  })).catch(()=>{ _idbPromise = null; });
 }
 function idbGet(k){
   return idbOpen().then(db=>new Promise((res, rej)=>{
     const tx = db.transaction("kv", "readonly");
     const r = tx.objectStore("kv").get(k);
-    r.onsuccess = ()=>{ db.close(); res(r.result); };
-    r.onerror = ()=>{ db.close(); rej(r.error); };
-  })).catch(()=>null);
+    r.onsuccess = ()=>res(r.result);
+    r.onerror = ()=>rej(r.error);
+  })).catch(()=>{ _idbPromise = null; return null; });
 }
 function idbDel(k){
   return idbOpen().then(db=>new Promise((res, rej)=>{
     const tx = db.transaction("kv", "readwrite");
     tx.objectStore("kv").delete(k);
-    tx.oncomplete = ()=>{ db.close(); res(); };
-    tx.onerror = ()=>{ db.close(); rej(tx.error); };
-  })).catch(()=>{});
+    tx.oncomplete = ()=>res();
+    tx.onerror = ()=>rej(tx.error);
+  })).catch(()=>{ _idbPromise = null; });
 }
 
 function loadState(){
@@ -1374,6 +1381,7 @@ const I18N_DICT = {
   "Mức đặt hiện tại": ["Current setpoint", "当前设定值", "Consigne actuelle"],
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
+  "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
   "Nhập lệnh (active / deactive / status)...": ["Enter command (mh / lock / status)...", "输入指令 (mh / lock / status)...", "Commande (mh / lock / status)..."],
   "Chưa chọn ảnh": ["No image selected", "未选择图片", "Aucune image"],
   "(Vào ⚙ để tải từ Album)": ["(Open ⚙ to pick from gallery)", "(点击 ⚙ 从相册选择)", "(Ouvrir ⚙ pour choisir)"],
@@ -1639,8 +1647,18 @@ function trStr(str, lang=null){
 function applyI18nToDom(root=document.body){
   if(!root) return;
   const lang = getAppLang();
-  document.documentElement.lang = (LANG_META[lang] || LANG_META.vi).htmlLang;
-  document.title = trStr("KWA IoT Studio — Quản Lý Trạm Cấp Nước", lang);
+  const htmlLang = (LANG_META[lang] || LANG_META.vi).htmlLang;
+  if(document.documentElement.lang !== htmlLang) document.documentElement.lang = htmlLang;
+  const nextTitle = trStr("KWA IoT Studio — Quản Lý Trạm Cấp Nước", lang);
+  if(document.title !== nextTitle) document.title = nextTitle;
+
+  const isRootOrLogin = (root === document.body || root.id === "loginView");
+  // Fast path: bỏ qua TreeWalker khi đang ở tiếng Việt mặc định và nhánh DOM chưa từng dịch sang ngoại ngữ
+  if(lang === "vi" && (!root._i18nLang || root._i18nLang === "vi")){
+    root._i18nLang = "vi";
+    if(isRootOrLogin) renderLoginLangDropdown(lang);
+    return;
+  }
 
   const skipSel = "script,style,pre,code,.term-log,.st-id,.lang-dd,.lang-modal-grid";
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -1675,8 +1693,8 @@ function applyI18nToDom(root=document.body){
     }
   });
 
-  // Sync login language dropdown (shows active language on trigger, other languages in menu)
-  renderLoginLangDropdown(lang);
+  root._i18nLang = lang;
+  if(isRootOrLogin) renderLoginLangDropdown(lang);
 }
 
 function renderLoginLangDropdown(lang){
@@ -1845,15 +1863,28 @@ function fbEndpoint(path, query=""){
   const q = qs.length ? "?" + qs.join("&") : "";
   return `${base}${path}.json${q}`;
 }
-async function fbRequest(path, method="GET", body=null, query=""){
+let activePollInFlight = false;
+let bgPollInFlight = false;
+
+async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000){
   const opts = {method, headers:{"Content-Type":"application/json"}};
   if(body !== null) opts.body = JSON.stringify(body);
-  const res = await fetch(fbEndpoint(path, query), opts);
-  if(!res.ok){
-    const txt = await res.text().catch(()=>"");
-    throw new Error(`HTTP ${res.status}: ${txt.slice(0,120)}`);
+  let ctrl = null, timer = null;
+  if(typeof AbortController !== "undefined" && timeoutMs > 0){
+    ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, timeoutMs);
   }
-  return res.json();
+  try{
+    const res = await fetch(fbEndpoint(path, query), opts);
+    if(!res.ok){
+      const txt = await res.text().catch(()=>"");
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0,120)}`);
+    }
+    return res.json();
+  } finally {
+    if(timer) clearTimeout(timer);
+  }
 }
 async function fbSendControl(station, pin, val){
   if(state.config.mode !== "firebase") return;
@@ -2061,10 +2092,11 @@ function updateTopEspStatus(){
 }
 
 async function fbPollActiveStation(){
-  if(state.config.mode !== "firebase" || !activeStationId) return;
+  if(state.config.mode !== "firebase" || !activeStationId || activePollInFlight) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
+  activePollInFlight = true;
   try{
     const data = await fbRequest(`/devices/${st.deviceId}`, "GET");
     if(!data){
@@ -2102,6 +2134,8 @@ async function fbPollActiveStation(){
       st.online = false;
       updateTopEspStatus();
     }
+  } finally {
+    activePollInFlight = false;
   }
 }
 
@@ -2969,16 +3003,7 @@ function renderStationView(){
     tabsBar.classList.add("hidden");
   }
 
-  // Hidden widgets notice ONLY for Admin / Collaborator — NEVER for Member!
-  const notice = document.getElementById("hiddenNoticeBar");
-  const tab = getActiveTab(st);
-  const hiddenCount = tab ? tab.widgets.filter(w=>w.protected).length : 0;
-  if(canEdit() && hiddenCount > 0 && !hiddenUnlocked && !editMode){
-    notice.classList.remove("hidden");
-    notice.innerHTML = `<span>🔒 Có <b>${hiddenCount}</b> Widget bảo mật đang ẩn trên tab này.</span><button class="btn btn-amber btn-sm" onclick="openUnlockModal()">Mở khóa</button>`;
-  } else {
-    notice.classList.add("hidden");
-  }
+  // Đã xóa thanh thông báo Widget ẩn ở đầu màn hình trạm (vẫn mở/khóa trong ⚙ Cài đặt hoặc lệnh Terminal)
 
   renderGridBoard();
   applyI18nToDom(document.getElementById("stationScreen"));
@@ -3013,7 +3038,30 @@ function isInteractingWithBoard(){
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 }
 
+function getCleanTerminalLines(rawVal){
+  if(!Array.isArray(rawVal)) return [];
+  return rawVal.filter(l => l !== null && l !== undefined && String(l).trim() !== "");
+}
+
+function getWidgetRenderSig(st, w){
+  const pins = (st && st.pins) ? st.pins : {};
+  const mainVal = pins[w.pin];
+  const valStr = (mainVal !== null && typeof mainVal === "object") ? JSON.stringify(mainVal) : String(mainVal ?? "");
+  if(w.type === "tank"){
+    const cfg = getTankCfg(w);
+    return `${valStr}|${pins[cfg.volPin]??""}|${pins[cfg.capPin]??""}|${pins[cfg.remPin]??""}|${pins[cfg.depthPin]??""}`;
+  }
+  if(w.type === "clock"){
+    const mode = w.timeMode || "realtime";
+    if(mode === "realtime") return "rt";
+    if(mode === "runtime") return `run|${String(pins[w.pin || "UPTIME_S"] ?? "")}`;
+    return `ti|${valStr}`;
+  }
+  return valStr;
+}
+
 function refreshGridValues(){
+  if(document.hidden) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -3040,12 +3088,16 @@ function refreshGridValues(){
     // Never destroy/replace any widget card that currently has focus (keeps Android keyboard open!)
     if(ae && card.contains(ae)) return;
     if(w.type === "terminal"){
-      // Update only the log lines in-place so the input box is untouched
+      // Chỉ cập nhật khi nội dung log thực sự đổi để tránh giật thanh cuộn
       const logEl = card.querySelector(".term-log");
       if(logEl){
-        const lines = Array.isArray(st.pins[w.pin]) ? st.pins[w.pin] : ["[SYS] Sẵn sàng"];
-        logEl.innerHTML = lines.slice(-8).map(l=>`<div>${esc(l)}</div>`).join("");
-        logEl.scrollTop = logEl.scrollHeight;
+        const lines = getCleanTerminalLines(st.pins[w.pin]).slice(-8);
+        const tsig = lines.join("\n");
+        if(card.dataset.tsig !== tsig){
+          card.dataset.tsig = tsig;
+          logEl.innerHTML = lines.map(l=>`<div>${esc(l)}</div>`).join("");
+          logEl.scrollTop = logEl.scrollHeight;
+        }
       }
       return;
     }
@@ -3055,7 +3107,11 @@ function refreshGridValues(){
       if(body){
         const leg = body.querySelector(".chart-legend");
         if(leg && document.getElementById("chart_" + w.id)){
-          leg.innerHTML = renderChartLegendPills(st, w);
+          const legHtml = renderChartLegendPills(st, w);
+          if(card.dataset.lsig !== legHtml){
+            card.dataset.lsig = legHtml;
+            leg.innerHTML = legHtml;
+          }
           drawChartCanvas(st, w);
         } else {
           body.innerHTML = renderWidgetInner(st, w);
@@ -3066,6 +3122,13 @@ function refreshGridValues(){
       }
       return;
     }
+    // Đồng hồ thời gian thực cập nhật nhẹ tại chỗ bởi tickClockWidgets() -> không dựng lại DOM ở đây
+    if(w.type === "clock" && (w.timeMode || "realtime") === "realtime") return;
+
+    const nextSig = getWidgetRenderSig(st, w);
+    if(card.dataset.rsig === nextSig) return;
+    card.dataset.rsig = nextSig;
+
     const body = card.querySelector(".w-body");
     if(body){
       body.innerHTML = renderWidgetInner(st, w);
@@ -3134,8 +3197,21 @@ function renderGridBoard(){
       </div>`;
   }).join("");
 
-  // Draw all Canvas charts after DOM insertion
-  widgets.filter(w=>w.type==="chart").forEach(w=>{ drawChartCanvas(st, w); bindChartScrubEvents(st, w); });
+  // Gán chữ ký dữ liệu ban đầu để refreshGridValues() không dựng lại DOM thừa khi dữ liệu chưa đổi
+  widgets.forEach(w=>{
+    const card = board.querySelector(`[data-wid="${w.id}"]`);
+    if(!card) return;
+    if(w.type === "terminal"){
+      card.dataset.tsig = getCleanTerminalLines(st.pins[w.pin]).slice(-8).join("\n");
+    } else if(w.type === "chart"){
+      drawChartCanvas(st, w);
+      bindChartScrubEvents(st, w);
+      const leg = card.querySelector(".chart-legend");
+      if(leg) card.dataset.lsig = leg.innerHTML;
+    } else {
+      card.dataset.rsig = getWidgetRenderSig(st, w);
+    }
+  });
 
   // Bind drag (entire card in Edit Mode!) & resize pointer listeners
   if(isEditing){
@@ -3635,9 +3711,8 @@ function renderWidgetInner(st, w){
   }
 
   if(w.type==="terminal"){
-    const lines = Array.isArray(val) ? val : ["[SYS] Sẵn sàng"];
-    // Clean placeholder — NO secret hint for Member!
-    const ph = isMember() ? "Nhập lệnh kiểm tra..." : "Nhập lệnh (active / deactive / status)...";
+    const lines = Array.isArray(val) ? getCleanTerminalLines(val) : [];
+    const ph = "Nhập mật khẩu để vận hành";
     return `
       <div class="term-log">${lines.slice(-8).map(l=>`<div>${esc(l)}</div>`).join("")}</div>
       <div class="term-in-row">
@@ -3926,7 +4001,7 @@ function scheduleChartCacheSave(){
   chartCacheTimer = setTimeout(()=>{
     chartCacheTimer = null;
     saveChartCacheNow();
-  }, 4000);
+  }, 8000);
 }
 
 async function restoreChartCache(){
@@ -4490,12 +4565,16 @@ function drawChartCanvas(st, w){
   const cv = document.getElementById("chart_" + w.id);
   if(!cv) return;
   const rect = cv.parentElement.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
+  if(rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = Math.max(160, Math.floor(rect.width));
   const H = Math.max(64, Math.floor(rect.height));
-  cv.width = W * dpr; cv.height = H * dpr;
+  const tw = Math.round(W * dpr), th = Math.round(H * dpr);
+  if(cv.width !== tw || cv.height !== th){
+    cv.width = tw; cv.height = th;
+  }
   const ctx = cv.getContext("2d");
-  ctx.scale(dpr, dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
   const rngSpec = getChartRangeSpec(w.chartRange || "1m", w);
@@ -4968,7 +5047,7 @@ let bgAlertTick = 0;
 let bgStationCursor = 0;
 
 async function fbPollNextBackgroundStation(){
-  if(state.config.mode !== "firebase" || !currentUser) return;
+  if(state.config.mode !== "firebase" || !currentUser || bgPollInFlight) return;
   const list = [];
   visibleBranches().forEach(b=>{
     b.stations.forEach(s=>{
@@ -4981,6 +5060,7 @@ async function fbPollNextBackgroundStation(){
   const item = list[bgStationCursor % list.length];
   bgStationCursor = (bgStationCursor + 1) % list.length;
   const st = item.station;
+  bgPollInFlight = true;
   try{
     const prevOnline = !!st.online;
     const prevPress = getStationPressureInfo(st).val;
@@ -5017,15 +5097,24 @@ async function fbPollNextBackgroundStation(){
         renderHomeView();
       }
     }
-  }catch(e){}
+  }catch(e){} finally {
+    bgPollInFlight = false;
+  }
 }
-
 function startBackgroundLoop(){
   stopBackgroundLoop();
   clockTimer = setInterval(tickClockWidgets, 1000);
   pollTimer = setInterval(()=>{
     if(!currentUser) return;
     bgAlertTick++;
+    // Khi ẩn app xuống nền / tắt màn hình: giảm mạnh chu kỳ poll để tiết kiệm pin & không gây giật khi mở lại
+    if(document.hidden){
+      if(state.config.mode==="firebase" && bgAlertTick % 10 === 0){
+        if(activeStationId) fbPollActiveStation();
+        else fbPollNextBackgroundStation();
+      }
+      return;
+    }
     if(state.config.mode==="firebase"){
       fbPollActiveStation();
       // Round-robin background alert check for other stations every ~11s
@@ -5049,7 +5138,7 @@ function startBackgroundLoop(){
 }
 let clockTimer = null;
 function tickClockWidgets(){
-  if(!currentUser || !activeStationId || editMode) return;
+  if(document.hidden || !currentUser || !activeStationId || editMode) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -5057,16 +5146,48 @@ function tickClockWidgets(){
   const board = document.getElementById("gridBoard");
   if(!tab || !board) return;
   const ae = document.activeElement;
+  const now = new Date();
+  const pad2 = n => String(n).padStart(2, "0");
+  const hh = pad2(now.getHours()), mm = pad2(now.getMinutes()), ss = pad2(now.getSeconds());
+  const daysLoc = (LANG_META[getAppLang()] || LANG_META.vi).days;
+  const dateStr = `${daysLoc[now.getDay()]}, ${pad2(now.getDate())}/${pad2(now.getMonth()+1)}/${now.getFullYear()}`;
+
   tab.widgets.forEach(w=>{
     if(w.type !== "clock") return;
     if((w.timeMode || "realtime") !== "realtime") return;
     const card = board.querySelector(`[data-wid="${w.id}"]`);
     if(!card) return;
     if(ae && card.contains(ae)) return;
-    const body = card.querySelector(".w-body");
-    if(body){ body.innerHTML = renderWidgetInner(st, w); applyI18nToDom(body); }
+    const style = w.style || "digital";
+    const timeStr = (w.showSec !== false) ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
+    if(style === "analog"){
+      const body = card.querySelector(".w-body");
+      if(body) body.innerHTML = renderWidgetInner(st, w);
+      return;
+    }
+    const tEl = card.querySelector(style === "led7" ? ".clk-led7-t" : (style === "compact" ? ".clk-compact span" : ".clk-time"));
+    if(tEl){
+      if(tEl.textContent !== timeStr) tEl.textContent = timeStr;
+      if(w.showDate !== false){
+        const dEl = card.querySelector(style === "led7" ? ".clk-led7-d" : ".clk-date");
+        if(dEl && dEl.textContent !== dateStr) dEl.textContent = dateStr;
+      }
+    } else {
+      const body = card.querySelector(".w-body");
+      if(body) body.innerHTML = renderWidgetInner(st, w);
+    }
   });
 }
+
+document.addEventListener("visibilitychange", ()=>{
+  if(!document.hidden && currentUser){
+    tickClockWidgets();
+    if(state.config.mode === "firebase"){
+      if(activeStationId) fbPollActiveStation();
+      else fbPollNextBackgroundStation();
+    }
+  }
+});
 function stopBackgroundLoop(){
   if(pollTimer){ clearInterval(pollTimer); pollTimer=null; }
   if(clockTimer){ clearInterval(clockTimer); clockTimer=null; }
@@ -6912,10 +7033,14 @@ window.openSubpageModal = function(pin, title){
 
 /* ==================== INIT & AUTO-LOGIN ==================== */
 let lastWinWidth = window.innerWidth;
+let resizeRenderTimer = null;
 window.addEventListener("resize", ()=>{
   if(window.innerWidth !== lastWinWidth){
     lastWinWidth = window.innerWidth;
-    if(activeStationId && !editMode && !isInteractingWithBoard()) renderGridBoard();
+    clearTimeout(resizeRenderTimer);
+    resizeRenderTimer = setTimeout(()=>{
+      if(activeStationId && !editMode && !isInteractingWithBoard()) renderGridBoard();
+    }, 150);
   }
 });
 

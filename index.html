@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#0D3B66">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -582,7 +585,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.6 APK</span>
+          <span class="badge badge-sky">v5.10 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -644,7 +647,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.6</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.10</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -973,6 +976,54 @@ let manualStopGraceUntil = {};
 let pollTimer = null;
 
 const SESSION_KEY = "kwa_iot_auto_session_v3";
+const VIEW_STATE_KEY = "kwa_iot_view_state_v1";
+
+function saveActiveViewState(){
+  try{
+    if(!currentUser){
+      sessionStorage.removeItem(VIEW_STATE_KEY);
+      return;
+    }
+    if(activeStationId){
+      sessionStorage.setItem(VIEW_STATE_KEY, JSON.stringify({
+        branchId: activeBranchId || null,
+        stationId: activeStationId,
+        tabId: activeTabId || null,
+        ts: Date.now()
+      }));
+    } else {
+      sessionStorage.removeItem(VIEW_STATE_KEY);
+    }
+  }catch(e){}
+}
+
+function loadActiveViewState(){
+  try{
+    const raw = sessionStorage.getItem(VIEW_STATE_KEY);
+    if(!raw) return null;
+    const obj = JSON.parse(raw);
+    return (obj && typeof obj === "object") ? obj : null;
+  }catch(e){ return null; }
+}
+
+function clearActiveViewState(){
+  try{ sessionStorage.removeItem(VIEW_STATE_KEY); }catch(e){}
+}
+
+function getNavigationType(){
+  try{
+    if(window.performance && typeof performance.getEntriesByType === "function"){
+      const entries = performance.getEntriesByType("navigation");
+      if(entries && entries.length && entries[0].type) return entries[0].type;
+    }
+    if(window.performance && performance.navigation){
+      if(performance.navigation.type === 1) return "reload";
+      if(performance.navigation.type === 2) return "back_forward";
+      return "navigate";
+    }
+  }catch(e){}
+  return "";
+}
 let autoPushTimer = null;
 let fbRefreshToken = null;
 
@@ -1064,7 +1115,8 @@ function saveSession(extra={}){
     refreshToken: extra.refreshToken !== undefined ? extra.refreshToken : (fbRefreshToken || prev.refreshToken || null),
     user: currentUser,
     lastBranchId: activeBranchId,
-    lastStationId: activeStationId,
+    lastStationId: activeStationId || null,
+    lastTabId: activeStationId ? (activeTabId || null) : null,
     savedAt: Date.now()
   };
   const str = JSON.stringify(sess);
@@ -1824,8 +1876,9 @@ async function fbPushConfig(silent=false){
     const ts = Date.now();
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
+    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => (k === "history" ? undefined : v)));
     await fbRequest("/app_config", "PUT", {
-      branches: state.branches,
+      branches: cleanBranches,
       alertRules: state.alertRules,
       telegram: { token: state.config.telegramToken || "", chatId: state.config.telegramChatId || "" },
       updatedAt: ts
@@ -1859,7 +1912,33 @@ async function fbPullConfig(silent=false){
     const cfg = await fbRequest("/app_config", "GET");
     if(cfg && Array.isArray(cfg.branches) && cfg.branches.length){
       if(!silent || !state._updatedAt || (cfg.updatedAt && cfg.updatedAt >= state._updatedAt)){
+        // Giữ nguyên lịch sử biểu đồ & trạng thái live của các trạm đang có trong RAM trước khi cập nhật cấu hình
+        const prevRuntime = {};
+        (state.branches || []).forEach(b=>{
+          (b.stations || []).forEach(s=>{
+            const snap = { history: s.history, pins: s.pins, online: s.online };
+            if(s.id) prevRuntime["id:" + s.id] = snap;
+            if(s.deviceId) prevRuntime["dev:" + s.deviceId] = snap;
+          });
+        });
         state.branches = cfg.branches;
+        (state.branches || []).forEach(b=>{
+          (b.stations || []).forEach(s=>{
+            const prev = (s.id && prevRuntime["id:" + s.id]) || (s.deviceId && prevRuntime["dev:" + s.deviceId]);
+            if(prev){
+              if(prev.history && typeof prev.history === "object"){
+                if(!s.history || typeof s.history !== "object") s.history = {};
+                Object.keys(prev.history).forEach(pin=>{
+                  s.history[pin] = mergePinPoints(normalizeHistPoints(s.history[pin]), normalizeHistPoints(prev.history[pin]));
+                });
+              }
+              if(prev.pins && typeof prev.pins === "object"){
+                s.pins = Object.assign({}, s.pins || {}, prev.pins);
+              }
+              if(prev.online !== undefined) s.online = prev.online;
+            }
+          });
+        });
         if(cfg.alertRules) state.alertRules = cfg.alertRules;
         if(cfg.telegram && typeof cfg.telegram === "object"){
           if(typeof cfg.telegram.token === "string") state.config.telegramToken = cfg.telegram.token;
@@ -2134,6 +2213,8 @@ window.handleLogin = async function(){
     hiddenUnlocked = false;
     editMode = false;
     activeStationId = null;
+    activeTabId = null;
+    clearActiveViewState();
     const vb = visibleBranches();
     activeBranchId = vb.length ? vb[0].id : null;
 
@@ -2146,9 +2227,20 @@ window.handleLogin = async function(){
     addAudit("Đăng nhập", `Chế độ ${state.config.mode.toUpperCase()} (${currentUser.role})`);
     document.getElementById("loginView").classList.add("hidden");
     document.getElementById("appView").classList.remove("hidden");
+    await restoreChartCache();
     renderApp();
     startBackgroundLoop();
-    if(state.config.mode==="firebase") fbPullConfig(true);
+    if(state.config.mode==="firebase"){
+      fbPullConfig(true).then(()=>{
+        if(activeStationId){
+          const stInfo = getStation(activeStationId);
+          if(stInfo){
+            fbLoadVisibleChartsHistory(stInfo.station, true);
+            fbCleanupStationHistory(stInfo.station);
+          }
+        }
+      });
+    }
   }catch(err){
     showLoginError(err.message || "Đăng nhập thất bại.");
   }finally{
@@ -2170,12 +2262,14 @@ function showLoginError(msg){
 window.logout = function(){
   addAudit("Đăng xuất", currentUser ? currentUser.name : "");
   clearSession();
+  clearActiveViewState();
   currentUser = null;
   fbIdToken = null;
   fbRefreshToken = null;
   hiddenUnlocked = false;
   editMode = false;
   activeStationId = null;
+  activeTabId = null;
   stopBackgroundLoop();
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
@@ -2798,6 +2892,7 @@ window.openStation = function(stId){
   editMode = false;
   const visTabs = getVisibleTabsForUser(info.station);
   activeTabId = visTabs.length ? visTabs[0].id : (info.station.tabs[0] ? info.station.tabs[0].id : null);
+  saveActiveViewState();
   saveSession();
   renderApp();
   if(state.config.mode==="firebase"){
@@ -2808,7 +2903,9 @@ window.openStation = function(stId){
 };
 window.closeStation = function(){
   activeStationId = null;
+  activeTabId = null;
   editMode = false;
+  clearActiveViewState();
   saveSession();
   renderApp();
   if(state.config.mode==="firebase") fbPollNextBackgroundStation();
@@ -2889,6 +2986,8 @@ function renderStationView(){
 
 window.selectStationTab = function(tid){
   activeTabId = tid;
+  saveActiveViewState();
+  saveSession();
   renderStationView();
   const info = getStation(activeStationId);
   if(info && state.config.mode==="firebase") fbLoadVisibleChartsHistory(info.station);
@@ -3751,7 +3850,7 @@ function normalizeHistPoints(arr){
 
 function compactHistSeries(pts, now){
   if(pts.length <= 260) return pts;
-  const maxAge = 30 * 24 * 60 * 60 * 1000;
+  const maxAge = 185 * 24 * 60 * 60 * 1000;
   const minT = now - maxAge;
   const kept = [];
   let lastBucketKey = "";
@@ -3781,10 +3880,84 @@ function compactHistSeries(pts, now){
   return kept;
 }
 
+const CHART_CACHE_KEY = "kwa_iot_chart_cache_v2";
+const CHART_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+let chartCacheTimer = null;
+
 function purgeLegacyPhoneHistory(){
   try{ localStorage.removeItem("kwa_iot_hist_ts_v1"); }catch(e){}
   idbDel("kwa_iot_hist_ts_v1");
 }
+
+function buildCompactChartCachePayload(){
+  const now = Date.now();
+  const minT = now - CHART_CACHE_MAX_AGE_MS;
+  const out = {};
+  (state.branches || []).forEach(b=>{
+    (b.stations || []).forEach(st=>{
+      if(!st || !st.history || typeof st.history !== "object") return;
+      const devKey = st.deviceId || st.id;
+      if(!devKey) return;
+      const pinsOut = {};
+      Object.keys(st.history).forEach(pin=>{
+        const pts = normalizeHistPoints(st.history[pin]).filter(p => p[0] >= minT);
+        if(pts.length){
+          pinsOut[pin] = compactHistSeries(pts, now).slice(-240);
+        }
+      });
+      if(Object.keys(pinsOut).length) out[devKey] = pinsOut;
+    });
+  });
+  return out;
+}
+
+function saveChartCacheNow(){
+  try{
+    const payload = buildCompactChartCachePayload();
+    if(!Object.keys(payload).length) return;
+    const str = JSON.stringify({ savedAt: Date.now(), data: payload });
+    try{ localStorage.setItem(CHART_CACHE_KEY, str); }catch(e){}
+    idbSet(CHART_CACHE_KEY, str);
+  }catch(e){}
+}
+
+function scheduleChartCacheSave(){
+  if(chartCacheTimer) return;
+  chartCacheTimer = setTimeout(()=>{
+    chartCacheTimer = null;
+    saveChartCacheNow();
+  }, 4000);
+}
+
+async function restoreChartCache(){
+  try{
+    let raw = null;
+    try{ raw = localStorage.getItem(CHART_CACHE_KEY); }catch(e){}
+    if(!raw) raw = await idbGet(CHART_CACHE_KEY);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    const data = parsed && parsed.data;
+    if(!data || typeof data !== "object") return;
+    const minT = Date.now() - CHART_CACHE_MAX_AGE_MS;
+    (state.branches || []).forEach(b=>{
+      (b.stations || []).forEach(st=>{
+        const devKey = st.deviceId || st.id;
+        const cachedPins = (devKey && data[devKey]) || (st.id && data[st.id]);
+        if(!cachedPins || typeof cachedPins !== "object") return;
+        if(!st.history || typeof st.history !== "object") st.history = {};
+        Object.keys(cachedPins).forEach(pin=>{
+          const cachedPts = normalizeHistPoints(cachedPins[pin]).filter(p => p[0] >= minT);
+          if(!cachedPts.length) return;
+          const livePts = normalizeHistPoints(st.history[pin]);
+          st.history[pin] = mergePinPoints(cachedPts, livePts);
+        });
+      });
+    });
+  }catch(e){}
+}
+
+window.addEventListener("pagehide", saveChartCacheNow);
+window.addEventListener("beforeunload", saveChartCacheNow);
 
 function getMonthKeysForRange(rngMs, endTs=null){
   const endDate = new Date(endTs || Date.now());
@@ -3864,8 +4037,11 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
     const livePts = normalizeHistPoints(st.history[pin]);
     st.history[pin] = mergePinPoints(fbCombined[pin], livePts);
   });
+  if(Object.keys(fbCombined).length){
+    scheduleChartCacheSave();
+  }
 
-  if(anyFetched && activeStationId === st.id && !editMode){
+  if((anyFetched || force) && activeStationId === st.id && !editMode){
     const tab = getActiveTab(st);
     if(tab && Array.isArray(tab.widgets)){
       tab.widgets.filter(w=>w.type==="chart").forEach(w=>{
@@ -3883,9 +4059,9 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
 async function fbCleanupStationHistory(st){
   if(!st || state.config.mode !== "firebase" || !canEdit()) return;
   if(fbHistCleanedDev[st.deviceId]) return;
-  fbHistCleanedDev[st.deviceId] = true;
   try{
     const shallow = await fbRequest(`/history/${st.deviceId}`, "GET", null, "shallow=true");
+    fbHistCleanedDev[st.deviceId] = true;
     if(!shallow || typeof shallow !== "object") return;
     const months = Object.keys(shallow).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
     if(months.length > FB_HIST_MAX_MONTHS){
@@ -3902,18 +4078,22 @@ async function fbCleanupStationHistory(st){
   }catch(e){}
 }
 
-function fbLoadVisibleChartsHistory(st){
+function fbLoadVisibleChartsHistory(st, force=false){
   if(!st || state.config.mode !== "firebase") return;
   const tab = getActiveTab(st);
   if(!tab || !Array.isArray(tab.widgets)) return;
   const charts = tab.widgets.filter(w=>w.type==="chart");
   if(!charts.length) return;
   let maxSpec = CHART_RANGES[0];
+  let maxCustomMs = null;
   charts.forEach(w => {
-    const sp = getChartRangeSpec(w.chartRange || "1m");
-    if(sp.ms > maxSpec.ms) maxSpec = sp;
+    const sp = getChartRangeSpec(w.chartRange || "1m", w);
+    if(sp.ms > maxSpec.ms){
+      maxSpec = sp;
+      maxCustomMs = (w.chartRange === "custom" && Number(w.chartCustomMs) >= 60000) ? Number(w.chartCustomMs) : null;
+    }
   });
-  fbLoadStationHistory(st, maxSpec.id);
+  fbLoadStationHistory(st, maxSpec.id, force, null, maxCustomMs);
 }
 
 function renderChartLegendPills(st, w){
@@ -4125,6 +4305,7 @@ function pushHistory(st, pin, v){
     pts.push([now, val]);
   }
   st.history[pin] = compactHistSeries(pts, now);
+  scheduleChartCacheSave();
 }
 
 function fmtChartAxisTime(ts, rngId){
@@ -6784,7 +6965,16 @@ async function silentRefreshFirebaseAuth(sess){
       }
     }
     await fbPullConfig(true);
-    if(activeStationId) fbPollActiveStation();
+    if(activeStationId){
+      const stInfo = getStation(activeStationId);
+      if(stInfo){
+        fbPollActiveStation();
+        fbLoadVisibleChartsHistory(stInfo.station, true);
+        fbCleanupStationHistory(stInfo.station);
+      }
+    } else {
+      fbPollNextBackgroundStation();
+    }
   }catch(e){}
 }
 
@@ -6846,23 +7036,58 @@ async function bootApp(){
         hiddenUnlocked = false;
         editMode = false;
         const vb = visibleBranches();
-        activeBranchId = (sess.lastBranchId && vb.some(b=>b.id===sess.lastBranchId)) ? sess.lastBranchId : (vb.length ? vb[0].id : null);
-        activeStationId = (sess.lastStationId && getStation(sess.lastStationId)) ? sess.lastStationId : null;
+        const navType = getNavigationType();
+        const savedView = loadActiveViewState();
+        const isReload = (navType === "reload");
+
+        // Khi tải lại trang (F5 / làm mới WebView): giữ nguyên trạm & tab đang mở.
+        // Khi tắt hẳn app rồi mở lại (phiên mới, sessionStorage trống): quay về trang danh sách các trạm (Home).
+        let restoreTarget = null;
+        if(savedView && savedView.stationId){
+          restoreTarget = savedView;
+        } else if(isReload && sess.lastStationId){
+          restoreTarget = {
+            branchId: sess.lastBranchId || null,
+            stationId: sess.lastStationId,
+            tabId: sess.lastTabId || null
+          };
+        }
+
+        const restoredInfo = (restoreTarget && restoreTarget.stationId) ? getStation(restoreTarget.stationId) : null;
+        const canAccessRestored = !!(restoredInfo && vb.some(b => b.id === restoredInfo.branch.id));
+
+        if(canAccessRestored){
+          activeBranchId = restoredInfo.branch.id;
+          activeStationId = restoredInfo.station.id;
+          const visTabs = getVisibleTabsForUser(restoredInfo.station);
+          if(restoreTarget.tabId && visTabs.some(t => t.id === restoreTarget.tabId)){
+            activeTabId = restoreTarget.tabId;
+          } else {
+            activeTabId = visTabs.length ? visTabs[0].id : (restoredInfo.station.tabs[0] ? restoredInfo.station.tabs[0].id : null);
+          }
+          saveActiveViewState();
+        } else {
+          const prefBranchId = (restoreTarget && restoreTarget.branchId) || sess.lastBranchId;
+          activeBranchId = (prefBranchId && vb.some(b=>b.id===prefBranchId)) ? prefBranchId : (vb.length ? vb[0].id : null);
+          activeStationId = null;
+          activeTabId = null;
+          clearActiveViewState();
+          if(sess.lastStationId || sess.lastTabId){
+            sess.lastStationId = null;
+            sess.lastTabId = null;
+            try{ localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); }catch(e){}
+            idbSet(SESSION_KEY, JSON.stringify(sess));
+          }
+        }
 
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("appView").classList.remove("hidden");
+        await restoreChartCache();
         clearStationTerminalsOnBoot();
         renderApp();
         startBackgroundLoop();
         if(state.config.mode === "firebase"){
           silentRefreshFirebaseAuth(sess);
-          if(activeStationId){
-            const stInfo = getStation(activeStationId);
-            if(stInfo){
-              fbLoadVisibleChartsHistory(stInfo.station);
-              fbCleanupStationHistory(stInfo.station);
-            }
-          }
         }
         return;
       }
@@ -6877,6 +7102,23 @@ async function bootApp(){
   }catch(e){}
   applyI18nToDom(document.body);
 }
+
+// Khi khôi phục trang từ bfcache: giữ nguyên màn hình hiện tại và cập nhật lại dữ liệu mới nhất
+window.addEventListener("pageshow", function(ev){
+  if(ev && ev.persisted && currentUser){
+    if(state.config.mode === "firebase"){
+      if(activeStationId){
+        const stInfo = getStation(activeStationId);
+        if(stInfo){
+          fbPollActiveStation();
+          fbLoadVisibleChartsHistory(stInfo.station, false);
+        }
+      } else {
+        fbPollNextBackgroundStation();
+      }
+    }
+  }
+});
 
 bootApp();
 

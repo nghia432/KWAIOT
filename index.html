@@ -21,7 +21,8 @@
   --row-h:46px; --grid-gap:8px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;overscroll-behavior-y:none;overscroll-behavior:none;}
+html.is-dragging-widget,body.is-dragging-widget{overscroll-behavior:none!important;touch-action:none!important;}
 button,input,select,textarea{font-family:inherit;font-size:14px;}
 button{cursor:pointer;border:none;background:none;color:inherit;}
 input,select,textarea{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);outline:none;width:100%;transition:border-color .18s,box-shadow .18s;}
@@ -110,7 +111,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 }
 
 /* ===== APP HEADER & NAV ===== */
-#appView{min-height:100vh;display:flex;flex-direction:column;}
+#appView{min-height:100vh;display:flex;flex-direction:column;overscroll-behavior-y:none;}
 .topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#071A33,#0D3B66);color:#fff;padding:10px 12px;box-shadow:0 2px 12px rgba(7,26,51,.18);}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .topbar-title-row{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;}
@@ -179,7 +180,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 @media(max-width:400px){.sort-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .sort-mode-btn{padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:#F8FAFC;color:#475569;font-size:12px;font-weight:800;text-align:center;transition:all .15s;cursor:pointer;}
 .sort-mode-btn.active{border-color:#0284C7;background:#E0F2FE;color:#0369A1;box-shadow:0 2px 8px rgba(2,132,199,.15);}
-.sort-list{display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow-y:auto;padding:2px 1px;}
+.sort-list{display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow-y:auto;padding:2px 1px;overscroll-behavior:contain;}
 .sort-row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid var(--border);background:#fff;transition:background .12s,border-color .12s,box-shadow .12s;user-select:none;-webkit-user-select:none;}
 .sort-row.dragging{background:#F0F9FF;border-color:#0284C7;box-shadow:0 8px 20px rgba(2,132,199,.22);opacity:.92;}
 .sort-handle{width:26px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:#94A3B8;font-size:16px;font-weight:900;cursor:grab;touch-action:none;flex-shrink:0;border-radius:7px;}
@@ -254,19 +255,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;color:#64748B;background:#F8FAFC;border:1px solid transparent;white-space:nowrap;}
 .st-tab.active{background:#0284C7;color:#fff;}
 .st-tab img{width:16px;height:16px;border-radius:4px;object-fit:cover;}
-.st-tabs-bar.tab-drop-ready{position:fixed;left:0;right:0;z-index:39;background:rgba(240,249,255,.97);border-bottom:2px dashed #0284C7;box-shadow:0 8px 22px rgba(2,132,199,.22);padding:9px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-.st-tab{transition:transform .12s,background .12s,border-color .12s,box-shadow .12s,color .12s;}
-.st-tabs-bar.tab-drop-ready .st-tab.drop-target{border:1.5px dashed #38BDF8;background:#fff;color:#0369A1;}
-.st-tabs-bar.tab-drop-ready .st-tab.drop-hover{background:#10B981;border:1.5px solid #059669;color:#fff;transform:scale(1.07);box-shadow:0 4px 14px rgba(16,185,129,.45);}
-.st-tabs-bar.tab-drop-ready .st-tab.drop-hover svg{stroke:#fff;}
-.st-tabs-bar.tab-drop-ready .st-tab.active{opacity:.58;}
-.w-card.tab-hover-card{opacity:.42!important;border-color:#10B981!important;box-shadow:0 8px 22px rgba(16,185,129,.25)!important;}
-.tab-drop-hint{position:fixed;left:50%;transform:translateX(-50%);z-index:42;padding:5px 12px;border-radius:999px;background:rgba(15,23,42,.92);color:#E0F2FE;font-size:11.5px;font-weight:800;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(15,23,42,.3);pointer-events:none;transition:background .12s,color .12s;}
-.tab-drop-hint.ready{background:#059669;color:#fff;}
 .edit-toolbar{background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#92400E;}
 
 /* ===== SQUARE GRID (LƯỚI Ô VUÔNG) & FRAMELESS WIDGETS ===== */
-.grid-board-wrap{position:relative;padding:8px 6px 90px;max-width:640px;margin:0 auto;}
+.grid-board-wrap{position:relative;padding:8px 6px 90px;max-width:640px;margin:0 auto;overscroll-behavior:none;}
 .grid-board{position:relative;width:100%;min-height:460px;}
 .grid-board.editing{
   background-color:#F8FAFC;
@@ -292,7 +284,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .w-card.w-no-title .sw-pump-svg{max-width:64px;max-height:74%;}
 
 /* Visible bounding box ONLY while in Edit Mode */
-.grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:none;}
+.grid-board.editing{overscroll-behavior:none;}
+.grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.grid-board.editing .w-card *{touch-action:none;}
+.grid-board.editing .w-edit-ctrls,.grid-board.editing .w-edit-ctrls *{touch-action:manipulation;}
 .grid-board.editing .w-card .w-body{pointer-events:none;user-select:none;-webkit-user-select:none;}
 .grid-board.editing .w-card.protected-vis{border:1.5px dashed #F59E0B;background:rgba(255,251,235,.95);}
 .w-card.dragging{z-index:35;box-shadow:0 16px 36px rgba(2,132,199,.28)!important;border-color:#0284C7!important;background:rgba(255,255,255,.97)!important;opacity:.95;transition:none!important;user-select:none;touch-action:none;cursor:grabbing!important;}
@@ -639,7 +634,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.18 APK</span>
+          <span class="badge badge-sky">v5.20 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -703,7 +698,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.18</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.20</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -1240,14 +1235,17 @@ function bindSortListDragEvents(){
         }
       };
 
+      const onSortTouchBlock = tev=>{ if(tev.cancelable) tev.preventDefault(); };
       const onUp = ()=>{
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("touchmove", onSortTouchBlock);
         window.removeEventListener("pointerup", onUp);
         window.removeEventListener("pointercancel", onUp);
         refreshSortModalBody(null);
       };
 
-      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointermove", onMove, { passive: false });
+      window.addEventListener("touchmove", onSortTouchBlock, { passive: false });
       window.addEventListener("pointerup", onUp);
       window.addEventListener("pointercancel", onUp);
     };
@@ -1738,10 +1736,8 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.18": ["Version v5.18", "版本 v5.18", "Version v5.18"],
+  "Phiên bản v5.20": ["Version v5.20", "版本 v5.20", "Version v5.20"],
   "Sao chép nhanh Widget": ["Quick duplicate Widget", "快速复制组件", "Dupliquer le widget"],
-  "↥ Kéo lên thanh Tab để chuyển sang Tab khác": ["↥ Drag onto a Tab above to move", "↥ 拖动到上方标签页即可移动", "↥ Glissez vers un onglet ci-dessus"],
-  "Xem Tab →": ["View Tab →", "查看标签页 →", "Voir onglet →"],
   "Để trống nếu muốn ẩn tiêu đề": ["Leave empty to hide title", "留空以隐藏标题", "Laisser vide pour masquer le titre"],
   "Sắp xếp các trạm": ["Sort stations", "排序泵站", "Trier les stations"],
   "Tự sắp xếp": ["Custom order", "自定义排序", "Ordre perso"],
@@ -3369,7 +3365,7 @@ function renderStationView(){
   if(editMode && canEdit()){
     tb.classList.remove("hidden");
     tb.innerHTML = `
-      <div class="flex gap-6"><b>LƯỚI Ô VUÔNG (12×N)</b><span>${st.tabs.length>1 ? "Kéo Widget để di chuyển • Kéo lên Tab để chuyển Tab • Kéo góc ↘ thu nhỏ 1×1 ô" : "Kéo Widget để di chuyển • Kéo góc ↘ thu nhỏ tối thiểu 1×1 ô"}</span></div>
+      <div class="flex gap-6"><b>LƯỚI Ô VUÔNG (12×N)</b><span>Kéo Widget để di chuyển • Kéo góc ↘ thu nhỏ tối thiểu 1×1 ô</span></div>
       <div class="flex gap-6">
         <button class="btn btn-primary btn-sm" onclick="openAddWidgetModal()">+ Thêm Widget</button>
         <button class="btn btn-outline btn-sm" onclick="openTabModal()">+ Tab</button>
@@ -3387,7 +3383,7 @@ function renderStationView(){
   if(showTabs){
     tabsBar.classList.remove("hidden");
     let tHtml = visTabs.map(t=>`
-      <button class="st-tab ${t.id===activeTabId?'active':''}" data-tab-id="${t.id}" onclick="selectStationTab('${t.id}')">
+      <button class="st-tab ${t.id===activeTabId?'active':''}" onclick="selectStationTab('${t.id}')">
         ${renderIcon(t.icon,14,t.id===activeTabId?'#fff':'#64748B')}
         <span>${esc(t.name)}</span>
         ${editMode && canEdit()?`<span style="margin-left:4px;opacity:.85;" onclick="event.stopPropagation();openTabModal('${t.id}')">✎</span>`:""}
@@ -3621,19 +3617,27 @@ function renderGridBoard(){
     }
   });
 
-  // Bind drag (entire card in Edit Mode!) & resize pointer listeners
+  // Bind drag (entire card in Edit Mode!) & resize pointer listeners + non-passive touch guards to block Pull-to-Refresh
   if(isEditing){
+    const blockTouchScroll = ev=>{
+      if(ev.target.closest(".w-edit-ctrls")) return;
+      if(ev.cancelable) ev.preventDefault();
+    };
     board.querySelectorAll(".w-card").forEach(el=>{
       el.onpointerdown = e=>{
         if(e.target.closest(".w-edit-ctrls") || e.target.closest(".w-resize")) return;
         startGridInteraction(e, el.dataset.wid, "drag");
       };
+      el.addEventListener("touchstart", blockTouchScroll, { passive: false });
+      el.addEventListener("touchmove", blockTouchScroll, { passive: false });
     });
     board.querySelectorAll("[data-resize-wid]").forEach(el=>{
       el.onpointerdown = e=>{
         e.stopPropagation();
         startGridInteraction(e, el.dataset.resizeWid, "resize");
       };
+      el.addEventListener("touchstart", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
+      el.addEventListener("touchmove", ev=>{ ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); }, { passive: false });
     });
   }
   applyI18nToDom(board);
@@ -3663,93 +3667,10 @@ function startGridInteraction(e, wid, mode){
   const orig = {x:w.x, y:w.y, w:w.w, h:w.h};
   let cur = {...orig};
 
-  // Chuẩn bị thanh thả Tab (dock ngay dưới topbar khi đang kéo Widget và trạm có từ 2 Tab trở lên)
-  const tabsBar = document.getElementById("stationTabsBar");
-  const canDropToTab = (mode === "drag" && Array.isArray(st.tabs) && st.tabs.length > 1 && tabsBar && !tabsBar.classList.contains("hidden"));
-  let tabSpacer = null;
-  let tabHint = null;
-  let hoveredTabId = null;
-  let hoveredTabName = "";
-  let tabBtnEls = [];
-
-  if(canDropToTab){
-    const topbarEl = document.querySelector(".topbar");
-    const dockTop = topbarEl ? Math.max(0, Math.round(topbarEl.getBoundingClientRect().bottom)) : 56;
-    const barH = tabsBar.offsetHeight || 48;
-    tabSpacer = document.createElement("div");
-    tabSpacer.id = "tabBarSpacer";
-    tabSpacer.style.height = barH + "px";
-    tabsBar.parentNode.insertBefore(tabSpacer, tabsBar);
-
-    tabsBar.style.top = dockTop + "px";
-    tabsBar.classList.add("tab-drop-ready");
-
-    tabBtnEls = Array.from(tabsBar.querySelectorAll(".st-tab[data-tab-id]")).filter(btn => btn.dataset.tabId !== tab.id);
-    tabBtnEls.forEach(btn => btn.classList.add("drop-target"));
-
-    tabHint = document.createElement("div");
-    tabHint.className = "tab-drop-hint";
-    tabHint.style.top = (dockTop + barH + 8) + "px";
-    tabHint.textContent = trStr("↥ Kéo lên thanh Tab để chuyển sang Tab khác");
-    document.body.appendChild(tabHint);
-  }
-
-  function cleanupTabDropUi(){
-    if(tabBtnEls.length){
-      tabBtnEls.forEach(btn => btn.classList.remove("drop-target", "drop-hover"));
-      tabBtnEls = [];
-    }
-    if(tabsBar && canDropToTab){
-      tabsBar.classList.remove("tab-drop-ready");
-      tabsBar.style.top = "";
-    }
-    if(tabSpacer){ tabSpacer.remove(); tabSpacer = null; }
-    if(tabHint){ tabHint.remove(); tabHint = null; }
-    card.classList.remove("tab-hover-card");
-  }
-
-  function updateTabDropHit(){
-    if(!canDropToTab) return false;
-    const barRect = tabsBar.getBoundingClientRect();
-    const inBarY = (lastClientY >= barRect.top - 14 && lastClientY <= barRect.bottom + 16);
-
-    // Tự động cuộn ngang thanh Tab nếu nhiều Tab và ngón tay đưa sát mép trái/phải
-    if(inBarY && tabsBar.scrollWidth > tabsBar.clientWidth + 4){
-      if(lastClientX < barRect.left + 38) tabsBar.scrollLeft -= 8;
-      else if(lastClientX > barRect.right - 38) tabsBar.scrollLeft += 8;
-    }
-
-    let nextId = null, nextName = "";
-    if(inBarY){
-      for(const btn of tabBtnEls){
-        const r = btn.getBoundingClientRect();
-        if(lastClientX >= r.left - 4 && lastClientX <= r.right + 4){
-          nextId = btn.dataset.tabId;
-          const tObj = st.tabs.find(t=>t.id===nextId);
-          nextName = tObj ? tObj.name : (btn.textContent || "").trim();
-          break;
-        }
-      }
-    }
-
-    if(nextId !== hoveredTabId){
-      hoveredTabId = nextId;
-      hoveredTabName = nextName;
-      tabBtnEls.forEach(btn => btn.classList.toggle("drop-hover", btn.dataset.tabId === hoveredTabId));
-      ph.style.opacity = hoveredTabId ? "0" : "1";
-      card.classList.toggle("tab-hover-card", !!hoveredTabId);
-      if(tabHint){
-        tabHint.classList.toggle("ready", !!hoveredTabId);
-        tabHint.textContent = hoveredTabId
-          ? `✓ Thả để chuyển sang Tab: ${hoveredTabName}`
-          : trStr("↥ Kéo lên thanh Tab để chuyển sang Tab khác");
-      }
-    }
-    return inBarY;
-  }
-
   try{ card.setPointerCapture(e.pointerId); }catch(err){}
   card.classList.add("dragging");
+  document.documentElement.classList.add("is-dragging-widget");
+  document.body.classList.add("is-dragging-widget");
   const ph = document.createElement("div");
   ph.className = "drop-placeholder";
   ph.innerHTML = `<span class="drop-size-tag">${cur.w}×${cur.h} ô</span>`;
@@ -3780,7 +3701,6 @@ function startGridInteraction(e, wid, mode){
       cur.x = nx; cur.y = ny;
       card.style.left = Math.round(orig.x * cell + GAP/2 + dx) + "px";
       card.style.top = Math.round(orig.y * cell + GAP/2 + dy) + "px";
-      updateTabDropHit();
     }else{
       const nw = Math.max(1, Math.min(GRID_COLS - orig.x, orig.w + Math.round(dx / cell)));
       const nh = Math.max(1, Math.min(14, orig.h + Math.round(dy / cell)));
@@ -3794,14 +3714,6 @@ function startGridInteraction(e, wid, mode){
   // Tự động cuộn trang mượt khi kéo chạm mép trên hoặc mép dưới màn hình điện thoại
   function autoScrollStep(){
     if(!active) return;
-    if(canDropToTab){
-      const barRect = tabsBar.getBoundingClientRect();
-      if(hoveredTabId || lastClientY <= barRect.bottom + 18){
-        updateTabDropHit();
-        autoScrollRaf = requestAnimationFrame(autoScrollStep);
-        return;
-      }
-    }
     const vh = window.innerHeight || document.documentElement.clientHeight;
     const edge = 90;
     let speed = 0;
@@ -3822,10 +3734,14 @@ function startGridInteraction(e, wid, mode){
 
   function onMove(ev){
     if(!active) return;
-    ev.preventDefault();
+    if(ev.cancelable) ev.preventDefault();
     lastClientX = ev.clientX;
     lastClientY = ev.clientY;
     applyPosition();
+  }
+  function onTouchMoveBlock(ev){
+    if(!active) return;
+    if(ev.cancelable) ev.preventDefault();
   }
   function onUp(ev){
     if(!active) return;
@@ -3833,18 +3749,15 @@ function startGridInteraction(e, wid, mode){
     const cancelled = (ev && ev.type === "pointercancel") || (ev && ev.type === "blur");
     if(autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
     window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("touchmove", onTouchMoveBlock);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);
     window.removeEventListener("blur", onUp);
-    const dropTargetTabId = (!cancelled && canDropToTab) ? hoveredTabId : null;
-    cleanupTabDropUi();
+    document.documentElement.classList.remove("is-dragging-widget");
+    document.body.classList.remove("is-dragging-widget");
+    try{ if(card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId); }catch(_){}
     card.classList.remove("dragging");
     ph.remove();
-
-    if(dropTargetTabId && dropTargetTabId !== tab.id){
-      window.moveWidgetToTab(w.id, tab.id, dropTargetTabId, false);
-      return;
-    }
 
     if(!cancelled){
       w.x = cur.x; w.y = cur.y; w.w = cur.w; w.h = cur.h;
@@ -3855,6 +3768,7 @@ function startGridInteraction(e, wid, mode){
     renderGridBoard();
   }
   window.addEventListener("pointermove", onMove, { passive: false });
+  window.addEventListener("touchmove", onTouchMoveBlock, { passive: false });
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
   window.addEventListener("blur", onUp);
@@ -3897,46 +3811,6 @@ function findFreeTabSlot(widgets, wWidth, wHeight){
   return { x: 0, y: maxY, w: cw, h: ch };
 }
 
-window.moveWidgetToTab = function(wid, fromTabId, targetTabId, switchToTarget=false){
-  const info = getStation(activeStationId);
-  if(!info) return false;
-  const st = info.station;
-  if(!Array.isArray(st.tabs) || st.tabs.length < 2) return false;
-  const fromTab = st.tabs.find(t=>t.id===fromTabId);
-  const targetTab = st.tabs.find(t=>t.id===targetTabId);
-  if(!fromTab || !targetTab || fromTab.id === targetTab.id) return false;
-  const wIdx = fromTab.widgets.findIndex(x=>x.id===wid);
-  if(wIdx < 0) return false;
-
-  const w = fromTab.widgets.splice(wIdx, 1)[0];
-  const slot = findFreeTabSlot(targetTab.widgets, w.w, w.h);
-  w.x = slot.x;
-  w.y = slot.y;
-  w.w = slot.w;
-  targetTab.widgets.push(w);
-  st.useTabs = true;
-
-  const label = w.title || w.pin || w.type;
-  if(switchToTarget){
-    activeTabId = targetTab.id;
-    saveActiveViewState();
-    saveSession();
-  }
-  saveState(true);
-  addAudit("Chuyển Widget sang Tab", `${label}: ${fromTab.name} → ${targetTab.name}`, st, info.branch);
-  renderStationView();
-
-  if(switchToTarget){
-    showToast(`Đã chuyển "${label}" sang tab ${targetTab.name}`);
-  } else {
-    showToast(`Đã chuyển "${label}" → ${targetTab.name}`, {
-      label: "Xem Tab →",
-      duration: 4500,
-      onClick: ()=>window.selectStationTab(targetTab.id)
-    });
-  }
-  return true;
-};
 
 /* ==================== RENDER 16 WIDGET TYPES & ALL DISPLAY STYLES ==================== */
 function getTankCfg(w){

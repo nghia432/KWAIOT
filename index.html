@@ -465,12 +465,37 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 #toastBox.show{opacity:1;}
 
 /* ===== MODALS ===== */
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(2px);}
-.modal{background:#fff;border-radius:18px;width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);}
-.modal-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;}
-.modal-head h3{margin:0;font-size:15px;font-weight:800;color:#0F172A;}
-.modal-body{padding:14px 16px;overflow-y:auto;flex:1;}
-.modal-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FAFC;}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(2px);}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:580px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.modal-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F8FAFC;}
+.modal-head h3{margin:0;font-size:15px;font-weight:800;color:#0F172A;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.modal-body{padding:13px 15px;overflow-y:auto;overflow-x:hidden;flex:1;-webkit-overflow-scrolling:touch;}
+.modal-foot{padding:11px 15px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FAFC;}
+@media(max-width:520px){
+  .modal-backdrop{padding:6px;}
+  .modal{max-width:100%;max-height:94vh;border-radius:16px;}
+  .modal-head{padding:12px 13px;}
+  .modal-body{padding:12px 13px;}
+  .modal-foot{padding:10px 13px;}
+}
+/* Member Management Full-Width Cards */
+.member-list{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;width:100%;}
+.member-card{width:100%;background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+.member-card.locked{background:#FEF2F2;border-color:#FECACA;}
+.member-card-left{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1;}
+.member-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;}
+.member-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.member-name{font-size:13.5px;font-weight:800;color:#0F172A;line-height:1.25;word-break:break-word;}
+.member-sub{font-size:11px;color:#64748B;word-break:break-all;line-height:1.3;}
+.member-br-line{font-size:11px;color:#0369A1;font-weight:600;line-height:1.3;word-break:break-word;}
+.member-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;}
+.member-cfg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #BAE6FD;background:#F0F9FF;color:#0369A1;font-size:12px;font-weight:800;flex-shrink:0;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.member-cfg-btn:active{transform:scale(.96);background:#E0F2FE;}
+.member-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+@media(max-width:380px){.member-form-grid{grid-template-columns:1fr;}}
+.member-status-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#F8FAFC;margin-bottom:12px;}
+.member-status-box.locked{background:#FEF2F2;border-color:#FECACA;}
+.member-danger-box{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed #FCA5A5;background:#FEF2F2;display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;max-height:170px;overflow-y:auto;padding:4px;}
 .pick-item{border:1.5px solid var(--border);border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#475569;background:#fff;}
 .pick-item.active{border-color:#0284C7;background:#E0F2FE;color:#0369A1;font-weight:700;}
@@ -557,7 +582,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.4 APK</span>
+          <span class="badge badge-sky">v5.6 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -619,7 +644,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.4</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.6</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -637,13 +662,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
   <div id="homeScreen">
     <div class="branch-bar" id="branchBar"></div>
     <div class="main-content">
-      <div class="flex-between" style="margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-        <div>
-          <div style="font-size:16px;font-weight:900;color:#0F172A;" id="curBranchTitle">CN MỘC HÓA</div>
-          <div style="font-size:12px;color:#64748B;" id="curBranchSub">Chọn trạm bơm để giám sát &amp; điều khiển</div>
-        </div>
-        <div class="flex gap-6" id="homeBranchBtns"></div>
-      </div>
       <div class="station-grid" id="stationGrid"></div>
     </div>
   </div>
@@ -2732,22 +2750,12 @@ function renderHomeView(){
   bar.innerHTML = bHtml;
 
   const br = getBranch(activeBranchId);
-  const titleEl = document.getElementById("curBranchTitle");
-  const subEl = document.getElementById("curBranchSub");
-  const btnsEl = document.getElementById("homeBranchBtns");
   const grid = document.getElementById("stationGrid");
 
   if(!br){
-    titleEl.textContent = "Chưa có chi nhánh được cấp phép";
-    subEl.textContent = "Liên hệ Admin để được cấp quyền truy cập chi nhánh.";
-    btnsEl.innerHTML = "";
-    grid.innerHTML = "";
+    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
     return;
   }
-
-  titleEl.textContent = br.name;
-  subEl.textContent = `${br.stations.length} trạm bơm đang quản lý`;
-  btnsEl.innerHTML = "";
 
   if(!br.stations.length){
     grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:#0369A1;">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
@@ -6324,97 +6332,214 @@ window.saveTgCfg = function(){
 };
 
 /* ---- 8. USERS & RBAC MANAGEMENT (ADMIN ONLY) ---- */
+function isSameMemberAsCurrent(u){
+  if(!u || !currentUser) return false;
+  if(u.id && currentUser.id && u.id === currentUser.id) return true;
+  const uMail = String(u.email || u.username || "").trim().toLowerCase();
+  const cMail = String(currentUser.email || currentUser.username || "").trim().toLowerCase();
+  return Boolean(uMail && cMail && uMail === cMail);
+}
+
+let tempEditUserActive = true;
+
 window.openUsersModal = function(){
   if(!isAdmin()) return;
-  const rows = state.users.map(u=>{
+  const cards = state.users.map(u=>{
     const brNames = (u.allowedBranches || []).map(bid=>{
       const b = state.branches.find(x=>x.id===bid);
       return b ? b.name : null;
-    }).filter(Boolean).join(", ") || "Chưa gán CN";
+    }).filter(Boolean).join(", ") || "Chưa gán chi nhánh";
+    const uUser = String(u.username || "").trim();
+    const uEmail = String(u.email || "").trim();
+    const accTxt = (uEmail && uUser && uEmail.toLowerCase() !== uUser.toLowerCase())
+      ? `${uUser} • ${uEmail}`
+      : (uEmail || uUser);
+    const isSelf = isSameMemberAsCurrent(u);
+    const roleCls = u.role==='admin' ? 'badge-amber' : (u.role==='collaborator' ? 'badge-sky' : 'badge-slate');
+    const roleTxt = u.role==='admin' ? 'Admin' : (u.role==='collaborator' ? 'CTV' : 'Member');
+
     return `
-    <tr>
-      <td><div style="display:flex;align-items:center;gap:8px;"><div class="user-av-circle" style="width:30px;height:30px;">${renderUserAvatarHtml(u.avatar, u.name, 30)}</div><div><b>${esc(u.name)}</b><div style="font-size:10px;color:#64748B;">${esc(u.username)} • ${esc(u.email||'')}</div><div style="font-size:10px;color:#0369A1;margin-top:2px;">CN: ${esc(brNames)}</div></div></div></td>
-      <td><span class="badge ${u.role==='admin'?'badge-amber':(u.role==='collaborator'?'badge-sky':'badge-slate')}">${u.role==='admin'?'Admin':(u.role==='collaborator'?'CTV':'Member')}</span></td>
-      <td><span class="badge ${u.active?'badge-emerald':'badge-red'}">${u.active?'Mở':'Khóa'}</span></td>
-      <td>
-        ${u.id!==currentUser.id ? `
-          <div class="flex gap-6" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="openEditUserBranchesModal('${u.id}')">Sửa CN</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleUserRole('${u.id}')" title="Đổi Member/CTV">${u.role==='collaborator'?'Hạ Member':'Lên CTV'}</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleUserActive('${u.id}')">${u.active?'Khóa':'Mở'}</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">✕</button>
-          </div>` : `<span style="font-size:11px;color:#94A3B8;">Bạn</span>`}
-      </td>
-    </tr>`;
+      <div class="member-card ${u.active ? '' : 'locked'}">
+        <div class="member-card-left">
+          <div class="user-av-circle" style="width:40px;height:40px;margin-top:2px;">
+            ${renderUserAvatarHtml(u.avatar, u.name, 40)}
+          </div>
+          <div class="member-meta">
+            <div class="member-name-row">
+              <span class="member-name">${esc(u.name)}</span>
+              ${isSelf ? `<span class="badge badge-sky" style="font-size:10px;">Bạn</span>` : ""}
+            </div>
+            <div class="member-sub">${esc(accTxt)}</div>
+            <div class="member-br-line">CN: ${esc(brNames)}</div>
+            <div class="member-badges">
+              <span class="badge ${roleCls}">${roleTxt}</span>
+              <span class="badge ${u.active ? 'badge-emerald' : 'badge-red'}">${u.active ? 'Đang mở' : 'Đã khóa'}</span>
+            </div>
+          </div>
+        </div>
+        ${!isSelf ? `
+          <button type="button" class="member-cfg-btn" onclick="openMemberSettingsModal('${u.id}')">
+            ${renderIcon('settings',14,'#0369A1')}
+            <span>Cài đặt</span>
+          </button>` : `
+          <button type="button" class="member-cfg-btn" style="background:#F8FAFC;border-color:#CBD5E1;color:#475569;" onclick="closeModal();openProfileModal();">
+            ${renderIcon('settings',14,'#475569')}
+            <span>Hồ sơ</span>
+          </button>`}
+      </div>`;
   }).join("");
 
   showModal("👥 Quản lý Thành viên & Phân quyền", `
-    <div style="overflow-x:auto;margin-bottom:14px;">
-      <table class="tbl"><thead><tr><th>Thành viên</th><th>Quyền</th><th>TT</th><th>Thao tác</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <span style="font-size:12px;font-weight:800;color:#475569;">Danh sách thành viên (${state.users.length})</span>
+      <span style="font-size:11px;color:#64748B;">Chạm <b>Cài đặt</b> để sửa CN, quyền &amp; khóa</span>
     </div>
-    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:12px;">
-      <b style="font-size:13px;display:block;margin-bottom:8px;">+ Thêm thành viên mới</b>
-      <div class="flex gap-8">
-        <div class="input-group" style="flex:1;"><label>Họ tên</label><input id="nuName" placeholder="VD: Anh Hùng"></div>
-        <div class="input-group" style="flex:1;"><label>Vai trò</label>
-          <select id="nuRole"><option value="member">Member (Vận hành)</option><option value="collaborator">Cộng tác viên (Hỗ trợ ĐH)</option></select>
+    <div class="member-list">${cards}</div>
+
+    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:13px;padding:12px;">
+      <b style="font-size:13px;display:block;margin-bottom:10px;color:#0F172A;">+ Thêm thành viên mới</b>
+      <div class="member-form-grid">
+        <div class="input-group" style="margin-bottom:8px;"><label>Họ tên</label><input id="nuName" placeholder="VD: Anh Hùng"></div>
+        <div class="input-group" style="margin-bottom:8px;"><label>Vai trò</label>
+          <select id="nuRole">
+            <option value="member">Member (Vận hành)</option>
+            <option value="collaborator">Cộng tác viên (Hỗ trợ ĐH)</option>
+            <option value="admin">Admin (Quản trị)</option>
+          </select>
         </div>
       </div>
-      <div class="flex gap-8">
-        <div class="input-group" style="flex:1;"><label>Tài khoản / Email</label><input id="nuUser" placeholder="hung@kwa.vn"></div>
-        <div class="input-group" style="flex:1;"><label>Mật khẩu</label><input id="nuPass" value="123456"></div>
+      <div class="member-form-grid">
+        <div class="input-group" style="margin-bottom:8px;"><label>Tài khoản / Email</label><input id="nuUser" placeholder="hung@kwa.vn"></div>
+        <div class="input-group" style="margin-bottom:8px;"><label>Mật khẩu</label><input id="nuPass" value="123456"></div>
       </div>
-      <div class="input-group">
+      <div class="input-group" style="margin-bottom:10px;">
         <label>Chi nhánh được phép xem:</label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          ${state.branches.map(b=>`<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" class="nuBrChk" value="${b.id}" checked style="width:auto;">${esc(b.name)}</label>`).join("")}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          ${state.branches.map(b=>`<label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#fff;border:1px solid var(--border);padding:5px 9px;border-radius:8px;cursor:pointer;"><input type="checkbox" class="nuBrChk" value="${b.id}" checked style="width:auto;margin:0;">${esc(b.name)}</label>`).join("")}
         </div>
       </div>
-      <button type="button" class="btn btn-emerald btn-sm" onclick="createNewUser(event)">+ Tạo tài khoản</button>
+      <button type="button" class="btn btn-emerald" style="width:100%;" onclick="createNewUser(event)">+ Tạo tài khoản thành viên</button>
     </div>
   `, `<button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
 };
 
-window.openEditUserBranchesModal = function(uidStr){
+window.openMemberSettingsModal = function(uidStr){
   if(!isAdmin()) return;
   const u = state.users.find(x=>x.id===uidStr);
   if(!u) return;
   const curAllowed = Array.isArray(u.allowedBranches) ? u.allowedBranches : [];
-  showModal(`✏️ Phân quyền trạm cho ${u.name}`, `
-    <div style="font-size:12px;color:#475569;margin-bottom:10px;">Chọn chi nhánh mà <b>${esc(u.name)}</b> được phép xem và vận hành:</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-      ${state.branches.map(b=>`
-        <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;font-size:13px;cursor:pointer;">
-          <input type="checkbox" class="euBrChk" value="${b.id}" ${curAllowed.includes(b.id)?'checked':''} style="width:auto;">
-          <b>${esc(b.name)}</b>
-          <span style="margin-left:auto;font-size:11px;color:#64748B;">${(b.stations||[]).length} trạm</span>
-        </label>`).join("")}
+  tempEditUserActive = (u.active !== false);
+  const uUser = String(u.username || "").trim();
+  const uEmail = String(u.email || "").trim();
+  const accTxt = (uEmail && uUser && uEmail.toLowerCase() !== uUser.toLowerCase())
+    ? `${uUser} • ${uEmail}`
+    : (uEmail || uUser);
+
+  showModal(`⚙ Cài đặt: ${u.name}`, `
+    <div style="display:flex;align-items:center;gap:11px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:13px;padding:11px 12px;margin-bottom:12px;">
+      <div class="user-av-circle" style="width:46px;height:46px;">
+        ${renderUserAvatarHtml(u.avatar, u.name, 46)}
+      </div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:14px;font-weight:900;color:#0F172A;word-break:break-word;">${esc(u.name)}</div>
+        <div style="font-size:11px;color:#64748B;word-break:break-all;margin-top:2px;">${esc(accTxt)}</div>
+      </div>
     </div>
-    <div class="input-group" style="margin-bottom:0;">
-      <label>Vai trò</label>
+
+    <div class="input-group">
+      <label>Phân quyền (Vai trò)</label>
       <select id="euRoleSel">
-        <option value="member" ${u.role==='member'?'selected':''}>Member (Vận hành)</option>
-        <option value="collaborator" ${u.role==='collaborator'?'selected':''}>Cộng tác viên (Hỗ trợ ĐH)</option>
+        <option value="member" ${u.role==='member'?'selected':''}>Member — Vận hành trạm</option>
+        <option value="collaborator" ${u.role==='collaborator'?'selected':''}>Cộng tác viên (CTV) — Hỗ trợ điều hành</option>
+        <option value="admin" ${u.role==='admin'?'selected':''}>Admin — Toàn quyền quản trị</option>
       </select>
     </div>
-  `, `<button type="button" class="btn btn-ghost" onclick="openUsersModal()">Quay lại</button><button type="button" class="btn btn-emerald" onclick="saveEditUserBranches('${u.id}')">Lưu thay đổi</button>`);
+
+    <div class="input-group">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <label style="margin:0;">Chi nhánh được phép xem &amp; vận hành (Sửa CN)</label>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px;" onclick="setAllMemberBranches(true)">Chọn hết</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px;" onclick="setAllMemberBranches(false)">Bỏ hết</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        ${state.branches.map(b=>`
+          <label style="display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;font-size:13px;cursor:pointer;">
+            <input type="checkbox" class="euBrChk" value="${b.id}" ${curAllowed.includes(b.id)?'checked':''} style="width:auto;margin:0;">
+            <b style="color:#0F172A;">${esc(b.name)}</b>
+            <span style="margin-left:auto;font-size:11px;color:#64748B;white-space:nowrap;">${(b.stations||[]).length} trạm</span>
+          </label>`).join("")}
+      </div>
+    </div>
+
+    <div id="euStatusBox" class="member-status-box ${tempEditUserActive ? '' : 'locked'}">
+      <div style="min-width:0;">
+        <div style="font-size:12.5px;font-weight:800;color:#0F172A;">Trạng thái tài khoản</div>
+        <div id="euStatusDesc" style="font-size:11px;color:${tempEditUserActive ? '#059669' : '#DC2626'};font-weight:700;margin-top:2px;">
+          ${tempEditUserActive ? 'Đang mở — Cho phép đăng nhập' : 'Đang khóa — Chặn đăng nhập'}
+        </div>
+      </div>
+      <button type="button" id="euStatusToggleBtn" class="btn btn-sm ${tempEditUserActive ? 'btn-outline' : 'btn-emerald'}" onclick="toggleMemberActiveDraft()">
+        ${tempEditUserActive ? '🔒 Khóa tài khoản' : '🔓 Mở khóa'}
+      </button>
+    </div>
+
+    <div class="member-danger-box">
+      <div style="min-width:0;">
+        <div style="font-size:12px;font-weight:800;color:#B91C1C;">Xóa thành viên</div>
+        <div style="font-size:11px;color:#991B1B;">Gỡ tài khoản này khỏi danh sách phân quyền.</div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" style="flex-shrink:0;" onclick="deleteUser('${u.id}')">Xóa</button>
+    </div>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="openUsersModal()">Quay lại</button>
+    <button type="button" class="btn btn-emerald" onclick="saveMemberSettings('${u.id}')">Lưu cài đặt</button>
+  `);
 };
 
-window.saveEditUserBranches = function(uidStr){
+window.openEditUserBranchesModal = window.openMemberSettingsModal;
+
+window.setAllMemberBranches = function(checked){
+  document.querySelectorAll(".euBrChk").forEach(cb => { cb.checked = !!checked; });
+};
+
+window.toggleMemberActiveDraft = function(){
+  tempEditUserActive = !tempEditUserActive;
+  const box = document.getElementById("euStatusBox");
+  const desc = document.getElementById("euStatusDesc");
+  const btn = document.getElementById("euStatusToggleBtn");
+  if(box) box.classList.toggle("locked", !tempEditUserActive);
+  if(desc){
+    desc.style.color = tempEditUserActive ? "#059669" : "#DC2626";
+    desc.textContent = tempEditUserActive ? "Đang mở — Cho phép đăng nhập" : "Đang khóa — Chặn đăng nhập";
+  }
+  if(btn){
+    btn.className = "btn btn-sm " + (tempEditUserActive ? "btn-outline" : "btn-emerald");
+    btn.textContent = tempEditUserActive ? "🔒 Khóa tài khoản" : "🔓 Mở khóa";
+  }
+};
+
+window.saveMemberSettings = function(uidStr){
   const u = state.users.find(x=>x.id===uidStr);
   if(!u) return;
   const allowedBranches = Array.from(document.querySelectorAll(".euBrChk:checked")).map(x=>x.value);
   const role = document.getElementById("euRoleSel")?.value || u.role;
+  const active = !!tempEditUserActive;
   u.allowedBranches = allowedBranches;
   u.role = role;
+  u.active = active;
   saveState(true);
   if(state.config.mode==="firebase" && state.config.fbUrl){
-    fbRequest(`/users/${u.id}`, "PATCH", {role, allowedBranches}).catch(()=>{});
+    fbRequest(`/users/${u.id}`, "PATCH", {role, active, allowedBranches}).catch(()=>{});
   }
-  addAudit("Sửa phân quyền", `${u.name} → ${role} (${allowedBranches.length} CN)`);
+  addAudit("Cài đặt thành viên", `${u.name} → ${role}, ${active?'Mở':'Khóa'} (${allowedBranches.length} CN)`);
   openUsersModal();
-  showToast("Đã cập nhật phân quyền cho " + u.name);
+  showToast("Đã lưu cài đặt cho " + u.name);
 };
+
+window.saveEditUserBranches = window.saveMemberSettings;
+
 window.createNewUser = async function(ev){
   if(ev && ev.preventDefault) ev.preventDefault();
   if(ev && ev.stopPropagation) ev.stopPropagation();
@@ -6447,23 +6572,42 @@ window.createNewUser = async function(ev){
   openUsersModal();
   showToast("Đã thêm thành viên " + name);
 };
+
 window.toggleUserRole = function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u) return;
   u.role = u.role==="collaborator" ? "member" : "collaborator";
-  saveState(); addAudit("Đổi phân quyền", `${u.name} → ${u.role}`); openUsersModal();
+  saveState(true);
+  if(state.config.mode==="firebase" && state.config.fbUrl){
+    fbRequest(`/users/${u.id}`, "PATCH", {role: u.role}).catch(()=>{});
+  }
+  addAudit("Đổi phân quyền", `${u.name} → ${u.role}`);
+  openUsersModal();
 };
+
 window.toggleUserActive = function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u) return;
   u.active = !u.active;
-  saveState(); addAudit(u.active?"Mở khóa tài khoản":"Khóa tài khoản", u.name); openUsersModal();
+  saveState(true);
+  if(state.config.mode==="firebase" && state.config.fbUrl){
+    fbRequest(`/users/${u.id}`, "PATCH", {active: u.active}).catch(()=>{});
+  }
+  addAudit(u.active?"Mở khóa tài khoản":"Khóa tài khoản", u.name);
+  openUsersModal();
 };
+
 window.deleteUser = function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u || !askConfirm(`Xóa tài khoản ${u.name}?`)) return;
   state.users = state.users.filter(x=>x.id!==id);
-  saveState(); addAudit("Xóa thành viên", u.name); openUsersModal();
+  saveState(true);
+  if(state.config.mode==="firebase" && state.config.fbUrl){
+    fbRequest(`/users/${id}`, "DELETE").catch(()=>{});
+  }
+  addAudit("Xóa thành viên", u.name);
+  openUsersModal();
+  showToast("Đã xóa thành viên " + u.name);
 };
 
 /* ---- 9. AUDIT LOG MODAL + CSV EXPORT ---- */

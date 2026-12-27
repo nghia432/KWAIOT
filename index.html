@@ -335,9 +335,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* Multi-Pin SuperChart */
 .chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:3px;}
-.chart-range-bar{display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;width:100%;}
-.chart-rng-btn{flex:1;padding:3px 2px;border-radius:7px;font-size:9.5px;font-weight:800;background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;text-align:center;white-space:nowrap;transition:all .12s;line-height:1.2;}
+.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;}
+.chart-range-bar::-webkit-scrollbar{display:none;}
+.chart-rng-btn{flex:0 0 auto;padding:3px 7px;border-radius:7px;font-size:9.5px;font-weight:800;background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;text-align:center;white-space:nowrap;transition:all .12s;line-height:1.2;}
 .chart-rng-btn.active{background:#0284C7;color:#fff;border-color:#0284C7;box-shadow:0 2px 6px rgba(2,132,199,.28);}
+.chart-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-shrink:0;width:100%;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:2px 4px;}
+.chart-nav-btn{padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;background:#fff;color:#334155;border:1px solid #CBD5E1;line-height:1.25;white-space:nowrap;flex-shrink:0;}
+.chart-nav-btn:active{background:#E0F2FE;color:#0284C7;}
+.chart-nav-btn:disabled{opacity:.38;pointer-events:none;}
+.chart-nav-btn.pan-on{background:#0284C7;color:#fff;border-color:#0284C7;}
+.chart-nav-btn.live-btn{background:#ECFDF5;color:#059669;border-color:#A7F3D0;}
+.chart-nav-span{flex:1;min-width:0;text-align:center;font-size:9.5px;font-weight:800;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:1px 2px;}
+.chart-nav-span.past{color:#B45309;}
 .w-sm .chart-rng-btn{font-size:8.5px;padding:2px 1px;}
 .w-xs .chart-rng-btn{font-size:7.5px;padding:1px;}
 .chart-cv-box{flex:1;min-height:54px;width:100%;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
@@ -524,7 +533,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v4.9 APK</span>
+          <span class="badge badge-sky">v5.1 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -585,7 +594,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title" id="topUserName">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v4.9</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.1</span>
           </div>
           <div class="topbar-esp-row">
             <span class="esp-dot offline" id="topEspDot"></span>
@@ -2439,13 +2448,15 @@ function renderHomeView(){
 
   titleEl.textContent = br.name;
   subEl.textContent = `${br.stations.length} trạm bơm đang quản lý`;
+  const hasAnyStation = allStations().length > 0;
   btnsEl.innerHTML = canEdit() ? `
     <button class="btn btn-outline btn-sm" onclick="openBranchModal('${br.id}')">Sửa CN</button>
+    ${hasAnyStation ? `<button class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#BAE6FD;background:#F0F9FF;" onclick="openCopyFromOtherBranchModal()">📋 Copy Trạm</button>` : ""}
     <button class="btn btn-emerald btn-sm" onclick="openAddStationModal()">+ Thêm Trạm</button>
   ` : "";
 
   if(!br.stations.length){
-    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:30px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?'<br><button class="btn btn-emerald" style="margin-top:12px;" onclick="openAddStationModal()">+ Thêm Trạm Mới</button>':''}</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;"><button class="btn btn-emerald" onclick="openAddStationModal()">+ Thêm Trạm Mới</button>${hasAnyStation?`<button class="btn btn-outline" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="openCopyFromOtherBranchModal()">📋 Copy từ CN khác</button>`:""}</div>`:''}</div>`;
     return;
   }
 
@@ -3121,10 +3132,14 @@ function renderWidgetInner(st, w){
     const rangeBtns = CHART_RANGES.map(r=>
       `<button type="button" class="chart-rng-btn ${curRng===r.id?'active':''}" onclick="setChartRange('${w.id}','${r.id}')">${r.label}</button>`
     ).join("");
+    const customLabel = (curRng==="custom" && w.chartCustomLabel) ? w.chartCustomLabel : "Tùy chỉnh";
+    const customBtn = `<button type="button" class="chart-rng-btn ${curRng==='custom'?'active':''}" onclick="openChartCustomRangeModal('${w.id}')">⚙ ${esc(customLabel)}</button>`;
+    const navHtml = renderChartNavBar(w);
     return `
       <div class="chart-wrap">
-        <div class="chart-range-bar">${rangeBtns}</div>
-        <div class="chart-cv-box" id="chartBox_${w.id}" title="Giữ tay trên biểu đồ để xem lại giá trị cũ">
+        <div class="chart-range-bar">${rangeBtns}${customBtn}</div>
+        <div class="chart-nav-bar" id="chartNav_${w.id}">${navHtml}</div>
+        <div class="chart-cv-box" id="chartBox_${w.id}" title="Chạm kéo để soi giá trị hoặc bật chế độ Kéo để trượt xem thời gian trước">
           <canvas id="chart_${w.id}"></canvas>
           <div class="chart-tooltip hidden" id="chartTT_${w.id}"></div>
         </div>
@@ -3332,21 +3347,54 @@ function renderWidgetInner(st, w){
 /* ==================== CUSTOM CANVAS CHART ENGINE (MULTI-PIN + TIME RANGES + LONG-PRESS SCRUB) ==================== */
 const CHART_COLORS = ["#0284C7", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6", "#EC4899"];
 const CHART_RANGES = [
-  { id:"1m", label:"1 phút",  ms: 60 * 1000 },
-  { id:"1h", label:"1 giờ",   ms: 60 * 60 * 1000 },
-  { id:"1d", label:"1 ngày",  ms: 24 * 60 * 60 * 1000 },
-  { id:"1w", label:"1 tuần",  ms: 7 * 24 * 60 * 60 * 1000 },
-  { id:"1M", label:"1 tháng", ms: 30 * 24 * 60 * 60 * 1000 },
-  { id:"6M", label:"6 tháng", ms: 180 * 24 * 60 * 60 * 1000 }
+  { id:"1m",  label:"1 phút",  ms: 60 * 1000 },
+  { id:"5m",  label:"5 phút",  ms: 5 * 60 * 1000 },
+  { id:"15m", label:"15 phút", ms: 15 * 60 * 1000 },
+  { id:"1h",  label:"1 giờ",   ms: 60 * 60 * 1000 },
+  { id:"1d",  label:"1 ngày",  ms: 24 * 60 * 60 * 1000 },
+  { id:"1w",  label:"1 tuần",  ms: 7 * 24 * 60 * 60 * 1000 },
+  { id:"1M",  label:"1 tháng", ms: 30 * 24 * 60 * 60 * 1000 },
+  { id:"6M",  label:"6 tháng", ms: 180 * 24 * 60 * 60 * 1000 }
 ];
 const FB_HIST_MAX_MONTHS = 6;
 const FB_HIST_KEEP_MONTHS = 3;
 const chartScrubState = {};
+const chartPanState = {};      // { [wid]: { endTs: null|number, mode: "scrub"|"pan" } }
 const fbHistMonthCache = {};   // Bộ nhớ đệm RAM tạm (KHÔNG ghi bộ nhớ điện thoại)
 const fbHistCleanedDev = {};   // Tự kiểm tra dọn 6 tháng mỗi phiên
 
-function getChartRangeSpec(rngId){
+function getChartRangeSpec(rngId, w=null){
+  if(rngId === "custom" && w && Number(w.chartCustomMs) >= 60000){
+    const ms = Number(w.chartCustomMs);
+    const id = ms <= 15 * 60000 ? "1m" : (ms <= 24 * 3600000 ? "1d" : "1w");
+    return { id, label: w.chartCustomLabel || "Tùy chỉnh", ms };
+  }
   return CHART_RANGES.find(r=>r.id===rngId) || CHART_RANGES[0];
+}
+
+function getChartPan(wid){
+  if(!chartPanState[wid]) chartPanState[wid] = { endTs: null, mode: "scrub" };
+  return chartPanState[wid];
+}
+
+function renderChartNavBar(w){
+  const pan = getChartPan(w.id);
+  const spec = getChartRangeSpec(w.chartRange || "1m", w);
+  const isPast = pan.endTs != null;
+  const isPan = pan.mode === "pan";
+  let spanTxt = "● Trực tiếp";
+  if(isPast){
+    const tEnd = pan.endTs;
+    const tStart = tEnd - spec.ms;
+    spanTxt = `${fmtChartTooltipTime(tStart, spec.id)} → ${fmtChartTooltipTime(tEnd, spec.id)}`;
+  }
+  return `
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',-1)" title="Lùi về trước">◀</button>
+    <button type="button" class="chart-nav-btn ${isPan?'pan-on':''}" onclick="toggleChartPanMode('${w.id}')" title="Chuyển giữa Kéo trượt thời gian và Soi giá trị">${isPan?'✋ Đang kéo':'🔍 Soi'}</button>
+    <span class="chart-nav-span ${isPast?'past':''}" onclick="openChartCustomRangeModal('${w.id}')" title="Nhấn để chọn mốc giờ hoặc ngày cụ thể">${spanTxt}</span>
+    ${isPast ? `<button type="button" class="chart-nav-btn live-btn" onclick="resetChartToLive('${w.id}')" title="Quay về hiện tại">Live</button>` : ""}
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',1)" ${isPast?'':'disabled'} title="Tiến về sau">▶</button>
+  `;
 }
 
 function getChartSeries(w){
@@ -3436,14 +3484,14 @@ function purgeLegacyPhoneHistory(){
   idbDel("kwa_iot_hist_ts_v1");
 }
 
-function getMonthKeysForRange(rngMs){
-  const now = new Date();
-  const start = new Date(now.getTime() - rngMs);
+function getMonthKeysForRange(rngMs, endTs=null){
+  const endDate = new Date(endTs || Date.now());
+  const start = new Date(endDate.getTime() - rngMs);
   const keys = [];
   let y = start.getFullYear();
   let m = start.getMonth() + 1;
-  const endY = now.getFullYear();
-  const endM = now.getMonth() + 1;
+  const endY = endDate.getFullYear();
+  const endM = endDate.getMonth() + 1;
   while(y < endY || (y === endY && m <= endM)){
     keys.push(`${y}-${String(m).padStart(2, "0")}`);
     m++;
@@ -3462,10 +3510,10 @@ function mergePinPoints(basePts, extraPts){
 }
 
 // Tải lịch sử trực tiếp từ Firebase /history/{deviceId}/{YYYY-MM} (chỉ giữ tạm trong RAM, KHÔNG lưu bộ nhớ điện thoại)
-async function fbLoadStationHistory(st, rngId="1m", force=false){
+async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, customMs=null){
   if(!st || state.config.mode !== "firebase") return;
-  const spec = getChartRangeSpec(rngId);
-  const months = getMonthKeysForRange(spec.ms);
+  const spec = customMs ? { ms: customMs } : getChartRangeSpec(rngId);
+  const months = getMonthKeysForRange(spec.ms, endTs);
   const now = Date.now();
   const curYM = `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,"0")}`;
 
@@ -3578,6 +3626,17 @@ function renderChartLegendPills(st, w){
   }).join("");
 }
 
+function refreshSingleChartWidget(st, w){
+  const card = document.querySelector(`[data-wid="${w.id}"]`);
+  const body = card && card.querySelector(".w-body");
+  if(body){
+    body.innerHTML = renderWidgetInner(st, w);
+    drawChartCanvas(st, w);
+    bindChartScrubEvents(st, w);
+    applyI18nToDom(body);
+  }
+}
+
 window.setChartRange = function(wid, rngId){
   const info = getStation(activeStationId);
   if(!info) return;
@@ -3586,16 +3645,139 @@ window.setChartRange = function(wid, rngId){
   if(!w) return;
   w.chartRange = rngId;
   saveState(false);
-  const card = document.querySelector(`[data-wid="${w.id}"]`);
-  const body = card && card.querySelector(".w-body");
-  if(body){
-    body.innerHTML = renderWidgetInner(info.station, w);
-    drawChartCanvas(info.station, w);
-    bindChartScrubEvents(info.station, w);
-    applyI18nToDom(body);
-  }
+  refreshSingleChartWidget(info.station, w);
   if(state.config.mode === "firebase"){
-    fbLoadStationHistory(info.station, rngId);
+    const pan = getChartPan(w.id);
+    const spec = getChartRangeSpec(rngId, w);
+    fbLoadStationHistory(info.station, rngId, false, pan.endTs, spec.ms);
+  }
+};
+
+window.toggleChartPanMode = function(wid){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  const w = tab && tab.widgets.find(x=>x.id===wid);
+  if(!w) return;
+  const pan = getChartPan(wid);
+  pan.mode = (pan.mode === "pan") ? "scrub" : "pan";
+  if(pan.mode === "pan") window.closeChartTooltip(wid);
+  const nav = document.getElementById("chartNav_" + wid);
+  if(nav) nav.innerHTML = renderChartNavBar(w);
+  showToast(pan.mode === "pan" ? "Chế độ Kéo: vuốt trái/phải trên biểu đồ để xem lại quá khứ" : "Chế độ Soi: chạm kéo để xem giá trị chi tiết");
+};
+
+window.stepChartTime = function(wid, dir){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  const w = tab && tab.widgets.find(x=>x.id===wid);
+  if(!w) return;
+  const pan = getChartPan(wid);
+  const spec = getChartRangeSpec(w.chartRange || "1m", w);
+  const now = Date.now();
+  const baseEnd = pan.endTs != null ? pan.endTs : now;
+  const nextEnd = baseEnd + dir * spec.ms;
+  if(nextEnd >= now - 2000){
+    pan.endTs = null;
+  } else {
+    const minTs = now - 180 * 24 * 3600000;
+    pan.endTs = Math.max(minTs, nextEnd);
+  }
+  const nav = document.getElementById("chartNav_" + wid);
+  if(nav) nav.innerHTML = renderChartNavBar(w);
+  drawChartCanvas(info.station, w);
+  if(state.config.mode === "firebase"){
+    fbLoadStationHistory(info.station, w.chartRange || "1m", false, pan.endTs, spec.ms);
+  }
+};
+
+window.resetChartToLive = function(wid){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  const w = tab && tab.widgets.find(x=>x.id===wid);
+  if(!w) return;
+  const pan = getChartPan(wid);
+  pan.endTs = null;
+  const nav = document.getElementById("chartNav_" + wid);
+  if(nav) nav.innerHTML = renderChartNavBar(w);
+  drawChartCanvas(info.station, w);
+};
+
+window.openChartCustomRangeModal = function(wid){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  const w = tab && tab.widgets.find(x=>x.id===wid);
+  if(!w) return;
+  const pan = getChartPan(wid);
+  const curMs = Number(w.chartCustomMs) || (15 * 60000);
+  let defVal = 15, defUnit = "m";
+  if(curMs % (24 * 3600000) === 0){ defVal = curMs / (24 * 3600000); defUnit = "d"; }
+  else if(curMs % 3600000 === 0){ defVal = curMs / 3600000; defUnit = "h"; }
+  else { defVal = Math.max(1, Math.round(curMs / 60000)); defUnit = "m"; }
+
+  const refDate = new Date(pan.endTs || Date.now());
+  const p2 = n => String(n).padStart(2, "0");
+  const dtLocal = `${refDate.getFullYear()}-${p2(refDate.getMonth()+1)}-${p2(refDate.getDate())}T${p2(refDate.getHours())}:${p2(refDate.getMinutes())}`;
+
+  showModal("⏱ Tùy chỉnh khung giờ & Xem lại quá khứ", `
+    <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px;">
+      <label style="color:#0369A1;">1. Độ rộng khung thời gian tùy chỉnh</label>
+      <div class="flex gap-8">
+        <input id="chCustNum" type="number" min="1" max="180" value="${defVal}" style="flex:1;font-weight:800;">
+        <select id="chCustUnit" style="flex:1;font-weight:700;">
+          <option value="m" ${defUnit==='m'?'selected':''}>Phút</option>
+          <option value="h" ${defUnit==='h'?'selected':''}>Giờ</option>
+          <option value="d" ${defUnit==='d'?'selected':''}>Ngày</option>
+        </select>
+      </div>
+      <div style="font-size:11px;color:#475569;margin-top:6px;">Ví dụ: <b>3 Phút</b>, <b>10 Phút</b>, <b>30 Phút</b>, <b>6 Giờ</b>, <b>3 Ngày</b>...</div>
+    </div>
+    <div class="input-group" style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px;margin-bottom:0;">
+      <label style="color:#B45309;">2. Nhảy đến mốc ngày/giờ cần xem lại (tùy chọn)</label>
+      <input id="chJumpDt" type="datetime-local" value="${dtLocal}" style="font-weight:700;">
+      <label style="display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12px;cursor:pointer;color:#0F172A;">
+        <input type="checkbox" id="chUseLive" ${pan.endTs==null?'checked':''} style="width:auto;">
+        <span>Xem trực tiếp (Hiện tại)</span>
+      </label>
+    </div>
+  `, `<button class="btn btn-ghost" onclick="closeModal()">Hủy</button><button class="btn btn-primary" onclick="applyChartCustomRange('${wid}')">Áp dụng</button>`);
+};
+
+window.applyChartCustomRange = function(wid){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  const w = tab && tab.widgets.find(x=>x.id===wid);
+  if(!w) return;
+  const num = Math.max(1, Number(document.getElementById("chCustNum")?.value || 15));
+  const unit = document.getElementById("chCustUnit")?.value || "m";
+  const mult = unit === "d" ? 86400000 : (unit === "h" ? 3600000 : 60000);
+  const unitLbl = unit === "d" ? "ngày" : (unit === "h" ? "giờ" : "phút");
+  w.chartRange = "custom";
+  w.chartCustomMs = Math.min(180 * 86400000, num * mult);
+  w.chartCustomLabel = `${num} ${unitLbl}`;
+
+  const pan = getChartPan(wid);
+  const useLive = !!document.getElementById("chUseLive")?.checked;
+  if(useLive){
+    pan.endTs = null;
+  } else {
+    const dtVal = document.getElementById("chJumpDt")?.value;
+    const ts = dtVal ? new Date(dtVal).getTime() : NaN;
+    if(!isNaN(ts) && ts < Date.now() - 2000){
+      pan.endTs = ts;
+    } else {
+      pan.endTs = null;
+    }
+  }
+  saveState(false);
+  closeModal();
+  refreshSingleChartWidget(info.station, w);
+  if(state.config.mode === "firebase"){
+    fbLoadStationHistory(info.station, "custom", false, pan.endTs, w.chartCustomMs);
   }
 };
 
@@ -3646,7 +3828,7 @@ function pushHistory(st, pin, v){
 function fmtChartAxisTime(ts, rngId){
   const d = new Date(ts);
   const p2 = n => String(n).padStart(2, "0");
-  if(rngId === "1m") return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+  if(rngId === "1m" || rngId === "5m") return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
   if(rngId === "1h" || rngId === "1d") return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
   return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`;
 }
@@ -3654,7 +3836,7 @@ function fmtChartAxisTime(ts, rngId){
 function fmtChartTooltipTime(ts, rngId){
   const d = new Date(ts);
   const p2 = n => String(n).padStart(2, "0");
-  if(rngId === "1m" || rngId === "1h"){
+  if(rngId === "1m" || rngId === "5m" || rngId === "15m" || rngId === "1h"){
     return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
   }
   return `${p2(d.getDate())}/${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
@@ -3705,6 +3887,8 @@ function bindChartScrubEvents(st, w){
     return { st: info.station, w: liveW };
   };
 
+  let panDrag = null;
+
   const showAt = (clientX, isDragging) => {
     const prev = chartScrubState[w.id];
     if(prev && prev.hideTimer){ clearTimeout(prev.hideTimer); }
@@ -3713,27 +3897,71 @@ function bindChartScrubEvents(st, w){
     drawChartCanvas(cur.st, cur.w);
   };
 
+  const startPanDrag = clientX => {
+    const cur = getLiveStationAndWidget();
+    const pan = getChartPan(w.id);
+    const spec = getChartRangeSpec(cur.w.chartRange || "1m", cur.w);
+    const rect = box.getBoundingClientRect();
+    panDrag = {
+      startX: clientX,
+      startEndTs: pan.endTs != null ? pan.endTs : Date.now(),
+      msPerPx: spec.ms / Math.max(80, rect.width - 44),
+      spec
+    };
+  };
+
+  const movePanDrag = clientX => {
+    if(!panDrag) return;
+    const cur = getLiveStationAndWidget();
+    const pan = getChartPan(w.id);
+    const dx = clientX - panDrag.startX;
+    // Vuốt sang phải (dx > 0) = kéo lùi về quá khứ; vuốt sang trái (dx < 0) = tiến về hiện tại
+    const now = Date.now();
+    const minTs = now - 180 * 24 * 3600000;
+    const nextEnd = panDrag.startEndTs - dx * panDrag.msPerPx;
+    pan.endTs = (nextEnd >= now - 1500) ? null : Math.max(minTs, Math.round(nextEnd));
+    const nav = document.getElementById("chartNav_" + w.id);
+    if(nav) nav.innerHTML = renderChartNavBar(cur.w);
+    drawChartCanvas(cur.st, cur.w);
+  };
+
+  const endPanDrag = () => {
+    if(!panDrag) return;
+    const cur = getLiveStationAndWidget();
+    const pan = getChartPan(w.id);
+    const spec = panDrag.spec;
+    panDrag = null;
+    if(state.config.mode === "firebase"){
+      fbLoadStationHistory(cur.st, cur.w.chartRange || "1m", false, pan.endTs, spec.ms);
+    }
+  };
+
   const scheduleAutoHide = () => {
     const s = chartScrubState[w.id];
     if(!s) return;
     s.dragging = false;
     if(s.hideTimer) clearTimeout(s.hideTimer);
-    // Giữ nguyên bảng thông số thêm 6 giây sau khi thả tay để người dùng đọc thoải mái
     s.hideTimer = setTimeout(()=>{ window.closeChartTooltip(w.id); }, 6000);
   };
 
   box.addEventListener("contextmenu", e => e.preventDefault());
 
-  // Touch events (Android WebView / APK): chặn cuộn trang ngay lập tức để kéo mượt không bị mất tooltip
   box.addEventListener("touchstart", e => {
     if(editMode || !e.touches || !e.touches.length) return;
     if(e.target && e.target.closest(".chart-tt-close")) return;
     e.preventDefault();
-    showAt(e.touches[0].clientX, true);
+    const pan = getChartPan(w.id);
+    if(pan.mode === "pan") startPanDrag(e.touches[0].clientX);
+    else showAt(e.touches[0].clientX, true);
   }, { passive: false });
 
   box.addEventListener("touchmove", e => {
     if(editMode || !e.touches || !e.touches.length) return;
+    if(panDrag){
+      e.preventDefault();
+      movePanDrag(e.touches[0].clientX);
+      return;
+    }
     const s = chartScrubState[w.id];
     if(!s || !s.dragging) return;
     e.preventDefault();
@@ -3741,30 +3969,35 @@ function bindChartScrubEvents(st, w){
   }, { passive: false });
 
   box.addEventListener("touchend", () => {
+    if(panDrag){ endPanDrag(); return; }
     const s = chartScrubState[w.id];
     if(s && s.active) scheduleAutoHide();
   }, { passive: true });
 
   box.addEventListener("touchcancel", () => {
+    if(panDrag){ endPanDrag(); return; }
     const s = chartScrubState[w.id];
     if(s && s.active) scheduleAutoHide();
   }, { passive: true });
 
-  // Mouse events (PC / trình duyệt)
   box.addEventListener("mousedown", e => {
     if(editMode) return;
     if(e.target && e.target.closest(".chart-tt-close")) return;
     e.preventDefault();
-    showAt(e.clientX, true);
+    const pan = getChartPan(w.id);
+    if(pan.mode === "pan") startPanDrag(e.clientX);
+    else showAt(e.clientX, true);
   });
 
   window.addEventListener("mousemove", e => {
+    if(panDrag){ movePanDrag(e.clientX); return; }
     const s = chartScrubState[w.id];
     if(!s || !s.dragging) return;
     showAt(e.clientX, true);
   });
 
   window.addEventListener("mouseup", () => {
+    if(panDrag){ endPanDrag(); return; }
     const s = chartScrubState[w.id];
     if(s && s.dragging) scheduleAutoHide();
   });
@@ -3782,10 +4015,11 @@ function drawChartCanvas(st, w){
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
 
-  const rngSpec = getChartRangeSpec(w.chartRange || "1m");
+  const rngSpec = getChartRangeSpec(w.chartRange || "1m", w);
+  const pan = getChartPan(w.id);
   const now = Date.now();
-  const tEnd = now;
-  const tStart = now - rngSpec.ms;
+  const tEnd = pan.endTs != null ? pan.endTs : now;
+  const tStart = tEnd - rngSpec.ms;
 
   const allSeries = getChartSeries(w);
   const activeSeries = allSeries.filter(s => s.enabled !== false).map(s => {
@@ -4595,6 +4829,109 @@ window.createNewStation = function(){
   renderHomeView();
   if(clonedFrom) showToast(`Đã sao chép toàn bộ giao diện từ "${clonedFrom}"!`);
   openEspModal(st.id);
+};
+
+window.openCopyFromOtherBranchModal = function(){
+  if(!canEdit()) return;
+  const targetBr = getBranch(activeBranchId);
+  if(!targetBr) return;
+  const all = allStations();
+  if(!all.length){
+    showToast("Chưa có trạm nào để sao chép!");
+    return;
+  }
+  // Ưu tiên liệt kê các trạm từ chi nhánh khác lên trước
+  const otherList = all.filter(x => x.branch.id !== targetBr.id);
+  const sameList  = all.filter(x => x.branch.id === targetBr.id);
+  const ordered = [...otherList, ...sameList];
+  const firstSrc = ordered[0].station;
+  const pInfo = getStationPressureInfo(firstSrc);
+  const sugName = `${firstSrc.name} (${targetBr.name})`;
+  const sugId = suggestUniqueDeviceId(`${firstSrc.deviceId}_${targetBr.name}`);
+
+  const buildOpt = x => {
+    const wCnt = (x.station.tabs||[]).reduce((sum,t)=>sum + ((t.widgets&&t.widgets.length)||0), 0);
+    return `<option value="${esc(x.station.id)}">${esc(x.station.name)} — ${esc(x.branch.name)} (${wCnt} Widget)</option>`;
+  };
+
+  let optHtml = "";
+  if(otherList.length){
+    optHtml += `<optgroup label="Từ chi nhánh khác">${otherList.map(buildOpt).join("")}</optgroup>`;
+  }
+  if(sameList.length){
+    optHtml += `<optgroup label="Trong chi nhánh hiện tại (${esc(targetBr.name)})">${sameList.map(buildOpt).join("")}</optgroup>`;
+  }
+
+  showModal(`📋 Copy Trạm sang ${targetBr.name}`, `
+    <div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:11px;padding:9px 11px;margin-bottom:12px;font-size:12px;color:#0369A1;">
+      Chọn trạm mẫu từ chi nhánh khác để sao chép toàn bộ <b>Widget, Tab &amp; bố cục</b> sang chi nhánh <b>${esc(targetBr.name)}</b>.
+    </div>
+    <div class="input-group">
+      <label>Chọn trạm nguồn cần sao chép</label>
+      <select id="cpSrcStId" onchange="onCopySrcStationChange(this.value)" style="font-weight:700;">
+        ${optHtml}
+      </select>
+    </div>
+    <input type="hidden" id="clTargetBr" value="${esc(targetBr.id)}">
+    <div class="input-group">
+      <label>Tên trạm mới</label>
+      <input id="clNameIn" value="${esc(sugName)}" oninput="previewCloneDeviceId()">
+    </div>
+    <div class="input-group">
+      <label>Mã thiết bị ESP8266 (Device ID duy nhất)</label>
+      <input id="clDevIdIn" value="${esc(sugId)}" style="font-family:monospace;font-weight:700;color:#0369A1;" oninput="validateCloneDeviceIdLive()">
+      <div id="clDevIdMsg" style="font-size:11px;margin-top:4px;color:#059669;">✓ Hợp lệ — ESP8266 mang mã "${esc(sugId)}" sẽ chạy độc lập.</div>
+    </div>
+    <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;">
+      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
+      <div class="flex gap-8" style="margin-bottom:8px;">
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="clPressLblIn" value="${esc(pInfo.label)}" placeholder="VD: Áp lực, Ampe, Hz" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="clPressPinIn" value="${esc(pInfo.pin)}" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="clPressUnitIn" value="${esc(pInfo.unit)}" style="padding:6px 8px;font-size:12px;"></div>
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <label style="font-size:11px;">Kiểu hiển thị trên thẻ</label>
+        <select id="clPressStyleIn" style="padding:6px 8px;font-size:12px;font-weight:700;">
+          ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}" ${pInfo.style===s.id?'selected':''}>${s.label}</option>`).join("")}
+        </select>
+      </div>
+      <div class="flex gap-8">
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng thấp (Vàng, ≤)</label><input id="clPressLowIn" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
+        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng cao (Đỏ, ≥)</label><input id="clPressHighIn" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
+      </div>
+    </div>
+    <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);padding:9px 10px;border-radius:10px;margin-bottom:0;">
+      <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:12px;">
+        <input type="checkbox" id="clCopyAlerts" checked style="width:auto;">
+        <span>Sao chép toàn bộ quy tắc cảnh báo của trạm gốc</span>
+      </label>
+    </div>
+  `, `<button class="btn btn-ghost" onclick="closeModal()">Hủy</button><button class="btn btn-emerald" onclick="confirmCopyFromOtherBranch()">Copy sang chi nhánh này</button>`);
+};
+
+window.onCopySrcStationChange = function(srcId){
+  const srcInfo = getStation(srcId);
+  const targetBr = getBranch(activeBranchId);
+  if(!srcInfo || !srcInfo.station) return;
+  const src = srcInfo.station;
+  const pInfo = getStationPressureInfo(src);
+  const nmEl = document.getElementById("clNameIn");
+  const idEl = document.getElementById("clDevIdIn");
+  if(nmEl) nmEl.value = targetBr ? `${src.name} (${targetBr.name})` : `${src.name} (Bản sao)`;
+  if(idEl) idEl.value = suggestUniqueDeviceId(targetBr ? `${src.deviceId}_${targetBr.name}` : src.deviceId);
+  validateCloneDeviceIdLive();
+  if(document.getElementById("clPressLblIn")) document.getElementById("clPressLblIn").value = pInfo.label;
+  if(document.getElementById("clPressPinIn")) document.getElementById("clPressPinIn").value = pInfo.pin;
+  if(document.getElementById("clPressUnitIn")) document.getElementById("clPressUnitIn").value = pInfo.unit;
+  if(document.getElementById("clPressStyleIn")) document.getElementById("clPressStyleIn").value = pInfo.style;
+  if(document.getElementById("clPressLowIn")) document.getElementById("clPressLowIn").value = pInfo.low;
+  if(document.getElementById("clPressHighIn")) document.getElementById("clPressHighIn").value = pInfo.high;
+};
+
+window.confirmCopyFromOtherBranch = function(){
+  const srcId = document.getElementById("cpSrcStId")?.value;
+  if(!srcId) return showToast("Vui lòng chọn trạm nguồn!");
+  window.confirmCloneStation(srcId);
 };
 
 window.openCloneStationModal = function(srcStId){

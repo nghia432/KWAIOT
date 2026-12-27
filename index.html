@@ -276,8 +276,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .grid-board:not(.editing) .w-pin{display:none;}
 .grid-board:not(.editing) .w-head{padding:2px 4px 1px;justify-content:center;}
 .grid-board:not(.editing) .w-body{padding:2px 4px 4px;}
-.grid-board:not(.editing) .w-card.w-inline-title .w-head{display:none;}
-.grid-board:not(.editing) .w-card.w-inline-title .w-body{padding:2px;}
+.grid-board:not(.editing) .w-card.w-inline-title .w-head,
+.grid-board:not(.editing) .w-card.w-no-title .w-head{display:none;}
+.grid-board:not(.editing) .w-card.w-inline-title .w-body,
+.grid-board:not(.editing) .w-card.w-no-title .w-body{padding:2px;}
+.w-card.w-no-title .sw-pump-svg{max-width:64px;max-height:74%;}
+.w-title-empty{opacity:.5;font-style:italic;font-weight:700;text-transform:none;}
 
 /* Visible bounding box ONLY while in Edit Mode */
 .grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:none;}
@@ -607,7 +611,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.14 APK</span>
+          <span class="badge badge-sky">v5.15 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -671,7 +675,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.14</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.15</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -1706,7 +1710,8 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.14": ["Version v5.14", "版本 v5.14", "Version v5.14"],
+  "Phiên bản v5.15": ["Version v5.15", "版本 v5.15", "Version v5.15"],
+  "Để trống nếu muốn ẩn tiêu đề": ["Leave empty to hide title", "留空以隐藏标题", "Laisser vide pour masquer le titre"],
   "Sắp xếp các trạm": ["Sort stations", "排序泵站", "Trier les stations"],
   "Tự sắp xếp": ["Custom order", "自定义排序", "Ordre perso"],
   "Mặc định": ["Default", "默认", "Par défaut"],
@@ -3519,13 +3524,15 @@ function renderGridBoard(){
     const height = Math.max(24, Math.round(w.h * cell - GAP));
     const protCls = (w.protected && canEdit()) ? "protected-vis" : "";
     const szCls = (w.w <= 1 && w.h <= 1) ? "w-xs w-tiny" : ((w.w <= 2 || w.h <= 2) ? "w-xs" : ((w.w <= 4 || w.h <= 3) ? "w-sm" : ""));
+    const hasTitle = Boolean(String(w.title || "").trim());
+    const noTitleCls = hasTitle ? "" : "w-no-title";
     const inlineTitleCls = (w.type==="push" || (w.type==="switch" && (w.style==="card" || w.style==="pump" || w.style==="round" || !w.style || w.style==="default"))) ? "w-inline-title" : "";
     return `
-      <div class="w-card ${protCls} ${szCls} ${inlineTitleCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;">
+      <div class="w-card ${protCls} ${szCls} ${inlineTitleCls} ${noTitleCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;">
         <div class="w-head" data-drag-wid="${w.id}">
           <div class="w-title-wrap">
             ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>`}
-            <span class="w-title">${esc(w.title)}</span>
+            <span class="w-title">${hasTitle ? esc(w.title) : `<span class="w-title-empty">(Ẩn tiêu đề)</span>`}</span>
           </div>
           <span class="w-pin">${esc(w.pin||"")}</span>
           <div class="w-edit-ctrls" onclick="event.stopPropagation()">
@@ -3677,7 +3684,7 @@ function startGridInteraction(e, wid, mode){
     w.x = cur.x; w.y = cur.y; w.w = cur.w; w.h = cur.h;
     resolveCollisions(tab.widgets, w);
     saveState(true);
-    addAudit(mode==="drag"?"Di chuyển Widget":"Đổi cỡ Widget", `${w.title} (${w.w}×${w.h} ô)`);
+    addAudit(mode==="drag"?"Di chuyển Widget":"Đổi cỡ Widget", `${w.title || w.pin || w.type} (${w.w}×${w.h} ô)`);
     renderGridBoard();
   }
   window.addEventListener("pointermove", onMove, { passive: false });
@@ -3725,11 +3732,14 @@ function renderWidgetInner(st, w){
   const val = st.pins[w.pin];
   const style = w.style || "default";
 
+  const wTitleTrim = String(w.title || "").trim();
+  const wTitleSafe = wTitleTrim || w.pin || w.type;
+
   if(w.type==="switch"){
     const on = Boolean(Number(val));
     if(style==="pump"){
       return `
-        <button class="sw-icon-wrap" onclick="togglePin('${w.pin}','${esc(w.title)}')">
+        <button class="sw-icon-wrap" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
           <svg viewBox="0 0 100 100" class="sw-pump-svg">
             <circle cx="50" cy="50" r="42" fill="${on?'#ECFDF5':'#F1F5F9'}" stroke="${on?'#10B981':'#94A3B8'}" stroke-width="5"/>
             <g class="${on?'impeller-spin':''}">
@@ -3740,13 +3750,13 @@ function renderWidgetInner(st, w){
             </g>
             <circle cx="50" cy="50" r="10" fill="#fff" stroke="${on?'#059669':'#64748B'}" stroke-width="4"/>
           </svg>
-          <span class="sw-icon-title">${esc(w.title)}</span>
+          ${wTitleTrim ? `<span class="sw-icon-title">${esc(wTitleTrim)}</span>` : ""}
           <span class="badge sw-icon-badge ${on?'badge-emerald':'badge-slate'}">${on?'ĐANG CHẠY':'ĐÃ DỪNG'}</span>
         </button>`;
     }
     if(style==="rocker"){
       return `
-        <button class="sw-rocker ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(w.title)}')">
+        <button class="sw-rocker ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
           <span class="rk-o">O</span><span class="rk-i">I</span>
         </button>
         <div style="font-size:11px;font-weight:700;margin-top:6px;color:${on?'#059669':'#64748B'};">${on?'BẬT (ON)':'TẮT (OFF)'}</div>`;
@@ -3754,20 +3764,23 @@ function renderWidgetInner(st, w){
     if(style==="round"){
       return `
         <div class="sw-icon-wrap">
-          <button class="sw-round ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(w.title)}')">${renderIcon('power',26,'currentColor')}</button>
-          <div class="sw-icon-title">${esc(w.title)}</div>
+          <button class="sw-round ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">${renderIcon('power',26,'currentColor')}</button>
+          ${wTitleTrim ? `<div class="sw-icon-title">${esc(wTitleTrim)}</div>` : ""}
           <div class="sw-icon-state ${on?'on':''}">${on?'ĐANG BẬT':'TẮT'}</div>
         </div>`;
     }
     return `
-      <button class="sw-card-btn ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(w.title)}')">
-        <span class="sw-card-title">${esc(w.title)}</span>
+      <button class="sw-card-btn ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
+        ${wTitleTrim ? `<span class="sw-card-title">${esc(wTitleTrim)}</span>` : ""}
         <span class="sw-card-state">${on?'ĐANG BẬT':'ĐÃ TẮT'}</span>
       </button>`;
   }
 
   if(w.type==="push"){
-    return `<button class="push-btn" onpointerdown="pulsePin('${w.pin}','${esc(w.title)}')"><span class="push-btn-label">${esc(w.title)}</span></button>`;
+    const pushContent = wTitleTrim
+      ? `<span class="push-btn-label">${esc(wTitleTrim)}</span>`
+      : ((w.icon && w.icon.kind !== "none") ? renderIcon(w.icon, 20, "#fff") : `<span class="push-btn-label"></span>`);
+    return `<button class="push-btn" onpointerdown="pulsePin('${w.pin}','${esc(wTitleSafe)}')">${pushContent}</button>`;
   }
 
   if(w.type==="gauge"){
@@ -5146,14 +5159,14 @@ window.togglePin = function(pin, title){
     }
   }
   saveState();
-  addAudit(`${next?'Bật':'Tắt'} ${title}`, `${pin}: ${oldVal} → ${next}`, st, info.branch);
+  addAudit(`${next?'Bật':'Tắt'} ${title || pin}`, `${pin}: ${oldVal} → ${next}`, st, info.branch);
   fbSendControl(st, pin, next);
   renderGridBoard();
 };
 window.pulsePin = function(pin, title){
   const info = getStation(activeStationId);
   if(!info) return;
-  addAudit(`Nhấn kích ${title}`, `${pin} = 1`, info.station, info.branch);
+  addAudit(`Nhấn kích ${title || pin}`, `${pin} = 1`, info.station, info.branch);
   fbSendControl(info.station, pin, 1);
   showToast(`Đã gửi xung kích ${pin}`);
 };
@@ -5167,7 +5180,7 @@ window.setPinVal = function(pin, val, title){
     st.pins.V10 = Number((val * 0.055).toFixed(1));
   }
   saveState();
-  addAudit(`Đổi ${title}`, `${pin}: ${old} → ${val}`, st, info.branch);
+  addAudit(`Đổi ${title || pin}`, `${pin}: ${old} → ${val}`, st, info.branch);
   fbSendControl(st, pin, val);
   checkStationAlerts(st, info.branch);
   renderGridBoard();
@@ -6362,8 +6375,8 @@ window.openEditWidgetModal = function(wid){
   const isChartWidget = (w.type==="chart");
   window._editChartSeries = isChartWidget ? getChartSeries(w).map(s=>({...s})) : null;
 
-  showModal(`Cấu hình Widget — ${w.title}`, `
-    <div class="input-group"><label>Tiêu đề Widget</label><input id="ewTitle" value="${esc(w.title)}"></div>
+  showModal(`Cấu hình Widget — ${w.title || w.pin || w.type}`, `
+    <div class="input-group"><label>Tiêu đề Widget <span style="font-weight:500;color:#64748B;">(để trống để ẩn)</span></label><input id="ewTitle" value="${esc(w.title||'')}" placeholder="Để trống nếu muốn ẩn tiêu đề"></div>
     <div class="flex gap-8">
       <div class="input-group" style="flex:1;"><label>Chân Pin (VD: V1, V8, V10)</label><input id="ewPin" value="${esc(w.pin||'')}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':''}></div>
       <div class="input-group" style="flex:1;"><label>Đơn vị (A, bar, %, Hz)</label><input id="ewUnit" value="${esc(w.unit||'')}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':''}></div>
@@ -6605,7 +6618,7 @@ window.saveEditWidget = function(wid){
   const tab = getActiveTab(info.station);
   const w = tab.widgets.find(x=>x.id===wid);
   if(!w) return;
-  w.title = document.getElementById("ewTitle").value.trim() || w.title;
+  w.title = document.getElementById("ewTitle").value.trim();
   w.pin = document.getElementById("ewPin").value.trim().toUpperCase() || w.pin;
   w.unit = document.getElementById("ewUnit").value.trim();
   if(document.getElementById("ewMin")) w.min = Number(document.getElementById("ewMin").value);
@@ -7354,7 +7367,7 @@ window.saveSettings = function(){
 /* ---- 11. SUBPAGE MODAL ---- */
 window.openSubpageModal = function(pin, title){
   const isFlow = pin === "SUB_FLOW";
-  showModal(title, isFlow ? `
+  showModal(title || pin || "Chi tiết", isFlow ? `
     <table class="tbl">
       <thead><tr><th>Ngày</th><th>Lưu lượng (m³)</th><th>Bơm hoạt động</th></tr></thead>
       <tbody>

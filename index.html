@@ -115,7 +115,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .topbar-title-row{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;}
 .topbar-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-.topbar-ver{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.2px;background:rgba(56,189,248,.2);color:#BAE6FD;border:1px solid rgba(125,211,252,.35);flex-shrink:0;line-height:1.35;}
+.topbar-ver{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.2px;background:rgba(56,189,248,.18);color:#BAE6FD;border:1px solid rgba(125,211,252,.35);flex-shrink:0;line-height:1.35;}
 .topbar-sub{font-size:11px;color:#BAE6FD;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 @media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:8px 10px;}}
 .alert-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#EF4444;border:1.5px solid #0D3B66;}
@@ -164,11 +164,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .rel{position:relative;}
 
 /* Branch Bar */
-.branch-bar{background:#fff;border-bottom:1px solid var(--border);padding:8px 12px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.branch-bar-wrap{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding-right:10px;}
+.branch-bar{flex:1;min-width:0;padding:8px 4px 8px 12px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;}
 .branch-bar::-webkit-scrollbar{display:none;}
 .branch-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#F1F5F9;color:#475569;font-weight:700;font-size:12px;white-space:nowrap;border:1.5px solid transparent;transition:all .15s;}
 .branch-pill.active{background:#E0F2FE;color:#0369A1;border-color:#0284C7;}
 .branch-pill img{width:18px;height:18px;border-radius:50%;object-fit:cover;}
+.branch-sort-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border-radius:999px;background:#F8FAFC;color:#475569;border:1px solid #CBD5E1;font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.branch-sort-btn:active{transform:scale(.95);}
+.branch-sort-btn.active{background:#E0F2FE;color:#0369A1;border-color:#38BDF8;}
+
+/* Station Sort Modal */
+.sort-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px;}
+@media(max-width:400px){.sort-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.sort-mode-btn{padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:#F8FAFC;color:#475569;font-size:12px;font-weight:800;text-align:center;transition:all .15s;cursor:pointer;}
+.sort-mode-btn.active{border-color:#0284C7;background:#E0F2FE;color:#0369A1;box-shadow:0 2px 8px rgba(2,132,199,.15);}
+.sort-list{display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow-y:auto;padding:2px 1px;}
+.sort-row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid var(--border);background:#fff;transition:background .12s,border-color .12s,box-shadow .12s;user-select:none;-webkit-user-select:none;}
+.sort-row.dragging{background:#F0F9FF;border-color:#0284C7;box-shadow:0 8px 20px rgba(2,132,199,.22);opacity:.92;}
+.sort-handle{width:26px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:#94A3B8;font-size:16px;font-weight:900;cursor:grab;touch-action:none;flex-shrink:0;border-radius:7px;}
+.sort-handle:active{cursor:grabbing;background:#E0F2FE;color:#0284C7;}
+.sort-idx{width:22px;height:22px;border-radius:7px;background:#F1F5F9;color:#475569;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sort-row-info{min-width:0;flex:1;display:flex;align-items:center;gap:7px;}
+.sort-row-name{font-size:13px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sort-arrows{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.sort-arr-btn{width:28px;height:28px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;transition:all .12s;}
+.sort-arr-btn:active{background:#0284C7;color:#fff;border-color:#0284C7;}
+.sort-arr-btn:disabled{opacity:.32;pointer-events:none;}
 
 /* Station Grid */
 .main-content{flex:1;padding:12px;max-width:1200px;width:100%;margin:0 auto;}
@@ -585,7 +607,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.12 APK</span>
+          <span class="badge badge-sky">v5.14 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -647,11 +669,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
         <div class="topbar-user-wrap">
           <div class="topbar-title-row">
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">v5.12</span>
           </div>
           <div class="topbar-esp-row">
-            <span class="esp-dot offline" id="topEspDot"></span>
-            <span class="esp-status-txt offline" id="topEspText">ESP Offline</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.14</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -663,7 +683,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
   <!-- HOME: BRANCHES + STATIONS -->
   <div id="homeScreen">
-    <div class="branch-bar" id="branchBar"></div>
+    <div class="branch-bar-wrap">
+      <div class="branch-bar" id="branchBar"></div>
+      <button type="button" id="btnHomeSort" class="branch-sort-btn hidden" onclick="openStationSortModal()" title="Sắp xếp các trạm">⇅</button>
+    </div>
     <div class="main-content">
       <div class="station-grid" id="stationGrid"></div>
     </div>
@@ -1008,6 +1031,307 @@ function loadActiveViewState(){
 function clearActiveViewState(){
   try{ sessionStorage.removeItem(VIEW_STATE_KEY); }catch(e){}
 }
+
+/* ==================== STATION SORTING (A-Z / Z-A / CUSTOM — ALL ROLES INCL. MEMBER) ==================== */
+const STATION_SORT_KEY = "kwa_iot_station_sort_v1";
+let stationSortPrefs = {};
+let sortDraftBranchId = null;
+let sortDraftMode = "default";
+let sortDraftOrder = [];
+
+function getSortUserKey(){
+  if(!currentUser) return "_guest";
+  return String(currentUser.id || currentUser.email || currentUser.username || "_guest");
+}
+
+function getAllUserSortMap(){
+  const uk = getSortUserKey();
+  if(!stationSortPrefs || typeof stationSortPrefs !== "object") stationSortPrefs = {};
+  if(!stationSortPrefs[uk] || typeof stationSortPrefs[uk] !== "object") stationSortPrefs[uk] = {};
+  return stationSortPrefs[uk];
+}
+
+function getBranchSortPref(branchId){
+  if(!branchId) return { mode:"default", order:[], updatedAt:0 };
+  const map = getAllUserSortMap();
+  const p = map[branchId];
+  if(!p || typeof p !== "object") return { mode:"default", order:[], updatedAt:0 };
+  const mode = (p.mode==="az" || p.mode==="za" || p.mode==="custom") ? p.mode : "default";
+  const order = Array.isArray(p.order) ? p.order.slice() : [];
+  return { mode, order, updatedAt: Number(p.updatedAt || 0) };
+}
+
+function compareStationNamesVi(a, b){
+  return String(a || "").localeCompare(String(b || ""), "vi", { numeric:true, sensitivity:"base" });
+}
+
+function getOrderedStations(br){
+  if(!br || !Array.isArray(br.stations)) return [];
+  const list = br.stations.slice();
+  const pref = getBranchSortPref(br.id);
+  if(pref.mode === "az"){
+    return list.sort((a,b)=>compareStationNamesVi(a.name, b.name));
+  }
+  if(pref.mode === "za"){
+    return list.sort((a,b)=>compareStationNamesVi(b.name, a.name));
+  }
+  if(pref.mode === "custom" && pref.order.length){
+    const rank = new Map();
+    pref.order.forEach((id, i)=>{ rank.set(id, i); });
+    return list.sort((a,b)=>{
+      const ra = rank.has(a.id) ? rank.get(a.id) : 999999;
+      const rb = rank.has(b.id) ? rank.get(b.id) : 999999;
+      if(ra !== rb) return ra - rb;
+      return br.stations.indexOf(a) - br.stations.indexOf(b);
+    });
+  }
+  return list;
+}
+
+function getSortModeLabel(mode){
+  if(mode === "az") return "A → Z";
+  if(mode === "za") return "Z → A";
+  if(mode === "custom") return "Tự sắp xếp";
+  return "Mặc định";
+}
+
+function persistStationSortLocal(){
+  try{
+    const str = JSON.stringify(stationSortPrefs);
+    try{ localStorage.setItem(STATION_SORT_KEY, str); }catch(e){}
+    idbSet(STATION_SORT_KEY, str);
+  }catch(e){}
+}
+
+async function restoreStationSortPrefs(){
+  try{
+    let raw = null;
+    try{ raw = localStorage.getItem(STATION_SORT_KEY); }catch(e){}
+    if(!raw) raw = await idbGet(STATION_SORT_KEY);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    if(parsed && typeof parsed === "object"){
+      stationSortPrefs = parsed;
+    }
+  }catch(e){}
+}
+
+function mergeCloudStationSort(cloudSort){
+  if(!cloudSort || typeof cloudSort !== "object" || !currentUser) return false;
+  const localMap = getAllUserSortMap();
+  let changed = false;
+  Object.keys(cloudSort).forEach(bid=>{
+    const c = cloudSort[bid];
+    if(!c || typeof c !== "object") return;
+    const l = localMap[bid];
+    const cTs = Number(c.updatedAt || 0);
+    const lTs = l ? Number(l.updatedAt || 0) : -1;
+    if(!l || cTs > lTs){
+      localMap[bid] = {
+        mode: (c.mode==="az" || c.mode==="za" || c.mode==="custom") ? c.mode : "default",
+        order: Array.isArray(c.order) ? c.order.slice() : [],
+        updatedAt: cTs || Date.now()
+      };
+      changed = true;
+    }
+  });
+  if(changed) persistStationSortLocal();
+  return changed;
+}
+
+async function syncUserStationSortToCloud(){
+  if(state.config.mode !== "firebase" || !currentUser || !currentUser.id) return;
+  try{
+    await fbRequest(`/users/${currentUser.id}`, "PATCH", {
+      stationSort: getAllUserSortMap()
+    });
+  }catch(e){}
+}
+
+function renderSortModalListHtml(){
+  const br = getBranch(sortDraftBranchId);
+  if(!br || !br.stations.length){
+    return `<div style="padding:18px;text-align:center;color:#64748B;font-size:12px;">Chi nhánh này chưa có trạm nào để sắp xếp.</div>`;
+  }
+  const byId = new Map(br.stations.map(s=>[s.id, s]));
+  const items = sortDraftOrder.map(id=>byId.get(id)).filter(Boolean);
+  br.stations.forEach(s=>{ if(!items.includes(s)) items.push(s); });
+  sortDraftOrder = items.map(s=>s.id);
+
+  return items.map((st, idx)=>`
+    <div class="sort-row" data-sort-sid="${st.id}">
+      <span class="sort-handle" title="Kéo để đổi vị trí">⋮⋮</span>
+      <span class="sort-idx">${idx + 1}</span>
+      <div class="sort-row-info">
+        <span class="st-dot ${st.online?'online':'offline'}"></span>
+        <span class="sort-row-name">${esc(st.name)}</span>
+      </div>
+      <div class="sort-arrows">
+        <button type="button" class="sort-arr-btn" onclick="moveStationSortDraft(${idx},-1)" ${idx===0?'disabled':''} title="Lên">▲</button>
+        <button type="button" class="sort-arr-btn" onclick="moveStationSortDraft(${idx},1)" ${idx===items.length-1?'disabled':''} title="Xuống">▼</button>
+      </div>
+    </div>`).join("");
+}
+
+function bindSortListDragEvents(){
+  const listEl = document.getElementById("stationSortList");
+  if(!listEl) return;
+  listEl.querySelectorAll(".sort-handle").forEach(handle=>{
+    handle.onpointerdown = ev=>{
+      ev.preventDefault();
+      const row = handle.closest(".sort-row");
+      if(!row) return;
+      const sid = row.getAttribute("data-sort-sid");
+      if(!sid) return;
+      row.classList.add("dragging");
+      try{ handle.setPointerCapture(ev.pointerId); }catch(_){}
+
+      const onMove = mv=>{
+        const rows = Array.from(listEl.querySelectorAll(".sort-row"));
+        const curIdx = sortDraftOrder.indexOf(sid);
+        if(curIdx < 0) return;
+        let targetIdx = curIdx;
+        for(let i=0; i<rows.length; i++){
+          const r = rows[i].getBoundingClientRect();
+          if(mv.clientY >= r.top && mv.clientY <= r.bottom){
+            targetIdx = i;
+            break;
+          }
+          if(i === 0 && mv.clientY < r.top){ targetIdx = 0; break; }
+          if(i === rows.length - 1 && mv.clientY > r.bottom){ targetIdx = rows.length - 1; break; }
+        }
+        if(targetIdx !== curIdx){
+          sortDraftOrder.splice(curIdx, 1);
+          sortDraftOrder.splice(targetIdx, 0, sid);
+          sortDraftMode = "custom";
+          refreshSortModalBody(sid);
+        }
+      };
+
+      const onUp = ()=>{
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        refreshSortModalBody(null);
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    };
+  });
+}
+
+function refreshSortModalBody(activeDragSid=null){
+  document.querySelectorAll("#sortModeGrid .sort-mode-btn").forEach(b=>{
+    b.classList.toggle("active", b.getAttribute("data-mode") === sortDraftMode);
+  });
+  const hint = document.getElementById("sortModeHint");
+  if(hint){
+    if(sortDraftMode === "az") hint.textContent = "Tự động sắp xếp tên trạm từ A → Z (thông minh theo số: Trạm 1, Trạm 2, Trạm 10).";
+    else if(sortDraftMode === "za") hint.textContent = "Tự động sắp xếp tên trạm ngược lại từ Z → A.";
+    else if(sortDraftMode === "custom") hint.textContent = "Kéo biểu tượng ⋮⋮ hoặc bấm ▲ / ▼ để tự sắp xếp vị trí các trạm theo ý bạn.";
+    else hint.textContent = "Hiển thị theo thứ tự mặc định của chi nhánh.";
+  }
+  const listEl = document.getElementById("stationSortList");
+  if(listEl){
+    listEl.innerHTML = renderSortModalListHtml();
+    if(activeDragSid){
+      const dragRow = listEl.querySelector(`[data-sort-sid="${activeDragSid}"]`);
+      if(dragRow) dragRow.classList.add("dragging");
+    }
+    bindSortListDragEvents();
+  }
+}
+
+window.openStationSortModal = function(branchId=null){
+  if(!currentUser) return;
+  const br = getBranch(branchId || activeBranchId) || visibleBranches()[0];
+  if(!br) return showToast("Chưa có chi nhánh nào để sắp xếp.");
+  sortDraftBranchId = br.id;
+  const pref = getBranchSortPref(br.id);
+  sortDraftMode = pref.mode;
+  sortDraftOrder = getOrderedStations(br).map(s=>s.id);
+
+  const canPushGlobal = canEdit() && !isMember();
+  showModal(`⇅ Sắp xếp trạm — ${br.name}`, `
+    <div class="sort-mode-grid" id="sortModeGrid">
+      <button type="button" class="sort-mode-btn ${sortDraftMode==='default'?'active':''}" data-mode="default" onclick="setStationSortDraftMode('default')">Mặc định</button>
+      <button type="button" class="sort-mode-btn ${sortDraftMode==='az'?'active':''}" data-mode="az" onclick="setStationSortDraftMode('az')">A → Z</button>
+      <button type="button" class="sort-mode-btn ${sortDraftMode==='za'?'active':''}" data-mode="za" onclick="setStationSortDraftMode('za')">Z → A</button>
+      <button type="button" class="sort-mode-btn ${sortDraftMode==='custom'?'active':''}" data-mode="custom" onclick="setStationSortDraftMode('custom')">Tự sắp xếp</button>
+    </div>
+    <div id="sortModeHint" style="font-size:11.5px;color:#0369A1;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
+    <div class="sort-list" id="stationSortList"></div>
+    ${canPushGlobal ? `
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:11px;color:#64748B;">Áp dụng thứ tự này làm mặc định chung cho toàn bộ tài khoản?</span>
+        <button type="button" class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="applyStationSortAsBranchDefault()">Đặt mặc định chung</button>
+      </div>` : `<div style="margin-top:9px;font-size:11px;color:#64748B;">Thứ tự sắp xếp được lưu riêng cho tài khoản của bạn.</div>`}
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+    <button type="button" class="btn btn-emerald" onclick="saveStationSortDraft()">Lưu thứ tự</button>
+  `);
+  refreshSortModalBody();
+};
+
+window.setStationSortDraftMode = function(mode){
+  const br = getBranch(sortDraftBranchId);
+  if(!br) return;
+  sortDraftMode = mode;
+  if(mode === "az"){
+    sortDraftOrder = br.stations.slice().sort((a,b)=>compareStationNamesVi(a.name, b.name)).map(s=>s.id);
+  } else if(mode === "za"){
+    sortDraftOrder = br.stations.slice().sort((a,b)=>compareStationNamesVi(b.name, a.name)).map(s=>s.id);
+  } else if(mode === "default"){
+    sortDraftOrder = br.stations.map(s=>s.id);
+  }
+  refreshSortModalBody();
+};
+
+window.moveStationSortDraft = function(idx, delta){
+  const next = idx + delta;
+  if(next < 0 || next >= sortDraftOrder.length) return;
+  const moved = sortDraftOrder.splice(idx, 1)[0];
+  sortDraftOrder.splice(next, 0, moved);
+  sortDraftMode = "custom";
+  refreshSortModalBody();
+};
+
+window.saveStationSortDraft = function(){
+  if(!sortDraftBranchId) return;
+  const map = getAllUserSortMap();
+  map[sortDraftBranchId] = {
+    mode: sortDraftMode,
+    order: sortDraftMode === "custom" ? sortDraftOrder.slice() : [],
+    updatedAt: Date.now()
+  };
+  persistStationSortLocal();
+  syncUserStationSortToCloud();
+  closeModal();
+  if(!activeStationId) renderHomeView();
+  showToast("Đã lưu sắp xếp trạm: " + getSortModeLabel(sortDraftMode));
+};
+
+window.applyStationSortAsBranchDefault = function(){
+  if(!canEdit() || isMember()) return;
+  const br = getBranch(sortDraftBranchId);
+  if(!br) return;
+  const byId = new Map(br.stations.map(s=>[s.id, s]));
+  const reordered = sortDraftOrder.map(id=>byId.get(id)).filter(Boolean);
+  br.stations.forEach(s=>{ if(!reordered.includes(s)) reordered.push(s); });
+  br.stations = reordered;
+
+  const map = getAllUserSortMap();
+  map[sortDraftBranchId] = { mode:"default", order:[], updatedAt:Date.now() };
+  persistStationSortLocal();
+  syncUserStationSortToCloud();
+  saveState(true);
+  addAudit("Sắp xếp mặc định trạm", `${br.name} (${reordered.length} trạm)`, null, br);
+  closeModal();
+  if(!activeStationId) renderHomeView();
+  showToast("Đã đặt làm thứ tự mặc định chung cho " + br.name);
+};
 
 function getNavigationType(){
   try{
@@ -1382,6 +1706,12 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
+  "Phiên bản v5.14": ["Version v5.14", "版本 v5.14", "Version v5.14"],
+  "Sắp xếp các trạm": ["Sort stations", "排序泵站", "Trier les stations"],
+  "Tự sắp xếp": ["Custom order", "自定义排序", "Ordre perso"],
+  "Mặc định": ["Default", "默认", "Par défaut"],
+  "Lưu thứ tự": ["Save order", "保存顺序", "Enregistrer"],
+  "Đặt mặc định chung": ["Set global default", "设为全局默认", "Définir par défaut"],
   "Nhập lệnh (active / deactive / status)...": ["Enter command (mh / lock / status)...", "输入指令 (mh / lock / status)...", "Commande (mh / lock / status)..."],
   "Chưa chọn ảnh": ["No image selected", "未选择图片", "Aucune image"],
   "(Vào ⚙ để tải từ Album)": ["(Open ⚙ to pick from gallery)", "(点击 ⚙ 从相册选择)", "(Ouvrir ⚙ pour choisir)"],
@@ -2047,47 +2377,25 @@ function updateStationOnlineFromData(st, data){
 }
 
 function updateTopEspStatus(){
-  const dotEl = document.getElementById("topEspDot");
-  const txtEl = document.getElementById("topEspText");
   const sepEl = document.getElementById("topStationSep");
   const stEl  = document.getElementById("topStationName");
-  if(!dotEl || !txtEl) return;
+  if(!sepEl || !stEl) return;
 
-  let isOnline = false;
   let activeStation = null;
   if(activeStationId){
     const info = getStation(activeStationId);
     activeStation = info ? info.station : null;
   }
 
-  if(state.config.mode !== "firebase"){
-    isOnline = true;
-  } else if(activeStation){
-    isOnline = !!activeStation.online;
+  if(activeStation && activeStation.name){
+    sepEl.classList.remove("hidden");
+    stEl.classList.remove("hidden");
+    stEl.textContent = activeStation.name;
+    stEl.title = `${activeStation.name} (${activeStation.deviceId || ""})`;
   } else {
-    const br = visibleBranches().find(b=>b.id===activeBranchId) || visibleBranches()[0];
-    if(br && Array.isArray(br.stations)){
-      isOnline = br.stations.some(s=>s.online);
-    }
-  }
-
-  dotEl.classList.toggle("online", isOnline);
-  dotEl.classList.toggle("offline", !isOnline);
-  txtEl.classList.toggle("online", isOnline);
-  txtEl.classList.toggle("offline", !isOnline);
-  txtEl.textContent = trStr(isOnline ? "ESP Online" : "ESP Offline");
-
-  if(sepEl && stEl){
-    if(activeStation && activeStation.name){
-      sepEl.classList.remove("hidden");
-      stEl.classList.remove("hidden");
-      stEl.textContent = activeStation.name;
-      stEl.title = `${activeStation.name} (${activeStation.deviceId || ""})`;
-    } else {
-      sepEl.classList.add("hidden");
-      stEl.classList.add("hidden");
-      stEl.textContent = "";
-    }
+    sepEl.classList.add("hidden");
+    stEl.classList.add("hidden");
+    stEl.textContent = "";
   }
 }
 
@@ -2225,6 +2533,8 @@ window.handleLogin = async function(){
           active: true,
           allowedBranches: (profile && profile.allowedBranches) || state.branches.map(b=>b.id)
         };
+        await restoreStationSortPrefs();
+        if(profile && profile.stationSort) mergeCloudStationSort(profile.stationSort);
       } else {
         // Fallback local user verification while using Firebase RTDB open/test mode
         fbIdToken = null;
@@ -2261,6 +2571,7 @@ window.handleLogin = async function(){
     addAudit("Đăng nhập", `Chế độ ${state.config.mode.toUpperCase()} (${currentUser.role})`);
     document.getElementById("loginView").classList.add("hidden");
     document.getElementById("appView").classList.remove("hidden");
+    await restoreStationSortPrefs();
     await restoreChartCache();
     renderApp();
     startBackgroundLoop();
@@ -2637,6 +2948,22 @@ window.openHeaderSettingsMenu = function(){
       </button>`;
   }
 
+  if(curBr){
+    const curSortPref = getBranchSortPref(curBr.id);
+    const curSortLbl = getSortModeLabel(curSortPref.mode);
+    items += `
+      <button type="button" class="hub-item" onclick="closeModal();openStationSortModal('${curBr.id}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#E0F2FE;color:#0284C7;font-size:15px;">⇅</span>
+          <span>
+            <span>Sắp xếp các trạm</span>
+            <span class="hub-sub">${esc(curBr.name)} • A-Z hoặc tự sắp xếp</span>
+          </span>
+        </span>
+        <span class="badge ${curSortPref.mode!=='default'?'badge-sky':'badge-slate'}">${esc(curSortLbl)}</span>
+      </button>`;
+  }
+
   items += `
     <button type="button" class="hub-item" onclick="closeModal();openAlertsModal();">
       <span class="hub-item-left">
@@ -2879,10 +3206,23 @@ function renderHomeView(){
 
   const br = getBranch(activeBranchId);
   const grid = document.getElementById("stationGrid");
+  const sortBtn = document.getElementById("btnHomeSort");
 
   if(!br){
+    if(sortBtn) sortBtn.classList.add("hidden");
     grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
     return;
+  }
+
+  if(sortBtn){
+    if(br.stations.length > 0){
+      const sp = getBranchSortPref(br.id);
+      sortBtn.classList.remove("hidden");
+      sortBtn.classList.toggle("active", sp.mode !== "default");
+      sortBtn.textContent = sp.mode === "az" ? "⇅ A-Z" : (sp.mode === "za" ? "⇅ Z-A" : (sp.mode === "custom" ? "⇅ Tự xếp" : "⇅"));
+    } else {
+      sortBtn.classList.add("hidden");
+    }
   }
 
   if(!br.stations.length){
@@ -2890,7 +3230,8 @@ function renderHomeView(){
     return;
   }
 
-  grid.innerHTML = br.stations.map(st=>{
+  const orderedStations = getOrderedStations(br);
+  grid.innerHTML = orderedStations.map(st=>{
     const pInfo = getStationPressureInfo(st);
     const noIcon = !!(st.icon && st.icon.kind === "none");
     const dotHtml = `<span class="st-dot ${st.online?'online':'offline'}" title="${st.online?'Online':'Offline'}"></span>`;
@@ -7085,6 +7426,7 @@ async function silentRefreshFirebaseAuth(sess){
         if(p.allowedBranches) currentUser.allowedBranches = p.allowedBranches;
         if(p.name) currentUser.name = p.name;
         if(typeof p.avatar === "string" && p.avatar) currentUser.avatar = p.avatar;
+        if(p.stationSort) mergeCloudStationSort(p.stationSort);
         saveSession({force:true});
         renderApp();
       }
@@ -7207,6 +7549,7 @@ async function bootApp(){
 
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("appView").classList.remove("hidden");
+        await restoreStationSortPrefs();
         await restoreChartCache();
         clearStationTerminalsOnBoot();
         renderApp();

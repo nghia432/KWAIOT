@@ -154,10 +154,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-mini-btn{width:30px;height:30px;border-radius:9px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s;}
 .st-mini-btn:hover,.st-mini-btn:active{background:#E0F2FE;color:#0284C7;}
 .st-name-row{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 2px;}
-.st-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.st-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block;}
 .st-dot.online{background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.22),0 0 8px rgba(16,185,129,.65);animation:pulseDot 1.8s infinite;}
 .st-dot.offline{background:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.2);}
-.st-name{font-weight:900;font-size:14.5px;color:#0F172A;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px;}
+.st-name{font-weight:900;font-size:13.5px;line-height:1.28;color:#0F172A;text-align:center;white-space:normal;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:.1px;}
 .st-press-hero{padding:11px 6px;border-radius:14px;background:linear-gradient(180deg,#F0F9FF 0%,#E0F2FE 100%);border:1px solid #BAE6FD;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
 .st-press-hero.low{background:linear-gradient(180deg,#FFFBEB 0%,#FEF3C7 100%);border-color:#FDE68A;}
 .st-press-hero.high{background:linear-gradient(180deg,#FEF2F2 0%,#FEE2E2 100%);border-color:#FECACA;}
@@ -497,7 +497,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v4.3 APK</span>
+          <span class="badge badge-sky">v4.4 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -647,6 +647,7 @@ const ICON_PATHS = {
 function renderIcon(ic, size=18, color="currentColor"){
   if(!ic) ic = {kind:"icon", name:"droplet"};
   if(typeof ic === "string") ic = {kind:"icon", name:ic};
+  if(ic.kind === "none") return "";
   if(ic.kind === "img" && ic.src){
     return `<img src="${ic.src}" style="width:${size}px;height:${size}px;border-radius:5px;object-fit:cover;">`;
   }
@@ -2618,7 +2619,7 @@ function renderGridBoard(){
       <div class="w-card ${protCls} ${szCls} ${inlineTitleCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;">
         <div class="w-head" data-drag-wid="${w.id}">
           <div class="w-title-wrap">
-            <span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>
+            ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>`}
             <span class="w-title">${esc(w.title)}</span>
           </div>
           <span class="w-pin">${esc(w.pin||"")}</span>
@@ -4244,23 +4245,43 @@ window.closeModal = function(){ document.getElementById("modalRoot").innerHTML =
 
 /* Icon Picker helper HTML */
 let tempIcon = {kind:"icon", name:"droplet"};
-function buildIconPickerHtml(currentIcon){
+function buildIconPickerHtml(currentIcon, allowNone=false){
   tempIcon = currentIcon ? JSON.parse(JSON.stringify(currentIcon)) : {kind:"icon", name:"droplet"};
   const keys = Object.keys(ICON_PATHS);
+  const isNone = tempIcon.kind === "none";
+  const previewInner = isNone
+    ? `<span style="font-size:16px;">🚫</span> <span style="font-size:12px;color:#475569;font-weight:700;">Không chọn icon (chỉ hiện tên)</span>`
+    : `${renderIcon(tempIcon,28,'#0284C7')} <span style="font-size:12px;color:#475569;">Biểu tượng đang chọn</span>`;
   return `
     <div class="input-group">
-      <div class="flex-between" style="margin-bottom:6px;">
+      <div class="flex-between gap-6" style="margin-bottom:6px;flex-wrap:wrap;">
         <label style="margin:0;">Biểu tượng (Icon gợi ý hoặc Ảnh từ Album)</label>
-        <button type="button" class="btn btn-outline btn-sm" onclick="chooseAlbumForPicker()">📷 Chọn từ Album</button>
+        <div class="flex gap-6">
+          ${allowNone ? `<button type="button" class="btn btn-outline btn-sm" onclick="selectPickerNone()">🚫 Không chọn</button>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" onclick="chooseAlbumForPicker()">📷 Chọn từ Album</button>
+        </div>
       </div>
       <div id="pickerPreview" class="flex gap-8" style="margin-bottom:8px;padding:6px 10px;background:#F8FAFC;border-radius:10px;border:1px solid var(--border);">
-        ${renderIcon(tempIcon,28,'#0284C7')} <span style="font-size:12px;color:#475569;">Biểu tượng đang chọn</span>
+        ${previewInner}
       </div>
       <div class="pick-grid" id="iconPickGrid">
+        ${allowNone ? `<button type="button" class="pick-item ${isNone?'active':''}" title="Không chọn icon" onclick="selectPickerNone(this)" style="font-size:14px;font-weight:900;">🚫</button>` : ""}
         ${keys.map(k=>`<button type="button" class="pick-item ${tempIcon.kind==='icon'&&tempIcon.name===k?'active':''}" onclick="selectPickerIcon('${k}',this)">${renderIcon(k,18,'currentColor')}</button>`).join("")}
       </div>
     </div>`;
 }
+window.selectPickerNone = function(btn){
+  tempIcon = {kind:"none", name:""};
+  document.querySelectorAll("#iconPickGrid .pick-item").forEach(b=>b.classList.remove("active"));
+  if(btn){
+    btn.classList.add("active");
+  } else {
+    const firstNone = document.querySelector('#iconPickGrid .pick-item[title="Không chọn icon"]');
+    if(firstNone) firstNone.classList.add("active");
+  }
+  const pv = document.getElementById("pickerPreview");
+  if(pv) pv.innerHTML = `<span style="font-size:16px;">🚫</span> <span style="font-size:12px;color:#475569;font-weight:700;">Không chọn icon (chỉ hiện tên)</span>`;
+};
 window.selectPickerIcon = function(name, btn){
   tempIcon = {kind:"icon", name};
   document.querySelectorAll("#iconPickGrid .pick-item").forEach(b=>b.classList.remove("active"));
@@ -5010,7 +5031,7 @@ window.openEditWidgetModal = function(wid){
         <b>🔒 Ẩn sau mã bảo mật</b> (Member sẽ KHÔNG thấy hoàn toàn)
       </label>
     </div>
-    ${buildIconPickerHtml(w.icon)}
+    ${buildIconPickerHtml(w.icon, true)}
   `, `<button class="btn btn-ghost" onclick="closeModal()">Hủy</button><button class="btn btn-emerald" onclick="saveEditWidget('${w.id}')">Lưu cấu hình</button>`);
   if(isChoiceWidget){ renderEditOptionsList(); }
   if(isChartWidget){ renderEditChartSeriesList(); }

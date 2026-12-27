@@ -205,6 +205,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* Visible bounding box ONLY while in Edit Mode */
 .grid-board.editing .w-card{background:rgba(255,255,255,.94);border:1.5px solid #94A3B8;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:grab;touch-action:none;}
+.grid-board.editing .w-card .w-body{pointer-events:none;user-select:none;-webkit-user-select:none;}
 .grid-board.editing .w-card.protected-vis{border:1.5px dashed #F59E0B;background:rgba(255,251,235,.95);}
 .w-card.dragging{z-index:35;box-shadow:0 16px 36px rgba(2,132,199,.28)!important;border-color:#0284C7!important;background:rgba(255,255,255,.97)!important;opacity:.95;transition:none!important;user-select:none;touch-action:none;cursor:grabbing!important;}
 
@@ -496,7 +497,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v4.2 APK</span>
+          <span class="badge badge-sky">v4.3 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -2666,9 +2667,16 @@ function startGridInteraction(e, wid, mode){
   const cell = getCellSize(board);
 
   const startX = e.clientX, startY = e.clientY;
+  const startScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  let lastClientX = startX, lastClientY = startY;
+  let active = true;
+  let autoScrollRaf = null;
+  let baseBoardH = parseInt(board.style.height, 10) || board.offsetHeight || 460;
+
   const orig = {x:w.x, y:w.y, w:w.w, h:w.h};
   let cur = {...orig};
 
+  try{ card.setPointerCapture(e.pointerId); }catch(err){}
   card.classList.add("dragging");
   const ph = document.createElement("div");
   ph.className = "drop-placeholder";
@@ -2682,12 +2690,18 @@ function startGridInteraction(e, wid, mode){
     ph.style.height = Math.max(24, Math.round(cur.h * cell - GAP)) + "px";
     const tag = ph.querySelector(".drop-size-tag");
     if(tag) tag.textContent = `${cur.w}×${cur.h} ô`;
+    // Tự động mở rộng chiều cao lưới khi kéo Widget xuống sâu phía dưới
+    const needH = Math.round((cur.y + cur.h + 5) * cell);
+    if(needH > baseBoardH){
+      baseBoardH = needH;
+      board.style.height = baseBoardH + "px";
+    }
   }
-  updatePh();
 
-  function onMove(ev){
-    const dx = ev.clientX - startX;
-    const dy = ev.clientY - startY;
+  function applyPosition(){
+    const curScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    const dx = lastClientX - startX;
+    const dy = (lastClientY - startY) + (curScrollY - startScrollY);
     if(mode==="drag"){
       const nx = Math.max(0, Math.min(GRID_COLS - orig.w, orig.x + Math.round(dx / cell)));
       const ny = Math.max(0, orig.y + Math.round(dy / cell));
@@ -2703,7 +2717,39 @@ function startGridInteraction(e, wid, mode){
     }
     updatePh();
   }
+
+  // Tự động cuộn trang mượt khi kéo chạm mép trên hoặc mép dưới màn hình điện thoại
+  function autoScrollStep(){
+    if(!active) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const edge = 90;
+    let speed = 0;
+    if(lastClientY > vh - edge){
+      speed = Math.min(18, Math.ceil(((lastClientY - (vh - edge)) / edge) * 16));
+    } else if(lastClientY < edge + 40){
+      speed = -Math.min(18, Math.ceil((((edge + 40) - lastClientY) / edge) * 16));
+    }
+    if(speed !== 0){
+      window.scrollBy(0, speed);
+      applyPosition();
+    }
+    autoScrollRaf = requestAnimationFrame(autoScrollStep);
+  }
+
+  updatePh();
+  autoScrollRaf = requestAnimationFrame(autoScrollStep);
+
+  function onMove(ev){
+    if(!active) return;
+    ev.preventDefault();
+    lastClientX = ev.clientX;
+    lastClientY = ev.clientY;
+    applyPosition();
+  }
   function onUp(){
+    if(!active) return;
+    active = false;
+    if(autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);
@@ -2715,7 +2761,7 @@ function startGridInteraction(e, wid, mode){
     addAudit(mode==="drag"?"Di chuyển Widget":"Đổi cỡ Widget", `${w.title} (${w.w}×${w.h} ô)`);
     renderGridBoard();
   }
-  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointermove", onMove, { passive: false });
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
 }

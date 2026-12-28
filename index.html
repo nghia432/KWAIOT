@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=548">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=548">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=548">
+<link rel="manifest" href="manifest.json?v=549">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=549">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=549">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -699,7 +699,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.48) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.49) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -936,7 +936,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.48 APK</span>
+          <span class="badge badge-sky">v5.49 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1001,7 +1001,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.48</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.49</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2797,7 +2797,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.48": ["Version v5.48", "版本 v5.48", "Version v5.48"],
+  "Phiên bản v5.49": ["Version v5.49", "版本 v5.49", "Version v5.49"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -3743,7 +3743,7 @@ async function fbPushConfig(silent=false){
     const ts = Date.now();
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
-    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "subpages" || k === "alertRules" || k === "telegramChatId") ? undefined : v)));
+    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "subpages" || k === "alertRules" || k === "telegramChatId" || k === "ota" || k === "rssi" || k === "fwVer") ? undefined : v)));
     const appCfgPayload = {
       branches: cleanBranches,
       alertRules: [],
@@ -4048,6 +4048,7 @@ async function fbPollActiveStation(){
     return;
   }
   activePollInFlight = true;
+  const pollStartedAt = Date.now();
   try{
     const data = await fbRequest(`/devices/${st.deviceId}`, "GET");
     if(!data){
@@ -4106,15 +4107,14 @@ async function fbPollActiveStation(){
         st.pins.UPTIME_S = Number(data.status.uptime_s);
       }
       if(data.status.fw_ver != null && String(data.status.fw_ver).trim()){
-        st.fwVer = String(data.status.fw_ver).trim();
+        st.fwVer = normalizeFwVer(data.status.fw_ver);
       }
       if(data.status.rssi != null && !isNaN(Number(data.status.rssi))){
         st.rssi = Number(data.status.rssi);
       }
     }
     if(data.ota && typeof data.ota === "object"){
-      st.ota = data.ota;
-      if(data.ota.current_ver && !st.fwVer) st.fwVer = String(data.ota.current_ver).trim();
+      applyIncomingOtaState(st, data.ota, pollStartedAt);
     }
     if(data.subpages && typeof data.subpages === "object"){
       st.subpages = data.subpages;
@@ -4449,6 +4449,7 @@ window.logout = async function(){
   activeStationId = null;
   activeTabId = null;
   syncEditModeBodyClass();
+  stopOtaModalLivePoll();
   stopBackgroundLoop();
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
@@ -5423,7 +5424,7 @@ window.openHeaderSettingsMenu = function(){
       </button>`;
     if(isAdmin()){
       const _actInfo = getStation(activeStationId);
-      const _fwLbl = (_actInfo && _actInfo.station && _actInfo.station.fwVer) ? ("FW v" + _actInfo.station.fwVer) : "GitHub OTA";
+      const _fwLbl = (_actInfo && _actInfo.station && _actInfo.station.fwVer) ? ("FW v" + normalizeFwVer(_actInfo.station.fwVer)) : "GitHub OTA";
       items += `
       <button type="button" class="hub-item" onclick="closeModal();openOtaModal('${activeStationId}');">
         <span class="hub-item-left">
@@ -8620,6 +8621,7 @@ async function fbPollNextBackgroundStation(){
   const st = item.station;
   const bgWindowMs = Math.max(ESP_OFFLINE_TIMEOUT_MS, list.length * 2200 + 8000);
   bgPollInFlight = true;
+  const bgPollStartedAt = Date.now();
   try{
     const prevOnline = !!st.online;
     const prevPress = getStationPressureInfo(st).val;
@@ -8661,6 +8663,17 @@ async function fbPollNextBackgroundStation(){
         st.pins[k] = cv;
         if(allowLiveHist && isValidNumPin(cv)) pushHistory(st, k, Number(cv));
       });
+    }
+    if(data.status && typeof data.status === "object"){
+      if(data.status.fw_ver != null && String(data.status.fw_ver).trim()){
+        st.fwVer = normalizeFwVer(data.status.fw_ver);
+      }
+      if(data.status.rssi != null && !isNaN(Number(data.status.rssi))){
+        st.rssi = Number(data.status.rssi);
+      }
+    }
+    if(data.ota && typeof data.ota === "object"){
+      applyIncomingOtaState(st, data.ota, bgPollStartedAt);
     }
     if(statusRes.online){
       checkStationAlerts(st, item.branch);
@@ -8832,6 +8845,7 @@ function stopBackgroundLoop(){
 
 /* ==================== MODAL SYSTEM ==================== */
 function showModal(title, bodyHtml, footHtml=""){
+  stopOtaModalLivePoll();
   const root = document.getElementById("modalRoot");
   document.documentElement.classList.add("modal-open");
   document.body.classList.add("modal-open");
@@ -9434,7 +9448,7 @@ window.openStationMenuModal = function(stId){
           <span class="hub-ico" style="background:#EEF2FF;color:#4F46E5;font-size:15px;">🚀</span>
           <span>
             <span>Cập nhật Firmware từ xa (OTA)</span>
-            <span class="hub-sub">${st.fwVer ? ('Đang chạy FW v' + esc(st.fwVer) + ' • ') : ''}Nạp .bin từ GitHub không cần cắm dây</span>
+            <span class="hub-sub">${st.fwVer ? ('Đang chạy FW v' + esc(normalizeFwVer(st.fwVer)) + ' • ') : ''}Nạp .bin từ GitHub không cần cắm dây</span>
           </span>
         </span>
         <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -12027,80 +12041,202 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (GITHUB PAGES / RELEASES + BUMPLESS PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.49 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
+let otaPollInFlight = false;
+let otaDemoRunSeq = 0;
+const otaLocalWriteMeta = {}; // { [stId]: { at: number, pendingUntil: number, expectedCmd: number, expectedStatus: string } }
+const otaLastNotifiedStatus = {}; // { [stId]: string }
 
 function stopOtaModalLivePoll(){
   openOtaCtx = null;
+  otaPollInFlight = false;
   if(otaPollTimer){
     clearInterval(otaPollTimer);
     otaPollTimer = null;
   }
 }
 
+function normalizeFwVer(v){
+  return String(v == null ? "" : v).trim().replace(/^v+/i, "").replace(/\s+/g, "");
+}
+
+function sanitizeFwVerInput(v){
+  return normalizeFwVer(v).replace(/[^a-zA-Z0-9._-]/g, "");
+}
+
+function normalizeOtaUrl(raw){
+  let u = String(raw || "").trim().replace(/\s+/g, "");
+  if(!u) return "";
+  // Tự động đổi link xem HTML trên GitHub (`github.com/.../blob/...`) sang link tải trực tiếp `raw.githubusercontent.com`
+  const blobMatch = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+  if(blobMatch){
+    u = `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}/${blobMatch[4]}`;
+  }
+  return u;
+}
+
+function normalizeOtaBaseUrl(raw){
+  let u = String(raw || "").trim().replace(/\s+/g, "");
+  if(!u) return "";
+  // Nếu dán nhầm link thư mục `github.com/user/repo/tree/branch/folder` -> đổi sang GitHub Pages tương ứng
+  const treeMatch = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/tree\/[^/]+\/(.+?)\/?$/i);
+  if(treeMatch){
+    u = `https://${treeMatch[1]}.github.io/${treeMatch[2]}/${treeMatch[3]}/`;
+  }
+  if(!u.endsWith("/")) u += "/";
+  return u;
+}
+
 function getDefaultOtaBaseUrl(){
   if(state.config && typeof state.config.otaBaseUrl === "string" && state.config.otaBaseUrl.trim()){
-    let u = state.config.otaBaseUrl.trim();
-    if(!u.endsWith("/")) u += "/";
-    return u;
+    const saved = normalizeOtaBaseUrl(state.config.otaBaseUrl);
+    if(saved && !saved.includes("ten-github.github.io")) return saved;
   }
   try{
-    if(window.location && /^https?:$/i.test(window.location.protocol) && window.location.hostname && window.location.hostname !== "localhost"){
+    if(window.location && /^https?:$/i.test(window.location.protocol) && window.location.hostname && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1"){
       const basePath = window.location.pathname.replace(/[^/]*$/, "");
       return `${window.location.origin}${basePath}ota/`;
     }
   }catch(_){}
-  return "https://ten-github.github.io/kwa-iot/ota/";
+  return DEFAULT_OTA_BASE_URL;
 }
 
 function buildAutoOtaBinUrl(baseUrl, deviceId, ver){
-  let base = String(baseUrl || "").trim();
+  const base = normalizeOtaBaseUrl(baseUrl);
   if(!base) return "";
-  if(!base.endsWith("/")) base += "/";
-  const cleanVer = String(ver || "").trim().replace(/^v/i, "").replace(/[^a-zA-Z0-9._-]/g, "");
+  const cleanVer = sanitizeFwVerInput(ver);
   const dev = slugifyDeviceId(deviceId || "tram_1");
   return cleanVer ? `${base}${dev}_v${cleanVer}.bin` : `${base}${dev}.bin`;
 }
 
 function suggestNextFwVer(curVer){
-  const s = String(curVer || "").trim().replace(/^v/i, "");
-  const m = s.match(/^(\d+)\.(\d+)$/);
-  if(m) return `${m[1]}.${Number(m[2]) + 1}`;
+  const s = normalizeFwVer(curVer);
+  const m3 = s.match(/^(\d+)\.(\d+)\.(\d+)$/);
+  if(m3) return `${m3[1]}.${m3[2]}.${Number(m3[3]) + 1}`;
+  const m2 = s.match(/^(\d+)\.(\d+)$/);
+  if(m2) return `${m2[1]}.${Number(m2[2]) + 1}`;
   if(/^\d+$/.test(s)) return `${s}.1`;
   return "2.1";
 }
 
-function formatOtaStatusBadge(ota){
-  if(!ota || typeof ota !== "object") return { cls:"badge-slate", txt:"Chưa từng nạp OTA" };
-  const st = String(ota.status || "").toLowerCase();
-  const ver = ota.version ? ` v${ota.version}` : "";
-  if(ota.cmd === 1 || st === "pending"){
-    return { cls:"badge-amber", txt:`⏳ Đang chờ ESP tải${ver}...` };
+function getStationPumpPins(st){
+  const pins = new Set(["V1", "V2"]);
+  if(st && Array.isArray(st.tabs)){
+    st.tabs.forEach(t=>{
+      (t.widgets || []).forEach(w=>{
+        if(w && w.type === "switch" && w.pin){
+          pins.add(String(w.pin).trim().toUpperCase());
+        }
+      });
+    });
   }
-  if(st.startsWith("downloading")){
-    return { cls:"badge-sky", txt:`📥 ESP đang tải & nạp Flash${ver}...` };
-  }
-  if(st === "ok" || st.startsWith("done") || st.startsWith("success")){
-    return { cls:"badge-emerald", txt:`✅ Đã cập nhật thành công${ver}` };
-  }
+  return Array.from(pins);
+}
+
+function getStationRunningPumps(st){
+  if(!st || !st.pins) return [];
+  return getStationPumpPins(st).filter(p => isTruthyPin(st.pins[p]));
+}
+
+function translateOtaErrorText(raw){
+  const s = String(raw || "").replace(/^err:\s*/i, "").trim();
+  const low = s.toLowerCase();
+  if(low.includes("404") || low.includes("not found")) return `Lỗi 404: Không thấy file .bin (${s})`;
+  if(low.includes("low ram") || low.includes("oom") || low.includes("heap")) return `Thiếu RAM trống trên ESP (${s})`;
+  if(low.includes("low flash") || low.includes("no space") || low.includes("not enough space") || low.includes("sketch size")) return `Không đủ bộ nhớ Flash để nạp OTA (${s})`;
+  if(low.includes("magic") || low.includes("bad header") || low.includes("invalid")) return `File .bin không hợp lệ (sai định dạng ESP8266: ${s})`;
+  if(low.includes("ssl") || low.includes("tls") || low.includes("handshake")) return `Lỗi kết nối SSL/HTTPS tới GitHub (${s})`;
+  if(low.includes("timeout") || low.includes("timed out")) return `Quá thời gian tải (WiFi yếu hoặc mất mạng: ${s})`;
+  if(low.includes("connection refused") || low.includes("unable to connect") || low.includes("-1")) return `Không kết nối được link .bin (${s})`;
+  if(low.includes("wrong device") || low.includes("mismatch")) return `Sai mã DEVICE_ID (${s})`;
+  return s || "Lỗi không xác định khi nạp OTA";
+}
+
+function formatOtaStatusBadge(ota, fwVer=""){
+  if(!ota || typeof ota !== "object") return { cls:"badge-slate", txt:"Chưa từng nạp OTA", busy:false, stale:false };
+  const rawSt = String(ota.status || "").trim();
+  const st = rawSt.toLowerCase();
+  const targetVer = normalizeFwVer(ota.version || (rawSt.includes(":") ? rawSt.split(":").slice(1).join(":") : ""));
+  const curFw = normalizeFwVer(fwVer || ota.current_ver || "");
+  const verTxt = targetVer ? ` v${targetVer}` : "";
+  const reqAgeMs = ota.requestedAt ? Math.max(0, Date.now() - Number(ota.requestedAt)) : 0;
+
   if(st === "cancelled"){
-    return { cls:"badge-slate", txt:"Đã hủy lệnh OTA trước đó" };
+    return { cls:"badge-slate", txt:"Đã hủy lệnh OTA trước đó", busy:false, stale:false };
+  }
+  if(st === "ok" || st.startsWith("ok:") || st.startsWith("done") || st.startsWith("success")){
+    const okVer = normalizeFwVer(rawSt.includes(":") ? rawSt.split(":").slice(1).join(":") : (targetVer || curFw));
+    return { cls:"badge-emerald", txt:`✅ Đã cập nhật thành công${okVer ? " v" + okVer : ""}`, busy:false, stale:false };
   }
   if(st.startsWith("err")){
-    return { cls:"badge-red", txt:`❌ ${ota.status}` };
+    return { cls:"badge-red", txt:`❌ ${translateOtaErrorText(rawSt)}`, busy:false, stale:false };
   }
-  return { cls:"badge-slate", txt: ota.status || "Sẵn sàng" };
+  if(st.startsWith("downloading")){
+    if(curFw && targetVer && curFw === targetVer){
+      return { cls:"badge-emerald", txt:`✅ Đã cập nhật thành công v${curFw}`, busy:false, stale:false };
+    }
+    if(reqAgeMs > 90000){
+      return { cls:"badge-amber", txt:`⚠️ Quá 90s đang tải${verTxt} — có thể mất điện/WiFi, hãy kiểm tra ESP`, busy:false, stale:true };
+    }
+    return { cls:"badge-sky", txt:`📥 ESP đang tải & nạp Flash${verTxt}...`, busy:true, stale:false };
+  }
+  if(Number(ota.cmd) === 1 || st === "pending"){
+    if(reqAgeMs > 30000){
+      return { cls:"badge-amber", txt:`⏳ Chờ quá 30s${verTxt} — kiểm tra ESP đã nạp code OTA chưa`, busy:false, stale:true };
+    }
+    return { cls:"badge-amber", txt:`⏳ Đang chờ ESP nhận lệnh${verTxt}...`, busy:true, stale:false };
+  }
+  if(st === "no_updates"){
+    return { cls:"badge-slate", txt:"Không có bản cập nhật mới", busy:false, stale:false };
+  }
+  return { cls:"badge-slate", txt: rawSt || "Sẵn sàng", busy:false, stale:false };
+}
+
+function applyIncomingOtaState(st, incomingOta, reqStartedAt){
+  if(!st || !incomingOta || typeof incomingOta !== "object") return;
+  const meta = otaLocalWriteMeta[st.id];
+  // Bỏ qua phản hồi cũ nếu yêu cầu GET bắt đầu TRƯỚC lúc người dùng vừa bấm Gửi/Hủy OTA
+  if(meta && reqStartedAt < meta.at) return;
+  if(meta && Date.now() < meta.pendingUntil){
+    const incStatus = String(incomingOta.status || "").toLowerCase();
+    const espProgressed = incStatus.startsWith("downloading") || incStatus.startsWith("ok") || incStatus.startsWith("err");
+    if(!espProgressed && incStatus !== meta.expectedStatus){
+      return;
+    }
+  }
+  const prevRaw = st.ota ? String(st.ota.status || "").toLowerCase() : "";
+  st.ota = incomingOta;
+  if(incomingOta.current_ver && !st.fwVer){
+    st.fwVer = normalizeFwVer(incomingOta.current_ver);
+  }
+  const nextRaw = String(incomingOta.status || "").toLowerCase();
+  const nextKey = `${nextRaw}|${incomingOta.version || ""}|${incomingOta.requestedAt || ""}`;
+  if(prevRaw !== nextRaw && (prevRaw === "pending" || prevRaw.startsWith("downloading"))){
+    if(otaLastNotifiedStatus[st.id] !== nextKey){
+      if(nextRaw === "ok" || nextRaw.startsWith("ok:") || nextRaw.startsWith("done") || nextRaw.startsWith("success")){
+        otaLastNotifiedStatus[st.id] = nextKey;
+        const okVer = normalizeFwVer(nextRaw.includes(":") ? nextRaw.split(":")[1] : (incomingOta.version || st.fwVer));
+        showToast(`✅ ${st.name}: Cập nhật Firmware${okVer ? " v" + okVer : ""} thành công!`);
+      } else if(nextRaw.startsWith("err")){
+        otaLastNotifiedStatus[st.id] = nextKey;
+        showToast(`❌ ${st.name}: ${translateOtaErrorText(incomingOta.status)}`);
+      }
+    }
+  }
 }
 
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN (TẮT BƠM TRƯỚC KHI NẠP) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.49 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
 #include <WiFiClientSecureBearSSL.h>
+#include <LittleFS.h>
 #include <Firebase_ESP_Client.h>
 
 #define DEVICE_ID       "${devId}"
@@ -12112,8 +12248,9 @@ function buildEspOtaCodeSnippets(st){
 
 extern FirebaseData fbdo;       // Dùng chung FirebaseData trong code trạm của bạn
 unsigned long lastOtaCheck = 0;
+bool otaJustSucceeded = false;
 
-// Gọi hàm này mỗi 3 giây cùng nhịp tim để App biết phiên bản FW & sóng WiFi
+// Gọi trong setup(): if (LittleFS.begin() && LittleFS.exists("/ota_done.flag")) { otaJustSucceeded = true; }
 void pushFwStatus() {
   if (!Firebase.ready()) return;
   String p = "/devices/" + String(DEVICE_ID) + "/status";
@@ -12121,100 +12258,129 @@ void pushFwStatus() {
   j.set("fw_ver", FW_VERSION);
   j.set("rssi",   (int)WiFi.RSSI());
   Firebase.RTDB.updateNode(&fbdo, p.c_str(), &j);
+  if (otaJustSucceeded) {
+    String otaPath = "/devices/" + String(DEVICE_ID) + "/ota";
+    FirebaseJson ok; ok.set("cmd", 0); ok.set("status", "ok:" + String(FW_VERSION)); ok.set("current_ver", FW_VERSION);
+    if (Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &ok)) {
+      otaJustSucceeded = false;
+      if (LittleFS.begin() && LittleFS.exists("/ota_done.flag")) LittleFS.remove("/ota_done.flag");
+    }
+  }
 }
 
-// Gọi checkRemoteOta() trong loop() mỗi 5 giây
 void checkRemoteOta() {
   if (millis() - lastOtaCheck < 5000UL || !Firebase.ready()) return;
   lastOtaCheck = millis();
-
   String otaPath = "/devices/" + String(DEVICE_ID) + "/ota";
-  if (!Firebase.RTDB.getJSON(&fbdo, otaPath.c_str())) return;
-  FirebaseJson &j = fbdo.jsonObject();
-  FirebaseJsonData dCmd, dVer, dUrl;
-  if (!j.get(dCmd, "cmd") || dCmd.intValue != 1) return;
 
-  String newVer = j.get(dVer, "version") ? dVer.stringValue : "";
-  String binUrl = j.get(dUrl, "url")     ? dUrl.stringValue : "";
+  // Chỉ đọc đúng số nguyên /ota/cmd (~1 byte) thay vì tải cả JSON mỗi 5 giây!
+  if (!Firebase.RTDB.getInt(&fbdo, (otaPath + "/cmd").c_str()) || fbdo.intData() != 1) return;
+  if (!Firebase.RTDB.getJSON(&fbdo, otaPath.c_str())) return;
+
+  FirebaseJson &j = fbdo.jsonObject();
+  FirebaseJsonData dVer, dUrl, dDev;
+  String targetDev = j.get(dDev, "targetDevice") ? dDev.stringValue : "";
+  targetDev.trim();
+  if (targetDev.length() > 0 && targetDev != String(DEVICE_ID)) {
+    FirebaseJson er; er.set("cmd", 0); er.set("status", "err:wrong device " + targetDev);
+    Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &er);
+    return;
+  }
+  String newVer = j.get(dVer, "version") ? dVer.stringValue : ""; newVer.trim();
+  if (newVer.startsWith("v") || newVer.startsWith("V")) newVer.remove(0, 1);
+  String binUrl = j.get(dUrl, "url")     ? dUrl.stringValue : ""; binUrl.trim();
   if (binUrl.length() < 10) return;
 
-  // Chống lặp vô hạn nếu ESP đã chạy đúng phiên bản này rồi
-  if (newVer.length() > 0 && newVer == String(FW_VERSION)) {
-    FirebaseJson ok; ok.set("cmd", 0); ok.set("status", "ok:" + newVer);
+  String curVer = String(FW_VERSION);
+  if (curVer.startsWith("v") || curVer.startsWith("V")) curVer.remove(0, 1);
+  if (newVer.length() > 0 && newVer == curVer) {
+    FirebaseJson ok; ok.set("cmd", 0); ok.set("status", "ok:" + curVer); ok.set("current_ver", FW_VERSION);
     Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &ok);
+    return;
+  }
+  if (ESP.getFreeHeap() < 20000UL) {
+    FirebaseJson er; er.set("cmd", 0); er.set("status", "err:Low RAM " + String(ESP.getFreeHeap()));
+    Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &er);
     return;
   }
 
   // 1. TẮT BƠM AN TOÀN trước khi nạp Flash
-  digitalWrite(PIN_RELAY_B1, RELAY_OFF);
-  digitalWrite(PIN_RELAY_B2, RELAY_OFF);
-  Firebase.RTDB.setInt(&fbdo, ("/devices/" + String(DEVICE_ID) + "/controls/V1").c_str(), 0);
-  Firebase.RTDB.setInt(&fbdo, ("/devices/" + String(DEVICE_ID) + "/controls/V2").c_str(), 0);
+  digitalWrite(PIN_RELAY_B1, RELAY_OFF); digitalWrite(PIN_RELAY_B2, RELAY_OFF);
+  FirebaseJson offJ; offJ.set("V1", 0); offJ.set("V2", 0);
+  Firebase.RTDB.updateNode(&fbdo, ("/devices/" + String(DEVICE_ID) + "/controls").c_str(), &offJ);
 
-  // 2. Xóa cờ cmd=0 & báo "downloading" TRƯỚC KHI giải phóng RAM Firebase
+  // 2. Ghi cờ báo hoàn tất + xóa cmd=0 & báo "downloading" TRƯỚC KHI giải phóng RAM Firebase
+  if (LittleFS.begin()) { File fd = LittleFS.open("/ota_done.flag", "w"); if (fd) { fd.print("1"); fd.close(); } }
   FirebaseJson ack; ack.set("cmd", 0); ack.set("status", "downloading:" + newVer);
   Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &ack);
   fbdo.clear();
-  delay(250);
+  WiFi.setSleepMode(WIFI_NONE_SLEEP);
+  delay(300); yield();
 
-  // 3. Tải file .bin từ GitHub HTTPS (tối ưu RAM cho ESP8266)
-  BearSSL::WiFiClientSecure client;
-  client.setInsecure();
-  client.setBufferSizes(1024, 512);
   ESPhttpUpdate.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
   ESPhttpUpdate.rebootOnUpdate(true);
-
-  t_httpUpdate_return ret = ESPhttpUpdate.update(client, binUrl);
-  if (ret == HTTP_UPDATE_FAILED) {
-    Firebase.RTDB.setString(&fbdo, (otaPath + "/status").c_str(),
-      "err:" + ESPhttpUpdate.getLastErrorString());
+  t_httpUpdate_return ret;
+  if (binUrl.startsWith("https://")) {
+    BearSSL::WiFiClientSecure client; client.setInsecure(); client.setBufferSizes(1024, 512);
+    ret = ESPhttpUpdate.update(client, binUrl);
+  } else {
+    WiFiClient client; ret = ESPhttpUpdate.update(client, binUrl);
+  }
+  if (ret != HTTP_UPDATE_OK) {
+    if (LittleFS.begin()) LittleFS.remove("/ota_done.flag");
+    String errMsg = "err:" + String(ESPhttpUpdate.getLastError()) + " " + ESPhttpUpdate.getLastErrorString();
+    Firebase.RTDB.setString(&fbdo, (otaPath + "/status").c_str(), errMsg);
   }
 }`;
 
-  const bumplessCode = `// === CODE OTA KHÔNG TẮT BƠM (CHO MẠCH PCF8575 / MẠCH TỰ GIỮ XUNG) ===
-// Nguyên lý: PCF8575 giữ nguyên trạng thái chốt đầu ra khi ESP8266 mềm-reboot!
-// CẢNH BÁO: Chỉ bật chế độ này khi tủ điện có bảo vệ phần cứng độc lập (rơ-le nhiệt / biến tần).
+  const bumplessCode = `// === CODE OTA KHÔNG TẮT BƠM (CHO MẠCH PCF8575 — LƯU CHÍNH XÁC MẶT NẠ RELAY) ===
+// Nguyên lý: PCF8575 giữ trạng thái chốt khi ESP8266 mềm-reboot.
+// CẢNH BÁO: Chỉ bật khi tủ điện có bảo vệ phần cứng độc lập (rơ-le nhiệt / biến tần).
 #include <LittleFS.h>
-#include <user_interface.h>   // Đọc lý do reset (cúp điện thật vs mềm-reboot OTA)
-
-bool isBumplessOtaReboot() {
-  // Chỉ giữ bơm nếu ĐÚNG là mềm-reboot sau OTA + có cờ /ota_keep.flag trong LittleFS
-  // Nếu cúp điện thật (REASON_DEFAULT_RST) -> trả về false -> VẪN TẮT BƠM AN TOÀN 100%!
-  rst_info *ri = ESP.getResetInfoPtr();
-  bool isSoft = (ri && ri->reason == REASON_SOFT_RESTART);
-  if (isSoft && LittleFS.begin() && LittleFS.exists("/ota_keep.flag")) {
-    LittleFS.remove("/ota_keep.flag"); // Xóa ngay cờ dùng 1 lần
-    return true;
-  }
-  return false;
+extern "C" {
+  #include <user_interface.h>
 }
 
-// Trong setup():
-//   bool keepPump = isBumplessOtaReboot();
-//   if (!keepPump) {
-//     // Mất điện thật hoặc bật nguồn mới -> Tắt hết bơm trên PCF8575 + ghi V1=0, V2=0
-//     pcf8575_allRelaysOff();
-//     bootSafeOffDone = false;
-//   } else {
-//     // Vừa nạp OTA xong -> KHÔNG ghi tắt PCF8575, giữ nguyên bơm đang chạy!
-//     bootSafeOffDone = true;
-//     // Báo lên Firebase là OTA đã thành công (sau khi kết nối lại)
-//   }
+bool restoreBumplessPcfMask(uint16_t &maskOut) {
+  rst_info *ri = ESP.getResetInfoPtr();
+  bool isSoft = (ri && ri->reason == REASON_SOFT_RESTART);
+  if (!LittleFS.begin() || !LittleFS.exists("/ota_keep.flag")) return false;
+  String saved = "";
+  File f = LittleFS.open("/ota_keep.flag", "r");
+  if (f) { saved = f.readStringUntil('\\n'); f.close(); }
+  LittleFS.remove("/ota_keep.flag"); // Cờ dùng đúng 1 lần
+  saved.trim();
+  if (!isSoft || saved.length() == 0) return false;
+  unsigned long parsed = strtoul(saved.c_str(), nullptr, 10);
+  if (parsed > 0xFFFFUL) return false;
+  maskOut = (uint16_t)parsed;
+  return true;
+}
 
-// Trong checkRemoteOta() khi đọc được keepPump = true từ /devices/${devId}/ota/keepPump:
-//   if (keepPumpFlag) {
-//     if (LittleFS.begin()) { File f = LittleFS.open("/ota_keep.flag", "w"); if (f) { f.print("1"); f.close(); } }
-//     // BỎ QUA bước tắt relay PCF8575 -> tải file .bin trực tiếp -> tự mềm-reboot!
+// Trước khi tải OTA ở chế độ keepPump=true:
+//   File fk = LittleFS.open("/ota_keep.flag", "w");
+//   if (fk) { fk.print(String(pcfOutputMask)); fk.close(); }
+//   // Bỏ qua tắt relay -> gọi ESPhttpUpdate.update(...) -> tự mềm-reboot!
+// Trong setup():
+//   Wire.begin(D2, D1);
+//   if (restoreBumplessPcfMask(pcfOutputMask)) {
+//     bootSafeOffDone = true;  // Giữ nguyên mặt nạ relay đang chạy, KHÔNG gọi allPumpsSafeOff()!
 //   } else {
-//     // Chế độ thường -> tắt bơm an toàn trước khi nạp
+//     allPumpsSafeOff();       // Mất điện thật -> tắt bơm an toàn!
+//     bootSafeOffDone = false;
 //   }`;
 
   return [safeCode, bumplessCode];
 }
 
 function renderOtaLiveBoxHtml(st){
+  const tr = espHeartbeatTrack[st.id];
   const isOn = (state.config.mode === "firebase") ? canSendControlToStation(st, false) : (st.online !== false);
-  const fwTxt = st.fwVer ? `v${st.fwVer}` : "Chưa báo về";
+  const isChecking = Boolean(state.config.mode === "firebase" && !isOn && !isPhoneOffline() && tr && !tr.verified && tr.firstSeenAt && (Date.now() - tr.firstSeenAt) < 6000);
+  const connCls = isOn ? "badge-emerald" : (isChecking ? "badge-amber" : "badge-red");
+  const connTxt = isOn ? "● ESP Online" : (isChecking ? "⏳ Đang xác thực ESP..." : "○ ESP Offline");
+  const fwClean = normalizeFwVer(st.fwVer);
+  const fwTxt = fwClean ? `v${fwClean}` : "Chưa báo về";
   const rssi = (st.rssi != null && !isNaN(Number(st.rssi))) ? Number(st.rssi) : null;
   let rssiHtml = `<span class="badge badge-slate">WiFi: --</span>`;
   if(rssi !== null){
@@ -12222,24 +12388,22 @@ function renderOtaLiveBoxHtml(st){
     const rLbl = rssi >= -67 ? "Mạnh" : (rssi >= -78 ? "Khá" : "Yếu");
     rssiHtml = `<span class="badge ${rCls}">📶 ${rssi} dBm (${rLbl})</span>`;
   }
-  const p1On = isTruthyPin(st.pins && st.pins.V1);
-  const p2On = isTruthyPin(st.pins && st.pins.V2);
-  const pumpAnyOn = p1On || p2On;
-  const otaBadge = formatOtaStatusBadge(st.ota);
-  const hasPending = Boolean(st.ota && st.ota.cmd === 1);
+  const runningPumps = getStationRunningPumps(st);
+  const otaBadge = formatOtaStatusBadge(st.ota, fwClean);
+  const hasPending = Boolean(st.ota && Number(st.ota.cmd) === 1);
 
   return `
     <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="badge ${isOn?'badge-emerald':'badge-red'}">${isOn?'● ESP Online':'○ ESP Offline'}</span>
+          <span class="badge ${connCls}">${connTxt}</span>
           <span class="badge badge-sky">FW: ${esc(fwTxt)}</span>
           ${rssiHtml}
         </div>
-        <span class="badge ${pumpAnyOn?'badge-amber':'badge-slate'}">${pumpAnyOn?'⚙ Bơm đang chạy':'⏹ Bơm đang dừng'}</span>
+        <span class="badge ${runningPumps.length?'badge-amber':'badge-slate'}">${runningPumps.length ? ('⚙ Bơm chạy: ' + esc(runningPumps.join(", "))) : '⏹ Bơm đang dừng'}</span>
       </div>
       <div class="flex-between gap-6" style="flex-wrap:wrap;">
-        <span class="badge ${otaBadge.cls}" style="font-size:11px;">${esc(otaBadge.txt)}</span>
+        <span class="badge ${otaBadge.cls}" style="font-size:11px;white-space:normal;text-align:left;line-height:1.35;">${esc(otaBadge.txt)}</span>
         ${hasPending ? `<button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:11px;" onclick="cancelRemoteOta('${st.id}')">✖ Hủy lệnh chờ</button>` : ""}
       </div>
     </div>`;
@@ -12255,31 +12419,48 @@ function refreshOtaModalLiveStatus(){
   const sendBtn = document.getElementById("btnTriggerOta");
   if(sendBtn){
     const isOn = (state.config.mode === "firebase") ? canSendControlToStation(info.station, false) : (info.station.online !== false);
-    sendBtn.disabled = !isOn;
-    sendBtn.style.opacity = isOn ? "1" : "0.5";
+    const otaBadge = formatOtaStatusBadge(info.station.ota, info.station.fwVer);
+    const blocked = !isOn || otaBadge.busy;
+    sendBtn.disabled = blocked;
+    sendBtn.style.opacity = blocked ? "0.5" : "1";
+    sendBtn.textContent = otaBadge.busy ? trStr("⏳ Đang thực hiện OTA...") : trStr("🚀 Gửi lệnh cập nhật OTA");
   }
 }
 
 async function pollOtaStationDirect(stId){
-  if(state.config.mode !== "firebase") return;
+  if(state.config.mode !== "firebase" || otaPollInFlight || document.hidden) return;
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
+  otaPollInFlight = true;
+  const startedAt = Date.now();
   try{
     const data = await fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 5000);
-    if(!data) return;
+    if(!data || !openOtaCtx || openOtaCtx.stId !== stId) return;
     updateStationOnlineFromData(st, data, ESP_OFFLINE_TIMEOUT_MS);
     if(data.status && typeof data.status === "object"){
-      if(data.status.fw_ver != null && String(data.status.fw_ver).trim()) st.fwVer = String(data.status.fw_ver).trim();
-      if(data.status.rssi != null && !isNaN(Number(data.status.rssi))) st.rssi = Number(data.status.rssi);
+      if(data.status.fw_ver != null && String(data.status.fw_ver).trim()){
+        st.fwVer = normalizeFwVer(data.status.fw_ver);
+      }
+      if(data.status.rssi != null && !isNaN(Number(data.status.rssi))){
+        st.rssi = Number(data.status.rssi);
+      }
     }
-    if(data.ota && typeof data.ota === "object") st.ota = data.ota;
+    if(data.ota && typeof data.ota === "object"){
+      applyIncomingOtaState(st, data.ota, startedAt);
+    }
     if(data.controls && typeof data.controls === "object"){
-      if(data.controls.V1 !== undefined) st.pins.V1 = data.controls.V1;
-      if(data.controls.V2 !== undefined) st.pins.V2 = data.controls.V2;
+      getStationPumpPins(st).forEach(p=>{
+        if(data.controls[p] !== undefined && !isControlPinLocked(st.id, p, data.controls[p])){
+          st.pins[p] = data.controls[p];
+        }
+      });
     }
     refreshOtaModalLiveStatus();
-  }catch(_){}
+  }catch(_){
+  }finally{
+    otaPollInFlight = false;
+  }
 }
 
 window.openOtaModal = function(stId){
@@ -12289,8 +12470,6 @@ window.openOtaModal = function(stId){
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
-  stopOtaModalLivePoll();
-  openOtaCtx = { stId: st.id, codeTab: 0 };
 
   const baseUrl = getDefaultOtaBaseUrl();
   const defVer = suggestNextFwVer(st.fwVer);
@@ -12298,6 +12477,8 @@ window.openOtaModal = function(stId){
   const codes = buildEspOtaCodeSnippets(st);
   window._otaCodes = codes;
   const isOn = (state.config.mode === "firebase") ? canSendControlToStation(st, false) : (st.online !== false);
+  const otaBadge = formatOtaStatusBadge(st.ota, st.fwVer);
+  const blocked = !isOn || otaBadge.busy;
 
   showModal(`🚀 Cập nhật Firmware OTA — ${st.name}`, `
     <div id="otaLiveStatusBox">${renderOtaLiveBoxHtml(st)}</div>
@@ -12306,27 +12487,27 @@ window.openOtaModal = function(stId){
       <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">1. Thông tin file Firmware (.bin) trên GitHub</div>
       <div class="input-group" style="margin-bottom:8px;">
         <label style="font-size:11px;">Thư mục OTA mặc định trên GitHub Pages (lưu chung mọi trạm)</label>
-        <input id="otaBaseUrlIn" value="${esc(baseUrl)}" placeholder="https://ten-github.github.io/kwa-iot/ota/" style="font-size:12px;padding:7px 9px;font-family:monospace;" oninput="onOtaInputAutoBuild()">
+        <input id="otaBaseUrlIn" value="${esc(baseUrl)}" placeholder="https://nghia432.github.io/KWAIOT/ota/" style="font-size:12px;padding:7px 9px;font-family:monospace;" oninput="onOtaInputAutoBuild()">
       </div>
       <div class="flex gap-8" style="margin-bottom:8px;">
-        <div class="input-group" style="flex:0.6;margin-bottom:0;">
-          <label style="font-size:11px;">Phiên bản mới (FW_VERSION)</label>
+        <div class="input-group" style="flex:0.6;min-width:0;margin-bottom:0;">
+          <label style="font-size:11px;">Phiên bản mới</label>
           <input id="otaVerIn" value="${esc(defVer)}" placeholder="2.1" style="font-size:13px;font-weight:800;padding:7px 9px;" oninput="onOtaInputAutoBuild()">
         </div>
-        <div class="input-group" style="flex:1.4;margin-bottom:0;">
-          <label style="font-size:11px;">Tên file gợi ý trên GitHub</label>
+        <div class="input-group" style="flex:1.4;min-width:0;margin-bottom:0;">
+          <label style="font-size:11px;">Tên file gợi ý trong /ota/</label>
           <input id="otaFileHint" value="${esc(slugifyDeviceId(st.deviceId))}_v${esc(defVer)}.bin" readonly style="font-size:11.5px;padding:7px 9px;font-family:monospace;opacity:.82;">
         </div>
       </div>
       <div class="input-group" style="margin-bottom:6px;">
-        <label style="font-size:11px;">Đường dẫn tải trực tiếp file .bin (tự ghép hoặc dán link GitHub Releases)</label>
-        <input id="otaUrlIn" value="${esc(autoUrl)}" placeholder="https://.../firmware.bin" style="font-size:11.5px;padding:7px 9px;font-family:monospace;">
+        <label style="font-size:11px;">Đường dẫn tải trực tiếp file .bin (tự ghép hoặc dán link Releases)</label>
+        <input id="otaUrlIn" value="${esc(autoUrl)}" placeholder="https://.../firmware.bin" style="font-size:11.5px;padding:7px 9px;font-family:monospace;" onchange="onOtaManualUrlClean()">
       </div>
       <div class="flex-between gap-6" style="flex-wrap:wrap;">
         <button type="button" class="btn btn-outline btn-sm" style="font-size:11px;padding:5px 9px;" onclick="testOtaBinUrl()">🔗 Kiểm tra link .bin</button>
         <button type="button" class="btn btn-ghost btn-sm" style="font-size:11px;padding:5px 9px;" onclick="saveOtaBaseUrlOnly()">💾 Lưu thư mục GitHub</button>
       </div>
-      <div id="otaUrlTestRes" style="font-size:11px;margin-top:6px;display:none;"></div>
+      <div id="otaUrlTestRes" style="font-size:11px;margin-top:6px;display:none;line-height:1.4;"></div>
     </div>
 
     <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
@@ -12351,13 +12532,15 @@ window.openOtaModal = function(stId){
     </details>
   `, `
     <button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>
-    <button type="button" id="btnTriggerOta" class="btn btn-emerald" ${!isOn?'disabled style="opacity:.5;"':''} onclick="triggerRemoteOta('${st.id}')">🚀 Gửi lệnh cập nhật OTA</button>
+    <button type="button" id="btnTriggerOta" class="btn btn-emerald" ${blocked?'disabled style="opacity:.5;"':''} onclick="triggerRemoteOta('${st.id}')">${otaBadge.busy?'⏳ Đang thực hiện OTA...':'🚀 Gửi lệnh cập nhật OTA'}</button>
   `);
+
+  openOtaCtx = { stId: st.id, codeTab: 0 };
 
   if(state.config.mode === "firebase"){
     pollOtaStationDirect(st.id);
     otaPollTimer = setInterval(()=>{
-      if(!openOtaCtx) { stopOtaModalLivePoll(); return; }
+      if(!openOtaCtx){ stopOtaModalLivePoll(); return; }
       pollOtaStationDirect(openOtaCtx.stId);
     }, 2200);
   }
@@ -12369,12 +12552,22 @@ window.onOtaInputAutoBuild = function(){
   if(!info) return;
   const base = document.getElementById("otaBaseUrlIn")?.value || "";
   const ver = document.getElementById("otaVerIn")?.value || "";
-  const cleanVer = String(ver).trim().replace(/^v/i, "").replace(/[^a-zA-Z0-9._-]/g, "");
+  const cleanVer = sanitizeFwVerInput(ver);
   const dev = slugifyDeviceId(info.station.deviceId || "tram_1");
   const hintEl = document.getElementById("otaFileHint");
   if(hintEl) hintEl.value = cleanVer ? `${dev}_v${cleanVer}.bin` : `${dev}.bin`;
   const urlEl = document.getElementById("otaUrlIn");
   if(urlEl) urlEl.value = buildAutoOtaBinUrl(base, info.station.deviceId, ver);
+};
+
+window.onOtaManualUrlClean = function(){
+  const urlEl = document.getElementById("otaUrlIn");
+  if(!urlEl) return;
+  const cleaned = normalizeOtaUrl(urlEl.value);
+  if(cleaned !== urlEl.value){
+    urlEl.value = cleaned;
+    showToast("Đã tự chuyển link GitHub sang đường dẫn tải trực tiếp!");
+  }
 };
 
 window.onOtaModeHintChange = function(val){
@@ -12408,44 +12601,95 @@ window.copyOtaEspCode = function(){
     .catch(()=>showToast("Hãy bôi đen đoạn code và copy thủ công"));
 };
 
-window.saveOtaBaseUrlOnly = function(){
+window.saveOtaBaseUrlOnly = async function(){
   if(!isAdmin()) return;
-  let base = String(document.getElementById("otaBaseUrlIn")?.value || "").trim();
+  const raw = document.getElementById("otaBaseUrlIn")?.value || "";
+  const base = normalizeOtaBaseUrl(raw);
   if(!base || !/^https?:\/\//i.test(base)){
     return showToast("Nhập đường dẫn bắt đầu bằng https:// !");
   }
-  if(!base.endsWith("/")) base += "/";
+  const inp = document.getElementById("otaBaseUrlIn");
+  if(inp) inp.value = base;
   state.config.otaBaseUrl = base;
-  saveState(true);
+  saveState(false);
+  if(state.config.mode === "firebase"){
+    try{
+      await fbRequest("/app_config", "PATCH", { otaBaseUrl: base, updatedAt: Date.now() }, "", 5000);
+      showToast("Đã lưu & đồng bộ thư mục OTA lên Firebase!");
+      return;
+    }catch(e){
+      showToast("Đã lưu cục bộ (chưa đồng bộ Firebase: " + e.message + ")");
+      return;
+    }
+  }
   showToast("Đã lưu thư mục OTA mặc định!");
 };
 
 window.testOtaBinUrl = async function(){
-  const url = String(document.getElementById("otaUrlIn")?.value || "").trim();
+  const urlEl = document.getElementById("otaUrlIn");
+  const url = normalizeOtaUrl(urlEl ? urlEl.value : "");
+  if(urlEl && url !== urlEl.value) urlEl.value = url;
   const resEl = document.getElementById("otaUrlTestRes");
   if(!url || !/^https?:\/\//i.test(url)){
     return showToast("Đường dẫn file .bin chưa hợp lệ!");
   }
+  if(!/\.bin(\?|#|$)/i.test(url)){
+    if(resEl){
+      resEl.style.display = "block";
+      resEl.style.color = "#DC2626";
+      resEl.textContent = "⚠️ Đường dẫn không kết thúc bằng .bin — kiểm tra lại tên file firmware!";
+    }
+    return;
+  }
   if(resEl){
     resEl.style.display = "block";
     resEl.style.color = "var(--primary-d)";
-    resEl.textContent = "⏳ Đang kiểm tra file .bin trên máy chủ...";
+    resEl.textContent = "⏳ Đang kiểm tra file & chữ ký ESP8266 (byte 0xE9)...";
   }
   try{
-    const resp = await fetch(url, { method: "HEAD", cache: "no-store" });
-    if(resp.ok){
-      const len = Number(resp.headers.get("content-length") || 0);
-      const kbTxt = len > 0 ? ` (${Math.round(len/1024)} KB)` : "";
-      if(len > 1024 * 1024){
-        if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `⚠️ File quá lớn${kbTxt} (> 1 MB), ESP8266 bản 4MB có thể không đủ vùng OTA!`; }
-      } else {
-        if(resEl){ resEl.style.color = "#059669"; resEl.textContent = `✅ Tìm thấy file hợp lệ trên GitHub${kbTxt} — Sẵn sàng gửi xuống ESP!`; }
-      }
-    } else {
-      if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `❌ Không thấy file (HTTP ${resp.status}). Kiểm tra đã đẩy đúng tên file lên GitHub Pages chưa!`; }
+    const resp = await fetch(url, { method: "GET", headers: { "Range": "bytes=0-0" }, cache: "no-store" });
+    if(!resp.ok && resp.status !== 206){
+      if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `❌ Không thấy file (HTTP ${resp.status}). Kiểm tra đã đẩy đúng tên file vào thư mục /ota/ trên GitHub chưa!`; }
+      return;
+    }
+    let totalLen = 0;
+    const cr = resp.headers.get("content-range") || "";
+    const crMatch = cr.match(/\/(\d+)\s*$/);
+    if(crMatch) totalLen = Number(crMatch[1]);
+    else totalLen = Number(resp.headers.get("content-length") || 0);
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    const firstByte = buf.length > 0 ? buf[0] : -1;
+    const kbTxt = totalLen > 0 ? ` (${Math.round(totalLen/1024)} KB)` : "";
+    if(firstByte !== -1 && firstByte !== 0xE9){
+      if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `❌ File tải được KHÔNG phải firmware ESP8266 (byte đầu 0x${firstByte.toString(16).toUpperCase()}, chuẩn phải là 0xE9)${kbTxt}!`; }
+      return;
+    }
+    if(totalLen > 1024 * 1024){
+      if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `⚠️ File quá lớn${kbTxt} (> 1 MB), ESP8266 bản 4MB có thể không đủ vùng OTA!`; }
+      return;
+    }
+    if(resEl){
+      resEl.style.color = "#059669";
+      resEl.textContent = `✅ File hợp lệ trên GitHub${kbTxt}${firstByte === 0xE9 ? " • đúng chuẩn ESP8266 (0xE9)" : ""} — Sẵn sàng nạp!`;
     }
   }catch(_){
-    if(resEl){ resEl.style.color = "#B45309"; resEl.textContent = "ℹ️ Trình duyệt chặn đọc trước CORS (thường gặp với link GitHub Releases), nhưng ESP8266 vẫn có thể tải trực tiếp được."; }
+    try{
+      const r2 = await fetch(url, { method: "HEAD", cache: "no-store" });
+      if(r2.ok){
+        const len = Number(r2.headers.get("content-length") || 0);
+        const kbTxt = len > 0 ? ` (${Math.round(len/1024)} KB)` : "";
+        if(resEl){
+          resEl.style.color = len > 1024 * 1024 ? "#DC2626" : "#059669";
+          resEl.textContent = len > 1024 * 1024
+            ? `⚠️ File quá lớn${kbTxt} (> 1 MB)!`
+            : `✅ Tìm thấy file trên GitHub${kbTxt} — Sẵn sàng gửi xuống ESP!`;
+        }
+      } else {
+        if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `❌ Không thấy file (HTTP ${r2.status}). Kiểm tra đã đẩy đúng tên file vào /ota/ chưa!`; }
+      }
+    }catch(__){
+      if(resEl){ resEl.style.color = "#B45309"; resEl.textContent = "ℹ️ Trình duyệt chặn kiểm tra trước CORS (hay gặp với link GitHub Releases), nhưng ESP8266 vẫn có thể tải trực tiếp được."; }
+    }
   }
 };
 
@@ -12458,36 +12702,50 @@ window.triggerRemoteOta = function(stId){
   if(!isOn){
     return showToast(`${st.name} đang mất kết nối — chỉ nạp OTA khi ESP8266 đang Online!`);
   }
-  const base = String(document.getElementById("otaBaseUrlIn")?.value || "").trim();
-  const ver = String(document.getElementById("otaVerIn")?.value || "").trim().replace(/^v/i, "");
-  const binUrl = String(document.getElementById("otaUrlIn")?.value || "").trim();
+  const curOtaBadge = formatOtaStatusBadge(st.ota, st.fwVer);
+  if(curOtaBadge.busy){
+    return showToast("ESP8266 đang trong quá trình OTA — vui lòng chờ hoặc bấm Hủy lệnh chờ!");
+  }
+  const base = normalizeOtaBaseUrl(document.getElementById("otaBaseUrlIn")?.value || "");
+  const ver = sanitizeFwVerInput(document.getElementById("otaVerIn")?.value || "");
+  const urlEl = document.getElementById("otaUrlIn");
+  const binUrl = normalizeOtaUrl(urlEl ? urlEl.value : "");
+  if(urlEl && binUrl !== urlEl.value) urlEl.value = binUrl;
   const keepPump = document.getElementById("otaKeepPumpSel")?.value === "1";
 
   if(!ver) return showToast("Vui lòng nhập số phiên bản mới (VD: 2.1)!");
   if(!binUrl || !/^https?:\/\//i.test(binUrl)) return showToast("Đường dẫn file .bin phải bắt đầu bằng https:// hoặc http://!");
-  if(st.fwVer && st.fwVer === ver){
+  if(st.fwVer && normalizeFwVer(st.fwVer) === ver){
     return showToast(`ESP8266 đã đang chạy đúng phiên bản v${ver}! Hãy đổi số phiên bản mới.`);
   }
 
-  const pumpRunning = isTruthyPin(st.pins && st.pins.V1) || isTruthyPin(st.pins && st.pins.V2);
+  const runningPumps = getStationRunningPumps(st);
+  const weakWifi = (st.rssi != null && !isNaN(Number(st.rssi)) && Number(st.rssi) < -78);
   let warnMsg = `Gửi lệnh nạp Firmware v${ver} cho "${st.name}" (${st.deviceId}) từ link:\n${binUrl}`;
+  if(!/\.bin(\?|#|$)/i.test(binUrl)){
+    warnMsg += "\n\n⚠️ Chú ý: Đường dẫn không kết thúc bằng .bin!";
+  }
+  if(weakWifi){
+    warnMsg += `\n\n📶 Cảnh báo sóng WiFi yếu (${st.rssi} dBm) — dễ rớt mạng giữa chừng khi đang tải file .bin!`;
+  }
   if(keepPump){
     warnMsg += "\n\n⚡ Chế độ KHÔNG TẮT BƠM: ESP sẽ giữ nguyên trạng thái chốt PCF8575/mạch tự giữ khi mềm-reboot. Đảm bảo tủ có rơ-le nhiệt/biến tần bảo vệ độc lập!";
-  } else if(pumpRunning){
-    warnMsg += "\n\n⚠️ Bơm đang chạy — ESP sẽ tự TẮT bơm về trạng thái an toàn trước khi nạp (~20 giây).";
+  } else if(runningPumps.length){
+    warnMsg += `\n\n⚠️ Đang chạy (${runningPumps.join(", ")}) — ESP sẽ tự TẮT bơm về trạng thái an toàn trước khi nạp (~20 giây).`;
   }
 
   openConfirmModal({
     title: `🚀 Xác nhận nạp OTA v${ver}`,
     msg: warnMsg,
     okLabel: "Bắt đầu nạp OTA",
-    danger: !keepPump && pumpRunning,
+    danger: (!keepPump && runningPumps.length > 0) || weakWifi,
     onConfirm: async function(){
       if(base && /^https?:\/\//i.test(base)){
-        state.config.otaBaseUrl = base.endsWith("/") ? base : (base + "/");
+        state.config.otaBaseUrl = base;
       }
       const payload = {
         cmd: 1,
+        targetDevice: st.deviceId,
         version: ver,
         url: binUrl,
         keepPump: !!keepPump,
@@ -12495,35 +12753,45 @@ window.triggerRemoteOta = function(stId){
         requestedAt: Date.now(),
         requestedBy: (currentUser && (currentUser.name || currentUser.username)) || "Admin"
       };
+      const runSeq = ++otaDemoRunSeq;
+      otaLocalWriteMeta[st.id] = { at: Date.now(), pendingUntil: Date.now() + 4500, expectedCmd: 1, expectedStatus: "pending" };
+      delete otaLastNotifiedStatus[st.id];
       st.ota = payload;
       addAudit("Cập nhật OTA ESP8266", `${st.deviceId} → v${ver} (${keepPump ? "Giữ bơm" : "Tắt bơm an toàn"})`, st, info.branch, true);
-      saveState(true);
+      saveState(false);
       refreshOtaModalLiveStatus();
 
       if(state.config.mode === "firebase"){
         try{
           await fbRequest(`/devices/${st.deviceId}/ota`, "PUT", payload, "", 7000);
+          if(base && /^https?:\/\//i.test(base)){
+            fbRequest("/app_config", "PATCH", { otaBaseUrl: base }, "", 5000).catch(()=>{});
+          }
           showToast(`🚀 Đã gửi lệnh OTA v${ver} xuống ${st.name}! Đang chờ ESP tải...`);
           refreshOtaModalLiveStatus();
         }catch(e){
           st.ota.status = "err:" + (e.message || "Không ghi được Firebase");
           st.ota.cmd = 0;
+          delete otaLocalWriteMeta[st.id];
           refreshOtaModalLiveStatus();
           showToast("Lỗi gửi lệnh OTA: " + e.message);
         }
       } else {
-        // Mô phỏng quy trình OTA đầy đủ ở chế độ Demo để người dùng trải nghiệm ngay
         showToast(`[Demo] Đang giả lập ESP8266 tải Firmware v${ver}...`);
         setTimeout(()=>{
-          if(!st.ota || st.ota.cmd !== 1) return;
+          if(runSeq !== otaDemoRunSeq || !st.ota || Number(st.ota.cmd) !== 1 || st.ota.status === "cancelled") return;
           st.ota.cmd = 0;
           st.ota.status = "downloading:" + ver;
-          if(!keepPump){ st.pins.V1 = 0; st.pins.V2 = 0; }
+          if(!keepPump){
+            getStationPumpPins(st).forEach(p=>{ if(st.pins[p] !== undefined) st.pins[p] = 0; });
+          }
           refreshOtaModalLiveStatus();
           if(activeStationId === st.id) refreshGridValues(true);
           setTimeout(()=>{
+            if(runSeq !== otaDemoRunSeq || !st.ota || st.ota.status === "cancelled") return;
             st.fwVer = ver;
             st.ota.status = "ok:" + ver;
+            st.ota.current_ver = ver;
             st.pins.UPTIME_S = 2;
             refreshOtaModalLiveStatus();
             showToast(`✅ [Demo] ${st.name} đã cập nhật thành công Firmware v${ver}!`);
@@ -12539,6 +12807,8 @@ window.cancelRemoteOta = async function(stId){
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
+  otaDemoRunSeq++; // Hủy mọi timer mô phỏng Demo đang chạy
+  otaLocalWriteMeta[st.id] = { at: Date.now(), pendingUntil: Date.now() + 4500, expectedCmd: 0, expectedStatus: "cancelled" };
   if(!st.ota) st.ota = {};
   st.ota.cmd = 0;
   st.ota.status = "cancelled";

@@ -10,15 +10,20 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=541">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=541">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=541">
+<link rel="manifest" href="manifest.json?v=544">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=544">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=544">
 <style>
 :root{
-  --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
-  --primary:#0284C7; --primary-d:#0369A1; --emerald:#10B981; --emerald-d:#059669;
+  --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
+  --card:#FFFFFF; --card-soft:#F8FAFC; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
+  --primary:#0284C7; --primary-d:#0369A1; --primary-soft:#E0F2FE; --primary-soft-border:#7DD3FC;
+  --emerald:#10B981; --emerald-d:#059669;
   --danger:#EF4444; --amber:#F59E0B; --indigo:#6366F1; --navy:#071A33; --ocean:#0D3B66;
-  --radius:14px; --shadow:0 2px 10px rgba(15,23,42,.06);
+  --topbar-bg:linear-gradient(135deg,#071A33 0%,#0D3B66 55%,#0284C7 100%);
+  --topbar-text:#FFFFFF; --topbar-sub:#BAE6FD;
+  --radius:16px; --w-radius:16px; --shadow:0 6px 20px rgba(15,23,42,.07);
+  --w-card-bg:rgba(255,255,255,.94); --w-card-border:rgba(148,163,184,.26); --w-card-shadow:0 4px 16px rgba(15,23,42,.06);
   --row-h:46px; --grid-gap:8px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -691,6 +696,170 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle.on{background:#10B981;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
+
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.44) ===== */
+body{background-color:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;transition:background-color .25s ease,color .2s ease;}
+.topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
+.topbar-row{position:relative;z-index:2;}
+.login-hero{background:var(--topbar-bg);}
+.topbar-season-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+.fx-item{position:absolute;top:-14px;opacity:.52;font-size:13px;user-select:none;animation:fxFloat var(--fx-dur,9s) linear infinite;animation-delay:var(--fx-del,0s);left:var(--fx-x,50%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.22));}
+@keyframes fxFloat{0%{transform:translate3d(0,-6px,0) rotate(0deg);opacity:0;}12%{opacity:.62;}85%{opacity:.48;}100%{transform:translate3d(var(--fx-drift,18px),64px,0) rotate(var(--fx-rot,160deg));opacity:0;}}
+.top-season-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);white-space:nowrap;flex-shrink:0;line-height:1.35;cursor:pointer;max-width:148px;overflow:hidden;text-overflow:ellipsis;}
+.top-season-pill:active{transform:scale(.95);}
+
+/* Dynamic Primary Accent Wiring */
+.branch-pill.active{background:var(--primary-soft);color:var(--primary-d);border-color:var(--primary);}
+.branch-sort-btn.active{background:var(--primary-soft);color:var(--primary-d);border-color:var(--primary-soft-border);}
+.st-tab.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(2,132,199,.24);}
+.st-card,.station-card{background:var(--card);border-radius:var(--radius);border-color:var(--border);box-shadow:var(--shadow);}
+.st-icon-wrap{background:var(--primary-soft);color:var(--primary);}
+.st-press-hero:not(.low):not(.high){background:linear-gradient(180deg,var(--card-soft) 0%,var(--primary-soft) 100%);border-color:var(--primary-soft-border);}
+.st-press-hero:not(.low):not(.high) .st-press-lbl,.st-press-hero:not(.low):not(.high) .st-press-unit{color:var(--primary-d);}
+.st-press-hero:not(.low):not(.high) .st-press-num{color:var(--primary);}
+.st-pin-bar:not(.low):not(.high) .st-pin-bar-val,.st-pin-min:not(.low):not(.high) .st-pin-min-val{color:var(--primary);}
+.st-pin-bar:not(.low):not(.high) .st-pin-bar-fill{background:linear-gradient(90deg,var(--primary-soft-border),var(--primary));}
+.push-btn{background:linear-gradient(135deg,var(--primary),var(--primary-d));}
+.seg-item.active,.day-chip.on,.chart-rng-btn.active,.chart-nav-btn.pan-on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.step-btn{background:var(--primary-soft);color:var(--primary-d);}
+.step-btn:active{background:var(--primary);color:#fff;}
+.w-range-slider{accent-color:var(--primary);}
+.sort-mode-btn.active,.pick-item.active,.style-opt.active,.lang-modal-opt.active,.av-opt.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);}
+.hub-group-title,.member-br-line{color:var(--primary-d);}
+.hub-ico{background:var(--primary-soft);color:var(--primary);}
+.hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
+.w-icon{color:var(--primary);}
+
+/* Modern Widget Surface Styles (card / glass / flat) */
+.w-card{border-radius:var(--w-radius);}
+html.wstyle-card .grid-board:not(.editing) .w-card{background:var(--w-card-bg);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
+html.wstyle-card .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
+html.wstyle-card .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
+html.wstyle-card .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-card .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+html.wstyle-glass .grid-board:not(.editing) .w-card{background:var(--w-card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
+html.wstyle-glass .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
+html.wstyle-glass .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
+html.wstyle-glass .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+
+/* Per-Widget Custom Color Overrides */
+.grid-board:not(.editing) .w-card.w-has-bg{background:var(--w-custom-bg)!important;box-shadow:var(--w-card-shadow);}
+.grid-board.editing .w-card.w-has-bg{background:var(--w-custom-bg)!important;}
+.grid-board:not(.editing) .w-card.w-has-accent{border:1.5px solid var(--w-custom-accent)!important;}
+.w-card.w-has-accent .w-icon{color:var(--w-custom-accent)!important;}
+.w-card.w-has-accent .push-btn{background:var(--w-custom-accent)!important;box-shadow:0 4px 14px rgba(15,23,42,.22);}
+.w-card.w-has-accent .sw-card-btn.on,.w-card.w-has-accent .sw-round.on,.w-card.w-has-accent .sw-rocker.on .rk-i{background:var(--w-custom-accent)!important;border-color:var(--w-custom-accent)!important;}
+.w-card.w-has-accent .seg-item.active,.w-card.w-has-accent .day-chip.on,.w-card.w-has-accent .chart-rng-btn.active{background:var(--w-custom-accent)!important;border-color:var(--w-custom-accent)!important;color:#fff!important;}
+.w-card.w-has-accent .step-btn{background:var(--w-custom-accent)!important;color:#fff!important;}
+.w-card.w-has-accent .w-range-slider{accent-color:var(--w-custom-accent)!important;}
+.w-card.w-has-text .w-title,.w-card.w-has-text .val-big,.w-card.w-has-text .val-unit,.w-card.w-has-text .clk-time,.w-card.w-has-text .sw-icon-title,.w-card.w-has-text .stepper-row b{color:var(--w-custom-text)!important;}
+
+/* Dark Mode Full Surface Polish */
+html.theme-dark body{color:var(--text);}
+html.theme-dark .branch-bar-wrap,html.theme-dark .st-tabs-bar{background:rgba(15,23,42,.92);border-bottom-color:var(--border);backdrop-filter:blur(10px);}
+html.theme-dark .branch-pill,html.theme-dark .st-tab{background:rgba(30,41,59,.88);color:#CBD5E1;border-color:rgba(71,85,105,.45);}
+html.theme-dark .branch-pill.active{background:var(--primary-soft);color:#E0F2FE;border-color:var(--primary);}
+html.theme-dark .branch-sort-btn,html.theme-dark .st-mini-btn{background:rgba(30,41,59,.92);color:#CBD5E1;border-color:rgba(71,85,105,.55);}
+html.theme-dark .station-card{background:var(--card);border-color:var(--border);}
+html.theme-dark .st-name,html.theme-dark .w-title,html.theme-dark .val-big,html.theme-dark .clk-time,html.theme-dark .sw-icon-title,html.theme-dark .sort-row-name,html.theme-dark .member-name{color:#F1F5F9;}
+html.theme-dark .val-unit,html.theme-dark .clk-date,html.theme-dark .hub-sub,html.theme-dark .member-sub,html.theme-dark .tank-m-lbl,html.theme-dark .st-pin-bar-lbl,html.theme-dark .st-pin-min-lbl{color:#94A3B8;}
+html.theme-dark .st-press-hero:not(.low):not(.high){background:linear-gradient(180deg,rgba(30,41,59,.9) 0%,rgba(14,116,144,.28) 100%);border-color:rgba(56,189,248,.32);}
+html.theme-dark .st-press-hero.low{background:linear-gradient(180deg,rgba(69,26,3,.75) 0%,rgba(120,53,15,.65) 100%);border-color:rgba(245,158,11,.45);}
+html.theme-dark .st-press-hero.high{background:linear-gradient(180deg,rgba(69,10,10,.78) 0%,rgba(127,29,29,.65) 100%);border-color:rgba(248,113,113,.45);}
+html.theme-dark .st-pin-bar{background:rgba(30,41,59,.85);border-color:var(--border);}
+html.theme-dark .st-pin-bar-track{background:#334155;}
+html.theme-dark .sw-card-btn:not(.on){background:#1E293B;border-color:#334155;color:#E2E8F0;}
+html.theme-dark .sw-round:not(.on){background:#1E293B;border-color:#475569;color:#94A3B8;}
+html.theme-dark .sw-rocker{background:#1E293B;border-color:#475569;}
+html.theme-dark .sw-rocker .rk-i{background:#1E293B;color:#94A3B8;}
+html.theme-dark .sw-rocker.on .rk-o{background:#1E293B;color:#64748B;}
+html.theme-dark .seg-row,html.theme-dark .mode-tabs{background:#1E293B;}
+html.theme-dark .seg-item,html.theme-dark .day-chip:not(.on),html.theme-dark .chart-rng-btn:not(.active){color:#94A3B8;background:#1E293B;border-color:#334155;}
+html.theme-dark .chart-nav-bar,html.theme-dark .chart-pill,html.theme-dark .w-slider-pill-wrap,html.theme-dark .clk-compact{background:#1E293B;border-color:#334155;color:#E2E8F0;}
+html.theme-dark .chart-nav-btn{background:#0F172A;border-color:#334155;color:#CBD5E1;}
+html.theme-dark .chart-nav-span{color:#CBD5E1;}
+html.theme-dark .stepper-dual-row{background:#1E293B;border-color:#334155;color:#F1F5F9;}
+html.theme-dark .stepper-dual-row.min-row{background:rgba(120,53,15,.35);border-color:rgba(245,158,11,.4);}
+html.theme-dark .stepper-dual-row.max-row{background:rgba(127,29,29,.35);border-color:rgba(248,113,113,.4);}
+html.theme-dark .grid-board.editing{background-color:#0F172A;border-color:rgba(56,189,248,.45);}
+html.theme-dark .grid-board.editing .w-card{background:rgba(30,41,59,.95);border-color:#475569;}
+html.theme-dark .w-ctrl-btn{background:#1E293B;border-color:#475569;color:#E2E8F0;}
+html.theme-dark .modal,html.theme-dark .confirm-box,html.theme-dark .login-card{background:#111C2E;color:#F1F5F9;border:1px solid #1E293B;}
+html.theme-dark .modal-head,html.theme-dark .modal-foot,html.theme-dark .confirm-foot{background:#0B1322;border-color:#1E293B;}
+html.theme-dark .modal-head h3,html.theme-dark .confirm-title{color:#F8FAFC;}
+html.theme-dark .confirm-msg,html.theme-dark .input-group label{color:#CBD5E1;}
+html.theme-dark input,html.theme-dark select,html.theme-dark textarea{background:#0F172A;border-color:#334155;color:#F1F5F9;}
+html.theme-dark .btn-ghost,html.theme-dark .btn-icon.dark{background:#1E293B;color:#E2E8F0;}
+html.theme-dark .btn-outline{background:#0F172A;border-color:#334155;color:#E2E8F0;}
+html.theme-dark .hub-group,html.theme-dark .hub-item,html.theme-dark .member-card,html.theme-dark .sort-row,html.theme-dark .style-opt,html.theme-dark .pick-item,html.theme-dark .lang-modal-opt,html.theme-dark .demo-role-btn{background:#17253B;border-color:#263752;color:#E2E8F0;}
+html.theme-dark .hub-group-btn{background:#1E293B;border-color:#334155;color:#F1F5F9;}
+html.theme-dark .tbl th{background:#0F172A;color:#94A3B8;}
+html.theme-dark .tbl td{border-bottom-color:#1E293B;color:#E2E8F0;}
+html.theme-dark .badge-slate{background:#1E293B;color:#CBD5E1;}
+
+/* Theme Studio Modal UI */
+.theme-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px;}
+.theme-mode-btn{padding:8px 6px;border-radius:11px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--muted);font-size:11.5px;font-weight:800;text-align:center;line-height:1.25;transition:all .15s;}
+.theme-mode-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 2px 10px rgba(2,132,199,.16);}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.theme-card{border:2px solid var(--border);border-radius:13px;overflow:hidden;background:var(--card);text-align:left;transition:transform .12s,border-color .15s,box-shadow .15s;padding:0;display:flex;flex-direction:column;}
+.theme-card:active{transform:scale(.97);}
+.theme-card.active{border-color:var(--primary);box-shadow:0 0 0 3px rgba(2,132,199,.18);}
+.theme-swatch{height:34px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#fff;font-size:15px;}
+.theme-swatch-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.78);box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.theme-card-meta{padding:7px 9px;}
+.theme-card-name{font-size:12px;font-weight:800;color:var(--text);line-height:1.2;}
+.theme-card-sub{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.2;}
+.w-color-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.w-cp-dot{width:26px;height:26px;border-radius:8px;border:2px solid rgba(15,23,42,.15);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;cursor:pointer;transition:transform .12s;}
+.w-cp-dot:active{transform:scale(.92);}
+.w-color-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.w-color-cell{display:flex;flex-direction:column;gap:4px;}
+.w-color-cell label{font-size:10.5px;font-weight:700;color:var(--muted);margin:0;}
+.w-color-pick-wrap{display:flex;align-items:center;gap:4px;}
+.w-color-pick-wrap input[type="color"]{height:30px;padding:2px;border-radius:8px;cursor:pointer;flex:1;min-width:0;}
+.w-color-clr{width:24px;height:28px;border-radius:7px;background:var(--card-soft);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.theme-sync-box{border-radius:13px;padding:11px 12px;margin-bottom:12px;border:1.5px solid var(--border);background:var(--card-soft);display:flex;flex-direction:column;gap:8px;}
+.theme-sync-box.on{border-color:var(--primary);background:var(--primary-soft);}
+html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:rgba(56,189,248,.48);}
+.theme-sync-meta{font-size:11px;color:var(--muted);line-height:1.4;}
+.theme-sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+/* Theme-aware Subpage button & Compact Stepper */
+.subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
+.stepper-compact-row{background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:999px;padding:3px 5px;}
+.stepper-compact-row .step-btn{width:26px;height:26px;border-radius:50%;font-size:15px;background:var(--card);border:1px solid var(--primary-soft-border);}
+.stepper-compact-row .step-val-btn b{font-size:14px;color:var(--primary-d);}
+.stepper-compact-row .step-val-btn span{font-size:10px;color:var(--muted);}
+html.theme-dark .stepper-compact-row{background:rgba(30,41,59,.92);border-color:#334155;}
+html.theme-dark .stepper-compact-row .step-btn{background:#0F172A;border-color:#475569;color:#38BDF8;}
+html.theme-dark .stepper-compact-row .step-val-btn b{color:#E0F2FE;}
+/* Dark Mode contrast polish for inline-styled modal sections (Alerts, Edit Widget, Subpage, Users, Station) */
+html.theme-dark .modal-body [style*="background:#F8FAFC"],
+html.theme-dark .modal-body [style*="background:#F1F5F9"],
+html.theme-dark .modal-body [style*="background:#fff;"],
+html.theme-dark .modal-body [style*="background:#FFFFFF"]{background:#17253B!important;border-color:#2A3D5C!important;color:#E2E8F0!important;}
+html.theme-dark .modal-body [style*="background:#F0F9FF"],
+html.theme-dark .modal-body [style*="background:#EFF6FF"]{background:rgba(14,165,233,.15)!important;border-color:rgba(56,189,248,.35)!important;color:#E0F2FE!important;}
+html.theme-dark .modal-body [style*="background:#FFFBEB"]{background:rgba(180,83,9,.22)!important;border-color:rgba(245,158,11,.42)!important;color:#FDE68A!important;}
+html.theme-dark .modal-body [style*="background:#FEF2F2"]{background:rgba(153,27,27,.26)!important;border-color:rgba(248,113,113,.42)!important;color:#FECACA!important;}
+html.theme-dark .modal-body [style*="background:#ECFDF5"],
+html.theme-dark .modal-body [style*="background:#F0FDF4"]{background:rgba(6,95,70,.26)!important;border-color:rgba(52,211,153,.4)!important;color:#A7F3D0!important;}
+html.theme-dark .modal-body [style*="color:#0F172A"],
+html.theme-dark .modal-body [style*="color:#334155"]{color:#F1F5F9!important;}
+html.theme-dark .modal-body [style*="color:#475569"],
+html.theme-dark .modal-body [style*="color:#64748B"]{color:#94A3B8!important;}
+html.theme-dark .modal-body [style*="color:#0369A1"],
+html.theme-dark .modal-body [style*="color:#1E40AF"]{color:#7DD3FC!important;}
+html.theme-dark .modal-body [style*="color:#92400E"]{color:#FCD34D!important;}
+html.theme-dark .modal-body [style*="color:#991B1B"],
+html.theme-dark .modal-body [style*="color:#B91C1C"]{color:#FCA5A5!important;}
+html.theme-dark .modal-body [style*="color:#065F46"]{color:#6EE7B7!important;}
+html.theme-dark .modal-body details{background:#17253B!important;border-color:#2A3D5C!important;}
+html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
+html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
+html.theme-dark .tank-chk-item{color:#E2E8F0;}
 </style>
 </head>
 <body>
@@ -763,7 +932,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.41 APK</span>
+          <span class="badge badge-sky">v5.44 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -818,6 +987,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 <!-- ==================== MAIN APP VIEW ==================== -->
 <div id="appView" class="hidden">
   <header class="topbar">
+    <div id="topbarSeasonFx" class="topbar-season-fx"></div>
     <div class="topbar-row">
       <div class="flex gap-8" style="min-width:0;flex:1;align-items:center;">
         <button type="button" id="btnBackHome" class="btn-icon hidden" onclick="closeStation()" title="Quay lại danh sách trạm">←</button>
@@ -827,7 +997,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.41</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.44</span>
+            <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
         <div class="topbar-user-wrap hidden" id="topStationHeaderInfo">
@@ -879,6 +1050,515 @@ const DEFAULT_FB_KEY = "AIzaSyCVArRRt9rBsoNzQ0Ky7cr8njRiuNOZ3es";
 const STORAGE_KEY = "kwa_iot_studio_v3_state";
 const LOCAL_ALERTS_KEY = "kwa_iot_local_alerts_v1";
 let localAlertsStore = null;
+const THEME_KEY = "kwa_iot_theme_v1";
+let appThemeState = null;
+
+/* ==================== MODERN THEME & VIETNAMESE SEASONAL / FESTIVAL ENGINE ==================== */
+// Bảng lịch Âm Việt Nam chuẩn (Mùng 1 Tết, Giỗ Tổ Hùng Vương 10/3 ÂL, Trung Thu 15/8 ÂL) giai đoạn 2025-2035
+const VN_LUNAR_EVENTS = {
+  2025: { tet:"2025-01-29", gioto:"2025-04-07", trungthu:"2025-10-06" },
+  2026: { tet:"2026-02-17", gioto:"2026-04-26", trungthu:"2026-09-25" },
+  2027: { tet:"2027-02-06", gioto:"2027-04-16", trungthu:"2027-09-15" },
+  2028: { tet:"2028-01-26", gioto:"2028-04-04", trungthu:"2028-10-03" },
+  2029: { tet:"2029-02-13", gioto:"2029-04-23", trungthu:"2029-09-22" },
+  2030: { tet:"2030-02-03", gioto:"2030-04-12", trungthu:"2030-09-12" },
+  2031: { tet:"2031-01-23", gioto:"2031-04-01", trungthu:"2031-10-01" },
+  2032: { tet:"2032-02-11", gioto:"2032-04-19", trungthu:"2032-09-19" },
+  2033: { tet:"2033-01-31", gioto:"2033-04-09", trungthu:"2033-09-08" },
+  2034: { tet:"2034-02-19", gioto:"2034-04-28", trungthu:"2034-09-27" },
+  2035: { tet:"2035-02-08", gioto:"2035-04-17", trungthu:"2035-09-16" }
+};
+
+const THEME_PRESETS = {
+  modern_kwa: {
+    id:"modern_kwa", cat:"modern", icon:"🌊", name:"KWA Hiện đại", sub:"Xanh nước sáng, thẻ nổi sạch",
+    dark:false, primary:"#0284C7", primaryD:"#0369A1", primarySoft:"#E0F2FE", primarySoftBorder:"#7DD3FC",
+    bg:"#EEF4FA", bgGrad:"radial-gradient(circle at 10% 0%,rgba(56,189,248,.16),transparent 42%),radial-gradient(circle at 90% 10%,rgba(99,102,241,.09),transparent 38%)",
+    topbarBg:"linear-gradient(135deg,#071A33 0%,#0D3B66 55%,#0284C7 100%)", metaColor:"#0D3B66", fx:[]
+  },
+  dark_scada: {
+    id:"dark_scada", cat:"modern", icon:"🌙", name:"Dark SCADA Pro", sub:"Nền tối dịu mắt cho trực ca đêm",
+    dark:true, primary:"#38BDF8", primaryD:"#0284C7", primarySoft:"rgba(56,189,248,.22)", primarySoftBorder:"rgba(56,189,248,.48)",
+    bg:"#0A1120", bgGrad:"radial-gradient(circle at 15% 0%,rgba(14,165,233,.16),transparent 45%),radial-gradient(circle at 85% 20%,rgba(99,102,241,.12),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#020617 0%,#0F172A 60%,#0C4A6E 100%)", metaColor:"#0F172A", fx:[]
+  },
+  glass_aurora: {
+    id:"glass_aurora", cat:"modern", icon:"💎", name:"Tím-Xanh Aurora", sub:"Phong cách hiện đại trẻ trung",
+    dark:false, primary:"#6366F1", primaryD:"#4F46E5", primarySoft:"#EEF2FF", primarySoftBorder:"#A5B4FC",
+    bg:"#F3F4FC", bgGrad:"radial-gradient(circle at 12% 0%,rgba(99,102,241,.16),transparent 45%),radial-gradient(circle at 88% 12%,rgba(236,72,153,.11),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#1E1B4B 0%,#3730A3 55%,#2563EB 100%)", metaColor:"#312E81", fx:[]
+  },
+  eco_emerald: {
+    id:"eco_emerald", cat:"modern", icon:"🌿", name:"Xanh Ngọc Eco", sub:"Mát mắt, sạch & bền vững",
+    dark:false, primary:"#059669", primaryD:"#047857", primarySoft:"#D1FAE5", primarySoftBorder:"#6EE7B7",
+    bg:"#ECFDF5", bgGrad:"radial-gradient(circle at 15% 0%,rgba(16,185,129,.15),transparent 44%),radial-gradient(circle at 88% 14%,rgba(6,182,212,.10),transparent 38%)",
+    topbarBg:"linear-gradient(135deg,#064E3B 0%,#047857 58%,#0D9488 100%)", metaColor:"#065F46", fx:[]
+  },
+  warm_sunset: {
+    id:"warm_sunset", cat:"modern", icon:"🌅", name:"Cam Hoàng Hôn", sub:"Năng động, ấm áp & nổi bật",
+    dark:false, primary:"#EA580C", primaryD:"#C2410C", primarySoft:"#FFEDD5", primarySoftBorder:"#FDBA74",
+    bg:"#FFF7ED", bgGrad:"radial-gradient(circle at 12% 0%,rgba(249,115,22,.14),transparent 44%),radial-gradient(circle at 90% 10%,rgba(245,158,11,.12),transparent 38%)",
+    topbarBg:"linear-gradient(135deg,#431407 0%,#9A3412 52%,#EA580C 100%)", metaColor:"#9A3412", fx:[]
+  },
+  cyber_neon: {
+    id:"cyber_neon", cat:"modern", icon:"⚡", name:"Cyber Neon", sub:"Đen sâu + Cyan công nghiệp",
+    dark:true, primary:"#06B6D4", primaryD:"#0891B2", primarySoft:"rgba(6,182,212,.22)", primarySoftBorder:"rgba(34,211,238,.5)",
+    bg:"#050914", bgGrad:"radial-gradient(circle at 18% 0%,rgba(6,182,212,.18),transparent 42%),radial-gradient(circle at 86% 18%,rgba(168,85,247,.14),transparent 42%)",
+    topbarBg:"linear-gradient(135deg,#030712 0%,#164E63 60%,#0E7490 100%)", metaColor:"#083344", fx:["✦","⚡","✧"]
+  },
+  /* ---- MÙA & LỄ HỘI VIỆT NAM ---- */
+  vn_tet: {
+    id:"vn_tet", cat:"vn", icon:"🧧", name:"Tết Nguyên Đán", sub:"23 tháng Chạp → Mùng 7 Tết ÂL",
+    dark:false, primary:"#DC2626", primaryD:"#991B1B", primarySoft:"#FEE2E2", primarySoftBorder:"#FCA5A5",
+    bg:"#FFF8EE", bgGrad:"radial-gradient(circle at 10% 0%,rgba(245,158,11,.18),transparent 45%),radial-gradient(circle at 90% 10%,rgba(220,38,38,.12),transparent 42%)",
+    topbarBg:"linear-gradient(135deg,#7F1D1D 0%,#B91C1C 58%,#D97706 100%)", metaColor:"#991B1B", fx:["🌼","🌸","🏮","✨","🧧"]
+  },
+  vn_le_lon: {
+    id:"vn_le_lon", cat:"vn", icon:"🇻🇳", name:"Đại lễ 30/4 • 2/9 • Giỗ Tổ", sub:"Giỗ Tổ 10/3 ÂL, 30/4–1/5 & Quốc Khánh 2/9",
+    dark:false, primary:"#DC2626", primaryD:"#B91C1C", primarySoft:"#FEF2F2", primarySoftBorder:"#FCA5A5",
+    bg:"#FDF7F5", bgGrad:"radial-gradient(circle at 15% 0%,rgba(234,179,8,.16),transparent 44%),radial-gradient(circle at 88% 12%,rgba(220,38,38,.12),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#7F1D1D 0%,#DC2626 62%,#B91C1C 100%)", metaColor:"#B91C1C", fx:["⭐","✨","⭐","✨"]
+  },
+  vn_trung_thu: {
+    id:"vn_trung_thu", cat:"vn", icon:"🏮", name:"Tết Trung Thu", sub:"10/8 → 16/8 Âm lịch",
+    dark:false, primary:"#D97706", primaryD:"#B45309", primarySoft:"#FEF3C7", primarySoftBorder:"#FCD34D",
+    bg:"#F8F6FF", bgGrad:"radial-gradient(circle at 85% 0%,rgba(245,158,11,.18),transparent 44%),radial-gradient(circle at 12% 10%,rgba(99,102,241,.13),transparent 42%)",
+    topbarBg:"linear-gradient(135deg,#1E1B4B 0%,#312E81 58%,#B45309 100%)", metaColor:"#312E81", fx:["🌕","🏮","✨","⭐"]
+  },
+  vn_giang_sinh: {
+    id:"vn_giang_sinh", cat:"vn", icon:"🎄", name:"Giáng Sinh & Năm Mới", sub:"18/12 → 03/01 Dương lịch",
+    dark:false, primary:"#059669", primaryD:"#047857", primarySoft:"#D1FAE5", primarySoftBorder:"#6EE7B7",
+    bg:"#F1F7F5", bgGrad:"radial-gradient(circle at 12% 0%,rgba(16,185,129,.14),transparent 44%),radial-gradient(circle at 88% 10%,rgba(220,38,38,.10),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#064E3B 0%,#065F46 56%,#B91C1C 100%)", metaColor:"#064E3B", fx:["❄️","✨","🎄","❄️","⭐"]
+  },
+  vn_tri_an: {
+    id:"vn_tri_an", cat:"vn", icon:"💐", name:"Lễ 8/3 • 20/10 • 20/11", sub:"Quốc tế Phụ nữ, 20/10 & Nhà giáo VN",
+    dark:false, primary:"#DB2777", primaryD:"#BE185D", primarySoft:"#FCE7F3", primarySoftBorder:"#F9A8D4",
+    bg:"#FDF4F8", bgGrad:"radial-gradient(circle at 12% 0%,rgba(236,72,153,.14),transparent 44%),radial-gradient(circle at 88% 12%,rgba(147,51,234,.11),transparent 42%)",
+    topbarBg:"linear-gradient(135deg,#581C87 0%,#9333EA 54%,#DB2777 100%)", metaColor:"#7E22CE", fx:["🌸","💐","✨","🌷"]
+  },
+  vn_xuan: {
+    id:"vn_xuan", cat:"vn", icon:"🌸", name:"Mùa Xuân", sub:"Tháng 2 – 4 • Tươi mới dịu nhẹ",
+    dark:false, primary:"#0D9488", primaryD:"#0F766E", primarySoft:"#CCFBF1", primarySoftBorder:"#5EEAD4",
+    bg:"#F0FDFA", bgGrad:"radial-gradient(circle at 15% 0%,rgba(20,184,166,.14),transparent 44%),radial-gradient(circle at 88% 10%,rgba(244,114,182,.12),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#134E4A 0%,#0F766E 58%,#0D9488 100%)", metaColor:"#0F766E", fx:["🌸","🍃","✨"]
+  },
+  vn_he: {
+    id:"vn_he", cat:"vn", icon:"☀️", name:"Mùa Hè Biển Xanh", sub:"Tháng 5 – 7 • Sáng rõ năng động",
+    dark:false, primary:"#0284C7", primaryD:"#0369A1", primarySoft:"#E0F2FE", primarySoftBorder:"#7DD3FC",
+    bg:"#EFF8FF", bgGrad:"radial-gradient(circle at 85% 0%,rgba(250,204,21,.15),transparent 42%),radial-gradient(circle at 12% 10%,rgba(14,165,233,.15),transparent 44%)",
+    topbarBg:"linear-gradient(135deg,#0C4A6E 0%,#0284C7 58%,#06B6D4 100%)", metaColor:"#0369A1", fx:["☀️","💧","✨"]
+  },
+  vn_thu: {
+    id:"vn_thu", cat:"vn", icon:"🍂", name:"Mùa Thu Vàng", sub:"Tháng 8 – 10 • Ấm áp thanh lịch",
+    dark:false, primary:"#D97706", primaryD:"#B45309", primarySoft:"#FEF3C7", primarySoftBorder:"#FCD34D",
+    bg:"#FFFBEB", bgGrad:"radial-gradient(circle at 14% 0%,rgba(245,158,11,.15),transparent 44%),radial-gradient(circle at 88% 12%,rgba(234,88,12,.10),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#451A03 0%,#92400E 56%,#D97706 100%)", metaColor:"#92400E", fx:["🍂","🍁","✨"]
+  },
+  vn_dong: {
+    id:"vn_dong", cat:"vn", icon:"❄️", name:"Mùa Đông Dịu Mát", sub:"Tháng 11 – 1 • Xanh chàm hiện đại",
+    dark:false, primary:"#2563EB", primaryD:"#1D4ED8", primarySoft:"#DBEAFE", primarySoftBorder:"#93C5FD",
+    bg:"#F1F5FB", bgGrad:"radial-gradient(circle at 15% 0%,rgba(59,130,246,.14),transparent 44%),radial-gradient(circle at 88% 12%,rgba(148,163,184,.16),transparent 40%)",
+    topbarBg:"linear-gradient(135deg,#0F172A 0%,#1E3A8A 58%,#2563EB 100%)", metaColor:"#1E3A8A", fx:["❄️","✨","❄️"]
+  }
+};
+
+function parseIsoLocalDate(str){
+  const parts = String(str || "").split("-").map(Number);
+  if(parts.length !== 3) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+function diffDaysLocal(a, b){
+  const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+  const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((utcA - utcB) / 86400000);
+}
+
+function detectVietnameseSeasonTheme(refDate=new Date()){
+  const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+  const y = d.getFullYear();
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+
+  // 1. Kiểm tra Tết Nguyên Đán (cả năm hiện tại và năm kế tiếp nếu cuối tháng 12 Dương lịch)
+  for(const yr of [y, y + 1]){
+    const ev = VN_LUNAR_EVENTS[yr];
+    if(!ev) continue;
+    const tetD = parseIsoLocalDate(ev.tet);
+    if(tetD){
+      const dd = diffDaysLocal(d, tetD);
+      if(dd >= -7 && dd <= 7){
+        return { presetId: "vn_tet", badge: "🧧 Tết Nguyên Đán", reason: `Đang trong dịp Tết Nguyên Đán ${yr}` };
+      }
+    }
+    const gtD = parseIsoLocalDate(ev.gioto);
+    if(gtD){
+      const dd = diffDaysLocal(d, gtD);
+      if(dd >= -2 && dd <= 1){
+        return { presetId: "vn_le_lon", badge: "🇻🇳 Giỗ Tổ Hùng Vương", reason: "Đang dịp Giỗ Tổ Hùng Vương (10/3 Âm lịch)" };
+      }
+    }
+    const ttD = parseIsoLocalDate(ev.trungthu);
+    if(ttD){
+      const dd = diffDaysLocal(d, ttD);
+      if(dd >= -5 && dd <= 1){
+        return { presetId: "vn_trung_thu", badge: "🏮 Tết Trung Thu", reason: "Đang dịp Tết Trung Thu (15/8 Âm lịch)" };
+      }
+    }
+  }
+
+  // 2. Các ngày lễ lớn Dương lịch tại Việt Nam
+  if((m === 12 && day >= 18) || (m === 1 && day <= 3)){
+    const lbl = (m === 12 && day <= 26) ? "🎄 Giáng Sinh" : "🎆 Chào Năm Mới";
+    return { presetId: "vn_giang_sinh", badge: lbl, reason: "Dịp Giáng Sinh & Chào Năm Mới (18/12 – 03/01)" };
+  }
+  if((m === 4 && day >= 26) || (m === 5 && day <= 3)){
+    return { presetId: "vn_le_lon", badge: "🇻🇳 Đại lễ 30/4 - 1/5", reason: "Kỷ niệm 30/4 & Quốc tế Lao động 1/5" };
+  }
+  if((m === 8 && day >= 28) || (m === 9 && day <= 5)){
+    return { presetId: "vn_le_lon", badge: "🇻🇳 Quốc Khánh 2/9", reason: "Kỷ niệm Quốc Khánh nước CHXHCN Việt Nam 2/9" };
+  }
+  if(m === 3 && day >= 6 && day <= 9){
+    return { presetId: "vn_tri_an", badge: "💐 Quốc tế Phụ nữ 8/3", reason: "Chúc mừng Ngày Quốc tế Phụ nữ 8/3" };
+  }
+  if(m === 10 && day >= 18 && day <= 21){
+    return { presetId: "vn_tri_an", badge: "💐 Phụ nữ VN 20/10", reason: "Chúc mừng Ngày Phụ nữ Việt Nam 20/10" };
+  }
+  if(m === 11 && day >= 18 && day <= 21){
+    return { presetId: "vn_tri_an", badge: "💐 Nhà giáo VN 20/11", reason: "Chúc mừng Ngày Nhà giáo Việt Nam 20/11" };
+  }
+
+  // 3. Tự động theo 4 mùa trong năm
+  if(m >= 2 && m <= 4) return { presetId: "vn_xuan", badge: `🌸 Mùa Xuân (T${m})`, reason: `Tự động theo tháng ${m} — Mùa Xuân` };
+  if(m >= 5 && m <= 7) return { presetId: "vn_he",   badge: `☀️ Mùa Hè (T${m})`,   reason: `Tự động theo tháng ${m} — Mùa Hè` };
+  if(m >= 8 && m <= 10) return { presetId: "vn_thu", badge: `🍂 Mùa Thu (T${m})`,  reason: `Tự động theo tháng ${m} — Mùa Thu` };
+  return { presetId: "vn_dong", badge: `❄️ Mùa Đông (T${m})`, reason: `Tự động theo tháng ${m} — Mùa Đông` };
+}
+
+function createDefaultThemeState(){
+  return {
+    mode: "preset",          // "auto_vn" | "preset" | "custom"
+    presetId: "modern_kwa",
+    autoPreviewId: "",       // Dùng để xem thử lễ hội khác khi đang bật auto_vn
+    widgetStyle: "card",     // "card" | "glass" | "flat"
+    radius: 16,              // 10 | 16 | 22
+    fxEnabled: true,
+    followAdminTheme: true,  // Thành viên tự động nhận giao diện lễ hội khi Admin bật đồng bộ
+    custom: {
+      dark: false,
+      primary: "#0284C7",
+      header: "#0D3B66",
+      bg: "#EEF4FA"
+    }
+  };
+}
+
+function sanitizeThemeState(raw){
+  const base = createDefaultThemeState();
+  if(!raw || typeof raw !== "object") return base;
+  if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
+  if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
+  if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
+  if(["card","glass","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
+  if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
+  if(typeof raw.followAdminTheme === "boolean") base.followAdminTheme = raw.followAdminTheme;
+  if(raw.custom && typeof raw.custom === "object"){
+    base.custom.dark = Boolean(raw.custom.dark);
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.primary || "")) base.custom.primary = raw.custom.primary;
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.header || "")) base.custom.header = raw.custom.header;
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.bg || "")) base.custom.bg = raw.custom.bg;
+  }
+  return base;
+}
+
+function createDefaultSharedTheme(){
+  return {
+    enabled: false,
+    syncSource: "auto_vn_only", // "auto_vn_only" (Tự động mùa lễ hội VN) | "mirror_admin" (Đồng bộ đúng giao diện Admin chọn)
+    mode: "auto_vn",
+    presetId: "vn_tet",
+    widgetStyle: "card",
+    radius: 16,
+    fxEnabled: true,
+    custom: { dark:false, primary:"#0284C7", header:"#0D3B66", bg:"#EEF4FA" },
+    updatedAt: 0,
+    updatedBy: ""
+  };
+}
+
+function sanitizeSharedTheme(raw){
+  const base = createDefaultSharedTheme();
+  if(!raw || typeof raw !== "object") return base;
+  base.enabled = Boolean(raw.enabled);
+  if(["auto_vn_only","mirror_admin"].includes(raw.syncSource)) base.syncSource = raw.syncSource;
+  if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
+  if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
+  if(["card","glass","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
+  if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
+  if(raw.custom && typeof raw.custom === "object"){
+    base.custom.dark = Boolean(raw.custom.dark);
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.primary || "")) base.custom.primary = raw.custom.primary;
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.header || "")) base.custom.header = raw.custom.header;
+    if(/^#[0-9a-fA-F]{6}$/.test(raw.custom.bg || "")) base.custom.bg = raw.custom.bg;
+  }
+  base.updatedAt = Number(raw.updatedAt || 0) || 0;
+  base.updatedBy = typeof raw.updatedBy === "string" ? raw.updatedBy : "";
+  return base;
+}
+
+function getSharedThemeConfig(){
+  if(typeof state !== "undefined" && state && state.config){
+    if(!state.config.sharedTheme || typeof state.config.sharedTheme !== "object"){
+      state.config.sharedTheme = createDefaultSharedTheme();
+    } else {
+      state.config.sharedTheme = sanitizeSharedTheme(state.config.sharedTheme);
+    }
+    return state.config.sharedTheme;
+  }
+  return createDefaultSharedTheme();
+}
+
+function isUsingAdminSyncedTheme(){
+  if(typeof currentUser === "undefined" || !currentUser) return false;
+  if(typeof isAdmin === "function" && isAdmin()) return false;
+  const shared = getSharedThemeConfig();
+  if(!shared.enabled) return false;
+  const local = getAppThemeState();
+  return local.followAdminTheme !== false;
+}
+
+function getEffectiveThemeState(){
+  const local = getAppThemeState();
+  if(!isUsingAdminSyncedTheme()) return local;
+  const shared = getSharedThemeConfig();
+  if(shared.syncSource === "auto_vn_only"){
+    return {
+      mode: "auto_vn",
+      presetId: shared.presetId,
+      autoPreviewId: "",
+      widgetStyle: local.widgetStyle,
+      radius: local.radius,
+      fxEnabled: shared.fxEnabled,
+      followAdminTheme: true,
+      custom: local.custom,
+      _fromAdmin: true
+    };
+  }
+  return {
+    mode: shared.mode,
+    presetId: shared.presetId,
+    autoPreviewId: "",
+    widgetStyle: shared.widgetStyle,
+    radius: shared.radius,
+    fxEnabled: shared.fxEnabled,
+    followAdminTheme: true,
+    custom: Object.assign({}, shared.custom),
+    _fromAdmin: true
+  };
+}
+
+function syncAdminThemeSnapshotToCloud(pushImmediately=false){
+  if(typeof isAdmin !== "function" || !isAdmin()) return;
+  const shared = getSharedThemeConfig();
+  if(!shared.enabled) return;
+  const local = getAppThemeState();
+  if(shared.syncSource === "auto_vn_only"){
+    shared.mode = "auto_vn";
+    shared.fxEnabled = local.fxEnabled !== false;
+  } else {
+    shared.mode = local.mode;
+    shared.presetId = local.presetId;
+    shared.widgetStyle = local.widgetStyle;
+    shared.radius = local.radius;
+    shared.fxEnabled = local.fxEnabled !== false;
+    shared.custom = Object.assign({}, local.custom);
+  }
+  shared.updatedAt = Date.now();
+  shared.updatedBy = (currentUser && (currentUser.name || currentUser.username)) || "Admin";
+  saveState(true);
+  if(pushImmediately && state.config.mode === "firebase"){
+    fbPushConfig(true);
+  }
+}
+
+function getAppThemeState(){
+  if(appThemeState) return appThemeState;
+  try{
+    const raw = localStorage.getItem(THEME_KEY);
+    if(raw){
+      appThemeState = sanitizeThemeState(JSON.parse(raw));
+      return appThemeState;
+    }
+  }catch(_){}
+  appThemeState = createDefaultThemeState();
+  return appThemeState;
+}
+
+function saveAppThemeState(){
+  const t = getAppThemeState();
+  const str = JSON.stringify(t);
+  try{ localStorage.setItem(THEME_KEY, str); }catch(_){}
+  try{ if(typeof idbSet === "function") idbSet(THEME_KEY, str); }catch(_){}
+}
+
+async function restoreAppThemeFromIdb(){
+  let hasLocal = false;
+  try{ hasLocal = !!localStorage.getItem(THEME_KEY); }catch(_){}
+  if(hasLocal) return;
+  try{
+    const idbRaw = await idbGet(THEME_KEY);
+    if(idbRaw){
+      appThemeState = sanitizeThemeState(JSON.parse(idbRaw));
+      try{ localStorage.setItem(THEME_KEY, JSON.stringify(appThemeState)); }catch(_){}
+    }
+  }catch(_){}
+}
+
+function shadeHexColor(hex, pct){
+  const h = String(hex || "#0284C7").replace("#", "");
+  if(h.length !== 6) return hex;
+  const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+  const r = clamp(parseInt(h.slice(0,2), 16) + 255 * pct);
+  const g = clamp(parseInt(h.slice(2,4), 16) + 255 * pct);
+  const b = clamp(parseInt(h.slice(4,6), 16) + 255 * pct);
+  return "#" + [r,g,b].map(x => x.toString(16).padStart(2,"0")).join("");
+}
+
+function resolveActiveThemeTokens(overrideSt=null){
+  const st = overrideSt || getEffectiveThemeState();
+  if(st.mode === "custom"){
+    const c = st.custom;
+    const isDark = !!c.dark;
+    const p = c.primary || "#0284C7";
+    const hd = c.header || "#0D3B66";
+    const bg = isDark ? (c.bg && parseInt(c.bg.slice(1,3),16) < 80 ? c.bg : "#0B1220") : (c.bg || "#EEF4FA");
+    return {
+      dark: isDark,
+      primary: p,
+      primaryD: shadeHexColor(p, -0.14),
+      primarySoft: hexToRgba(p, isDark ? 0.22 : 0.14),
+      primarySoftBorder: hexToRgba(p, isDark ? 0.50 : 0.42),
+      bg,
+      bgGrad: `radial-gradient(circle at 12% 0%,${hexToRgba(p, isDark ? 0.18 : 0.14)},transparent 45%)`,
+      topbarBg: `linear-gradient(135deg,${shadeHexColor(hd, -0.18)} 0%,${hd} 58%,${p} 100%)`,
+      metaColor: hd,
+      badge: "",
+      label: "Tự phối màu",
+      fx: []
+    };
+  }
+  if(st.mode === "auto_vn"){
+    const det = detectVietnameseSeasonTheme(new Date());
+    const useId = (st.autoPreviewId && THEME_PRESETS[st.autoPreviewId]) ? st.autoPreviewId : det.presetId;
+    const pr = THEME_PRESETS[useId] || THEME_PRESETS.modern_kwa;
+    return Object.assign({}, pr, {
+      badge: st.autoPreviewId ? (`${pr.icon} ${pr.name} (Thử)`) : det.badge,
+      label: st.autoPreviewId ? `${pr.icon} ${pr.name} (Xem thử)` : det.badge,
+      detectedReason: det.reason
+    });
+  }
+  const pr = THEME_PRESETS[st.presetId] || THEME_PRESETS.modern_kwa;
+  return Object.assign({}, pr, {
+    badge: pr.cat === "vn" ? `${pr.icon} ${pr.name}` : "",
+    label: `${pr.icon} ${pr.name}`
+  });
+}
+
+let lastAppliedThemePaintSig = "";
+let lastThemeDateKey = "";
+
+function renderTopbarSeasonFx(fxList, enabled){
+  const box = document.getElementById("topbarSeasonFx");
+  if(!box) return;
+  const sig = (enabled && Array.isArray(fxList) && fxList.length) ? fxList.join(",") : "";
+  if(box.dataset.fxSig === sig) return;
+  box.dataset.fxSig = sig;
+  if(!sig){
+    box.innerHTML = "";
+    return;
+  }
+  const slots = [8, 22, 37, 54, 71, 86];
+  box.innerHTML = slots.map((x, idx)=>{
+    const sym = fxList[idx % fxList.length];
+    const dur = (7.5 + (idx % 3) * 2.2).toFixed(1);
+    const del = (-1 * (idx * 1.4)).toFixed(1);
+    const drift = ((idx % 2 === 0 ? 1 : -1) * (10 + idx * 3)) + "px";
+    const rot = ((idx % 2 === 0 ? 1 : -1) * 140) + "deg";
+    return `<span class="fx-item" style="--fx-x:${x}%;--fx-dur:${dur}s;--fx-del:${del}s;--fx-drift:${drift};--fx-rot:${rot};">${sym}</span>`;
+  }).join("");
+}
+
+function applyAppTheme(){
+  const st = getEffectiveThemeState();
+  const tk = resolveActiveThemeTokens(st);
+  const root = document.documentElement;
+  const nowD = new Date();
+  lastThemeDateKey = `${nowD.getFullYear()}-${nowD.getMonth()+1}-${nowD.getDate()}`;
+
+  root.classList.toggle("theme-dark", !!tk.dark);
+  root.classList.remove("wstyle-card", "wstyle-glass", "wstyle-flat");
+  root.classList.add("wstyle-" + (st.widgetStyle || "card"));
+
+  const isDark = !!tk.dark;
+  const rad = Number(st.radius || 16);
+  root.style.setProperty("--bg", tk.bg);
+  root.style.setProperty("--bg-grad", tk.bgGrad || "none");
+  root.style.setProperty("--card", isDark ? "#131F33" : "#FFFFFF");
+  root.style.setProperty("--card-soft", isDark ? "#17253B" : "#F8FAFC");
+  root.style.setProperty("--text", isDark ? "#F1F5F9" : "#0F172A");
+  root.style.setProperty("--muted", isDark ? "#94A3B8" : "#64748B");
+  root.style.setProperty("--border", isDark ? "#23334D" : "#E2E8F0");
+  root.style.setProperty("--primary", tk.primary);
+  root.style.setProperty("--primary-d", tk.primaryD);
+  root.style.setProperty("--primary-soft", tk.primarySoft);
+  root.style.setProperty("--primary-soft-border", tk.primarySoftBorder);
+  root.style.setProperty("--topbar-bg", tk.topbarBg);
+  root.style.setProperty("--radius", rad + "px");
+  root.style.setProperty("--w-radius", Math.max(10, rad - 2) + "px");
+  root.style.setProperty("--shadow", isDark ? "0 8px 24px rgba(0,0,0,.35)" : "0 6px 20px rgba(15,23,42,.07)");
+
+  if(st.widgetStyle === "glass"){
+    root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.66)" : "rgba(255,255,255,.72)");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(148,163,184,.22)" : "rgba(255,255,255,.78)");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 6px 22px rgba(0,0,0,.32)" : "0 6px 20px rgba(15,23,42,.08)");
+  } else {
+    root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.94)" : "rgba(255,255,255,.95)");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(51,65,85,.72)" : "rgba(203,213,225,.55)");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 6px 18px rgba(0,0,0,.28)" : "0 4px 16px rgba(15,23,42,.06)");
+  }
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if(metaTheme && tk.metaColor) metaTheme.setAttribute("content", tk.metaColor);
+
+  renderTopbarSeasonFx(tk.fx, st.fxEnabled !== false);
+
+  const pill = document.getElementById("topSeasonPill");
+  if(pill){
+    if(tk.badge){
+      pill.textContent = tk.badge;
+      pill.classList.remove("hidden");
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
+
+  // Nếu chế độ Sáng/Tối hoặc màu chủ đạo vừa thay đổi -> tự vẽ lại biểu đồ, đồng hồ SVG & thẻ trạm ngay lập tức
+  const paintSig = `${isDark?1:0}|${tk.primary}`;
+  if(lastAppliedThemePaintSig && lastAppliedThemePaintSig !== paintSig){
+    lastAppliedThemePaintSig = paintSig;
+    if(typeof currentUser !== "undefined" && currentUser){
+      if(typeof activeStationId !== "undefined" && activeStationId){
+        if(typeof refreshGridValues === "function") refreshGridValues(true);
+      } else if(typeof renderHomeView === "function"){
+        renderHomeView();
+      }
+    }
+  } else {
+    lastAppliedThemePaintSig = paintSig;
+  }
+}
 
 /* ==================== 30+ INLINE SVG ICON LIBRARY ==================== */
 const ICON_PATHS = {
@@ -2108,7 +2788,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.41": ["Version v5.41", "版本 v5.41", "Version v5.41"],
+  "Phiên bản v5.44": ["Version v5.44", "版本 v5.44", "Version v5.44"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -2963,11 +3643,15 @@ async function fbPushConfig(silent=false){
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
     const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "subpages" || k === "alertRules" || k === "telegramChatId") ? undefined : v)));
-    await fbRequest("/app_config", "PUT", {
+    const appCfgPayload = {
       branches: cleanBranches,
       alertRules: [],
       updatedAt: ts
-    });
+    };
+    if(isAdmin()){
+      appCfgPayload.sharedTheme = getSharedThemeConfig();
+    }
+    await fbRequest("/app_config", "PATCH", appCfgPayload);
     if(isAdmin()){
       const locksObj = {};
       for(const u of (state.users || [])){
@@ -3056,8 +3740,12 @@ async function fbPullConfig(silent=false, force=false){
         // Quy tắc cảnh báo & Telegram được lưu riêng trên từng máy — KHÔNG ghi đè từ Firebase
         state.alertRules = [];
         ensureAllStationsAlerts(state);
+        if(state.config && typeof state.config === "object"){
+          state.config.sharedTheme = sanitizeSharedTheme(cfg.sharedTheme);
+        }
         state._updatedAt = cfg.updatedAt || Date.now();
         saveState(false);
+        applyAppTheme();
         renderApp();
         if(!silent) showToast("Đã tải cấu hình mới nhất từ Firebase!");
       }
@@ -3644,6 +4332,7 @@ window.logout = async function(){
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("loginPass").value = "";
+  applyAppTheme();
   applyI18nToDom(document.getElementById("loginView"));
 };
 
@@ -4528,6 +5217,7 @@ function syncEditModeBodyClass(){
 
 function renderApp(){
   if(!currentUser) return;
+  applyAppTheme();
   syncEditModeBodyClass();
   const displayName = currentUser.name || currentUser.username || "User";
   const userEl = document.getElementById("topUserName");
@@ -4627,6 +5317,24 @@ window.openHeaderSettingsMenu = function(){
         <span class="badge ${curSortPref.mode!=='default'?'badge-sky':'badge-slate'}">${esc(curSortLbl)}</span>
       </button>`;
   }
+
+  const curThemeTk = resolveActiveThemeTokens();
+  const curThemeEff = getEffectiveThemeState();
+  const sharedTh = getSharedThemeConfig();
+  const themeBadgeTxt = (isAdmin() && sharedTh.enabled)
+    ? "📡 Đồng bộ TV"
+    : (curThemeEff._fromAdmin ? "📡 Từ Admin" : (curThemeEff.mode === "auto_vn" ? "Tự động VN" : (curThemeEff.mode === "custom" ? "Tự phối" : curThemeTk.label)));
+  items += `
+    <button type="button" class="hub-item" onclick="closeModal();openThemeModal();">
+      <span class="hub-item-left">
+        <span class="hub-ico" style="background:linear-gradient(135deg,var(--primary),var(--indigo));color:#fff;font-size:15px;">🎨</span>
+        <span>
+          <span>Giao diện &amp; Mùa lễ hội</span>
+          <span class="hub-sub">${esc(curThemeTk.label)}${(isAdmin() && sharedTh.enabled) ? ' • Đang đồng bộ xuống thành viên' : (curThemeEff._fromAdmin ? ' • Đang đồng bộ từ Admin' : ' • Màu sắc, Tối/Sáng &amp; Lễ hội VN')}</span>
+        </span>
+      </span>
+      <span class="badge ${(isAdmin() && sharedTh.enabled) || curThemeEff._fromAdmin ? 'badge-emerald' : 'badge-sky'}" style="max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(themeBadgeTxt)}</span>
+    </button>`;
 
   const localAlCfg = getLocalAlertConfig();
   const alertsOn = !!localAlCfg.alertsEnabled;
@@ -4827,15 +5535,20 @@ function renderStationPinDisplay(pInfo){
       </div>`;
   }
   if(pInfo.style === "arc"){
-    const arcColor = pTone === "high" ? "#DC2626" : (pTone === "low" ? "#D97706" : "#0284C7");
+    const tk = resolveActiveThemeTokens();
+    const isDk = !!tk.dark;
+    const arcColor = pTone === "high" ? "#DC2626" : (pTone === "low" ? "#D97706" : (tk.primary || "#0284C7"));
+    const trackCol = isDk ? "#334155" : "#E2E8F0";
+    const lblCol = isDk ? "#94A3B8" : "#64748B";
+    const unitCol = isDk ? "#CBD5E1" : "#475569";
     const dash = Math.round((pct / 100) * 141.4);
     return `
       <div class="st-pin-arc" title="${titleAttr}">
         <svg viewBox="0 0 120 74" style="width:100%;max-width:128px;height:auto;display:block;">
-          <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="${trackCol}" stroke-width="10" stroke-linecap="round"/>
           <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="${arcColor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} 150"/>
-          <text x="60" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#64748B">${esc(pInfo.label)}</text>
-          <text x="60" y="63" text-anchor="middle" font-size="18" font-weight="900" fill="${arcColor}">${pr} <tspan font-size="10" font-weight="700" fill="#475569">${esc(pInfo.unit)}</tspan></text>
+          <text x="60" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="${lblCol}">${esc(pInfo.label)}</text>
+          <text x="60" y="63" text-anchor="middle" font-size="18" font-weight="900" fill="${arcColor}">${pr} <tspan font-size="10" font-weight="700" fill="${unitCol}">${esc(pInfo.unit)}</tspan></text>
         </svg>
       </div>`;
   }
@@ -5101,7 +5814,9 @@ function getWidgetRenderSig(st, w){
       return `${valStr}|${String(pins[sc.pinMax] ?? "")}`;
     }
   }
-  return valStr;
+  const tk = resolveActiveThemeTokens();
+  const thTag = `${tk.dark?1:0}:${tk.primary}`;
+  return `${valStr}||${thTag}`;
 }
 
 function refreshGridValues(forceActiveCards=false){
@@ -5240,13 +5955,18 @@ function renderGridBoard(){
     const hasTitle = Boolean(String(w.title || "").trim());
     const noTitleCls = hasTitle ? "" : "w-no-title";
     const inlineTitleCls = (w.type==="push" || (w.type==="switch" && (w.style==="card" || w.style==="pump" || w.style==="round" || !w.style || w.style==="default"))) ? "w-inline-title" : "";
+    const wBgCol = /^#[0-9a-fA-F]{6}$/.test(w.bgColor || "") ? w.bgColor : "";
+    const wAccCol = /^#[0-9a-fA-F]{6}$/.test(w.accentColor || "") ? w.accentColor : "";
+    const wTxtCol = /^#[0-9a-fA-F]{6}$/.test(w.textColor || "") ? w.textColor : "";
+    const wColorCls = (wBgCol ? " w-has-bg" : "") + (wAccCol ? " w-has-accent" : "") + (wTxtCol ? " w-has-text" : "");
+    const wColorVars = (wBgCol ? `--w-custom-bg:${wBgCol};` : "") + (wAccCol ? `--w-custom-accent:${wAccCol};` : "") + (wTxtCol ? `--w-custom-text:${wTxtCol};` : "");
     return `
-      <div class="w-card ${protCls} ${szCls} ${row1Cls} ${inlineTitleCls} ${noTitleCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;">
+      <div class="w-card ${protCls} ${szCls} ${row1Cls} ${inlineTitleCls} ${noTitleCls}${wColorCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;${wColorVars}">
         ${hasTitle ? `
         <div class="w-head">
           <button type="button" class="w-drag-grip" data-drag-wid="${w.id}" title="Giữ và kéo để di chuyển Widget" aria-label="Di chuyển Widget">⋮⋮</button>
           <div class="w-title-wrap">
-            ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>`}
+            ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,wAccCol || 'currentColor')}</span>`}
             <span class="w-title">${esc(w.title)}</span>
           </div>
           <span class="w-pin">${esc((w.type==="stepper" && getStepperCfg(w).isDual && !getStepperCfg(w).samePin) ? ((w.pin||"V11") + "/" + (getStepperCfg(w).pinMax||"V12")) : (w.pin||""))}</span>
@@ -5684,14 +6404,21 @@ function renderWidgetInner(st, w){
     const span = (max > min) ? (max - min) : 1;
     const pct = hasNum ? Math.max(0, Math.min(1, (num - min) / span)) : 0;
     const unit = w.unit || "";
-    const color = !hasNum ? "#94A3B8" : (pct > 0.8 ? "#EF4444" : (pct > 0.55 ? "#F59E0B" : "#0284C7"));
+    const tk = resolveActiveThemeTokens();
+    const isDk = !!tk.dark;
+    const hasCustomTxt = /^#[0-9a-fA-F]{6}$/.test(w.textColor || "");
+    const gTxtCol = hasCustomTxt ? w.textColor : (isDk ? "#F1F5F9" : "#0F172A");
+    const gSubCol = isDk ? "#94A3B8" : "#64748B";
+    const gTrkCol = isDk ? "#334155" : "#E2E8F0";
+    const baseGaugeCol = (/^#[0-9a-fA-F]{6}$/.test(w.accentColor || "")) ? w.accentColor : tk.primary;
+    const color = !hasNum ? "#94A3B8" : (pct > 0.8 ? "#EF4444" : (pct > 0.55 ? "#F59E0B" : (baseGaugeCol || "#0284C7")));
 
     if(style==="vu"){
       const segs = 12, lit = Math.round(pct * segs);
       let bars = "";
       for(let i=0;i<segs;i++){
         const c = i>=10 ? "#EF4444" : (i>=7 ? "#F59E0B" : "#10B981");
-        bars += `<div style="flex:1;height:22px;border-radius:3px;background:${i<lit?c:'#E2E8F0'};"></div>`;
+        bars += `<div style="flex:1;height:22px;border-radius:3px;background:${i<lit?c:gTrkCol};"></div>`;
       }
       return `<div style="width:100%;"><div style="display:flex;gap:3px;width:100%;margin-bottom:6px;">${bars}</div><div style="text-align:center;"><span class="val-big" style="font-size:22px;">${numTxt}</span><span class="val-unit">${esc(unit)}</span></div></div>`;
     }
@@ -5700,32 +6427,32 @@ function renderWidgetInner(st, w){
       return `
         <div style="position:relative;width:100%;height:100%;max-width:86px;max-height:86px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 82 82" style="width:100%;height:100%;transform:rotate(-90deg);">
-            <circle cx="41" cy="41" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="8"/>
+            <circle cx="41" cy="41" r="${r}" fill="none" stroke="${gTrkCol}" stroke-width="8"/>
             <circle cx="41" cy="41" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
           </svg>
-          <div style="position:absolute;text-align:center;"><b style="font-size:15px;">${numTxt}</b><div style="font-size:10px;color:#64748B;">${esc(unit)}</div></div>
+          <div style="position:absolute;text-align:center;"><b style="font-size:15px;color:${gTxtCol};">${numTxt}</b><div style="font-size:10px;color:${gSubCol};">${esc(unit)}</div></div>
         </div>`;
     }
     if(style==="needle"){
       const angle = -135 + pct * 270;
       return `
         <svg viewBox="0 0 120 96" style="width:100%;max-width:130px;height:100%;">
-          <path d="M 22 76 A 42 42 0 1 1 98 76" fill="none" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 22 76 A 42 42 0 1 1 98 76" fill="none" stroke="${gTrkCol}" stroke-width="9" stroke-linecap="round"/>
           <path d="M 22 76 A 42 42 0 1 1 98 76" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Math.round(pct*198)} 210"/>
           <g transform="rotate(${angle} 60 54)">
-            <line x1="60" y1="54" x2="60" y2="20" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="54" x2="60" y2="20" stroke="${gTxtCol}" stroke-width="3" stroke-linecap="round"/>
           </g>
-          <circle cx="60" cy="54" r="5" fill="#0F172A"/>
-          <text x="60" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#0F172A">${numTxt} <tspan font-size="10" fill="#64748B">${esc(unit)}</tspan></text>
+          <circle cx="60" cy="54" r="5" fill="${gTxtCol}"/>
+          <text x="60" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="${gTxtCol}">${numTxt} <tspan font-size="10" fill="${gSubCol}">${esc(unit)}</tspan></text>
         </svg>`;
     }
     // arc 180
     return `
       <svg viewBox="0 0 120 76" style="width:100%;max-width:135px;height:100%;">
-        <path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="${gTrkCol}" stroke-width="11" stroke-linecap="round"/>
         <path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.round(pct*142)} 150"/>
-        <text x="60" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="#0F172A">${numTxt}</text>
-        <text x="60" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">${esc(unit)}</text>
+        <text x="60" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="${gTxtCol}">${numTxt}</text>
+        <text x="60" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="${gSubCol}">${esc(unit)}</text>
       </svg>`;
   }
 
@@ -5912,7 +6639,7 @@ function renderWidgetInner(st, w){
         </svg>
         <div style="font-size:10px;font-weight:800;color:${on?txtOn:'#64748B'};">${on?(col==='emerald'?'ĐANG BẬT':'BÁO ĐỘNG'):'AN TOÀN'}</div>`;
     }
-    return `<div class="led-orb ${on?'on-'+col:''}"></div><div style="font-size:10px;font-weight:700;margin-top:4px;color:${on?'#0F172A':'#94A3B8'};">${on?'BẬT':'TẮT'}</div>`;
+    return `<div class="led-orb ${on?'on-'+col:''}"></div><div style="font-size:10px;font-weight:700;margin-top:4px;color:${on?'var(--text)':'var(--muted)'};">${on?'BẬT':'TẮT'}</div>`;
   }
 
   if(w.type==="slider"){
@@ -5989,10 +6716,10 @@ function renderWidgetInner(st, w){
     const numDisp = num.toFixed(dec);
     if(style==="compact"){
       return `
-        <div class="stepper-row" style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:999px;padding:3px 5px;">
-          <button type="button" class="step-btn" style="width:26px;height:26px;border-radius:50%;font-size:15px;background:#fff;border:1px solid #BAE6FD;" onclick="stepPin('${w.pin}',-${step},${min},${max},'${escJs(w.title)}')">−</button>
-          <button type="button" class="step-val-btn" title="Chạm để nhập số trực tiếp" onclick="openStepperDirectModal('${w.id}','single')"><b style="font-size:14px;color:#0369A1;">${numDisp}</b> <span style="font-size:10px;color:#64748B;">${esc(unit)}</span></button>
-          <button type="button" class="step-btn" style="width:26px;height:26px;border-radius:50%;font-size:15px;background:#fff;border:1px solid #BAE6FD;" onclick="stepPin('${w.pin}',${step},${min},${max},'${escJs(w.title)}')">+</button>
+        <div class="stepper-row stepper-compact-row">
+          <button type="button" class="step-btn" onclick="stepPin('${w.pin}',-${step},${min},${max},'${escJs(w.title)}')">−</button>
+          <button type="button" class="step-val-btn" title="Chạm để nhập số trực tiếp" onclick="openStepperDirectModal('${w.id}','single')"><b>${numDisp}</b> <span>${esc(unit)}</span></button>
+          <button type="button" class="step-btn" onclick="stepPin('${w.pin}',${step},${min},${max},'${escJs(w.title)}')">+</button>
         </div>`;
     }
     const wrapStyle = style==="dial" ? "background:#0F172A;color:#fff;padding:6px 8px;border-radius:10px;" : "";
@@ -6147,7 +6874,7 @@ function renderWidgetInner(st, w){
   if(w.type==="subpage"){
     const sc = getSubpageCfg(w);
     const btnLbl = (sc.btnText && sc.btnText.trim()) ? sc.btnText.trim() : "📊 Mở chi tiết →";
-    return `<button type="button" class="btn btn-outline" style="width:100%;height:100%;color:#0369A1;border-color:#BAE6FD;background:#F0F9FF;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" onclick="openSubpageModal('${w.id}','${escJs(w.pin)}','${escJs(w.title)}')">${esc(btnLbl)}</button>`;
+    return `<button type="button" class="btn btn-outline subpage-open-btn" onclick="openSubpageModal('${w.id}','${escJs(w.pin)}','${escJs(w.title)}')">${esc(btnLbl)}</button>`;
   }
 
   return `<div>${esc(val)}</div>`;
@@ -6998,9 +7725,15 @@ function drawChartCanvas(st, w){
   const gw = Math.max(40, W - pad.l - pad.r);
   const gh = Math.max(28, H - pad.t - pad.b);
 
+  const isDkChart = document.documentElement.classList.contains("theme-dark");
+  const gridCol = isDkChart ? "rgba(148,163,184,0.22)" : "#E2E8F0";
+  const axisCol = isDkChart ? "#94A3B8" : "#64748B";
+  const crossCol = isDkChart ? "#E2E8F0" : "#0F172A";
+  const dotBgCol = isDkChart ? "#0F172A" : "#FFFFFF";
+
   // Horizontal grid lines & Y axis labels
-  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
-  ctx.fillStyle = "#64748B"; ctx.font = "9.5px sans-serif";
+  ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
+  ctx.fillStyle = axisCol; ctx.font = "9.5px sans-serif";
   for(let i=0; i<=3; i++){
     const y = pad.t + (gh * i / 3);
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
@@ -7013,7 +7746,7 @@ function drawChartCanvas(st, w){
   }
 
   // X-axis time labels (Start, Mid, End)
-  ctx.fillStyle = "#64748B"; ctx.font = "9px sans-serif";
+  ctx.fillStyle = axisCol; ctx.font = "9px sans-serif";
   ctx.textAlign = "left";
   ctx.fillText(fmtChartAxisTime(tStart, rngSpec.id), pad.l, H - 3);
   ctx.textAlign = "center";
@@ -7061,7 +7794,7 @@ function drawChartCanvas(st, w){
 
     const last = pts[pts.length - 1];
     const lx = pxTime(last[0]), ly = py(last[1], mx, mn);
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = dotBgCol;
     ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = s.color;
     ctx.beginPath(); ctx.arc(lx, ly, 2.2, 0, Math.PI * 2); ctx.fill();
@@ -7122,7 +7855,7 @@ function drawChartCanvas(st, w){
     const targetTs = tStart + ratio * rngSpec.ms;
 
     ctx.save();
-    ctx.strokeStyle = "#0F172A";
+    ctx.strokeStyle = crossCol;
     ctx.lineWidth = 1.2;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -7142,7 +7875,7 @@ function drawChartCanvas(st, w){
       const hx = pxTime(pt[0]);
       const hy = py(pt[1], mx, mn);
 
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = dotBgCol;
       ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.stroke();
@@ -7334,8 +8067,9 @@ window.openStepperDirectModal = function(wid, which="single"){
   let lowBound = cfg.min;
   let highBound = cfg.max;
   if(isDual && cfg.lockMinLtMax){
-    if(!isMax) highBound = Math.max(cfg.min, Number((curMax - cfg.step).toFixed(2)));
-    else lowBound = Math.min(cfg.max, Number((curMin + cfg.step).toFixed(2)));
+    if(!isMax) highBound = Math.max(cfg.min, Math.min(cfg.max, Number((curMax - cfg.step).toFixed(2))));
+    else lowBound = Math.min(cfg.max, Math.max(cfg.min, Number((curMin + cfg.step).toFixed(2))));
+    if(lowBound > highBound){ lowBound = cfg.min; highBound = cfg.max; }
   }
   const roleName = isDual ? (isMax ? `${cfg.maxLabel} (Mức cao)` : `${cfg.minLabel} (Mức thấp)`) : (w.title || pinDisplay);
   const uTxt = cfg.unit ? (" " + cfg.unit) : "";
@@ -7569,8 +8303,9 @@ function checkStationAlerts(st, branch){
   if(state.config.mode === "demo"){
     const hasLedV4 = Array.isArray(st.tabs) && st.tabs.some(t=>Array.isArray(t.widgets) && t.widgets.some(w=>w.type==="led" && w.pin==="V4"));
     if(hasLedV4){
-      const maxAmp = Number(st.pins.V12 || 18);
-      st.pins.V4 = Number(st.pins.V8||0) > maxAmp ? 1 : 0;
+      const rawV12 = st.pins.V12;
+      const maxAmp = (rawV12 && typeof rawV12 === "object") ? safeNum(rawV12.max, 18) : safeNum(rawV12, 18);
+      st.pins.V4 = safeNum(st.pins.V8, 0) > maxAmp ? 1 : 0;
     }
   }
   // Theo dõi đổi bơm (V1..V6) để tạm hoãn cảnh báo chớp nhoáng 45 giây
@@ -7818,6 +8553,11 @@ function startBackgroundLoop(){
 }
 let clockTimer = null;
 function tickClockWidgets(){
+  const _tNow = new Date();
+  const _dKey = `${_tNow.getFullYear()}-${_tNow.getMonth()+1}-${_tNow.getDate()}`;
+  if(lastThemeDateKey && lastThemeDateKey !== _dKey){
+    applyAppTheme();
+  }
   if(document.hidden || !currentUser || !activeStationId || editMode) return;
   const info = getStation(activeStationId);
   if(!info) return;
@@ -9147,6 +9887,48 @@ window.openEditWidgetModal = function(wid){
           • Kiểu JSON: /devices/${esc(info.station.deviceId)}/subpages/${esc(w.pin||'SUB_TIME')}
         </div>
       </div>` : ""}
+    <div class="input-group" style="background:var(--card-soft);border:1px solid var(--border);padding:10px;border-radius:12px;">
+      <div class="flex-between" style="margin-bottom:6px;">
+        <label style="margin:0;color:var(--primary-d);">🎨 Màu sắc riêng cho Widget này</label>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:10.5px;" onclick="applyWidgetColorPreset('','','')">Mặc định</button>
+      </div>
+      <div class="w-color-presets">
+        <button type="button" class="w-cp-dot" style="background:#FFFFFF;color:#64748B;" title="Mặc định theo giao diện App" onclick="applyWidgetColorPreset('','','')">↺</button>
+        <button type="button" class="w-cp-dot" style="background:#EFF6FF;border-color:#0284C7;color:#0284C7;" title="Xanh dương" onclick="applyWidgetColorPreset('#EFF6FF','#0284C7','#0C4A6E')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#ECFDF5;border-color:#10B981;color:#059669;" title="Xanh ngọc" onclick="applyWidgetColorPreset('#ECFDF5','#10B981','#065F46')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#FFFBEB;border-color:#F59E0B;color:#D97706;" title="Vàng cam" onclick="applyWidgetColorPreset('#FFFBEB','#F59E0B','#92400E')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#FEF2F2;border-color:#EF4444;color:#DC2626;" title="Đỏ nổi bật" onclick="applyWidgetColorPreset('#FEF2F2','#EF4444','#991B1B')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#F5F3FF;border-color:#8B5CF6;color:#7C3AED;" title="Tím hiện đại" onclick="applyWidgetColorPreset('#F5F3FF','#8B5CF6','#5B21B6')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#FDF2F8;border-color:#EC4899;color:#DB2777;" title="Hồng" onclick="applyWidgetColorPreset('#FDF2F8','#EC4899','#9D174D')">●</button>
+        <button type="button" class="w-cp-dot" style="background:#0F172A;border-color:#38BDF8;color:#38BDF8;" title="Tối SCADA" onclick="applyWidgetColorPreset('#0F172A','#38BDF8','#F8FAFC')">●</button>
+      </div>
+      <div class="w-color-row">
+        <div class="w-color-cell">
+          <label>Nền thẻ</label>
+          <div class="w-color-pick-wrap">
+            <input type="color" id="ewBgCol" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.bgColor||'')?w.bgColor:'#FFFFFF')}" oninput="document.getElementById('ewBgColSet').value=this.value">
+            <input type="hidden" id="ewBgColSet" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.bgColor||'')?w.bgColor:'')}">
+            <button type="button" class="w-color-clr" title="Về mặc định" onclick="clearWidgetColorField('ewBgCol','ewBgColSet','#FFFFFF')">✕</button>
+          </div>
+        </div>
+        <div class="w-color-cell">
+          <label>Viền / Nhấn</label>
+          <div class="w-color-pick-wrap">
+            <input type="color" id="ewAccCol" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.accentColor||'')?w.accentColor:'#0284C7')}" oninput="document.getElementById('ewAccColSet').value=this.value">
+            <input type="hidden" id="ewAccColSet" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.accentColor||'')?w.accentColor:'')}">
+            <button type="button" class="w-color-clr" title="Về mặc định" onclick="clearWidgetColorField('ewAccCol','ewAccColSet','#0284C7')">✕</button>
+          </div>
+        </div>
+        <div class="w-color-cell">
+          <label>Màu chữ</label>
+          <div class="w-color-pick-wrap">
+            <input type="color" id="ewTxtCol" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.textColor||'')?w.textColor:'#0F172A')}" oninput="document.getElementById('ewTxtColSet').value=this.value">
+            <input type="hidden" id="ewTxtColSet" value="${esc(/^#[0-9a-fA-F]{6}$/.test(w.textColor||'')?w.textColor:'')}">
+            <button type="button" class="w-color-clr" title="Về mặc định" onclick="clearWidgetColorField('ewTxtCol','ewTxtColSet','#0F172A')">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="input-group" style="background:#FFFBEB;border:1px solid #FDE68A;padding:10px;border-radius:10px;">
       <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:#92400E;">
         <input type="checkbox" id="ewProtected" ${w.protected?'checked':''} style="width:auto;">
@@ -9459,12 +10241,31 @@ window.saveEditWidget = function(wid){
   w.title = document.getElementById("ewTitle").value.trim();
   w.pin = document.getElementById("ewPin").value.trim().toUpperCase() || w.pin;
   w.unit = document.getElementById("ewUnit").value.trim();
-  if(document.getElementById("ewMin")) w.min = Number(document.getElementById("ewMin").value);
-  if(document.getElementById("ewMax")) w.max = Number(document.getElementById("ewMax").value);
-  if(document.getElementById("ewStep")) w.step = Number(document.getElementById("ewStep").value) || 1;
+  if(document.getElementById("ewMin") && document.getElementById("ewMax")){
+    const nextMin = Number(document.getElementById("ewMin").value);
+    const nextMax = Number(document.getElementById("ewMax").value);
+    if(isNaN(nextMin) || isNaN(nextMax) || nextMin >= nextMax){
+      return showToast("Giá trị biên thấp (Min) phải nhỏ hơn biên cao (Max)!");
+    }
+    w.min = nextMin;
+    w.max = nextMax;
+  }
+  if(document.getElementById("ewStep")){
+    const nextStep = Number(document.getElementById("ewStep").value);
+    if(isNaN(nextStep) || nextStep <= 0){
+      return showToast("Bước nhảy phải lớn hơn 0!");
+    }
+    w.step = nextStep;
+  }
   w.style = window._editStyle;
   w.protected = document.getElementById("ewProtected").checked;
   w.icon = tempIcon;
+  const _bgC = String(document.getElementById("ewBgColSet")?.value || "").trim();
+  const _acC = String(document.getElementById("ewAccColSet")?.value || "").trim();
+  const _txC = String(document.getElementById("ewTxtColSet")?.value || "").trim();
+  if(/^#[0-9a-fA-F]{6}$/.test(_bgC)) w.bgColor = _bgC; else delete w.bgColor;
+  if(/^#[0-9a-fA-F]{6}$/.test(_acC)) w.accentColor = _acC; else delete w.accentColor;
+  if(/^#[0-9a-fA-F]{6}$/.test(_txC)) w.textColor = _txC; else delete w.textColor;
   if(w.type==="stepper"){
     const prevWasDual = getStepperCfg(w).isDual;
     const rawSel = document.getElementById("ewStepperMode")?.value || "single";
@@ -9507,6 +10308,9 @@ window.saveEditWidget = function(wid){
     } else {
       w.stepperMode = "single";
       delete w.dualPinMode;
+      if(info.station.pins[w.pin] && typeof info.station.pins[w.pin] === "object"){
+        info.station.pins[w.pin] = safeNum(info.station.pins[w.pin].min, safeNum(w.min, 0));
+      }
     }
   }
   if(w.type==="clock"){
@@ -10561,6 +11365,354 @@ window.saveSettings = function(){
   showToast("Đã lưu cài đặt hệ thống!");
 };
 
+/* ---- 10B. THEME STUDIO & VIETNAMESE SEASONAL / FESTIVAL CUSTOMIZER ---- */
+window.applyWidgetColorPreset = function(bg, acc, txt){
+  const setP = (pickId, hidId, val, defPick) => {
+    const p = document.getElementById(pickId);
+    const h = document.getElementById(hidId);
+    if(h) h.value = val || "";
+    if(p) p.value = val || defPick;
+  };
+  setP("ewBgCol",  "ewBgColSet",  bg,  "#FFFFFF");
+  setP("ewAccCol", "ewAccColSet", acc, "#0284C7");
+  setP("ewTxtCol", "ewTxtColSet", txt, "#0F172A");
+  showToast(bg || acc || txt ? "Đã chọn bảng màu cho Widget — bấm Lưu cấu hình để áp dụng" : "Đã đặt màu Widget về mặc định");
+};
+window.clearWidgetColorField = function(pickId, hidId, defPick){
+  const p = document.getElementById(pickId);
+  const h = document.getElementById(hidId);
+  if(h) h.value = "";
+  if(p) p.value = defPick;
+};
+
+window.openThemeModal = function(){
+  const st = getAppThemeState();
+  const shared = getSharedThemeConfig();
+  const det = detectVietnameseSeasonTheme(new Date());
+  const effSt = getEffectiveThemeState();
+  const tk = resolveActiveThemeTokens(effSt);
+  const modernPresets = Object.values(THEME_PRESETS).filter(p => p.cat === "modern");
+  const vnPresets = Object.values(THEME_PRESETS).filter(p => p.cat === "vn");
+  const adminUser = (typeof isAdmin === "function" && isAdmin());
+  const memberFollowing = !adminUser && shared.enabled && st.followAdminTheme !== false;
+
+  let syncPanelHtml = "";
+  if(adminUser){
+    const syncedSummary = shared.syncSource === "auto_vn_only"
+      ? `Tự động theo lịch mùa & lễ hội VN (Hôm nay: ${det.badge})`
+      : `Theo đúng giao diện Admin đang chọn (${resolveActiveThemeTokens(st).label})`;
+    syncPanelHtml = `
+      <div class="theme-sync-box ${shared.enabled?'on':''}">
+        <div class="theme-sync-row">
+          <div style="min-width:0;">
+            <b style="font-size:12.5px;color:var(--text);">📡 Đồng bộ giao diện lễ hội xuống thành viên</b>
+            <div class="theme-sync-meta">${shared.enabled ? `Đang bật — ${esc(syncedSummary)}` : 'Đang tắt — mỗi máy thành viên tự dùng giao diện riêng.'}</div>
+          </div>
+          <button type="button" class="switch-toggle ${shared.enabled?'on':''}" onclick="toggleAdminSharedThemeSync()"></button>
+        </div>
+        ${shared.enabled ? `
+          <div>
+            <label style="display:block;font-size:11px;font-weight:800;color:var(--primary-d);margin-bottom:4px;">Nội dung đồng bộ xuống máy thành viên</label>
+            <select id="thSyncSrcSel" onchange="setAdminSharedThemeSource(this.value)" style="padding:7px 9px;font-size:12px;font-weight:700;">
+              <option value="auto_vn_only" ${shared.syncSource==='auto_vn_only'?'selected':''}>✨ Tự động theo lịch mùa &amp; lễ hội Việt Nam (Khuyên dùng)</option>
+              <option value="mirror_admin" ${shared.syncSource==='mirror_admin'?'selected':''}>🎨 Đồng bộ đúng giao diện Admin đang chọn bên dưới</option>
+            </select>
+          </div>
+          <div class="flex-between gap-6" style="flex-wrap:wrap;">
+            <span class="theme-sync-meta" style="flex:1;">Thành viên vẫn có thể tự tắt trên máy họ nếu muốn dùng màu riêng.</span>
+            ${state.config.mode === "firebase" ? `<button type="button" class="btn btn-emerald btn-sm" style="padding:5px 9px;font-size:11px;" onclick="pushSharedThemeNow()">⬆ Đẩy ngay</button>` : ""}
+          </div>
+        ` : ""}
+      </div>`;
+  } else if(shared.enabled){
+    const adminPreviewTk = resolveActiveThemeTokens(
+      shared.syncSource === "auto_vn_only"
+        ? { mode:"auto_vn", presetId:shared.presetId, autoPreviewId:"", widgetStyle:st.widgetStyle, radius:st.radius, fxEnabled:shared.fxEnabled, custom:st.custom }
+        : shared
+    );
+    syncPanelHtml = `
+      <div class="theme-sync-box ${memberFollowing?'on':''}">
+        <div class="theme-sync-row">
+          <div style="min-width:0;">
+            <b style="font-size:12.5px;color:var(--text);">📡 Nhận giao diện mùa lễ hội từ Admin</b>
+            <div class="theme-sync-meta">${memberFollowing
+              ? `Đang áp dụng từ Admin: <b>${esc(adminPreviewTk.label)}</b>`
+              : `Đang tắt — máy bạn dùng giao diện riêng (Admin đang bật: ${esc(adminPreviewTk.label)})`}</div>
+          </div>
+          <button type="button" class="switch-toggle ${memberFollowing?'on':''}" onclick="toggleFollowAdminTheme()"></button>
+        </div>
+      </div>`;
+  }
+
+  const renderPresetCard = (p, activeId) => `
+    <button type="button" class="theme-card ${(!memberFollowing && activeId===p.id)?'active':''}" onclick="selectThemePreset('${p.id}')">
+      <div class="theme-swatch" style="background:${p.topbarBg};">
+        <span>${p.icon}</span>
+        <span class="theme-swatch-dot" style="background:${p.primary};"></span>
+      </div>
+      <div class="theme-card-meta">
+        <div class="theme-card-name">${esc(p.name)}</div>
+        <div class="theme-card-sub">${esc(p.sub)}</div>
+      </div>
+    </button>`;
+
+  let modeBodyHtml = "";
+  if(st.mode === "auto_vn"){
+    modeBodyHtml = `
+      <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:3px;">Đang tự động nhận diện hôm nay</div>
+        <div style="font-size:14px;font-weight:900;color:var(--text);">${esc(det.badge)}</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(det.reason)} • Tự đổi màu theo tháng, 4 mùa &amp; các ngày lễ Tết Việt Nam (kể cả lịch Âm 2025–2035).</div>
+      </div>
+      <div class="input-group" style="margin-bottom:10px;">
+        <label>Xem thử giao diện lễ hội / mùa khác (không ảnh hưởng lịch tự động)</label>
+        <select id="thAutoPrevSel" onchange="setAutoThemePreview(this.value)" style="font-weight:700;">
+          <option value="" ${!st.autoPreviewId?'selected':''}>✨ Đúng ngày hôm nay (${esc(det.badge)})</option>
+          ${vnPresets.map(p=>`<option value="${p.id}" ${st.autoPreviewId===p.id?'selected':''}>${p.icon} ${esc(p.name)} — ${esc(p.sub)}</option>`).join("")}
+        </select>
+      </div>`;
+  } else if(st.mode === "custom"){
+    modeBodyHtml = `
+      <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:10px;">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <b style="font-size:12.5px;color:var(--text);">🌙 Chế độ nền Tối (Dark Mode)</b>
+            <div style="font-size:10.5px;color:var(--muted);">Tự chỉnh chữ sáng dịu mắt khi trực ca đêm</div>
+          </div>
+          <button type="button" class="switch-toggle ${st.custom.dark?'on':''}" onclick="toggleCustomThemeDark()"></button>
+        </div>
+        <div class="w-color-row">
+          <div class="w-color-cell">
+            <label>Màu chủ đạo</label>
+            <input type="color" id="thCustPri" value="${esc(st.custom.primary)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('primary',this.value)">
+          </div>
+          <div class="w-color-cell">
+            <label>Thanh tiêu đề</label>
+            <input type="color" id="thCustHdr" value="${esc(st.custom.header)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('header',this.value)">
+          </div>
+          <div class="w-color-cell">
+            <label>Màu nền App</label>
+            <input type="color" id="thCustBg" value="${esc(st.custom.bg)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('bg',this.value)">
+          </div>
+        </div>
+      </div>`;
+  } else {
+    modeBodyHtml = `
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Giao diện Hiện đại (6)</div>
+      <div class="theme-grid">
+        ${modernPresets.map(p => renderPresetCard(p, st.presetId)).join("")}
+      </div>
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Lễ hội &amp; 4 Mùa Việt Nam (9)</div>
+      <div class="theme-grid">
+        ${vnPresets.map(p => renderPresetCard(p, st.presetId)).join("")}
+      </div>`;
+  }
+
+  showModal("🎨 Giao diện & Mùa lễ hội", `
+    ${syncPanelHtml}
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.4;">
+      📱 Giao diện đang hiển thị: <b>${esc(tk.label)}</b>. Để đổi màu riêng từng <b>Widget</b>, bật <b>Chỉnh sửa bố cục → ⚙ Widget</b>.
+    </div>
+    <div class="theme-mode-tabs">
+      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='auto_vn')?'active':''}" onclick="setThemeMode('auto_vn')">✨ Tự động<br>Lễ hội VN</button>
+      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='preset')?'active':''}" onclick="setThemeMode('preset')">🎨 Bộ màu<br>có sẵn</button>
+      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='custom')?'active':''}" onclick="setThemeMode('custom')">🖌 Tự phối<br>màu riêng</button>
+    </div>
+    ${modeBodyHtml}
+    <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;">
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">Phong cách Widget &amp; Hiệu ứng hiện đại</div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Kiểu khung Widget</div>
+      <div class="theme-mode-tabs" style="margin-bottom:10px;">
+        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='card'?'active':''}" onclick="setWidgetSurfaceStyle('card')">🪪 Thẻ nổi<br>hiện đại</button>
+        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='glass'?'active':''}" onclick="setWidgetSurfaceStyle('glass')">💎 Kính mờ<br>Glass</button>
+        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='flat'?'active':''}" onclick="setWidgetSurfaceStyle('flat')">⬜ Tối giản<br>không khung</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Độ bo góc thẻ</div>
+      <div class="theme-mode-tabs" style="margin-bottom:10px;">
+        <button type="button" class="theme-mode-btn ${effSt.radius===10?'active':''}" onclick="setThemeRadius(10)">Gọn (10px)</button>
+        <button type="button" class="theme-mode-btn ${effSt.radius===16?'active':''}" onclick="setThemeRadius(16)">Hiện đại (16px)</button>
+        <button type="button" class="theme-mode-btn ${effSt.radius===22?'active':''}" onclick="setThemeRadius(22)">Bo mềm (22px)</button>
+      </div>
+      <div class="flex-between">
+        <div>
+          <b style="font-size:12px;color:var(--text);">✨ Họa tiết mùa lễ hội trên tiêu đề</b>
+          <div style="font-size:10.5px;color:var(--muted);">Hoa mai/đào, tuyết rơi, đèn lồng nhẹ — không tốn pin</div>
+        </div>
+        <button type="button" class="switch-toggle ${effSt.fxEnabled?'on':''}" onclick="toggleThemeFx()"></button>
+      </div>
+    </div>
+  `, `
+    <button type="button" class="btn btn-ghost btn-sm" style="margin-right:auto;" onclick="resetAppThemeDefault()">↺ Mặc định</button>
+    <button type="button" class="btn btn-primary" onclick="closeModal()">Xong</button>
+  `);
+};
+
+window.toggleAdminSharedThemeSync = function(){
+  if(typeof isAdmin !== "function" || !isAdmin()) return;
+  const shared = getSharedThemeConfig();
+  const local = getAppThemeState();
+  shared.enabled = !shared.enabled;
+  if(shared.enabled){
+    const curPr = THEME_PRESETS[local.presetId];
+    if(local.mode === "preset" && curPr && curPr.cat === "vn"){
+      shared.syncSource = "mirror_admin";
+    } else if(!["auto_vn_only","mirror_admin"].includes(shared.syncSource)){
+      shared.syncSource = "auto_vn_only";
+    }
+    syncAdminThemeSnapshotToCloud(true);
+    addAudit("Bật đồng bộ giao diện lễ hội", shared.syncSource === "auto_vn_only" ? "Tự động mùa & lễ hội VN" : resolveActiveThemeTokens(local).label);
+    showToast("Đã BẬT đồng bộ giao diện mùa lễ hội xuống thành viên!");
+  } else {
+    shared.updatedAt = Date.now();
+    shared.updatedBy = (currentUser && (currentUser.name || currentUser.username)) || "Admin";
+    saveState(true);
+    if(state.config.mode === "firebase") fbPushConfig(true);
+    addAudit("Tắt đồng bộ giao diện lễ hội", "Thành viên tự dùng giao diện riêng");
+    showToast("Đã TẮT đồng bộ — mỗi máy thành viên sẽ dùng giao diện riêng.");
+  }
+  openThemeModal();
+};
+
+window.setAdminSharedThemeSource = function(src){
+  if(typeof isAdmin !== "function" || !isAdmin()) return;
+  const shared = getSharedThemeConfig();
+  shared.syncSource = (src === "mirror_admin") ? "mirror_admin" : "auto_vn_only";
+  syncAdminThemeSnapshotToCloud(true);
+  showToast(shared.syncSource === "auto_vn_only"
+    ? "Đã đặt đồng bộ: Tự động theo lịch mùa & lễ hội VN"
+    : "Đã đặt đồng bộ: Theo đúng giao diện Admin đang chọn");
+  openThemeModal();
+};
+
+window.pushSharedThemeNow = async function(){
+  if(typeof isAdmin !== "function" || !isAdmin()) return;
+  syncAdminThemeSnapshotToCloud(false);
+  await fbPushConfig(false);
+  openThemeModal();
+};
+
+window.toggleFollowAdminTheme = function(){
+  const st = getAppThemeState();
+  st.followAdminTheme = (st.followAdminTheme === false);
+  saveAppThemeState();
+  applyAppTheme();
+  if(activeStationId) refreshGridValues(true);
+  showToast(st.followAdminTheme
+    ? "Đã bật nhận giao diện mùa lễ hội từ Admin!"
+    : "Đã tắt đồng bộ Admin — chuyển sang giao diện riêng của máy bạn.");
+  openThemeModal();
+};
+
+function detachMemberFromAdminThemeIfNeeded(){
+  if(isUsingAdminSyncedTheme()){
+    const st = getAppThemeState();
+    st.followAdminTheme = false;
+    showToast("Đã chuyển sang giao diện riêng trên máy bạn (có thể bật lại đồng bộ Admin ở trên).");
+  }
+}
+
+window.setThemeMode = function(mode){
+  detachMemberFromAdminThemeIfNeeded();
+  const st = getAppThemeState();
+  st.mode = ["auto_vn","preset","custom"].includes(mode) ? mode : "preset";
+  if(st.mode === "auto_vn") st.autoPreviewId = "";
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  if(activeStationId) refreshGridValues(true);
+  openThemeModal();
+};
+window.selectThemePreset = function(pid){
+  if(!THEME_PRESETS[pid]) return;
+  detachMemberFromAdminThemeIfNeeded();
+  const st = getAppThemeState();
+  st.mode = "preset";
+  st.presetId = pid;
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  if(activeStationId) refreshGridValues(true);
+  openThemeModal();
+};
+window.setAutoThemePreview = function(pid){
+  detachMemberFromAdminThemeIfNeeded();
+  const st = getAppThemeState();
+  st.autoPreviewId = (pid && THEME_PRESETS[pid]) ? pid : "";
+  saveAppThemeState();
+  applyAppTheme();
+  if(activeStationId) refreshGridValues(true);
+  openThemeModal();
+};
+window.toggleCustomThemeDark = function(){
+  detachMemberFromAdminThemeIfNeeded();
+  const st = getAppThemeState();
+  st.custom.dark = !st.custom.dark;
+  st.custom.bg = st.custom.dark ? "#0B1220" : "#EEF4FA";
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  if(activeStationId) refreshGridValues(true);
+  openThemeModal();
+};
+let customThemeSaveTimer = null;
+window.updateCustomThemeColor = function(field, val){
+  if(!/^#[0-9a-fA-F]{6}$/.test(val || "")) return;
+  if(isUsingAdminSyncedTheme()) getAppThemeState().followAdminTheme = false;
+  const st = getAppThemeState();
+  st.mode = "custom";
+  st.custom[field] = val;
+  applyAppTheme();
+  clearTimeout(customThemeSaveTimer);
+  customThemeSaveTimer = setTimeout(()=>{
+    customThemeSaveTimer = null;
+    saveAppThemeState();
+    syncAdminThemeSnapshotToCloud(false);
+  }, 320);
+};
+window.setWidgetSurfaceStyle = function(styleName){
+  const st = getAppThemeState();
+  st.widgetStyle = ["card","glass","flat"].includes(styleName) ? styleName : "card";
+  if(isUsingAdminSyncedTheme() && getSharedThemeConfig().syncSource === "mirror_admin"){
+    st.followAdminTheme = false;
+  }
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  openThemeModal();
+};
+window.setThemeRadius = function(px){
+  const st = getAppThemeState();
+  st.radius = [10,16,22].includes(Number(px)) ? Number(px) : 16;
+  if(isUsingAdminSyncedTheme() && getSharedThemeConfig().syncSource === "mirror_admin"){
+    st.followAdminTheme = false;
+  }
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  openThemeModal();
+};
+window.toggleThemeFx = function(){
+  const st = getAppThemeState();
+  st.fxEnabled = !st.fxEnabled;
+  if(isUsingAdminSyncedTheme()) st.followAdminTheme = false;
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  openThemeModal();
+};
+window.resetAppThemeDefault = function(){
+  appThemeState = createDefaultThemeState();
+  if(!isAdmin() && getSharedThemeConfig().enabled){
+    appThemeState.followAdminTheme = false;
+  }
+  saveAppThemeState();
+  applyAppTheme();
+  syncAdminThemeSnapshotToCloud(false);
+  if(activeStationId) refreshGridValues(true);
+  showToast("Đã khôi phục giao diện KWA Hiện đại mặc định!");
+  openThemeModal();
+};
+
 /* ---- 11. SUBPAGE MODAL (LIVE PINS + DYNAMIC FIREBASE JSON + CSV + RESET + ESP CODE) ---- */
 let openSubpageCtx = null;
 
@@ -11182,6 +12334,8 @@ async function bootApp(){
 
   purgeLegacyPhoneHistory();
   await restoreLocalAlertsFromIdb();
+  await restoreAppThemeFromIdb();
+  applyAppTheme();
 
   // Restore saved auto-login session from localStorage or IndexedDB
   let sessRaw = null;
@@ -11290,6 +12444,7 @@ window.addEventListener("pageshow", function(ev){
   }
 });
 
+applyAppTheme();
 bootApp();
 
 window.showToast = showToast;

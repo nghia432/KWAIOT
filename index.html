@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=537">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=537">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=537">
+<link rel="manifest" href="manifest.json?v=541">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=541">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=541">
 <style>
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
@@ -155,9 +155,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .esp-dot.offline{background:#64748B;box-shadow:0 0 0 2px rgba(148,163,184,.22);}
 .esp-status-txt{white-space:nowrap;flex-shrink:0;}
 .esp-status-txt.online{color:#6EE7B7;}
-.esp-status-txt.offline{color:#CBD5E1;}
+.esp-status-txt.offline{color:#FCA5A5;}
 .top-station-sep{color:#94A3B8;flex-shrink:0;}
 .top-station-name{color:#E0F2FE;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.top-offline-pill{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(239,68,68,.22);color:#FCA5A5;border:1px solid rgba(248,113,113,.38);white-space:nowrap;flex-shrink:0;line-height:1.35;}
 .settings-hub-list{display:flex;flex-direction:column;gap:8px;}
 .hub-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#F8FAFC;color:#0F172A;font-size:13px;font-weight:700;text-align:left;transition:background .15s,border-color .15s;}
 .hub-item:hover,.hub-item:active{background:#F0F9FF;border-color:#7DD3FC;}
@@ -260,16 +261,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-tab.active{background:#0284C7;color:#fff;}
 .st-tab img{width:16px;height:16px;border-radius:4px;object-fit:cover;}
 .edit-toolbar{background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#92400E;}
-.offline-safety-bar{background:#FEF2F2;border-bottom:1px solid #FECACA;color:#991B1B;padding:7px 12px;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.35;}
-.offline-safety-bar.checking{background:#FFFBEB;border-bottom-color:#FDE68A;color:#92400E;}
-.grid-board.station-offline:not(.editing) .sw-card-btn,
-.grid-board.station-offline:not(.editing) .sw-round,
-.grid-board.station-offline:not(.editing) .sw-rocker,
-.grid-board.station-offline:not(.editing) .sw-icon-wrap,
-.grid-board.station-offline:not(.editing) .push-btn,
-.grid-board.station-offline:not(.editing) .w-range-slider,
-.grid-board.station-offline:not(.editing) .step-btn,
-.grid-board.station-offline:not(.editing) .seg-row{opacity:.68;}
 
 /* ===== SQUARE GRID (LƯỚI Ô VUÔNG) & FRAMELESS WIDGETS ===== */
 .grid-board-wrap{position:relative;padding:8px 6px 90px;max-width:640px;margin:0 auto;}
@@ -497,6 +488,52 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .stepper-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;}
 .step-btn{width:34px;height:34px;border-radius:9px;background:#E0F2FE;color:#0369A1;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .step-btn:active{background:#0284C7;color:#fff;}
+.step-val-btn{display:inline-flex;align-items:baseline;justify-content:center;gap:2px;padding:2px 6px;border-radius:7px;font-variant-numeric:tabular-nums;min-width:0;line-height:1.15;transition:background .12s;}
+.step-val-btn:active{background:rgba(2,132,199,.14);}
+.stepper-dual{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0;}
+.stepper-dual-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:5px;padding:3px 5px;border-radius:9px;border:1px solid #E2E8F0;background:#F8FAFC;min-height:0;}
+.stepper-dual-row.min-row{background:#FFFBEB;border-color:#FDE68A;}
+.stepper-dual-row.max-row{background:#FEF2F2;border-color:#FECACA;}
+.stepper-dual.compact .stepper-dual-row{border-radius:999px;padding:2px 5px;}
+.stepper-dual.dial .stepper-dual-row{background:#0F172A;border-color:#334155;color:#F8FAFC;}
+.stepper-dual.dial .step-btn{background:#1E293B;color:#38BDF8;border:1px solid #334155;}
+.stepper-dual.dial .step-btn:active{background:#0284C7;color:#fff;}
+.st-d-tag{font-size:10px;font-weight:900;letter-spacing:.2px;padding:2px 6px;border-radius:6px;white-space:nowrap;flex-shrink:0;text-transform:uppercase;}
+.st-d-tag.min-tag{background:#FEF3C7;color:#B45309;}
+.st-d-tag.max-tag{background:#FEE2E2;color:#B91C1C;}
+.stepper-dual.dial .st-d-tag.min-tag{background:rgba(245,158,11,.22);color:#FCD34D;}
+.stepper-dual.dial .st-d-tag.max-tag{background:rgba(239,68,68,.24);color:#FCA5A5;}
+.stepper-dual-ctrl{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0;}
+.stepper-dual .step-btn{width:26px;height:26px;border-radius:7px;font-size:15px;}
+.stepper-dual.compact .step-btn{width:24px;height:24px;border-radius:50%;font-size:14px;background:#fff;border:1px solid #CBD5E1;}
+.stepper-dual .step-val-btn{min-width:54px;padding:2px 4px;}
+.stepper-dual .step-val-num{font-size:14px;font-weight:900;}
+.stepper-dual .step-val-unit{font-size:10px;font-weight:700;opacity:.75;}
+.w-sm .stepper-dual{gap:3px;}
+.w-sm .stepper-dual-row{padding:2px 4px;gap:3px;}
+.w-sm .stepper-dual .step-btn{width:22px;height:22px;font-size:13px;}
+.w-sm .stepper-dual .step-val-btn{min-width:44px;}
+.w-sm .stepper-dual .step-val-num{font-size:12.5px;}
+.w-sm .st-d-tag{font-size:9px;padding:1px 4px;}
+.w-xs .stepper-dual{gap:2px;}
+.w-xs .stepper-dual-row{padding:1px 3px;gap:2px;border-radius:7px;}
+.w-xs .stepper-dual .step-btn{width:18px;height:18px;font-size:11px;border-radius:5px;}
+.w-xs .stepper-dual .step-val-btn{min-width:34px;padding:1px 2px;}
+.w-xs .stepper-dual .step-val-num{font-size:11px;}
+.w-xs .stepper-dual .step-val-unit{font-size:8.5px;}
+.w-xs .st-d-tag{font-size:8px;padding:1px 3px;}
+/* Khi khung rộng & thấp (VD: 12×2, 10×2, 12×1): xếp MIN bên trái & MAX bên phải trên cùng 1 hàng gọn đẹp */
+.stepper-dual.dual-horiz{flex-direction:row;align-items:center;gap:6px;}
+.stepper-dual.dual-horiz .stepper-dual-row{flex:1;min-width:0;height:100%;max-height:36px;padding:2px 5px;gap:4px;}
+.stepper-dual.dual-horiz .step-btn{width:24px;height:24px;font-size:14px;}
+.stepper-dual.dual-horiz .step-val-btn{min-width:40px;padding:1px 3px;}
+.stepper-dual.dual-horiz .step-val-num{font-size:13px;}
+.stepper-dual.dual-horiz .step-val-unit{font-size:9.5px;}
+.stepper-dual.dual-horiz .st-d-tag{font-size:9px;padding:2px 5px;}
+.w-xs .stepper-dual.dual-horiz .stepper-dual-row{padding:1px 4px;gap:3px;}
+.w-xs .stepper-dual.dual-horiz .step-btn{width:20px;height:20px;font-size:12px;}
+.w-xs .stepper-dual.dual-horiz .step-val-btn{min-width:34px;}
+.w-xs .stepper-dual.dual-horiz .step-val-num{font-size:11.5px;}
 .w-range-slider{width:100%;height:30px;padding:0;margin:2px 0;border:none;background:transparent;accent-color:#0284C7;touch-action:none!important;cursor:pointer;}
 .w-range-slider::-webkit-slider-thumb{width:22px;height:22px;}
 .w-slider-pill-wrap{width:100%;display:flex;align-items:center;gap:6px;background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:999px;padding:4px 8px;}
@@ -726,7 +763,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.37 APK</span>
+          <span class="badge badge-sky">v5.41 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -785,15 +822,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
       <div class="flex gap-8" style="min-width:0;flex:1;align-items:center;">
         <button type="button" id="btnBackHome" class="btn-icon hidden" onclick="closeStation()" title="Quay lại danh sách trạm">←</button>
         <button type="button" id="topUserAvatarBtn" class="topbar-avatar-btn" onclick="openProfileModal()" title="Đổi tên &amp; Avatar"></button>
-        <div class="topbar-user-wrap">
+        <div class="topbar-user-wrap" id="topHomeHeaderInfo">
           <div class="topbar-title-row">
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.37</span>
-            <span class="top-station-sep hidden" id="topStationSep">•</span>
-            <span class="esp-dot hidden" id="topEspDot" title="Trạng thái ESP8266"></span>
-            <span class="top-station-name hidden" id="topStationName"></span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.41</span>
+          </div>
+        </div>
+        <div class="topbar-user-wrap hidden" id="topStationHeaderInfo">
+          <div class="topbar-title-row">
+            <div class="topbar-title" id="topStationName">TRẠM 1</div>
+          </div>
+          <div class="topbar-esp-row">
+            <span class="esp-dot offline" id="topEspDot" title="Trạng thái kết nối"></span>
+            <span class="esp-status-txt offline" id="topEspStatusTxt">Mất kết nối</span>
           </div>
         </div>
       </div>
@@ -816,7 +859,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
   <div id="stationScreen" class="hidden">
     <div id="editToolbar" class="edit-toolbar hidden"></div>
     <div id="stationTabsBar" class="st-tabs-bar hidden"></div>
-    <div id="stationOfflineBanner" class="offline-safety-bar hidden"></div>
     <div class="grid-board-wrap">
       <div id="gridBoard" class="grid-board"></div>
     </div>
@@ -891,7 +933,7 @@ const WIDGET_TYPES = [
   {type:"switch", cat:"ctrl", name:"Công tắc / Bơm", defW:6, defH:3, defStyle:"pump", icon:"power"},
   {type:"push", cat:"ctrl", name:"Nút nhấn nhả", defW:4, defH:2, defStyle:"default", icon:"zap"},
   {type:"slider", cat:"ctrl", name:"Thanh trượt / Hz", defW:12, defH:3, defStyle:"bar", icon:"sliders"},
-  {type:"stepper", cat:"ctrl", name:"Tăng/Giảm (MIN/MAX)", defW:6, defH:2, defStyle:"classic", icon:"sliders"},
+  {type:"stepper", cat:"ctrl", name:"Tăng/Giảm (MIN/MAX)", defW:12, defH:2, defStyle:"classic", icon:"sliders"},
   {type:"segmented", cat:"ctrl", name:"Chế độ (Phân đoạn)", defW:12, defH:2, defStyle:"default", icon:"layers"},
   {type:"menu", cat:"ctrl", name:"Menu Chọn Bơm", defW:6, defH:2, defStyle:"default", icon:"menu"},
   {type:"timer", cat:"ctrl", name:"Hẹn giờ chi tiết", defW:12, defH:4, defStyle:"default", icon:"clock"},
@@ -2066,7 +2108,9 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.37": ["Version v5.37", "版本 v5.37", "Version v5.37"],
+  "Phiên bản v5.41": ["Version v5.41", "版本 v5.41", "Version v5.41"],
+  "Đang kết nối": ["Connected", "已连接", "Connecté"],
+  "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
   "Tự thiết lập riêng trên máy (đang tắt)": ["Custom per-device alerts (off)", "本机独立设置（已关闭）", "Alertes locales (désactivées)"],
   "🔔 Thông báo riêng trên máy này": ["🔔 Local Alerts (This Device Only)", "🔔 本机独立报警设置", "🔔 Alertes locales (cet appareil)"],
@@ -2574,9 +2618,17 @@ function isControlPinLocked(stId, pin, incomingVal){
     delete pendingControlLock[`${stId}|${pin}`];
     return false;
   }
-  // Nếu Firebase đã phản hồi đúng giá trị vừa gửi -> mở khóa sớm
+  // Nếu Firebase đã phản hồi đúng giá trị vừa gửi -> mở khóa sớm (không phụ thuộc thứ tự khóa JSON)
+  const normObj = v => {
+    if(v && typeof v === "object" && !Array.isArray(v)){
+      const o = {};
+      Object.keys(v).sort().forEach(k => { o[k] = v[k]; });
+      return JSON.stringify(o);
+    }
+    return (typeof v === "object") ? JSON.stringify(v) : String(v);
+  };
   const same = (typeof lk.val === "object" || typeof incomingVal === "object")
-    ? (JSON.stringify(lk.val) === JSON.stringify(incomingVal))
+    ? (normObj(lk.val) === normObj(incomingVal))
     : (String(lk.val) === String(incomingVal));
   if(same){
     delete pendingControlLock[`${stId}|${pin}`];
@@ -2596,6 +2648,24 @@ function clearStationAlertHolds(stId){
   const prefix = `${stId}_`;
   Object.keys(alertHoldSince).forEach(k=>{
     if(k.startsWith(prefix)) delete alertHoldSince[k];
+  });
+}
+
+const offlineLocalTouch = {};
+function markOfflineLocalTouch(stId, pin){
+  if(stId && pin) offlineLocalTouch[`${stId}|${pin}`] = true;
+}
+function isOfflineLocalTouched(stId, pin){
+  return Boolean(stId && pin && offlineLocalTouch[`${stId}|${pin}`]);
+}
+function clearOfflineLocalTouch(stId=null){
+  if(!stId){
+    Object.keys(offlineLocalTouch).forEach(k => { delete offlineLocalTouch[k]; });
+    return;
+  }
+  const prefix = `${stId}|`;
+  Object.keys(offlineLocalTouch).forEach(k=>{
+    if(k.startsWith(prefix)) delete offlineLocalTouch[k];
   });
 }
 function uid(p="id"){ return p+"_"+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3); }
@@ -2801,16 +2871,13 @@ function isPhoneOffline(){
   return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
-function canSendControlToStation(st, notify=true){
+function canSendControlToStation(st, notify=false){
   if(!st) return false;
   if(state.config.mode === "firebase"){
     if(isPhoneOffline()){
       st.online = false;
       updateTopEspStatus();
-      if(notify){
-        showToast("📵 Điện thoại đang mất kết nối mạng — Đã khóa gửi lệnh!");
-        try{ if(navigator.vibrate) navigator.vibrate([80, 50, 80]); }catch(_){}
-      }
+      if(notify) showToast(`${st.name} mất kết nối`);
       return false;
     }
     const tr = espHeartbeatTrack[st.id];
@@ -2818,23 +2885,14 @@ function canSendControlToStation(st, notify=true){
     if(!verified){
       st.online = false;
       updateTopEspStatus();
-      if(notify){
-        const checking = Boolean(tr && !tr.verified && tr.firstSeenAt && (Date.now() - tr.firstSeenAt) < 6000);
-        showToast(checking
-          ? "⏳ Đang xác thực kết nối ESP8266... vui lòng đợi 2 giây rồi bấm lại."
-          : "⛔ Trạm đang Offline (mất kết nối ESP8266) — Đã chặn gửi lệnh để đảm bảo an toàn!");
-        try{ if(navigator.vibrate) navigator.vibrate([80, 50, 80]); }catch(_){}
-      }
+      if(notify) showToast(`${st.name} mất kết nối`);
       return false;
     }
     return true;
   }
-  // Chế độ Demo: vẫn chặn nếu người dùng đang bật kịch bản giả lập "Mất mạng ESP"
+  // Chế độ Demo: không nhận lệnh nếu đang bật kịch bản giả lập Offline
   if(st.online === false){
-    if(notify){
-      showToast("⛔ Trạm đang Offline — Đã chặn gửi lệnh để đảm bảo an toàn!");
-      try{ if(navigator.vibrate) navigator.vibrate([80, 50, 80]); }catch(_){}
-    }
+    if(notify) showToast(`${st.name} mất kết nối`);
     return false;
   }
   return true;
@@ -2842,9 +2900,8 @@ function canSendControlToStation(st, notify=true){
 
 async function fbSendControl(station, pin, val, onFailRevert=null){
   if(state.config.mode !== "firebase" || !station) return false;
-  // Khóa an toàn tuyệt đối: KHÔNG BAO GIỜ ghi lệnh lên Firebase khi ESP8266 đang Offline hoặc điện thoại mất mạng
+  // Khi mất kết nối ESP8266 hoặc mất mạng: KHÔNG gửi / KHÔNG lưu lệnh lên Firebase (nhưng không khóa widget trên giao diện)
   if(!canSendControlToStation(station, true)){
-    if(typeof onFailRevert === "function") onFailRevert();
     return false;
   }
 
@@ -3020,6 +3077,7 @@ const ESP_OFFLINE_TIMEOUT_MS = 12000;
 
 function resetStationsOnlineStateOnStart(){
   Object.keys(espHeartbeatTrack).forEach(k => { delete espHeartbeatTrack[k]; });
+  clearOfflineLocalTouch();
   if(state.config.mode !== "firebase") return;
   (state.branches || []).forEach(b=>{
     (b.stations || []).forEach(s=>{
@@ -3132,12 +3190,13 @@ function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_
 }
 
 function updateTopEspStatus(){
-  const sepEl = document.getElementById("topStationSep");
-  const dotEl = document.getElementById("topEspDot");
-  const stEl  = document.getElementById("topStationName");
-  const barEl = document.getElementById("stationOfflineBanner");
-  const boardEl = document.getElementById("gridBoard");
-  if(!sepEl || !stEl) return;
+  const avBtn    = document.getElementById("topUserAvatarBtn");
+  const homeInfo = document.getElementById("topHomeHeaderInfo");
+  const stInfo   = document.getElementById("topStationHeaderInfo");
+  const dotEl    = document.getElementById("topEspDot");
+  const stEl     = document.getElementById("topStationName");
+  const statusEl = document.getElementById("topEspStatusTxt");
+  if(!stEl || !homeInfo || !stInfo) return;
 
   let activeStation = null;
   if(activeStationId){
@@ -3152,42 +3211,29 @@ function updateTopEspStatus(){
       ? Boolean(!phoneOff && activeStation.online && tr && tr.verified && tr.lastSeenAt > 0 && (Date.now() - tr.lastSeenAt) <= ESP_OFFLINE_TIMEOUT_MS)
       : (activeStation.online !== false);
     if(state.config.mode === "firebase" && !isOn) activeStation.online = false;
-    const isChecking = Boolean(state.config.mode === "firebase" && !phoneOff && !isOn && tr && !tr.verified && tr.firstSeenAt && (Date.now() - tr.firstSeenAt) < 6000);
 
-    sepEl.classList.remove("hidden");
-    stEl.classList.remove("hidden");
+    // Bên trong trạm: ẩn Avatar, Tên người vận hành và Phiên bản -> chỉ hiện Tên trạm + Trạng thái kết nối
+    if(avBtn) avBtn.classList.add("hidden");
+    homeInfo.classList.add("hidden");
+    stInfo.classList.remove("hidden");
+
     stEl.textContent = activeStation.name;
-    stEl.title = `${activeStation.name} (${activeStation.deviceId || ""}) — ${isOn ? "ESP8266 Đang kết nối" : (phoneOff ? "Điện thoại mất mạng" : (isChecking ? "Đang xác thực kết nối ESP8266..." : "ESP8266 Mất kết nối (Đã khóa điều khiển)"))}`;
+    stEl.title = `${activeStation.name} (${activeStation.deviceId || ""})`;
     if(dotEl){
       dotEl.classList.remove("hidden", "online", "offline");
       dotEl.classList.add(isOn ? "online" : "offline");
-      dotEl.title = isOn ? "ESP8266 Online" : "ESP8266 Offline";
+      dotEl.title = isOn ? trStr("Đang kết nối") : trStr("Mất kết nối");
     }
-    if(boardEl){
-      boardEl.classList.toggle("station-offline", !isOn);
-    }
-    if(barEl){
-      if(!isOn && !editMode){
-        barEl.classList.remove("hidden", "checking");
-        if(phoneOff){
-          barEl.textContent = trStr("📵 Điện thoại đang mất kết nối Internet — Đã tạm khóa điều khiển để đảm bảo an toàn.");
-        } else if(isChecking){
-          barEl.classList.add("checking");
-          barEl.textContent = trStr("⏳ Đang xác thực tín hiệu ESP8266... Tạm khóa điều khiển trong vài giây.");
-        } else {
-          barEl.textContent = trStr("🔒 Trạm đang Offline (mất kết nối ESP8266) — Đã khóa điều khiển để tránh tự chạy bơm khi có điện lại.");
-        }
-      } else {
-        barEl.classList.add("hidden");
-      }
+    if(statusEl){
+      statusEl.classList.remove("online", "offline");
+      statusEl.classList.add(isOn ? "online" : "offline");
+      statusEl.textContent = isOn ? trStr("Đang kết nối") : trStr("Mất kết nối");
     }
   } else {
-    sepEl.classList.add("hidden");
-    stEl.classList.add("hidden");
-    stEl.textContent = "";
-    if(dotEl) dotEl.classList.add("hidden");
-    if(barEl) barEl.classList.add("hidden");
-    if(boardEl) boardEl.classList.remove("station-offline");
+    // Màn hình ngoài (Danh sách trạm): hiển thị lại Avatar, Tên người vận hành và Phiên bản
+    if(avBtn) avBtn.classList.remove("hidden");
+    homeInfo.classList.remove("hidden");
+    stInfo.classList.add("hidden");
   }
 }
 
@@ -3216,6 +3262,9 @@ async function fbPollActiveStation(){
     // 1. Xác định Online / Offline / Reboot TRƯỚC để không vẽ biểu đồ ảo hay báo giả khi ESP đang tắt điện!
     const statusRes = updateStationOnlineFromData(st, data, ESP_OFFLINE_TIMEOUT_MS);
     const allowLiveHist = Boolean(statusRes.online);
+    if(statusRes.online || statusRes.rebooted){
+      clearOfflineLocalTouch(st.id);
+    }
 
     const termPins = getStationTerminalPins(st);
     if(statusRes.rebooted){
@@ -3247,6 +3296,7 @@ async function fbPollActiveStation(){
           return;
         }
         if(isControlPinLocked(st.id, k, cv)) return;
+        if(!statusRes.online && isOfflineLocalTouched(st.id, k)) return;
         st.pins[k] = cv;
         if(allowLiveHist && isValidNumPin(cv)){
           pushHistory(st, k, Number(cv));
@@ -4900,6 +4950,7 @@ window.selectBranch = function(id){
 window.openStation = function(stId){
   const info = getStation(stId);
   if(!info) return;
+  clearOfflineLocalTouch(stId);
   activeStationId = stId;
   activeBranchId = info.branch.id;
   editMode = false;
@@ -5043,6 +5094,12 @@ function getWidgetRenderSig(st, w){
     if(mode === "realtime") return "rt";
     if(mode === "runtime") return `run|${String(pins[w.pin || "UPTIME_S"] ?? "")}`;
     return `ti|${valStr}`;
+  }
+  if(w.type === "stepper"){
+    const sc = getStepperCfg(w);
+    if(sc.isDual && !sc.samePin){
+      return `${valStr}|${String(pins[sc.pinMax] ?? "")}`;
+    }
   }
   return valStr;
 }
@@ -5192,7 +5249,7 @@ function renderGridBoard(){
             ${(w.icon && w.icon.kind==="none") ? "" : `<span class="w-icon">${renderIcon(w.icon,14,'#0284C7')}</span>`}
             <span class="w-title">${esc(w.title)}</span>
           </div>
-          <span class="w-pin">${esc(w.pin||"")}</span>
+          <span class="w-pin">${esc((w.type==="stepper" && getStepperCfg(w).isDual && !getStepperCfg(w).samePin) ? ((w.pin||"V11") + "/" + (getStepperCfg(w).pinMax||"V12")) : (w.pin||""))}</span>
           <div class="w-edit-ctrls" onclick="event.stopPropagation()">
             <button type="button" class="w-ctrl-btn copy" title="Sao chép nhanh Widget" onclick="duplicateWidget('${w.id}')">${renderIcon('copy',11,'#0284C7')}</button>
             <button type="button" class="w-ctrl-btn" title="Cấu hình Widget" onclick="openEditWidgetModal('${w.id}')">⚙</button>
@@ -5502,6 +5559,65 @@ function getTankCfg(w){
     capPin:    String(c.capPin   || "").trim().toUpperCase(),
     remPin:    String(c.remPin   || "").trim().toUpperCase(),
     depthPin:  String(c.depthPin || "").trim().toUpperCase()
+  };
+}
+
+function getStepperCfg(w){
+  const rawMode = String((w && w.stepperMode) || "single");
+  let mode = "single";
+  if(rawMode === "dual_same"){
+    mode = "dual_same";
+  } else if(rawMode === "dual_split"){
+    mode = "dual_split";
+  } else if(rawMode === "dual"){
+    mode = (w && w.dualPinMode === "split") ? "dual_split" : "dual_same";
+  }
+  const isDual = (mode === "dual_same" || mode === "dual_split");
+  const samePin = (mode === "dual_same");
+  const min = safeNum(w && w.min, 0);
+  const max = Math.max(min, safeNum(w && w.max, 100));
+  const step = Math.max(0.01, safeNum(w && w.step, 0.5));
+  const pinMin = String((w && w.pin) || "V11").trim().toUpperCase() || "V11";
+  let pinMax = pinMin;
+  if(!samePin){
+    pinMax = String((w && w.pinMax) || "").trim().toUpperCase();
+    if(!pinMax || pinMax === pinMin){
+      pinMax = (pinMin === "V12") ? "V13" : "V12";
+    }
+  }
+  const minLabel = String((w && w.minLabel) || "MIN").trim() || "MIN";
+  const maxLabel = String((w && w.maxLabel) || "MAX").trim() || "MAX";
+  const unit = String((w && w.unit) || "").trim();
+  const lockMinLtMax = !w || w.lockMinLtMax !== false;
+  return { mode, isDual, samePin, min, max, step, pinMin, pinMax, minLabel, maxLabel, unit, lockMinLtMax };
+}
+
+function readDualStepperValues(st, cfg){
+  const pins = (st && st.pins && typeof st.pins === "object") ? st.pins : {};
+  if(cfg.samePin){
+    const raw = pins[cfg.pinMin];
+    if(raw && typeof raw === "object" && !Array.isArray(raw)){
+      const rMin = (raw.min !== undefined) ? raw.min : ((raw.low !== undefined) ? raw.low : raw.lo);
+      const rMax = (raw.max !== undefined) ? raw.max : ((raw.high !== undefined) ? raw.high : raw.hi);
+      return {
+        vMin: safeNum(rMin, cfg.min),
+        vMax: safeNum(rMax, cfg.max)
+      };
+    }
+    if(Array.isArray(raw) && raw.length >= 2){
+      return { vMin: safeNum(raw[0], cfg.min), vMax: safeNum(raw[1], cfg.max) };
+    }
+    if(typeof raw === "string" && /[,|;\/]/.test(raw)){
+      const parts = raw.split(/[,|;\/]+/).map(s => s.trim());
+      if(parts.length >= 2){
+        return { vMin: safeNum(parts[0], cfg.min), vMax: safeNum(parts[1], cfg.max) };
+      }
+    }
+    return { vMin: cfg.min, vMax: cfg.max };
+  }
+  return {
+    vMin: safeNum(pins[cfg.pinMin], cfg.min),
+    vMax: safeNum(pins[cfg.pinMax], cfg.max)
   };
 }
 
@@ -5832,15 +5948,50 @@ function renderWidgetInner(st, w){
   }
 
   if(w.type==="stepper"){
-    const step = Math.max(0.01, safeNum(w.step, 0.5)), min = safeNum(w.min, 0), max = Math.max(min, safeNum(w.max, 100)), unit = w.unit || "";
-    const num = safeNum(val, min);
+    const cfg = getStepperCfg(w);
+    const { step, min, max, unit } = cfg;
     const dec = Number.isInteger(step) ? 0 : (Math.round(step * 10) === step * 10 ? 1 : 2);
+
+    if(cfg.isDual){
+      const { vMin: valMin, vMax: valMax } = readDualStepperValues(st, cfg);
+      const dispMin = valMin.toFixed(dec);
+      const dispMax = valMax.toFixed(dec);
+      const dualStyleCls = (style==="compact" || style==="dial") ? style : "classic";
+      const horizCls = (w.w >= 8 && w.h <= 2) ? " dual-horiz" : "";
+      const minPinTip = cfg.samePin ? `${cfg.pinMin}/min` : cfg.pinMin;
+      const maxPinTip = cfg.samePin ? `${cfg.pinMin}/max` : cfg.pinMax;
+      return `
+        <div class="stepper-dual ${dualStyleCls}${horizCls}">
+          <div class="stepper-dual-row min-row">
+            <span class="st-d-tag min-tag" title="Chân ${esc(minPinTip)}">${esc(cfg.minLabel)}</span>
+            <div class="stepper-dual-ctrl">
+              <button type="button" class="step-btn" onclick="stepDualPin('${w.id}','min',-${step})">−</button>
+              <button type="button" class="step-val-btn" title="Chạm để nhập trực tiếp giá trị ${esc(cfg.minLabel)}" onclick="openStepperDirectModal('${w.id}','min')">
+                <span class="step-val-num">${dispMin}</span>${unit ? `<span class="step-val-unit">${esc(unit)}</span>` : ""}
+              </button>
+              <button type="button" class="step-btn" onclick="stepDualPin('${w.id}','min',${step})">+</button>
+            </div>
+          </div>
+          <div class="stepper-dual-row max-row">
+            <span class="st-d-tag max-tag" title="Chân ${esc(maxPinTip)}">${esc(cfg.maxLabel)}</span>
+            <div class="stepper-dual-ctrl">
+              <button type="button" class="step-btn" onclick="stepDualPin('${w.id}','max',-${step})">−</button>
+              <button type="button" class="step-val-btn" title="Chạm để nhập trực tiếp giá trị ${esc(cfg.maxLabel)}" onclick="openStepperDirectModal('${w.id}','max')">
+                <span class="step-val-num">${dispMax}</span>${unit ? `<span class="step-val-unit">${esc(unit)}</span>` : ""}
+              </button>
+              <button type="button" class="step-btn" onclick="stepDualPin('${w.id}','max',${step})">+</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const num = safeNum(val, min);
     const numDisp = num.toFixed(dec);
     if(style==="compact"){
       return `
         <div class="stepper-row" style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:999px;padding:3px 5px;">
           <button type="button" class="step-btn" style="width:26px;height:26px;border-radius:50%;font-size:15px;background:#fff;border:1px solid #BAE6FD;" onclick="stepPin('${w.pin}',-${step},${min},${max},'${escJs(w.title)}')">−</button>
-          <div style="text-align:center;font-variant-numeric:tabular-nums;"><b style="font-size:14px;color:#0369A1;">${numDisp}</b> <span style="font-size:10px;color:#64748B;">${esc(unit)}</span></div>
+          <button type="button" class="step-val-btn" title="Chạm để nhập số trực tiếp" onclick="openStepperDirectModal('${w.id}','single')"><b style="font-size:14px;color:#0369A1;">${numDisp}</b> <span style="font-size:10px;color:#64748B;">${esc(unit)}</span></button>
           <button type="button" class="step-btn" style="width:26px;height:26px;border-radius:50%;font-size:15px;background:#fff;border:1px solid #BAE6FD;" onclick="stepPin('${w.pin}',${step},${min},${max},'${escJs(w.title)}')">+</button>
         </div>`;
     }
@@ -5848,7 +5999,7 @@ function renderWidgetInner(st, w){
     return `
       <div class="stepper-row" style="${wrapStyle}">
         <button type="button" class="step-btn" onclick="stepPin('${w.pin}',-${step},${min},${max},'${escJs(w.title)}')">−</button>
-        <div style="text-align:center;font-variant-numeric:tabular-nums;"><b style="font-size:17px;">${numDisp}</b> <span style="font-size:11px;opacity:.75;">${esc(unit)}</span></div>
+        <button type="button" class="step-val-btn" title="Chạm để nhập số trực tiếp" onclick="openStepperDirectModal('${w.id}','single')"><b style="font-size:17px;">${numDisp}</b> <span style="font-size:11px;opacity:.75;">${esc(unit)}</span></button>
         <button type="button" class="step-btn" onclick="stepPin('${w.pin}',${step},${min},${max},'${escJs(w.title)}')">+</button>
       </div>`;
   }
@@ -7021,10 +7172,18 @@ window.togglePin = function(pin, title){
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
-  if(!canSendControlToStation(st, true)) return;
   const oldOn = isTruthyPin(st.pins[pin]);
   const next = oldOn ? 0 : 1;
   st.pins[pin] = next;
+
+  const isLive = canSendControlToStation(st, false);
+  if(!isLive){
+    markOfflineLocalTouch(st.id, pin);
+    refreshGridValues(true);
+    showToast(`${st.name} mất kết nối`);
+    return;
+  }
+
   if(state.config.mode==="demo"){
     if(pin==="V1"){
       st.pins.V8 = next ? 11.4 : 0;
@@ -7047,13 +7206,12 @@ window.togglePin = function(pin, title){
 window.pulsePin = function(pin, title){
   const info = getStation(activeStationId);
   if(!info) return;
-  if(!canSendControlToStation(info.station, true)) return;
-  addAudit(`Nhấn kích ${title || pin}`, `${pin} = 1`, info.station, info.branch, true);
+  const st = info.station;
+  if(!canSendControlToStation(st, true)) return;
+  addAudit(`Nhấn kích ${title || pin}`, `${pin} = 1`, st, info.branch, true);
   saveStateLocalSoon();
-  fbSendControl(info.station, pin, 1);
-  if(state.config.mode !== "firebase" || info.station.online){
-    showToast(`Đã gửi xung kích ${pin}`);
-  }
+  fbSendControl(st, pin, 1);
+  showToast(`Đã gửi xung kích ${pin}`);
 };
 window.previewSliderVal = function(wid, val, unit=""){
   const el = document.getElementById("slVal_" + wid);
@@ -7063,19 +7221,24 @@ window.setPinVal = function(pin, val, title){
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
-  if(!canSendControlToStation(st, true)){
-    // Hoàn trả vị trí thanh trượt / dropdown về giá trị thật hiện có
-    renderGridBoard();
-    return;
-  }
   const old = st.pins[pin];
   st.pins[pin] = val;
+
+  const isLive = canSendControlToStation(st, false);
+  if(!isLive){
+    markOfflineLocalTouch(st.id, pin);
+    refreshGridValues(true);
+    showToast(`${st.name} mất kết nối`);
+    return;
+  }
+
   if(state.config.mode==="demo" && pin==="V14"){
     const hz = safeNum(val, 0);
     st.pins.V10 = Number((hz * 0.055).toFixed(1));
     st.pins.V8  = hz > 0 ? Number((3.2 + hz * 0.19).toFixed(1)) : 0;
   }
-  addAudit(`Đổi ${title || pin}`, `${pin}: ${old} → ${val}`, st, info.branch, true);
+  const fmtValLog = v => (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
+  addAudit(`Đổi ${title || pin}`, `${pin}: ${fmtValLog(old)} → ${fmtValLog(val)}`, st, info.branch, true);
   saveStateLocalSoon();
   fbSendControl(st, pin, val, ()=>{
     st.pins[pin] = old;
@@ -7087,28 +7250,172 @@ window.setPinVal = function(pin, val, title){
 window.stepPin = function(pin, delta, min, max, title){
   const info = getStation(activeStationId);
   if(!info) return;
-  if(!canSendControlToStation(info.station, true)) return;
   const cur = safeNum(info.station.pins[pin], min);
   const next = Math.max(min, Math.min(max, Number((cur + delta).toFixed(2))));
   setPinVal(pin, next, title);
 };
+
+function findActiveWidgetById(wid){
+  const info = getStation(activeStationId);
+  if(!info || !info.station || !Array.isArray(info.station.tabs)) return null;
+  for(const t of info.station.tabs){
+    const w = (t.widgets || []).find(x => x.id === wid);
+    if(w) return { info, st: info.station, branch: info.branch, tab: t, w };
+  }
+  return null;
+}
+
+function commitDualStepperValue(st, w, cfg, isMax, nextVal){
+  const { vMin: curMin, vMax: curMax } = readDualStepperValues(st, cfg);
+  const lbl = `${w.title || "Ngưỡng"} (${isMax ? cfg.maxLabel : cfg.minLabel})`;
+  if(cfg.samePin){
+    const nextObj = {
+      min: isMax ? curMin : nextVal,
+      max: isMax ? nextVal : curMax
+    };
+    setPinVal(cfg.pinMin, nextObj, lbl);
+  } else {
+    const targetPin = isMax ? cfg.pinMax : cfg.pinMin;
+    setPinVal(targetPin, nextVal, lbl);
+  }
+}
+
+window.stepDualPin = function(wid, which, delta){
+  const found = findActiveWidgetById(wid);
+  if(!found) return;
+  const { st, w } = found;
+  const cfg = getStepperCfg(w);
+  const isMax = (which === "max");
+  const { vMin: curMin, vMax: curMax } = readDualStepperValues(st, cfg);
+  const curVal = isMax ? curMax : curMin;
+  let next = Number((curVal + delta).toFixed(2));
+  next = Math.max(cfg.min, Math.min(cfg.max, next));
+
+  if(cfg.lockMinLtMax){
+    if(!isMax){
+      const upper = Math.max(cfg.min, Number((curMax - cfg.step).toFixed(2)));
+      if(next > upper + 1e-9){
+        next = upper;
+        if(Math.abs(next - curVal) < 1e-9){
+          showToast(`${cfg.minLabel} phải nhỏ hơn ${cfg.maxLabel} (${curMax}${cfg.unit ? ' ' + cfg.unit : ''})!`);
+          return;
+        }
+      }
+    } else {
+      const lower = Math.min(cfg.max, Number((curMin + cfg.step).toFixed(2)));
+      if(next < lower - 1e-9){
+        next = lower;
+        if(Math.abs(next - curVal) < 1e-9){
+          showToast(`${cfg.maxLabel} phải lớn hơn ${cfg.minLabel} (${curMin}${cfg.unit ? ' ' + cfg.unit : ''})!`);
+          return;
+        }
+      }
+    }
+  }
+  commitDualStepperValue(st, w, cfg, isMax, next);
+};
+
+window.openStepperDirectModal = function(wid, which="single"){
+  if(editMode) return;
+  const found = findActiveWidgetById(wid);
+  if(!found) return;
+  const { st, w } = found;
+  const cfg = getStepperCfg(w);
+  const isDual = cfg.isDual && (which === "min" || which === "max");
+  const isMax = (which === "max");
+  const dualVals = isDual ? readDualStepperValues(st, cfg) : { vMin: safeNum(st.pins[cfg.pinMin], cfg.min), vMax: cfg.max };
+  const curMin = dualVals.vMin;
+  const curMax = dualVals.vMax;
+  const curVal = isDual ? (isMax ? curMax : curMin) : curMin;
+  const pinDisplay = isDual
+    ? (cfg.samePin ? `${cfg.pinMin}/${isMax ? "max" : "min"}` : (isMax ? cfg.pinMax : cfg.pinMin))
+    : cfg.pinMin;
+
+  let lowBound = cfg.min;
+  let highBound = cfg.max;
+  if(isDual && cfg.lockMinLtMax){
+    if(!isMax) highBound = Math.max(cfg.min, Number((curMax - cfg.step).toFixed(2)));
+    else lowBound = Math.min(cfg.max, Number((curMin + cfg.step).toFixed(2)));
+  }
+  const roleName = isDual ? (isMax ? `${cfg.maxLabel} (Mức cao)` : `${cfg.minLabel} (Mức thấp)`) : (w.title || pinDisplay);
+  const uTxt = cfg.unit ? (" " + cfg.unit) : "";
+
+  showModal(`✎ Nhập nhanh — ${roleName}`, `
+    <div style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.45;">
+      Chân Pin: <b style="color:#0369A1;">${esc(pinDisplay)}</b> • Khoảng hợp lệ: <b>${lowBound}${esc(uTxt)}</b> đến <b>${highBound}${esc(uTxt)}</b>
+    </div>
+    <div class="input-group" style="margin-bottom:4px;">
+      <label>Giá trị mới${cfg.unit ? ` (${esc(cfg.unit)})` : ""}</label>
+      <input id="stepperDirectIn" type="number" step="${cfg.step}" min="${lowBound}" max="${highBound}" value="${curVal}" style="font-size:18px;font-weight:900;text-align:center;color:#0369A1;" onkeydown="if(event.key==='Enter'){event.preventDefault();applyStepperDirectVal('${w.id}','${which}');}">
+    </div>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+    <button type="button" class="btn btn-emerald" onclick="applyStepperDirectVal('${w.id}','${which}')">Áp dụng</button>
+  `);
+  setTimeout(()=>{
+    const inp = document.getElementById("stepperDirectIn");
+    if(inp){ inp.focus(); inp.select(); }
+  }, 40);
+};
+
+window.applyStepperDirectVal = function(wid, which="single"){
+  const found = findActiveWidgetById(wid);
+  if(!found) return;
+  const { st, w } = found;
+  const cfg = getStepperCfg(w);
+  const inp = document.getElementById("stepperDirectIn");
+  const raw = inp ? inp.value.trim() : "";
+  const valNum = Number(raw);
+  if(raw === "" || isNaN(valNum) || !isFinite(valNum)){
+    return showToast("Vui lòng nhập một giá trị số hợp lệ!");
+  }
+  const isDual = cfg.isDual && (which === "min" || which === "max");
+  const isMax = (which === "max");
+  const dualVals = isDual ? readDualStepperValues(st, cfg) : { vMin: safeNum(st.pins[cfg.pinMin], cfg.min), vMax: cfg.max };
+  const curMin = dualVals.vMin;
+  const curMax = dualVals.vMax;
+
+  if(valNum < cfg.min || valNum > cfg.max){
+    return showToast(`Giá trị cần nằm trong khoảng ${cfg.min} – ${cfg.max}${cfg.unit ? ' ' + cfg.unit : ''}!`);
+  }
+  if(isDual && cfg.lockMinLtMax){
+    if(!isMax && valNum >= curMax){
+      return showToast(`${cfg.minLabel} phải nhỏ hơn ${cfg.maxLabel} (${curMax}${cfg.unit ? ' ' + cfg.unit : ''})!`);
+    }
+    if(isMax && valNum <= curMin){
+      return showToast(`${cfg.maxLabel} phải lớn hơn ${cfg.minLabel} (${curMin}${cfg.unit ? ' ' + cfg.unit : ''})!`);
+    }
+  }
+  const rounded = Number(valNum.toFixed(2));
+  closeModal();
+  if(isDual){
+    commitDualStepperValue(st, w, cfg, isMax, rounded);
+  } else {
+    setPinVal(cfg.pinMin, rounded, w.title || cfg.pinMin);
+  }
+};
 window.updateTimer = function(pin, key, val){
   const info = getStation(activeStationId);
   if(!info) return;
-  if(!canSendControlToStation(info.station, true)){
-    renderGridBoard();
+  const st = info.station;
+  if(!st.pins[pin] || typeof st.pins[pin]!=="object"){
+    st.pins[pin] = {start:"06:00",stop:"18:00",days:[1,2,3,4,5,6,0],en:false};
+  }
+  const prevTimerVal = st.pins[pin][key];
+  st.pins[pin][key] = val;
+
+  if(!canSendControlToStation(st, false)){
+    markOfflineLocalTouch(st.id, pin);
+    refreshGridValues(true);
+    showToast(`${st.name} mất kết nối`);
     return;
   }
-  if(!info.station.pins[pin] || typeof info.station.pins[pin]!=="object"){
-    info.station.pins[pin] = {start:"06:00",stop:"18:00",days:[1,2,3,4,5,6,0],en:false};
-  }
-  const prevTimerVal = info.station.pins[pin][key];
-  info.station.pins[pin][key] = val;
-  addAudit("Cập nhật Hẹn giờ", `${pin}.${key} = ${val}`, info.station, info.branch, true);
+
+  addAudit("Cập nhật Hẹn giờ", `${pin}.${key} = ${val}`, st, info.branch, true);
   saveStateLocalSoon();
-  fbSendControl(info.station, pin, info.station.pins[pin], ()=>{
-    if(info.station.pins[pin] && typeof info.station.pins[pin] === "object"){
-      info.station.pins[pin][key] = prevTimerVal;
+  fbSendControl(st, pin, st.pins[pin], ()=>{
+    if(st.pins[pin] && typeof st.pins[pin] === "object"){
+      st.pins[pin][key] = prevTimerVal;
     }
     renderGridBoard();
   });
@@ -7117,20 +7424,28 @@ window.updateTimer = function(pin, key, val){
 window.toggleTimerDay = function(pin, dayIdx){
   const info = getStation(activeStationId);
   if(!info) return;
-  if(!canSendControlToStation(info.station, true)) return;
-  if(!info.station.pins[pin] || typeof info.station.pins[pin]!=="object"){
-    info.station.pins[pin] = {start:"06:00",stop:"18:00",days:[1,2,3,4,5,6,0],en:false};
+  const st = info.station;
+  if(!st.pins[pin] || typeof st.pins[pin]!=="object"){
+    st.pins[pin] = {start:"06:00",stop:"18:00",days:[1,2,3,4,5,6,0],en:false};
   }
-  const t = info.station.pins[pin];
+  const t = st.pins[pin];
   if(!Array.isArray(t.days)) t.days = [];
   const prevDays = t.days.slice();
   const i = t.days.indexOf(dayIdx);
   if(i>=0) t.days.splice(i,1); else t.days.push(dayIdx);
-  info.station.pins[pin] = t;
+  st.pins[pin] = t;
+
+  if(!canSendControlToStation(st, false)){
+    markOfflineLocalTouch(st.id, pin);
+    refreshGridValues(true);
+    showToast(`${st.name} mất kết nối`);
+    return;
+  }
+
   saveStateLocalSoon();
-  fbSendControl(info.station, pin, t, ()=>{
-    if(info.station.pins[pin] && typeof info.station.pins[pin] === "object"){
-      info.station.pins[pin].days = prevDays;
+  fbSendControl(st, pin, t, ()=>{
+    if(st.pins[pin] && typeof st.pins[pin] === "object"){
+      st.pins[pin].days = prevDays;
     }
     refreshGridValues(true);
   });
@@ -7170,7 +7485,7 @@ window.sendTerminalCmd = function(wid, pin){
     st.pins[pin].push(`[STATUS] ID=${st.deviceId} | AP=${st.pins.V10}bar | I=${st.pins.V8}A`);
   } else {
     if(!canSendControlToStation(st, true)){
-      st.pins[pin].push("[AN TOÀN] Trạm đang Offline — Đã chặn gửi lệnh lên Firebase.");
+      st.pins[pin].push(`[Offline] ${st.name} mất kết nối — không gửi lệnh.`);
     } else {
       st.pins[pin].push("[ESP] Đã gửi lệnh: " + cmd);
       fbSendControl(st, pin, cmd);
@@ -7383,6 +7698,9 @@ async function fbPollNextBackgroundStation(){
     }
     const statusRes = updateStationOnlineFromData(st, data, bgWindowMs);
     const allowLiveHist = Boolean(statusRes.online);
+    if(statusRes.online || statusRes.rebooted){
+      clearOfflineLocalTouch(st.id);
+    }
     const termPins = getStationTerminalPins(st);
     if(data.sensors && typeof data.sensors==="object"){
       Object.keys(data.sensors).forEach(k=>{
@@ -7403,6 +7721,7 @@ async function fbPollNextBackgroundStation(){
           return;
         }
         if(isControlPinLocked(st.id, k, cv)) return;
+        if(!statusRes.online && isOfflineLocalTouched(st.id, k)) return;
         st.pins[k] = cv;
         if(allowLiveHist && isValidNumPin(cv)) pushHistory(st, k, Number(cv));
       });
@@ -7556,7 +7875,7 @@ window.addEventListener("offline", ()=>{
   resetStationsOnlineStateOnStart();
   updateTopEspStatus();
   if(!activeStationId) renderHomeView();
-  showToast("📵 Điện thoại mất kết nối mạng — Đã tạm khóa điều khiển!");
+  showToast("Mất kết nối mạng");
 });
 window.addEventListener("online", ()=>{
   if(state.config.mode !== "firebase" || !currentUser) return;
@@ -8343,7 +8662,7 @@ window.simEspPacket = function(stId, scenario="normal"){
     updateTopEspStatus();
     if(activeStationId === st.id) refreshGridValues(true);
     else renderHomeView();
-    showToast(`[Giả lập] ${st.name} Offline — đã khóa toàn bộ lệnh điều khiển`);
+    showToast(`[Giả lập] ${st.name} mất kết nối`);
     return;
   }
   if(scenario === "power_cycle"){
@@ -8356,7 +8675,7 @@ window.simEspPacket = function(stId, scenario="normal"){
     updateTopEspStatus();
     if(activeStationId === st.id) refreshGridValues(true);
     else renderHomeView();
-    showToast(`⚡ [Giả lập] ${st.name} MẤT ĐIỆN — Đã khóa điều khiển (sẽ có điện lại sau 3 giây)...`);
+    showToast(`⚡ [Giả lập] ${st.name} mất kết nối (có điện lại sau 3 giây)...`);
     // Giai đoạn 2: Sau 3 giây có điện lại -> ESP khởi động lại, tự đưa V1=0, V2=0 (Fail-safe), uptime=2s, heartbeat=1
     setTimeout(()=>{
       const curInfo = getStation(stId);
@@ -8364,6 +8683,7 @@ window.simEspPacket = function(stId, scenario="normal"){
       const s2 = curInfo.station;
       clearStationControlLocks(s2.id);
       clearStationAlertHolds(s2.id);
+      clearOfflineLocalTouch(s2.id);
       rebootGraceUntil[s2.id] = Date.now() + 15000;
       s2.online = true;
       s2.heartbeat = 1;
@@ -8561,9 +8881,9 @@ window.addWidgetType = function(type){
   let maxY = 0; tab.widgets.forEach(w=>{ if(w.y+w.h>maxY) maxY=w.y+w.h; });
   const nw = {
     id: uid("w"), type, title: spec.name.toUpperCase(),
-    pin: type==="subpage"?"SUB_TIME":(type==="chart"?"V10":(type==="timer"?"V21":(type==="clock"?"SYS_TIME":(type==="tank"?"V25":(type==="gauge"?"V8":(type==="slider"?"V14":(type==="menu"?"V15":(type==="segmented"?"V18":(type==="terminal"?"V0":"V1"))))))))),
+    pin: type==="stepper"?"V11":(type==="subpage"?"SUB_TIME":(type==="chart"?"V10":(type==="timer"?"V21":(type==="clock"?"SYS_TIME":(type==="tank"?"V25":(type==="gauge"?"V8":(type==="slider"?"V14":(type==="menu"?"V15":(type==="segmented"?"V18":(type==="terminal"?"V0":"V1")))))))))),
     x:0, y:maxY, w:spec.defW, h:spec.defH,
-    style: spec.defStyle, min:0, max:type==="gauge"?25:(type==="slider"?50:100), step:1,
+    style: spec.defStyle, min:0, max:type==="gauge"?25:(type==="slider"?50:(type==="stepper"?40:100)), step:type==="stepper"?0.5:1,
     unit: type==="chart"?"bar":(type==="gauge"?"A":(type==="tank"?"%":(type==="slider"?"Hz":""))),
     options: type==="menu" ? ["Bơm 1","Bơm 2","Luân phiên"] : (type==="segmented" ? ["TẮT","TAY","AUTO"] : undefined),
     timeMode: type==="clock" ? "realtime" : undefined,
@@ -8574,6 +8894,11 @@ window.addWidgetType = function(type){
     chartAutoScale: type==="chart" ? true : undefined,
     chartRange: type==="chart" ? "1m" : undefined,
     subCfg: type==="subpage" ? makeDefaultSubpageCfg("SUB_TIME") : undefined,
+    stepperMode: type==="stepper" ? "dual_same" : undefined,
+    pinMax: type==="stepper" ? "V12" : undefined,
+    minLabel: type==="stepper" ? "MIN" : undefined,
+    maxLabel: type==="stepper" ? "MAX" : undefined,
+    lockMinLtMax: type==="stepper" ? true : undefined,
     protected: false, icon: {kind:"icon", name:spec.icon}
   };
   tab.widgets.push(nw);
@@ -8599,19 +8924,63 @@ window.openEditWidgetModal = function(wid){
   const isSubpageWidget = (w.type==="subpage");
   const curSubCfg = isSubpageWidget ? getSubpageCfg(w) : null;
   window._editSubRows = isSubpageWidget ? curSubCfg.rows.map(r=>({...r})) : null;
+  const isStepperWidget = (w.type==="stepper");
+  const curStepperCfg = isStepperWidget ? getStepperCfg(w) : null;
 
   showModal(`Cấu hình Widget — ${w.title || w.pin || w.type}`, `
     <div class="input-group"><label>Tiêu đề Widget <span style="font-weight:500;color:#64748B;">(để trống để ẩn)</span></label><input id="ewTitle" value="${esc(w.title||'')}" placeholder="Để trống nếu muốn ẩn tiêu đề"></div>
     <div class="flex gap-8">
-      <div class="input-group" style="flex:1;"><label>${isSubpageWidget?'Mã Trang phụ / Nhánh JSON (VD: SUB_TIME, SUB_FLOW)':'Chân Pin (VD: V1, V8, V10)'}</label><input id="ewPin" value="${esc(w.pin||'')}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':(isSubpageWidget?'oninput="updateSubpagePathPreview()"':'')}></div>
+      <div class="input-group" style="flex:1;"><label id="ewPinLbl">${isSubpageWidget?'Mã Trang phụ / Nhánh JSON (VD: SUB_TIME, SUB_FLOW)':(isStepperWidget && curStepperCfg.mode==='dual_same'?'Chân Pin chung MIN &amp; MAX (VD: V11)':(isStepperWidget && curStepperCfg.mode==='dual_split'?'Chân Pin Mức thấp — MIN (VD: V11)':'Chân Pin (VD: V1, V8, V10)'))}</label><input id="ewPin" value="${esc(w.pin||'')}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':(isSubpageWidget?'oninput="updateSubpagePathPreview()"':(isStepperWidget?'oninput="updateStepperPathHint()"':''))}></div>
       <div class="input-group" style="flex:1;"><label>${isSubpageWidget?'Nhãn nút bấm (để trống = Mở chi tiết)':'Đơn vị (A, bar, %, Hz)'}</label><input id="ewUnit" value="${esc(isSubpageWidget?(curSubCfg.btnText||''):(w.unit||''))}" placeholder="${isSubpageWidget?'VD: 📊 Xem giờ chạy →':''}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':''}></div>
     </div>
     ${(w.type==="gauge"||w.type==="slider"||w.type==="stepper")?`
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1;"><label>Min</label><input id="ewMin" type="number" step="0.1" value="${w.min??0}"></div>
-        <div class="input-group" style="flex:1;"><label>Max</label><input id="ewMax" type="number" step="0.1" value="${w.max??100}"></div>
+        <div class="input-group" style="flex:1;"><label>${isStepperWidget?'Biên thấp nhất':'Min'}</label><input id="ewMin" type="number" step="0.1" value="${w.min??0}"></div>
+        <div class="input-group" style="flex:1;"><label>${isStepperWidget?'Biên cao nhất':'Max'}</label><input id="ewMax" type="number" step="0.1" value="${w.max??100}"></div>
         <div class="input-group" style="flex:1;"><label>Bước nhảy</label><input id="ewStep" type="number" step="0.1" value="${w.step??1}"></div>
       </div>`:""}
+    ${isStepperWidget ? `
+      <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;padding:10px;border-radius:12px;">
+        <label style="color:#0369A1;margin-bottom:6px;">Chế độ Tăng/Giảm (MIN &amp; MAX trong cùng 1 khung)</label>
+        <select id="ewStepperMode" style="margin-bottom:8px;font-weight:700;" onchange="onStepperModeChange(this.value)">
+          <option value="dual_same" ${curStepperCfg.mode==='dual_same'?'selected':''}>⚡ Kép — Chỉnh MIN &amp; MAX trong CÙNG 1 chân V (Khuyên dùng)</option>
+          <option value="single" ${curStepperCfg.mode==='single'?'selected':''}>🔹 Đơn — Chỉnh 1 giá trị</option>
+          <option value="dual_split" ${curStepperCfg.mode==='dual_split'?'selected':''}>🔀 Kép — Chỉnh MIN &amp; MAX ở 2 chân V riêng biệt</option>
+        </select>
+        <div id="ewStepperDualBox" style="${curStepperCfg.isDual?'':'display:none;'}">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;background:#fff;" onclick="loadStepperDualPreset('amp')">⚡ Mẫu Bảo vệ Ampe</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;background:#fff;" onclick="loadStepperDualPreset('press')">💧 Mẫu Áp lực ống</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;background:#fff;" onclick="loadStepperDualPreset('tank')">🌊 Mẫu Mực bể</button>
+          </div>
+          <div class="flex gap-8" style="margin-bottom:6px;">
+            <div id="ewPinMaxWrap" class="input-group" style="flex:1;margin-bottom:0;${curStepperCfg.mode==='dual_split'?'':'display:none;'}">
+              <label style="font-size:11px;color:#B91C1C;">Chân Pin Mức cao — MAX</label>
+              <input id="ewPinMax" value="${esc(curStepperCfg.samePin ? (w.pinMax || 'V12') : curStepperCfg.pinMax)}" placeholder="VD: V12" style="text-transform:uppercase;font-weight:800;padding:6px 8px;font-size:12px;" oninput="updateStepperPathHint()">
+            </div>
+            <div class="input-group" style="flex:1;margin-bottom:0;">
+              <label style="font-size:11px;color:#B45309;">Nhãn mức thấp</label>
+              <input id="ewMinLbl" value="${esc(curStepperCfg.minLabel)}" placeholder="MIN" style="padding:6px 8px;font-size:12px;font-weight:700;" oninput="updateStepperPathHint()">
+            </div>
+            <div class="input-group" style="flex:1;margin-bottom:0;">
+              <label style="font-size:11px;color:#B91C1C;">Nhãn mức cao</label>
+              <input id="ewMaxLbl" value="${esc(curStepperCfg.maxLabel)}" placeholder="MAX" style="padding:6px 8px;font-size:12px;font-weight:700;" oninput="updateStepperPathHint()">
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;margin:6px 0 8px;font-size:11.5px;font-weight:700;color:#0F172A;cursor:pointer;">
+            <input type="checkbox" id="ewLockMinMax" ${curStepperCfg.lockMinLtMax?'checked':''} style="width:auto;">
+            <span>🔒 Luôn giữ Mức thấp (MIN) &lt; Mức cao (MAX)</span>
+          </label>
+          <div id="ewStepperPathHint" style="background:#0F172A;color:#BAE6FD;padding:6px 8px;border-radius:8px;font-family:monospace;font-size:10.5px;line-height:1.45;">
+            ${curStepperCfg.samePin
+              ? `• Cùng 1 chân ${esc(curStepperCfg.pinMin)}: /devices/${esc(info.station.deviceId)}/controls/${esc(curStepperCfg.pinMin)}<br>• ${esc(curStepperCfg.minLabel)}: .../${esc(curStepperCfg.pinMin)}/min &nbsp;|&nbsp; ${esc(curStepperCfg.maxLabel)}: .../${esc(curStepperCfg.pinMin)}/max`
+              : `• ${esc(curStepperCfg.minLabel)}: /devices/${esc(info.station.deviceId)}/controls/${esc(curStepperCfg.pinMin)}<br>• ${esc(curStepperCfg.maxLabel)}: /devices/${esc(info.station.deviceId)}/controls/${esc(curStepperCfg.pinMax)}`}
+          </div>
+        </div>
+        <div style="font-size:11px;color:#475569;margin-top:6px;">
+          💡 Mẹo: Khi vận hành, bạn có thể <b>chạm trực tiếp vào con số</b> để gõ nhanh thay vì bấm nút − / +.
+        </div>
+      </div>` : ""}
     ${styles.length ? `
       <div class="input-group">
         <label>Kiểu hiển thị (Display Style)</label>
@@ -9022,6 +9391,60 @@ window.onClockModeChange = function(mode){
   else if(mode==="runtime" && (!cur || cur==="SYS_TIME")) pinEl.value = "UPTIME_S";
   else if(mode==="timeinput" && (!cur || cur==="SYS_TIME" || cur==="UPTIME_S")) pinEl.value = "V6";
 };
+window.onStepperModeChange = function(mode){
+  const box = document.getElementById("ewStepperDualBox");
+  const pMaxWrap = document.getElementById("ewPinMaxWrap");
+  const lbl = document.getElementById("ewPinLbl");
+  const isDual = (mode === "dual_same" || mode === "dual_split");
+  if(box) box.style.display = isDual ? "" : "none";
+  if(pMaxWrap) pMaxWrap.style.display = (mode === "dual_split") ? "" : "none";
+  if(lbl){
+    lbl.textContent = trStr(
+      mode === "dual_same" ? "Chân Pin chung MIN & MAX (VD: V11)" :
+      (mode === "dual_split" ? "Chân Pin Mức thấp — MIN (VD: V11)" : "Chân Pin (VD: V1, V8, V10)")
+    );
+  }
+  updateStepperPathHint();
+};
+window.updateStepperPathHint = function(){
+  const el = document.getElementById("ewStepperPathHint");
+  const info = getStation(activeStationId);
+  if(!el || !info) return;
+  const mode = document.getElementById("ewStepperMode")?.value || "dual_same";
+  const p1 = String(document.getElementById("ewPin")?.value || "V11").trim().toUpperCase() || "V11";
+  const p2 = String(document.getElementById("ewPinMax")?.value || "V12").trim().toUpperCase() || "V12";
+  const l1 = String(document.getElementById("ewMinLbl")?.value || "MIN").trim() || "MIN";
+  const l2 = String(document.getElementById("ewMaxLbl")?.value || "MAX").trim() || "MAX";
+  if(mode === "dual_same"){
+    el.innerHTML = `• Cùng 1 chân ${esc(p1)}: /devices/${esc(info.station.deviceId)}/controls/${esc(p1)}<br>• ${esc(l1)}: .../${esc(p1)}/min &nbsp;|&nbsp; ${esc(l2)}: .../${esc(p1)}/max`;
+  } else {
+    el.innerHTML = `• ${esc(l1)}: /devices/${esc(info.station.deviceId)}/controls/${esc(p1)}<br>• ${esc(l2)}: /devices/${esc(info.station.deviceId)}/controls/${esc(p2)}`;
+  }
+};
+window.loadStepperDualPreset = function(kind){
+  const setVal = (id, v) => { const e = document.getElementById(id); if(e) e.value = v; };
+  const mode = document.getElementById("ewStepperMode")?.value || "dual_same";
+  const pinCur = String(document.getElementById("ewPin")?.value || "V11").trim().toUpperCase() || "V11";
+  if(kind === "amp"){
+    setVal("ewTitle", "BẢO VỆ AMPE (MIN / MAX)");
+    setVal("ewUnit", "A"); setVal("ewMin", 0); setVal("ewMax", 40); setVal("ewStep", 0.5);
+    setVal("ewMinLbl", "MIN"); setVal("ewMaxLbl", "MAX");
+    showToast(mode === "dual_same" ? `Đã nạp mẫu Bảo vệ Ampe trên chân ${pinCur} (0–40 A)` : "Đã nạp mẫu Bảo vệ Ampe (2 chân, 0–40 A)");
+  } else if(kind === "press"){
+    setVal("ewTitle", "NGƯỠNG ÁP LỰC (MIN / MAX)");
+    setVal("ewUnit", "bar"); setVal("ewMin", 0); setVal("ewMax", 6); setVal("ewStep", 0.1);
+    setVal("ewMinLbl", "THẤP"); setVal("ewMaxLbl", "CAO");
+    showToast("Đã nạp mẫu Ngưỡng Áp lực (0–6 bar, bước 0.1)");
+  } else {
+    setVal("ewTitle", "NGƯỠNG MỰC BỂ (BẬT / TẮT)");
+    setVal("ewUnit", "%"); setVal("ewMin", 0); setVal("ewMax", 100); setVal("ewStep", 1);
+    setVal("ewMinLbl", "THẤP"); setVal("ewMaxLbl", "ĐẦY");
+    showToast("Đã nạp mẫu Ngưỡng Mực bể (0–100%, bước 1)");
+  }
+  const chk = document.getElementById("ewLockMinMax");
+  if(chk) chk.checked = true;
+  updateStepperPathHint();
+};
 window.selectWStyle = function(sid, btn){
   window._editStyle = sid;
   document.querySelectorAll("#ewStyleGrid .style-opt").forEach(b=>b.classList.remove("active"));
@@ -9042,6 +9465,50 @@ window.saveEditWidget = function(wid){
   w.style = window._editStyle;
   w.protected = document.getElementById("ewProtected").checked;
   w.icon = tempIcon;
+  if(w.type==="stepper"){
+    const prevWasDual = getStepperCfg(w).isDual;
+    const rawSel = document.getElementById("ewStepperMode")?.value || "single";
+    const sMode = ["dual_same","dual_split","single"].includes(rawSel) ? rawSel : "single";
+    if(sMode === "dual_same"){
+      w.stepperMode = "dual_same";
+      w.dualPinMode = "same";
+      w.minLabel = String(document.getElementById("ewMinLbl")?.value || "MIN").trim() || "MIN";
+      w.maxLabel = String(document.getElementById("ewMaxLbl")?.value || "MAX").trim() || "MAX";
+      w.lockMinLtMax = !!document.getElementById("ewLockMinMax")?.checked;
+      // Bảo đảm giá trị trên chân chung là {min, max} hợp lệ nếu chưa khởi tạo
+      const curRaw = info.station.pins[w.pin];
+      if(!curRaw || typeof curRaw !== "object" || Array.isArray(curRaw)){
+        info.station.pins[w.pin] = { min: safeNum(w.min, 0), max: safeNum(w.max, 20) };
+      }
+      if(!prevWasDual && w.w < 8 && w.h < 3){
+        w.h = 3;
+        resolveCollisions(tab.widgets, w);
+      }
+    } else if(sMode === "dual_split"){
+      const pMax = String(document.getElementById("ewPinMax")?.value || "").trim().toUpperCase();
+      if(!pMax) return showToast("Vui lòng nhập Chân Pin Mức cao (MAX)!");
+      if(pMax === w.pin) return showToast("Ở chế độ 2 chân riêng, Pin MIN và Pin MAX phải khác nhau (hoặc chọn chế độ Cùng 1 chân V)!");
+      w.stepperMode = "dual_split";
+      w.dualPinMode = "split";
+      w.pinMax = pMax;
+      w.minLabel = String(document.getElementById("ewMinLbl")?.value || "MIN").trim() || "MIN";
+      w.maxLabel = String(document.getElementById("ewMaxLbl")?.value || "MAX").trim() || "MAX";
+      w.lockMinLtMax = !!document.getElementById("ewLockMinMax")?.checked;
+      if(info.station.pins[w.pin] === undefined || typeof info.station.pins[w.pin] === "object"){
+        info.station.pins[w.pin] = safeNum(w.min, 0);
+      }
+      if(info.station.pins[w.pinMax] === undefined || typeof info.station.pins[w.pinMax] === "object"){
+        info.station.pins[w.pinMax] = safeNum(w.max, 20);
+      }
+      if(!prevWasDual && w.w < 8 && w.h < 3){
+        w.h = 3;
+        resolveCollisions(tab.widgets, w);
+      }
+    } else {
+      w.stepperMode = "single";
+      delete w.dualPinMode;
+    }
+  }
   if(w.type==="clock"){
     const tmEl = document.getElementById("ewTimeMode");
     if(tmEl) w.timeMode = tmEl.value;
@@ -9216,6 +9683,13 @@ function collectStationPinHints(st){
       const title = String(w.title || "").trim();
       const unit = String(w.unit || "").trim();
       out.push({ pin, title, unit });
+      if(w.type === "stepper" && getStepperCfg(w).isDual && !getStepperCfg(w).samePin){
+        const sc = getStepperCfg(w);
+        if(sc.pinMax && !seen.has(sc.pinMax)){
+          seen.add(sc.pinMax);
+          out.push({ pin: sc.pinMax, title: (title ? title + " (" + sc.maxLabel + ")" : sc.maxLabel), unit });
+        }
+      }
     });
   });
   return out;

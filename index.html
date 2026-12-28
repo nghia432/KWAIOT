@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#0D3B66">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=545">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=545">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=545">
+<link rel="manifest" href="manifest.json?v=546">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=546">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=546">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -25,6 +26,7 @@
   --radius:16px; --w-radius:16px; --shadow:0 6px 20px rgba(15,23,42,.07);
   --w-card-bg:rgba(255,255,255,.94); --w-card-border:rgba(148,163,184,.26); --w-card-shadow:0 4px 16px rgba(15,23,42,.06);
   --row-h:46px; --grid-gap:8px;
+  --notch-pad:0px; --safe-top:max(env(safe-area-inset-top, 0px), var(--notch-pad, 0px));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{margin:0;padding:0;overflow-x:clip;}
@@ -61,7 +63,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 /* ===== ENTERPRISE SCADA LOGIN ===== */
 #loginView{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);}
 .login-shell{min-height:100vh;display:flex;flex-direction:column;}
-.login-hero{position:relative;background:linear-gradient(145deg,#071A33 0%,#0D3B66 52%,#0284C7 100%);color:#fff;padding:28px 20px 64px;overflow:hidden;flex-shrink:0;}
+.login-hero{position:relative;background:linear-gradient(145deg,#071A33 0%,#0D3B66 52%,#0284C7 100%);color:#fff;padding:calc(28px + var(--safe-top)) 20px 64px;overflow:hidden;flex-shrink:0;}
 .scada-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.09) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
 .login-hero-inner{position:relative;z-index:2;max-width:480px;margin:0 auto;}
 .login-brand{display:flex;align-items:center;gap:12px;}
@@ -121,13 +123,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* ===== APP HEADER & NAV ===== */
 #appView{min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;}
-.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#071A33,#0D3B66);color:#fff;padding:calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;box-shadow:0 2px 12px rgba(7,26,51,.18);}
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#071A33,#0D3B66);color:#fff;padding:calc(10px + var(--safe-top)) 12px 10px;box-shadow:0 2px 12px rgba(7,26,51,.18);}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .topbar-title-row{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;}
 .topbar-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .topbar-ver{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.2px;background:rgba(56,189,248,.18);color:#BAE6FD;border:1px solid rgba(125,211,252,.35);flex-shrink:0;line-height:1.35;}
 .topbar-sub{font-size:11px;color:#BAE6FD;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;}}
+@media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:calc(8px + var(--safe-top)) 10px 8px;}}
 .alert-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#EF4444;border:1.5px solid #0D3B66;}
 .topbar-user-wrap{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
 .topbar-avatar-btn{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid rgba(186,230,253,.58);background:rgba(255,255,255,.12);overflow:hidden;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.24);cursor:pointer;transition:transform .15s,border-color .15s;}
@@ -636,7 +638,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* ===== ALERT BANNER & TOAST ===== */
 #alertBanner{position:fixed;top:-120px;left:10px;right:10px;max-width:520px;margin:0 auto;z-index:100;background:#DC2626;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 12px 30px rgba(220,38,38,.45);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:top .28s ease;}
-#alertBanner.show{top:12px;}
+#alertBanner.show{top:calc(12px + var(--safe-top));}
 #toastBox{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:110;background:#0F172A;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .22s;max-width:calc(100vw - 24px);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
 #toastBox.show{opacity:1;}
 #toastBox.show.has-action{pointer-events:auto;padding:8px 10px 8px 14px;}
@@ -645,7 +647,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .toast-act-btn:active{background:#7DD3FC;}
 
 /* ===== MODALS ===== */
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(2px);overscroll-behavior:contain;}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--safe-top)) 10px 10px;backdrop-filter:blur(2px);overscroll-behavior:contain;}
 .modal{background:#fff;border-radius:18px;width:100%;max-width:580px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);}
 .modal-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F8FAFC;}
 .modal-head h3{margin:0;font-size:15px;font-weight:800;color:#0F172A;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -697,7 +699,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.45) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.46) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -801,6 +803,7 @@ html.theme-dark .badge-slate{background:#1E293B;color:#CBD5E1;}
 
 /* Theme Studio Modal UI */
 .theme-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px;}
+.theme-mode-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}
 .theme-mode-btn{padding:8px 6px;border-radius:11px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--muted);font-size:11.5px;font-weight:800;text-align:center;line-height:1.25;transition:all .15s;}
 .theme-mode-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 2px 10px rgba(2,132,199,.16);}
 .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
@@ -933,7 +936,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.45 APK</span>
+          <span class="badge badge-sky">v5.46 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -998,7 +1001,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.45</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.46</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1243,6 +1246,7 @@ function createDefaultThemeState(){
     autoPreviewId: "",       // Dùng để xem thử lễ hội khác khi đang bật auto_vn
     widgetStyle: "card",     // "card" | "glass" | "flat"
     radius: 16,              // 10 | 16 | 22
+    notchPad: 0,             // 0 (Tự động) | 24 | 34 | 44 (Đệm vùng camera khi bật Tràn viền APK)
     fxEnabled: true,
     followAdminTheme: true,  // Thành viên tự động nhận giao diện lễ hội khi Admin bật đồng bộ
     custom: {
@@ -1262,6 +1266,7 @@ function sanitizeThemeState(raw){
   if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
   if(["card","glass","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
   if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
+  if([0,24,34,44].includes(Number(raw.notchPad))) base.notchPad = Number(raw.notchPad);
   if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
   if(typeof raw.followAdminTheme === "boolean") base.followAdminTheme = raw.followAdminTheme;
   if(raw.custom && typeof raw.custom === "object"){
@@ -1518,6 +1523,8 @@ function applyAppTheme(){
   root.style.setProperty("--topbar-bg", tk.topbarBg);
   root.style.setProperty("--radius", rad + "px");
   root.style.setProperty("--w-radius", Math.max(10, rad - 2) + "px");
+  const localNotchPad = Number(getAppThemeState().notchPad || 0);
+  root.style.setProperty("--notch-pad", localNotchPad + "px");
   root.style.setProperty("--shadow", isDark ? "0 8px 24px rgba(0,0,0,.35)" : "0 6px 20px rgba(15,23,42,.07)");
 
   if(st.widgetStyle === "glass"){
@@ -1532,6 +1539,7 @@ function applyAppTheme(){
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if(metaTheme && tk.metaColor) metaTheme.setAttribute("content", tk.metaColor);
+  if(tk.metaColor) root.style.backgroundColor = tk.metaColor;
 
   renderTopbarSeasonFx(tk.fx, st.fxEnabled !== false);
 
@@ -2789,7 +2797,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.45": ["Version v5.45", "版本 v5.45", "Version v5.45"],
+  "Phiên bản v5.46": ["Version v5.46", "版本 v5.46", "Version v5.46"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -11597,6 +11605,14 @@ window.openThemeModal = function(){
         <button type="button" class="theme-mode-btn ${effSt.radius===16?'active':''}" onclick="setThemeRadius(16)">Hiện đại (16px)</button>
         <button type="button" class="theme-mode-btn ${effSt.radius===22?'active':''}" onclick="setThemeRadius(22)">Bo mềm (22px)</button>
       </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:3px;">📷 Đệm vùng camera (Tai thỏ / Tràn viền)</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-bottom:6px;line-height:1.35;">Bật <b>Toàn màn hình / Tràn viền</b> khi tạo APK để mất dải trắng trên camera; nếu camera che chữ, chọn mức đệm phù hợp máy này:</div>
+      <div class="theme-mode-tabs cols-4" style="margin-bottom:10px;">
+        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===0?'active':''}" onclick="setThemeNotchPad(0)">Tự động</button>
+        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===24?'active':''}" onclick="setThemeNotchPad(24)">Nhỏ<br>24px</button>
+        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===34?'active':''}" onclick="setThemeNotchPad(34)">Vừa<br>34px</button>
+        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===44?'active':''}" onclick="setThemeNotchPad(44)">Lớn<br>44px</button>
+      </div>
       <div class="flex-between">
         <div>
           <b style="font-size:12px;color:var(--text);">✨ Họa tiết mùa lễ hội trên tiêu đề</b>
@@ -11753,6 +11769,14 @@ window.setThemeRadius = function(px){
   saveAppThemeState();
   applyAppTheme();
   syncAdminThemeSnapshotToCloud(false);
+  openThemeModal();
+};
+window.setThemeNotchPad = function(px){
+  const st = getAppThemeState();
+  st.notchPad = [0,24,34,44].includes(Number(px)) ? Number(px) : 0;
+  saveAppThemeState();
+  applyAppTheme();
+  showToast(st.notchPad ? `Đã đặt đệm vùng camera ${st.notchPad}px (chỉ trên máy này)` : "Đã đặt đệm vùng camera về Tự động");
   openThemeModal();
 };
 window.toggleThemeFx = function(){

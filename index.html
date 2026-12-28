@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=526">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=526">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=526">
+<link rel="manifest" href="manifest.json?v=528">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=528">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=528">
 <style>
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
@@ -114,13 +114,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* ===== APP HEADER & NAV ===== */
 #appView{min-height:100vh;display:flex;flex-direction:column;}
-.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#071A33,#0D3B66);color:#fff;padding:10px 12px;box-shadow:0 2px 12px rgba(7,26,51,.18);}
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#071A33,#0D3B66);color:#fff;padding:calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;box-shadow:0 2px 12px rgba(7,26,51,.18);}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .topbar-title-row{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;}
 .topbar-title{font-size:15px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .topbar-ver{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.2px;background:rgba(56,189,248,.18);color:#BAE6FD;border:1px solid rgba(125,211,252,.35);flex-shrink:0;line-height:1.35;}
 .topbar-sub{font-size:11px;color:#BAE6FD;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:8px 10px;}}
+@media(max-width:440px){.btn-icon{width:32px;height:32px;border-radius:9px;}.topbar{padding:calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;}}
 .alert-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#EF4444;border:1.5px solid #0D3B66;}
 .topbar-user-wrap{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
 .topbar-avatar-btn{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid rgba(186,230,253,.58);background:rgba(255,255,255,.12);overflow:hidden;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.24);cursor:pointer;transition:transform .15s,border-color .15s;}
@@ -527,7 +527,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 /* ===== ALERT BANNER & TOAST ===== */
 #alertBanner{position:fixed;top:-120px;left:10px;right:10px;max-width:520px;margin:0 auto;z-index:100;background:#DC2626;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 12px 30px rgba(220,38,38,.45);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:top .28s ease;}
 #alertBanner.show{top:12px;}
-#toastBox{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:110;background:#0F172A;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .22s;max-width:calc(100vw - 24px);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
+#toastBox{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:110;background:#0F172A;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .22s;max-width:calc(100vw - 24px);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
 #toastBox.show{opacity:1;}
 #toastBox.show.has-action{pointer-events:auto;padding:8px 10px 8px 14px;}
 .toast-msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -540,7 +540,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .modal-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F8FAFC;}
 .modal-head h3{margin:0;font-size:15px;font-weight:800;color:#0F172A;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .modal-body{padding:13px 15px;overflow-y:auto;overflow-x:hidden;flex:1;-webkit-overflow-scrolling:touch;}
-.modal-foot{padding:11px 15px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FAFC;}
+.modal-foot{padding:11px 15px calc(11px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FAFC;}
 @media(max-width:520px){
   .modal-backdrop{padding:6px;}
   .modal{max-width:100%;max-height:94vh;border-radius:16px;}
@@ -652,7 +652,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.26 APK</span>
+          <span class="badge badge-sky">v5.28 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -716,7 +716,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.26</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.28</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -1771,7 +1771,9 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.26": ["Version v5.26", "版本 v5.26", "Version v5.26"],
+  "Phiên bản v5.28": ["Version v5.28", "版本 v5.28", "Version v5.28"],
+  "Đang lưu...": ["Saving...", "正在保存...", "Enregistrement..."],
+  "Đang tạo...": ["Creating...", "正在创建...", "Création..."],
   "Tài khoản của bạn đã tạm khóa.": ["Your account has been temporarily locked.", "您的账号已被暂时锁定。", "Votre compte a été temporairement bloqué."],
   "🔒 Thông báo tài khoản": ["🔒 Account Notice", "🔒 账号通知", "🔒 Avis de compte"],
   "Đã hiểu": ["Got it", "我知道了", "Compris"],
@@ -2191,6 +2193,7 @@ window.openLangModal = function(){
 
 /* ==================== HELPERS ==================== */
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escJs(s){ return esc(String(s==null?"":s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\r?\n/g," ")); }
 function uid(p="id"){ return p+"_"+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3); }
 function slugifyDeviceId(name){
   return String(name||"tram_moi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"") || "tram_moi";
@@ -2302,8 +2305,68 @@ function fbEndpoint(path, query=""){
 }
 let activePollInFlight = false;
 let bgPollInFlight = false;
+let fbTokenFetchedAt = 0;
+let _tokenRefreshPromise = null;
 
-async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000){
+async function refreshFirebaseIdToken(force=false){
+  if(state.config.mode !== "firebase") return false;
+  if(!force && fbIdToken && fbTokenFetchedAt && (Date.now() - fbTokenFetchedAt) < 48 * 60 * 1000){
+    return true;
+  }
+  if(_tokenRefreshPromise) return _tokenRefreshPromise;
+  _tokenRefreshPromise = (async function(){
+    try{
+      const key = String(state.config.fbApiKey || DEFAULT_FB_KEY || "").trim();
+      if(!key) return false;
+      let sess = null;
+      try{
+        const raw = localStorage.getItem(SESSION_KEY) || await idbGet(SESSION_KEY);
+        if(raw) sess = JSON.parse(raw);
+      }catch(_){}
+      const rTok = fbRefreshToken || (sess && sess.refreshToken) || null;
+      if(rTok){
+        const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(key)}`,{
+          method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+          body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(rTok)}`
+        });
+        const d = await r.json();
+        if(r.ok && d.id_token){
+          fbIdToken = d.id_token;
+          fbRefreshToken = d.refresh_token || rTok;
+          fbTokenFetchedAt = Date.now();
+          try{ saveSession({refreshToken: fbRefreshToken, force: true}); }catch(_){}
+          return true;
+        }
+      }
+      if(sess && sess.u && String(sess.u).includes("@") && sess.p){
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(key)}`,{
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({email:sess.u, password:sess.p, returnSecureToken:true})
+        });
+        const d = await r.json();
+        if(r.ok && d.idToken){
+          fbIdToken = d.idToken;
+          fbRefreshToken = d.refreshToken || null;
+          fbTokenFetchedAt = Date.now();
+          try{ saveSession({refreshToken: fbRefreshToken, force: true}); }catch(_){}
+          return true;
+        }
+      }
+      return false;
+    }catch(_){
+      return false;
+    }finally{
+      _tokenRefreshPromise = null;
+    }
+  })();
+  return _tokenRefreshPromise;
+}
+
+async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000, _retried=false){
+  // Tự động làm mới idToken Firebase trước khi hết hạn 60 phút
+  if(!_retried && state.config.mode === "firebase" && fbRefreshToken && (!fbIdToken || (fbTokenFetchedAt && Date.now() - fbTokenFetchedAt > 50 * 60 * 1000))){
+    await refreshFirebaseIdToken(false);
+  }
   const opts = {method, headers:{"Content-Type":"application/json"}};
   if(body !== null) opts.body = JSON.stringify(body);
   let ctrl = null, timer = null;
@@ -2314,6 +2377,13 @@ async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000
   }
   try{
     const res = await fetch(fbEndpoint(path, query), opts);
+    if(res.status === 401 && !_retried && state.config.mode === "firebase"){
+      if(timer){ clearTimeout(timer); timer = null; }
+      const refreshed = await refreshFirebaseIdToken(true);
+      if(refreshed){
+        return fbRequest(path, method, body, query, timeoutMs, true);
+      }
+    }
     if(!res.ok){
       const txt = await res.text().catch(()=>"");
       throw new Error(`HTTP ${res.status}: ${txt.slice(0,120)}`);
@@ -2326,6 +2396,17 @@ async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000
 async function fbSendControl(station, pin, val){
   if(state.config.mode !== "firebase") return;
   try{
+    // Kiểm tra tức thì nếu tài khoản không phải Admin đã bị khóa hoặc thu hồi quyền
+    if(currentUser && !isAdmin()){
+      const ok = await checkCurrentUserAccountStatus(false, true);
+      if(!ok) return;
+      const curStInfo = getStation(station.id);
+      if(curStInfo && !visibleBranches().some(b => b.id === curStInfo.branch.id)){
+        showToast("Bạn không còn quyền vận hành chi nhánh này.");
+        closeStation();
+        return;
+      }
+    }
     const payload = {}; payload[pin] = val;
     await fbRequest(`/devices/${station.deviceId}/controls`, "PATCH", payload);
   }catch(e){
@@ -2352,9 +2433,32 @@ async function fbPushConfig(silent=false){
       updatedAt: ts
     });
     if(isAdmin()){
-      const usersObj = {};
-      state.users.forEach(u=>{ usersObj[u.id] = u; });
-      await fbRequest("/users", "PATCH", usersObj);
+      const locksObj = {};
+      for(const u of (state.users || [])){
+        if(!u || !u.id) continue;
+        const patchU = {
+          id: u.id,
+          username: u.username || "",
+          email: u.email || "",
+          role: u.role || "member",
+          active: u.active !== false,
+          branchesConfigured: true,
+          allowedBranches: encodeAllowedBranches(u.allowedBranches),
+          lockedAt: (u.active === false) ? (u.lockedAt || Date.now()) : 0,
+          lockNotice: (u.active === false) ? (u.lockNotice || "Tài khoản của bạn đã tạm khóa.") : ""
+        };
+        if(u.name) patchU.name = u.name;
+        if(u.pass) patchU.pass = u.pass;
+        // PATCH riêng từng user để KHÔNG bao giờ xóa mất stationSort hoặc avatar thành viên tự lưu
+        await fbRequest(`/users/${u.id}`, "PATCH", patchU).catch(()=>{});
+        const keys = getUserAccountKeys(u);
+        keys.forEach(k=>{
+          locksObj[k] = buildAccountLockPayload(u);
+        });
+      }
+      if(Object.keys(locksObj).length){
+        await fbRequest("/account_locks", "PATCH", locksObj).catch(()=>{});
+      }
     }
     if(!silent){
       for(const item of allStations()){
@@ -2375,11 +2479,11 @@ async function fbPushConfig(silent=false){
     if(!silent) showToast("Lỗi đẩy Firebase: "+e.message);
   }
 }
-async function fbPullConfig(silent=false){
+async function fbPullConfig(silent=false, force=false){
   try{
     const cfg = await fbRequest("/app_config", "GET");
     if(cfg && Array.isArray(cfg.branches) && cfg.branches.length){
-      if(!silent || !state._updatedAt || (cfg.updatedAt && cfg.updatedAt >= state._updatedAt)){
+      if(force || !silent || !state._updatedAt || (cfg.updatedAt && cfg.updatedAt >= state._updatedAt)){
         // Giữ nguyên lịch sử biểu đồ & trạng thái live của các trạm đang có trong RAM trước khi cập nhật cấu hình
         const prevRuntime = {};
         (state.branches || []).forEach(b=>{
@@ -2417,6 +2521,9 @@ async function fbPullConfig(silent=false){
         saveState(false);
         renderApp();
         if(!silent) showToast("Đã tải cấu hình mới nhất từ Firebase!");
+      }
+      if(isAdmin()){
+        try{ await syncUsersFromCloud(true); }catch(_){}
       }
     }else if(!silent){
       showToast("Chưa có cấu hình trạm trên Firebase.");
@@ -2521,8 +2628,11 @@ async function fbPollActiveStation(){
     }
     if(data.sensors && typeof data.sensors==="object"){
       Object.keys(data.sensors).forEach(k=>{
-        st.pins[k] = data.sensors[k];
-        pushHistory(st, k, Number(data.sensors[k]));
+        const sv = data.sensors[k];
+        st.pins[k] = sv;
+        if(typeof sv === "number" || (typeof sv === "string" && sv.trim() !== "" && !isNaN(Number(sv)))){
+          pushHistory(st, k, Number(sv));
+        }
       });
     }
     if(data.controls && typeof data.controls==="object"){
@@ -2704,7 +2814,17 @@ window.handleLogin = async function(){
         }
         fbIdToken = authData.idToken;
         fbRefreshToken = authData.refreshToken || null;
+        fbTokenFetchedAt = Date.now();
         const localUid = authData.localId;
+        let lockRec = null;
+        const loginAccKey = makeAccountKey(uVal);
+        if(loginAccKey){
+          try{ lockRec = await fbRequest(`/account_locks/${loginAccKey}`, "GET"); }catch(e){}
+        }
+        if(lockRec && lockRec.active === false){
+          fbIdToken = null; fbRefreshToken = null; fbTokenFetchedAt = 0;
+          throw new Error(lockRec.lockNotice || "Tài khoản của bạn đã tạm khóa.");
+        }
         let profile = null;
         let profileKey = localUid;
         let allFbUsers = null;
@@ -2712,12 +2832,12 @@ window.handleLogin = async function(){
         try{ allFbUsers = await fbRequest("/users", "GET"); }catch(e){}
         const matchedEntries = findMatchingUserEntries(allFbUsers, { id: localUid, email: uVal, username: uVal });
         if(profile && profile.active === false){
-          fbIdToken = null; fbRefreshToken = null;
+          fbIdToken = null; fbRefreshToken = null; fbTokenFetchedAt = 0;
           throw new Error(profile.lockNotice || "Tài khoản của bạn đã tạm khóa.");
         }
         const lockedMatch = matchedEntries.find(x => x.u && x.u.active === false);
         if(lockedMatch){
-          fbIdToken = null; fbRefreshToken = null;
+          fbIdToken = null; fbRefreshToken = null; fbTokenFetchedAt = 0;
           throw new Error((lockedMatch.u && lockedMatch.u.lockNotice) || "Tài khoản của bạn đã tạm khóa.");
         }
         if(!profile && matchedEntries.length){
@@ -2727,9 +2847,11 @@ window.handleLogin = async function(){
           const alt = matchedEntries.find(x => x.key !== localUid);
           if(alt) profileKey = alt.key;
         }
+        const authSrc = lockRec || profile;
         const hasOtherUsers = allFbUsers && Object.keys(allFbUsers).length > 0;
-        const resolvedRole = (profile && profile.role) ? profile.role : (hasOtherUsers ? "member" : "admin");
+        const resolvedRole = (authSrc && authSrc.role) ? authSrc.role : ((profile && profile.role) ? profile.role : (hasOtherUsers ? "member" : "admin"));
         const localProf = getLocalSavedProfile(localUid, uVal);
+        const resolvedBranches = decodeAllowedBranches(authSrc, decodeAllowedBranches(profile, state.branches.map(b=>b.id)));
         currentUser = {
           id: localUid,
           profileKey: profileKey || localUid,
@@ -2739,16 +2861,30 @@ window.handleLogin = async function(){
           avatar: (profile && profile.avatar) || (localProf && localProf.avatar) || "",
           role: resolvedRole,
           active: true,
-          allowedBranches: (profile && profile.allowedBranches) || state.branches.map(b=>b.id)
+          allowedBranches: resolvedBranches
         };
         await restoreStationSortPrefs();
         if(profile && profile.stationSort) mergeCloudStationSort(profile.stationSort);
       } else {
         // Fallback local user verification while using Firebase RTDB open/test mode
         fbIdToken = null;
+        fbTokenFetchedAt = 0;
+        const fbKey = makeAccountKey(uVal);
+        let fbLock = null;
+        if(fbKey){
+          try{ fbLock = await fbRequest(`/account_locks/${fbKey}`, "GET", null, "", 4500); }catch(_){}
+        }
+        if(fbLock && fbLock.active === false){
+          throw new Error(fbLock.lockNotice || "Tài khoản của bạn đã tạm khóa.");
+        }
         const found = state.users.find(x=>(x.username===uVal || x.email===uVal) && x.pass===pVal);
         if(!found) throw new Error("Sai tài khoản hoặc mật khẩu. (Nếu dùng Auth Firebase hãy nhập Email đầy đủ)");
         if(!found.active) throw new Error("Tài khoản của bạn đã tạm khóa.");
+        if(fbLock){
+          const decBr = decodeAllowedBranches(fbLock, null);
+          if(Array.isArray(decBr)) found.allowedBranches = decBr;
+          if(fbLock.role) found.role = fbLock.role;
+        }
         currentUser = found;
       }
     } else {
@@ -2844,6 +2980,57 @@ window.logout = function(){
 let accountLockInProgress = false;
 let accountCheckInFlight = false;
 let lastFullAccountCheckAt = 0;
+let lastQuickLockCheckAt = 0;
+
+function makeAccountKey(str){
+  const clean = String(str || "").trim().toLowerCase();
+  if(!clean) return "";
+  return clean.replace(/[^a-z0-9]/g, "_");
+}
+
+function getUserAccountKeys(u){
+  if(!u || typeof u !== "object") return [];
+  const set = new Set();
+  const kEmail = makeAccountKey(u.email);
+  const kUser = makeAccountKey(u.username);
+  if(kEmail) set.add(kEmail);
+  if(kUser) set.add(kUser);
+  return Array.from(set);
+}
+
+function encodeAllowedBranches(arr){
+  const clean = Array.isArray(arr) ? arr.filter(x => x && x !== "__NONE__") : [];
+  return clean.length ? clean : ["__NONE__"];
+}
+
+function decodeAllowedBranches(rec, fallback=null){
+  if(!rec || typeof rec !== "object") return fallback;
+  if(Array.isArray(rec.allowedBranches)){
+    return rec.allowedBranches.filter(x => x && x !== "__NONE__");
+  }
+  if(rec.branchesConfigured === true){
+    return [];
+  }
+  return fallback;
+}
+
+function buildAccountLockPayload(u, overridePatch={}){
+  const active = (overridePatch.active !== undefined) ? !!overridePatch.active : (u.active !== false);
+  const role = overridePatch.role || u.role || "member";
+  const rawBranches = (overridePatch.allowedBranches !== undefined) ? overridePatch.allowedBranches : u.allowedBranches;
+  return {
+    active,
+    role,
+    branchesConfigured: true,
+    allowedBranches: encodeAllowedBranches(rawBranches),
+    email: String(u.email || "").trim().toLowerCase(),
+    username: String(u.username || "").trim().toLowerCase(),
+    name: String(u.name || ""),
+    lockedAt: active ? 0 : Date.now(),
+    lockNotice: active ? "" : "Tài khoản của bạn đã tạm khóa.",
+    updatedAt: Date.now()
+  };
+}
 
 function isUserRecordMatch(recKey, rec, target){
   if(!rec || typeof rec !== "object" || !target) return false;
@@ -2878,6 +3065,7 @@ function forceLogoutLockedAccount(reasonMsg="Tài khoản của bạn đã tạm
   currentUser = null;
   fbIdToken = null;
   fbRefreshToken = null;
+  fbTokenFetchedAt = 0;
   hiddenUnlocked = false;
   editMode = false;
   activeStationId = null;
@@ -2909,8 +3097,12 @@ function forceLogoutLockedAccount(reasonMsg="Tài khoản của bạn đã tạm
   setTimeout(()=>{ accountLockInProgress = false; }, 1200);
 }
 
-async function checkCurrentUserAccountStatus(forceFull=false){
-  if(!currentUser || accountCheckInFlight || accountLockInProgress) return true;
+async function checkCurrentUserAccountStatus(forceFull=false, quickControlCheck=false){
+  if(!currentUser || accountLockInProgress) return false;
+  if(accountCheckInFlight){
+    if(!quickControlCheck) return true;
+    return currentUser ? true : false;
+  }
   const userSnap = currentUser;
 
   // Chế độ Demo / nội bộ
@@ -2923,8 +3115,45 @@ async function checkCurrentUserAccountStatus(forceFull=false){
     return true;
   }
 
+  // Giảm tải khi bấm nút liên tục < 1.5s
+  if(quickControlCheck && (Date.now() - lastQuickLockCheckAt) < 1500){
+    return true;
+  }
+
   accountCheckInFlight = true;
   try{
+    // 1. Ưu tiên đọc bảng khóa theo Email/Username (/account_locks/{key}) — luôn khớp 100% dù khác UID!
+    let lockRec = null;
+    const accKeys = getUserAccountKeys(userSnap);
+    for(const k of accKeys){
+      let r = null;
+      try{ r = await fbRequest(`/account_locks/${k}`, "GET", null, "", 5000); }catch(_){}
+      if(r && typeof r === "object"){
+        if(r.active === false){
+          forceLogoutLockedAccount(r.lockNotice || "Tài khoản của bạn đã tạm khóa.");
+          return false;
+        }
+        if(!lockRec || (Number(r.updatedAt||0) > Number(lockRec.updatedAt||0))){
+          lockRec = r;
+        }
+      }
+    }
+    lastQuickLockCheckAt = Date.now();
+
+    if(quickControlCheck && lockRec){
+      const nextBQuick = decodeAllowedBranches(lockRec, null);
+      if(currentUser && Array.isArray(nextBQuick)){
+        const prevB = JSON.stringify(currentUser.allowedBranches || []);
+        const nextB = JSON.stringify(nextBQuick);
+        if(prevB !== nextB){
+          currentUser.allowedBranches = nextBQuick;
+          saveSession({ force: true });
+        }
+      }
+      return true;
+    }
+
+    // 2. Kiểm tra bản ghi /users/{id} và /users/{profileKey}
     let primary = null;
     if(userSnap.id){
       try{ primary = await fbRequest(`/users/${userSnap.id}`, "GET", null, "", 5000); }catch(_){}
@@ -2945,7 +3174,7 @@ async function checkCurrentUserAccountStatus(forceFull=false){
 
     let matchedProfile = primary || secondary;
     const now = Date.now();
-    const needFullScan = forceFull || !matchedProfile || (now - lastFullAccountCheckAt > 12000);
+    const needFullScan = forceFull || (!lockRec && !matchedProfile) || (now - lastFullAccountCheckAt > 10000);
     if(needFullScan){
       lastFullAccountCheckAt = now;
       let allUsers = null;
@@ -2965,29 +3194,49 @@ async function checkCurrentUserAccountStatus(forceFull=false){
       }
     }
 
-    // Đồng bộ nhẹ quyền/tên/chi nhánh nếu Admin vừa thay đổi từ xa
-    if(currentUser && matchedProfile && typeof matchedProfile === "object"){
+    // 3. Đồng bộ quyền/vai trò/chi nhánh (ưu tiên lockRec mới nhất, xử lý chuẩn trường hợp 0 chi nhánh)
+    const authRec = lockRec || matchedProfile;
+    if(currentUser && authRec && typeof authRec === "object"){
       let changed = false;
-      if(matchedProfile.role && matchedProfile.role !== currentUser.role){
-        currentUser.role = matchedProfile.role; changed = true;
+      if(authRec.role && authRec.role !== currentUser.role){
+        currentUser.role = authRec.role; changed = true;
       }
-      if(Array.isArray(matchedProfile.allowedBranches)){
+      const decodedBranches = decodeAllowedBranches(authRec, null);
+      if(Array.isArray(decodedBranches)){
         const prevB = JSON.stringify(currentUser.allowedBranches || []);
-        const nextB = JSON.stringify(matchedProfile.allowedBranches);
-        if(prevB !== nextB){ currentUser.allowedBranches = matchedProfile.allowedBranches; changed = true; }
+        const nextB = JSON.stringify(decodedBranches);
+        if(prevB !== nextB){
+          currentUser.allowedBranches = decodedBranches;
+          changed = true;
+        }
       }
-      if(matchedProfile.name && matchedProfile.name !== currentUser.name){
+      if(matchedProfile && matchedProfile.name && matchedProfile.name !== currentUser.name){
         currentUser.name = matchedProfile.name; changed = true;
       }
-      if(typeof matchedProfile.avatar === "string" && matchedProfile.avatar && matchedProfile.avatar !== currentUser.avatar){
+      if(matchedProfile && typeof matchedProfile.avatar === "string" && matchedProfile.avatar && matchedProfile.avatar !== currentUser.avatar){
         currentUser.avatar = matchedProfile.avatar; changed = true;
       }
-      if(matchedProfile.stationSort && mergeCloudStationSort(matchedProfile.stationSort)){
+      if(matchedProfile && matchedProfile.stationSort && mergeCloudStationSort(matchedProfile.stationSort)){
         changed = true;
       }
       if(changed){
         saveSession({ force: true });
-        if(!isDraggingWidgetNow && !editMode) renderApp();
+        if(activeStationId && !isAdmin()){
+          const stInfo = getStation(activeStationId);
+          if(!stInfo || !visibleBranches().some(b => b.id === stInfo.branch.id)){
+            showToast("Quyền xem trạm này vừa được quản trị viên thay đổi.");
+            closeStation();
+            return true;
+          }
+        }
+        // Nếu Admin vừa cấp thêm chi nhánh mới chưa có trong bộ nhớ máy này -> tự động tải cấu hình mới từ Firebase
+        const hasMissingBranch = Array.isArray(currentUser.allowedBranches)
+          && currentUser.allowedBranches.some(bid => !state.branches.some(b => b.id === bid));
+        if(hasMissingBranch){
+          fbPullConfig(true, true);
+        } else if(!isDraggingWidgetNow && !editMode){
+          renderApp();
+        }
       }
     }
     return true;
@@ -2997,30 +3246,202 @@ async function checkCurrentUserAccountStatus(forceFull=false){
 }
 
 async function syncMemberUpdateToFirebase(u, patchObj){
-  if(state.config.mode !== "firebase" || !state.config.fbUrl || !u) return;
+  if(state.config.mode !== "firebase" || !state.config.fbUrl || !u) return { ok: true };
   const fullPatch = Object.assign({}, patchObj);
+  if(fullPatch.allowedBranches !== undefined){
+    fullPatch.branchesConfigured = true;
+    fullPatch.allowedBranches = encodeAllowedBranches(fullPatch.allowedBranches);
+  }
   if(fullPatch.active !== undefined){
     fullPatch.lockedAt = fullPatch.active ? 0 : Date.now();
     fullPatch.lockNotice = fullPatch.active ? "" : "Tài khoản của bạn đã tạm khóa.";
   }
+
+  let anySuccess = false;
+  let lastErr = "";
+
+  // 1. Ghi lên /account_locks/{emailKey} (nút khóa trung tâm dùng chung theo Email/Username)
+  const lockPayload = buildAccountLockPayload(u, patchObj);
+  const accKeys = getUserAccountKeys(u);
+  for(const k of accKeys){
+    try{
+      await fbRequest(`/account_locks/${k}`, "PUT", lockPayload);
+      anySuccess = true;
+    }catch(e){
+      lastErr = e.message || String(e);
+    }
+  }
+
+  // 2. Ghi lên /users/{u.id} và toàn bộ bản ghi /users có cùng Email/Username
   const patchedKeys = new Set();
   if(u.id){
     patchedKeys.add(u.id);
-    fbRequest(`/users/${u.id}`, "PATCH", fullPatch).catch(()=>{});
+    try{
+      await fbRequest(`/users/${u.id}`, "PATCH", fullPatch);
+      anySuccess = true;
+    }catch(e){
+      lastErr = e.message || String(e);
+    }
   }
-  // Đồng bộ tới mọi bản ghi /users có cùng Email/Username (tránh lệch ID giữa Auth UID và ID do Admin tạo)
   try{
     const allUsers = await fbRequest("/users", "GET", null, "", 6000);
     if(allUsers && typeof allUsers === "object"){
       const matches = findMatchingUserEntries(allUsers, u);
-      matches.forEach(m=>{
+      for(const m of matches){
         if(m.key && !patchedKeys.has(m.key)){
           patchedKeys.add(m.key);
-          fbRequest(`/users/${m.key}`, "PATCH", fullPatch).catch(()=>{});
+          try{
+            await fbRequest(`/users/${m.key}`, "PATCH", fullPatch);
+            anySuccess = true;
+          }catch(e){
+            lastErr = e.message || String(e);
+          }
+        }
+      }
+    }
+  }catch(e){
+    if(!anySuccess) lastErr = e.message || String(e);
+  }
+
+  return { ok: anySuccess, error: lastErr };
+}
+
+async function deleteUserFromFirebase(u){
+  if(state.config.mode !== "firebase" || !state.config.fbUrl || !u) return { ok: true };
+  let anySuccess = false;
+  let lastErr = "";
+  const delKeys = new Set();
+  if(u.id){
+    delKeys.add(u.id);
+    try{ await fbRequest(`/users/${u.id}`, "DELETE"); anySuccess = true; }catch(e){ lastErr = e.message || String(e); }
+  }
+  try{
+    const allUsers = await fbRequest("/users", "GET", null, "", 6000);
+    if(allUsers && typeof allUsers === "object"){
+      const matches = findMatchingUserEntries(allUsers, u);
+      for(const m of matches){
+        if(m.key && !delKeys.has(m.key)){
+          delKeys.add(m.key);
+          try{ await fbRequest(`/users/${m.key}`, "DELETE"); anySuccess = true; }catch(e){ lastErr = e.message || String(e); }
+        }
+      }
+    }
+  }catch(e){
+    if(!anySuccess) lastErr = e.message || String(e);
+  }
+  // Chỉ ghi khóa xóa vào /account_locks/{key} — KHÔNG ghi lại vào /users (tránh tạo bản ghi ma!)
+  const delPayload = buildAccountLockPayload(u, { active: false, allowedBranches: [] });
+  delPayload.deleted = true;
+  delPayload.lockNotice = "Tài khoản của bạn đã tạm khóa.";
+  for(const k of getUserAccountKeys(u)){
+    try{ await fbRequest(`/account_locks/${k}`, "PUT", delPayload); anySuccess = true; }catch(e){ lastErr = e.message || String(e); }
+  }
+  return { ok: anySuccess, error: lastErr };
+}
+
+let usersCloudSyncInFlight = false;
+async function syncUsersFromCloud(silent=true){
+  if(state.config.mode !== "firebase" || !state.config.fbUrl || !isAdmin() || usersCloudSyncInFlight) return false;
+  usersCloudSyncInFlight = true;
+  try{
+    const [allUsers, allLocks] = await Promise.all([
+      fbRequest("/users", "GET", null, "", 6000).catch(()=>null),
+      fbRequest("/account_locks", "GET", null, "", 6000).catch(()=>null)
+    ]);
+    if(!allUsers && !allLocks) return false;
+
+    const byKey = new Map();
+    const keyFor = (u)=>{
+      const em = String(u.email || "").trim().toLowerCase();
+      const un = String(u.username || "").trim().toLowerCase();
+      return em || un || String(u.id || "");
+    };
+
+    // Bắt đầu từ danh sách hiện tại trên máy Admin
+    (state.users || []).forEach(u=>{
+      if(!u) return;
+      const k = keyFor(u);
+      if(!k) return;
+      byKey.set(k, Object.assign({}, u, {
+        allowedBranches: decodeAllowedBranches(u, Array.isArray(u.allowedBranches) ? u.allowedBranches.filter(x=>x && x!=="__NONE__") : [])
+      }));
+    });
+
+    // Hợp nhất hồ sơ mới nhất từ /users (cập nhật Avatar & Tên thật của thành viên)
+    if(allUsers && typeof allUsers === "object"){
+      Object.keys(allUsers).forEach(uidKey=>{
+        const rec = allUsers[uidKey];
+        if(!rec || typeof rec !== "object") return;
+        const accKey = makeAccountKey(rec.email || rec.username || "");
+        const lockObj = (allLocks && accKey && allLocks[accKey]) ? allLocks[accKey] : null;
+        if(lockObj && lockObj.deleted === true) return;
+
+        const k = keyFor(Object.assign({ id: uidKey }, rec));
+        if(!k) return;
+        const existing = byKey.get(k);
+        const recBr = decodeAllowedBranches(rec, null);
+        if(existing){
+          if(uidKey && !uidKey.startsWith("u_") && String(existing.id || "").startsWith("u_")){
+            existing.id = uidKey;
+          }
+          if(rec.name && rec.name.trim()) existing.name = rec.name.trim();
+          if(typeof rec.avatar === "string" && rec.avatar) existing.avatar = rec.avatar;
+          if(rec.email && !existing.email) existing.email = rec.email;
+          if(rec.username && !existing.username) existing.username = rec.username;
+          if(rec.role && !lockObj) existing.role = rec.role;
+          if(rec.active !== undefined && !lockObj) existing.active = (rec.active !== false);
+          if(Array.isArray(recBr) && !lockObj) existing.allowedBranches = recBr;
+        } else {
+          if(!rec.email && !rec.username && !rec.name) return;
+          byKey.set(k, {
+            id: rec.id || uidKey,
+            name: rec.name || (rec.email ? rec.email.split("@")[0] : (rec.username || "User")),
+            username: rec.username || rec.email || uidKey,
+            email: rec.email || (String(rec.username||"").includes("@") ? rec.username : ""),
+            pass: rec.pass || "",
+            avatar: typeof rec.avatar === "string" ? rec.avatar : "",
+            role: rec.role || "member",
+            active: rec.active !== false,
+            allowedBranches: Array.isArray(recBr) ? recBr : []
+          });
         }
       });
     }
-  }catch(_){}
+
+    // Áp dụng trạng thái khóa/mở & chi nhánh chuẩn từ /account_locks
+    if(allLocks && typeof allLocks === "object"){
+      byKey.forEach((u, k)=>{
+        const keys = getUserAccountKeys(u);
+        for(const ak of keys){
+          const lk = allLocks[ak];
+          if(!lk || typeof lk !== "object") continue;
+          if(lk.deleted === true){
+            byKey.delete(k);
+            break;
+          }
+          if(lk.active !== undefined) u.active = (lk.active !== false);
+          if(lk.role) u.role = lk.role;
+          const lkBr = decodeAllowedBranches(lk, null);
+          if(Array.isArray(lkBr)) u.allowedBranches = lkBr;
+          if(lk.lockedAt !== undefined) u.lockedAt = lk.lockedAt;
+          if(typeof lk.lockNotice === "string") u.lockNotice = lk.lockNotice;
+          break;
+        }
+      });
+    }
+
+    const nextList = Array.from(byKey.values());
+    const prevJson = JSON.stringify(state.users || []);
+    const nextJson = JSON.stringify(nextList);
+    if(prevJson !== nextJson){
+      state.users = nextList;
+      saveState(false);
+      return true;
+    }
+    return false;
+  }finally{
+    usersCloudSyncInFlight = false;
+  }
 }
 
 /* ==================== MAIN RENDERING ==================== */
@@ -3481,7 +3902,7 @@ window.openHeaderSettingsMenu = function(){
 
   if(canEdit()){
     const curBrIdSafe = curBr ? curBr.id : "";
-    const ensureBrJs = curBrIdSafe ? `activeBranchId='${curBrIdSafe}';` : "";
+    const ensureBrJs = curBrIdSafe ? `setActiveBranchId('${escJs(curBrIdSafe)}');` : "";
     items += `
       <div class="hub-group">
         <div class="hub-group-head">
@@ -3847,6 +4268,7 @@ function renderHomeView(){
   applyI18nToDom(document.getElementById("homeScreen"));
 }
 
+window.setActiveBranchId = function(id){ if(id) activeBranchId = id; };
 window.selectBranch = function(id){
   activeBranchId = id;
   saveSession();
@@ -3865,6 +4287,7 @@ window.openStation = function(stId){
   saveSession();
   renderApp();
   if(state.config.mode==="firebase"){
+    checkCurrentUserAccountStatus(false);
     fbPollActiveStation();
     fbLoadVisibleChartsHistory(info.station);
     fbCleanupStationHistory(info.station);
@@ -4002,7 +4425,7 @@ function getWidgetRenderSig(st, w){
   return valStr;
 }
 
-function refreshGridValues(){
+function refreshGridValues(forceActiveCards=false){
   if(document.hidden) return;
   const info = getStation(activeStationId);
   if(!info) return;
@@ -4024,13 +4447,25 @@ function refreshGridValues(){
   }
 
   const ae = document.activeElement;
+  const shouldSkipFocusedCard = (cardEl)=>{
+    if(!ae || !cardEl.contains(ae)) return false;
+    const tag = (ae.tagName || "").toUpperCase();
+    if(tag === "TEXTAREA") return true;
+    if(tag === "SELECT") return !forceActiveCards;
+    if(tag === "INPUT"){
+      const tp = (ae.type || "text").toLowerCase();
+      if(tp === "button" || tp === "checkbox" || tp === "radio") return false;
+      if(tp === "range" || tp === "time") return !forceActiveCards;
+      return true;
+    }
+    return false;
+  };
+
   widgets.forEach(w=>{
     const card = board.querySelector(`[data-wid="${w.id}"]`);
     if(!card) return;
-    // Never destroy/replace any widget card that currently has focus (keeps Android keyboard open!)
-    if(ae && card.contains(ae)) return;
     if(w.type === "terminal"){
-      // Chỉ cập nhật khi nội dung log thực sự đổi để tránh giật thanh cuộn
+      // Chỉ cập nhật phần .term-log khi nội dung đổi — giữ nguyên ô nhập & bàn phím Android
       const logEl = card.querySelector(".term-log");
       if(logEl){
         const lines = getCleanTerminalLines(st.pins[w.pin]).slice(-8);
@@ -4043,6 +4478,8 @@ function refreshGridValues(){
       }
       return;
     }
+    // Giữ nguyên bàn phím Android / thanh kéo đang giữ tay khi có polling nền
+    if(shouldSkipFocusedCard(card)) return;
     if(w.type === "chart"){
       if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
       const body = card.querySelector(".w-body");
@@ -4466,7 +4903,7 @@ function renderWidgetInner(st, w){
     const on = Boolean(Number(val));
     if(style==="pump"){
       return `
-        <button class="sw-icon-wrap" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
+        <button class="sw-icon-wrap" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
           <svg viewBox="0 0 100 100" class="sw-pump-svg">
             <circle cx="50" cy="50" r="42" fill="${on?'#ECFDF5':'#F1F5F9'}" stroke="${on?'#10B981':'#94A3B8'}" stroke-width="5"/>
             <g class="${on?'impeller-spin':''}">
@@ -4483,7 +4920,7 @@ function renderWidgetInner(st, w){
     }
     if(style==="rocker"){
       return `
-        <button class="sw-rocker ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
+        <button class="sw-rocker ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
           <span class="rk-o">O</span><span class="rk-i">I</span>
         </button>
         <div style="font-size:11px;font-weight:700;margin-top:6px;color:${on?'#059669':'#64748B'};">${on?'BẬT (ON)':'TẮT (OFF)'}</div>`;
@@ -4491,13 +4928,13 @@ function renderWidgetInner(st, w){
     if(style==="round"){
       return `
         <div class="sw-icon-wrap">
-          <button class="sw-round ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">${renderIcon('power',26,'currentColor')}</button>
+          <button class="sw-round ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">${renderIcon('power',26,'currentColor')}</button>
           ${wTitleTrim ? `<div class="sw-icon-title">${esc(wTitleTrim)}</div>` : ""}
           <div class="sw-icon-state ${on?'on':''}">${on?'ĐANG BẬT':'TẮT'}</div>
         </div>`;
     }
     return `
-      <button class="sw-card-btn ${on?'on':''}" onclick="togglePin('${w.pin}','${esc(wTitleSafe)}')">
+      <button class="sw-card-btn ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
         ${wTitleTrim ? `<span class="sw-card-title">${esc(wTitleTrim)}</span>` : ""}
         <span class="sw-card-state">${on?'ĐANG BẬT':'ĐÃ TẮT'}</span>
       </button>`;
@@ -4507,7 +4944,7 @@ function renderWidgetInner(st, w){
     const pushContent = wTitleTrim
       ? `<span class="push-btn-label">${esc(wTitleTrim)}</span>`
       : ((w.icon && w.icon.kind !== "none") ? renderIcon(w.icon, 20, "#fff") : `<span class="push-btn-label"></span>`);
-    return `<button class="push-btn" onpointerdown="pulsePin('${w.pin}','${esc(wTitleSafe)}')">${pushContent}</button>`;
+    return `<button class="push-btn" onpointerdown="pulsePin('${w.pin}','${escJs(wTitleSafe)}')">${pushContent}</button>`;
   }
 
   if(w.type==="gauge"){
@@ -4740,14 +5177,14 @@ function renderWidgetInner(st, w){
         <div style="width:100%;">
           <div class="flex-between" style="margin-bottom:6px;font-size:12px;"><span>Mức đặt hiện tại</span><b style="color:#0284C7;font-size:15px;">${num} ${esc(unit)}</b></div>
           <div style="display:flex;gap:5px;">
-            ${presets.map(p=>`<button class="btn btn-sm ${num===p?'btn-primary':'btn-ghost'}" style="flex:1;" onclick="setPinVal('${w.pin}',${p},'${esc(w.title)}')">${p}</button>`).join("")}
+            ${presets.map(p=>`<button class="btn btn-sm ${num===p?'btn-primary':'btn-ghost'}" style="flex:1;" onclick="setPinVal('${w.pin}',${p},'${escJs(w.title)}')">${p}</button>`).join("")}
           </div>
         </div>`;
     }
     return `
       <div style="width:100%;">
         <div class="flex-between" style="margin-bottom:4px;font-size:12px;"><span>${min}</span><b style="color:#0284C7;font-size:16px;">${num} ${esc(unit)}</b><span>${max}</span></div>
-        <input type="range" min="${min}" max="${max}" step="${step}" value="${num}" style="padding:0;accent-color:#0284C7;" onchange="setPinVal('${w.pin}',Number(this.value),'${esc(w.title)}')">
+        <input type="range" min="${min}" max="${max}" step="${step}" value="${num}" style="padding:0;accent-color:#0284C7;" onchange="setPinVal('${w.pin}',Number(this.value),'${escJs(w.title)}')">
       </div>`;
   }
 
@@ -4757,22 +5194,22 @@ function renderWidgetInner(st, w){
     const wrapStyle = style==="dial" ? "background:#0F172A;color:#fff;padding:6px 8px;border-radius:10px;" : "";
     return `
       <div class="stepper-row" style="${wrapStyle}">
-        <button class="step-btn" onclick="stepPin('${w.pin}',-${step},${min},${max},'${esc(w.title)}')">−</button>
+        <button class="step-btn" onclick="stepPin('${w.pin}',-${step},${min},${max},'${escJs(w.title)}')">−</button>
         <div style="text-align:center;"><b style="font-size:17px;">${num.toFixed(1)}</b> <span style="font-size:11px;opacity:.75;">${esc(unit)}</span></div>
-        <button class="step-btn" onclick="stepPin('${w.pin}',${step},${min},${max},'${esc(w.title)}')">+</button>
+        <button class="step-btn" onclick="stepPin('${w.pin}',${step},${min},${max},'${escJs(w.title)}')">+</button>
       </div>`;
   }
 
   if(w.type==="segmented"){
     const opts = w.options || ["TẮT","TAY","AUTO"];
     const cur = Number(val||0);
-    return `<div class="seg-row">${opts.map((o,i)=>`<button class="seg-item ${cur===i?'active':''}" onclick="setPinVal('${w.pin}',${i},'${esc(w.title)}')">${esc(o)}</button>`).join("")}</div>`;
+    return `<div class="seg-row">${opts.map((o,i)=>`<button class="seg-item ${cur===i?'active':''}" onclick="setPinVal('${w.pin}',${i},'${escJs(w.title)}')">${esc(o)}</button>`).join("")}</div>`;
   }
 
   if(w.type==="menu"){
     const opts = w.options || ["Tùy chọn 1","Tùy chọn 2"];
     const cur = Number(val||0);
-    return `<select onchange="setPinVal('${w.pin}',Number(this.value),'${esc(w.title)}')" style="padding:7px 9px;font-size:12px;font-weight:700;">${opts.map((o,i)=>`<option value="${i}" ${cur===i?'selected':''}>${esc(o)}</option>`).join("")}</select>`;
+    return `<select onchange="setPinVal('${w.pin}',Number(this.value),'${escJs(w.title)}')" style="padding:7px 9px;font-size:12px;font-weight:700;">${opts.map((o,i)=>`<option value="${i}" ${cur===i?'selected':''}>${esc(o)}</option>`).join("")}</select>`;
   }
 
   if(w.type==="timer"){
@@ -4823,7 +5260,7 @@ function renderWidgetInner(st, w){
       const curTime = (typeof val === "string" && /^\d{2}:\d{2}/.test(val)) ? val.slice(0,5) : "06:00";
       return `
         <div class="clk-input-box">
-          <input type="time" value="${esc(curTime)}" onchange="setPinVal('${w.pin}',this.value,'${esc(w.title)}')">
+          <input type="time" value="${esc(curTime)}" onchange="setPinVal('${w.pin}',this.value,'${escJs(w.title)}')">
           <div class="clk-date">Gửi giờ lên ${esc(w.pin||"V6")}</div>
         </div>`;
     }
@@ -4895,7 +5332,7 @@ function renderWidgetInner(st, w){
   }
 
   if(w.type==="subpage"){
-    return `<button class="btn btn-outline" style="width:100%;height:100%;color:#0369A1;border-color:#BAE6FD;background:#F0F9FF;" onclick="openSubpageModal('${w.pin}','${esc(w.title)}')">📊 Mở chi tiết →</button>`;
+    return `<button class="btn btn-outline" style="width:100%;height:100%;color:#0369A1;border-color:#BAE6FD;background:#F0F9FF;" onclick="openSubpageModal('${w.pin}','${escJs(w.title)}')">📊 Mở chi tiết →</button>`;
   }
 
   return `<div>${esc(val)}</div>`;
@@ -5888,7 +6325,7 @@ window.togglePin = function(pin, title){
   saveState();
   addAudit(`${next?'Bật':'Tắt'} ${title || pin}`, `${pin}: ${oldVal} → ${next}`, st, info.branch);
   fbSendControl(st, pin, next);
-  renderGridBoard();
+  refreshGridValues(true);
 };
 window.pulsePin = function(pin, title){
   const info = getStation(activeStationId);
@@ -5910,7 +6347,7 @@ window.setPinVal = function(pin, val, title){
   addAudit(`Đổi ${title || pin}`, `${pin}: ${old} → ${val}`, st, info.branch);
   fbSendControl(st, pin, val);
   checkStationAlerts(st, info.branch);
-  renderGridBoard();
+  refreshGridValues(true);
 };
 window.stepPin = function(pin, delta, min, max, title){
   const info = getStation(activeStationId);
@@ -5929,7 +6366,7 @@ window.updateTimer = function(pin, key, val){
   saveState();
   addAudit("Cập nhật Hẹn giờ", `${pin}.${key} = ${val}`, info.station, info.branch);
   fbSendControl(info.station, pin, info.station.pins[pin]);
-  renderGridBoard();
+  refreshGridValues(true);
 };
 window.toggleTimerDay = function(pin, dayIdx){
   const info = getStation(activeStationId);
@@ -5944,7 +6381,7 @@ window.toggleTimerDay = function(pin, dayIdx){
   info.station.pins[pin] = t;
   saveState();
   fbSendControl(info.station, pin, t);
-  renderGridBoard();
+  refreshGridValues(true);
 };
 window.sendTerminalCmd = function(wid, pin){
   const inp = document.getElementById("termIn_" + wid);
@@ -5984,8 +6421,12 @@ window.sendTerminalCmd = function(wid, pin){
   }
   if(st.pins[pin].length > 30) st.pins[pin] = st.pins[pin].slice(-30);
   saveState();
-  renderStationView();
-  renderTopActions();
+  if(low==="active" || low===state.config.unlockPin || low==="deactive"){
+    renderStationView();
+    renderTopActions();
+  } else {
+    refreshGridValues(true);
+  }
 };
 
 /* ==================== PHONE ALERTS (SIREN + VIBRATE + NOTIFY + TELEGRAM) ==================== */
@@ -6416,9 +6857,25 @@ window.saveBranch = function(bid){
 };
 window.deleteBranch = function(bid){
   if(!askConfirm("Xóa chi nhánh này và toàn bộ trạm bên trong?")) return;
+  const brObj = getBranch(bid);
+  const removedStIds = brObj && Array.isArray(brObj.stations) ? brObj.stations.map(s=>s.id) : [];
   state.branches = state.branches.filter(b=>b.id!==bid);
+  (state.users || []).forEach(u=>{
+    if(Array.isArray(u.allowedBranches)){
+      u.allowedBranches = u.allowedBranches.filter(x => x !== bid);
+    }
+  });
+  if(currentUser && Array.isArray(currentUser.allowedBranches)){
+    currentUser.allowedBranches = currentUser.allowedBranches.filter(x => x !== bid);
+  }
+  if(activeStationId && removedStIds.includes(activeStationId)){
+    activeStationId = null;
+    activeTabId = null;
+    editMode = false;
+    clearActiveViewState();
+  }
   activeBranchId = state.branches[0] ? state.branches[0].id : null;
-  saveState(true); closeModal(); renderHomeView();
+  saveState(true); saveSession(); closeModal(); renderApp();
 };
 
 /* ---- 3. SMART "+ THÊM TRẠM" & DEVICE ID MODAL ---- */
@@ -6723,7 +7180,7 @@ window.openCloneStationModal = function(srcStId){
         <span>Sao chép toàn bộ quy tắc cảnh báo của trạm gốc</span>
       </label>
     </div>
-  `, `<button class="btn btn-ghost" onclick="closeModal()">Hủy</button><button class="btn btn-emerald" onclick="confirmCloneStation('${esc(src.id)}')">Sao chép &amp; Tạo trạm</button>`);
+  `, `<button class="btn btn-ghost" onclick="closeModal()">Hủy</button><button class="btn btn-emerald" onclick="confirmCloneStation('${escJs(src.id)}')">Sao chép &amp; Tạo trạm</button>`);
 };
 
 window.previewCloneDeviceId = function(){
@@ -6929,7 +7386,13 @@ window.deleteStation = function(stId){
   const info = getStation(stId);
   if(!info) return;
   info.branch.stations = info.branch.stations.filter(x=>x.id!==stId);
-  saveState(true); closeModal(); renderHomeView();
+  if(activeStationId === stId){
+    activeStationId = null;
+    activeTabId = null;
+    editMode = false;
+    clearActiveViewState();
+  }
+  saveState(true); saveSession(); closeModal(); renderApp();
 };
 
 /* ---- 4. ESP8266 CODE GENERATOR MODAL (3 TABS + PACKET SIMULATOR) ---- */
@@ -7811,10 +8274,20 @@ function isSameMemberAsCurrent(u){
 
 let tempEditUserActive = true;
 
-window.openUsersModal = function(){
+window.openUsersModal = function(skipCloudRefresh=false){
   if(!isAdmin()) return;
+  if(!skipCloudRefresh && state.config.mode === "firebase"){
+    syncUsersFromCloud(true).then(changed=>{
+      if(!changed) return;
+      const root = document.getElementById("modalRoot");
+      if(!root || !root.querySelector("#nuName")) return;
+      const ae = document.activeElement;
+      if(ae && (ae.id === "nuName" || ae.id === "nuUser" || ae.id === "nuPass")) return;
+      window.openUsersModal(true);
+    });
+  }
   const cards = state.users.map(u=>{
-    const brNames = (u.allowedBranches || []).map(bid=>{
+    const brNames = decodeAllowedBranches(u, Array.isArray(u.allowedBranches) ? u.allowedBranches : []).map(bid=>{
       const b = state.branches.find(x=>x.id===bid);
       return b ? b.name : null;
     }).filter(Boolean).join(", ") || "Chưa gán chi nhánh";
@@ -7896,7 +8369,7 @@ window.openMemberSettingsModal = function(uidStr){
   if(!isAdmin()) return;
   const u = state.users.find(x=>x.id===uidStr);
   if(!u) return;
-  const curAllowed = Array.isArray(u.allowedBranches) ? u.allowedBranches : [];
+  const curAllowed = decodeAllowedBranches(u, Array.isArray(u.allowedBranches) ? u.allowedBranches : []);
   tempEditUserActive = (u.active !== false);
   const uUser = String(u.username || "").trim();
   const uEmail = String(u.email || "").trim();
@@ -7960,7 +8433,7 @@ window.openMemberSettingsModal = function(uidStr){
           <div style="font-size:12px;font-weight:800;color:#0369A1;">Đặt lại mật khẩu Firebase</div>
           <div style="font-size:11px;color:#475569;">Gửi liên kết đổi mật khẩu tới ${esc(uEmail)}</div>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;color:#0369A1;border-color:#7DD3FC;background:#fff;" onclick="sendPasswordResetEmail('${esc(uEmail)}')">📧 Gửi email</button>
+        <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;color:#0369A1;border-color:#7DD3FC;background:#fff;" onclick="sendPasswordResetEmail('${escJs(uEmail)}')">📧 Gửi email</button>
       </div>` : `
       <div class="input-group" style="margin-top:10px;margin-bottom:0;">
         <label>Đặt lại mật khẩu mới <span style="font-weight:500;color:#64748B;">(để trống nếu giữ nguyên)</span></label>
@@ -7979,7 +8452,7 @@ window.openMemberSettingsModal = function(uidStr){
     </div>
   `, `
     <button type="button" class="btn btn-ghost" onclick="openUsersModal()">Quay lại</button>
-    <button type="button" class="btn btn-emerald" onclick="saveMemberSettings('${u.id}')">Lưu cài đặt</button>
+    <button type="button" id="btnSaveMemberCfg" class="btn btn-emerald" onclick="saveMemberSettings('${u.id}')">Lưu cài đặt</button>
   `);
 };
 
@@ -8005,7 +8478,7 @@ window.toggleMemberActiveDraft = function(){
   }
 };
 
-window.saveMemberSettings = function(uidStr){
+window.saveMemberSettings = async function(uidStr){
   const u = state.users.find(x=>x.id===uidStr);
   if(!u) return;
   const allowedBranches = Array.from(document.querySelectorAll(".euBrChk:checked")).map(x=>x.value);
@@ -8015,6 +8488,9 @@ window.saveMemberSettings = function(uidStr){
   if(newMemberPass && newMemberPass.length < 6){
     return showToast("Mật khẩu mới của thành viên cần ít nhất 6 ký tự!");
   }
+  const btn = document.getElementById("btnSaveMemberCfg");
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> ' + trStr("Đang lưu..."); }
+
   u.allowedBranches = allowedBranches;
   u.role = role;
   u.active = active;
@@ -8024,12 +8500,16 @@ window.saveMemberSettings = function(uidStr){
     patchObj.pass = newMemberPass;
   }
   saveState(true);
-  syncMemberUpdateToFirebase(u, patchObj);
+  const syncRes = await syncMemberUpdateToFirebase(u, patchObj);
   addAudit("Cài đặt thành viên", `${u.name} → ${role}, ${active?'Mở':'Khóa'} (${allowedBranches.length} CN)${newMemberPass ? ' + Đổi MK' : ''}`);
-  openUsersModal();
-  showToast(active
-    ? ("Đã lưu cài đặt cho " + u.name)
-    : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
+  openUsersModal(true);
+  if(state.config.mode === "firebase" && !syncRes.ok){
+    showToast("Lỗi đẩy trạng thái lên Firebase: " + (syncRes.error || "Kiểm tra mạng / đăng nhập lại"));
+  } else {
+    showToast(active
+      ? ("Đã lưu cài đặt cho " + u.name + ` (${allowedBranches.length} CN)`)
+      : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
+  }
 };
 
 window.saveEditUserBranches = window.saveMemberSettings;
@@ -8043,64 +8523,102 @@ window.createNewUser = async function(ev){
   const role = document.getElementById("nuRole").value;
   const allowedBranches = Array.from(document.querySelectorAll(".nuBrChk:checked")).map(x=>x.value);
   if(!name || !username || !pass) return showToast("Nhập đầy đủ thông tin thành viên!");
+  if(pass.length < 6) return showToast("Mật khẩu thành viên cần ít nhất 6 ký tự!");
+
+  const lowU = username.toLowerCase();
+  if(state.users.some(x => String(x.email||"").trim().toLowerCase() === lowU || String(x.username||"").trim().toLowerCase() === lowU)){
+    return showToast("Tài khoản / Email này đã tồn tại trong danh sách!");
+  }
+
+  const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> ' + trStr("Đang tạo..."); }
 
   let newUid = uid("u");
-  // If Firebase Cloud + Email + API Key, also register in Firebase Auth via REST (Admin stays logged in!)
-  if(state.config.mode==="firebase" && username.includes("@") && state.config.fbApiKey){
+  let authNote = "";
+  const apiKey = String(state.config.fbApiKey || DEFAULT_FB_KEY || "").trim();
+  if(state.config.mode==="firebase" && username.includes("@") && apiKey){
     try{
-      const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(state.config.fbApiKey)}`,{
+      const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`,{
         method:"POST", headers:{"Content-Type":"application/json"},
         body: JSON.stringify({email:username, password:pass, returnSecureToken:true})
       });
       const d = await r.json();
       if(r.ok && d.localId){
         newUid = d.localId;
-        await fbRequest(`/users/${newUid}`, "PUT", {id:newUid, name, username, email:username, role, active:true, allowedBranches});
+      } else if(d && d.error && String(d.error.message||"").includes("EMAIL_EXISTS")){
+        authNote = " (Email đã có trên Firebase Auth — đã gắn phân quyền)";
       }
     }catch(e){}
   }
 
-  state.users.push({id:newUid, name, username, email:username.includes("@")?username:"", pass, role, active:true, allowedBranches});
+  const newUserObj = {
+    id: newUid,
+    name,
+    username,
+    email: username.includes("@") ? username : "",
+    pass,
+    role,
+    active: true,
+    allowedBranches
+  };
+  state.users.push(newUserObj);
   saveState(true);
-  addAudit("Thêm thành viên", `${name} (${role})`);
-  openUsersModal();
-  showToast("Đã thêm thành viên " + name);
+  const syncRes = await syncMemberUpdateToFirebase(newUserObj, {
+    id: newUid,
+    name,
+    username,
+    email: newUserObj.email,
+    role,
+    active: true,
+    allowedBranches
+  });
+  addAudit("Thêm thành viên", `${name} (${role}, ${allowedBranches.length} CN)`);
+  openUsersModal(true);
+  if(state.config.mode === "firebase" && !syncRes.ok){
+    showToast("Đã tạo cục bộ nhưng lỗi đồng bộ Firebase: " + (syncRes.error || ""));
+  } else {
+    showToast("Đã thêm thành viên " + name + authNote);
+  }
 };
 
-window.toggleUserRole = function(id){
+window.toggleUserRole = async function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u) return;
   u.role = u.role==="collaborator" ? "member" : "collaborator";
   saveState(true);
-  if(state.config.mode==="firebase" && state.config.fbUrl){
-    fbRequest(`/users/${u.id}`, "PATCH", {role: u.role}).catch(()=>{});
-  }
+  await syncMemberUpdateToFirebase(u, { role: u.role });
   addAudit("Đổi phân quyền", `${u.name} → ${u.role}`);
-  openUsersModal();
+  openUsersModal(true);
 };
 
-window.toggleUserActive = function(id){
+window.toggleUserActive = async function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u) return;
   u.active = !u.active;
   saveState(true);
-  syncMemberUpdateToFirebase(u, { active: u.active });
+  const syncRes = await syncMemberUpdateToFirebase(u, { active: u.active });
   addAudit(u.active?"Mở khóa tài khoản":"Khóa tài khoản", u.name);
-  openUsersModal();
-  showToast(u.active ? ("Đã mở khóa " + u.name) : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
+  openUsersModal(true);
+  if(state.config.mode === "firebase" && !syncRes.ok){
+    showToast("Lỗi đẩy trạng thái lên Firebase: " + (syncRes.error || "Kiểm tra mạng / đăng nhập lại"));
+  } else {
+    showToast(u.active ? ("Đã mở khóa " + u.name) : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
+  }
 };
 
-window.deleteUser = function(id){
+window.deleteUser = async function(id){
   const u = state.users.find(x=>x.id===id);
   if(!u || !askConfirm(`Xóa tài khoản ${u.name}?`)) return;
   state.users = state.users.filter(x=>x.id!==id);
   saveState(true);
-  if(state.config.mode==="firebase" && state.config.fbUrl){
-    fbRequest(`/users/${id}`, "DELETE").catch(()=>{});
-  }
+  const delRes = await deleteUserFromFirebase(u);
   addAudit("Xóa thành viên", u.name);
-  openUsersModal();
-  showToast("Đã xóa thành viên " + u.name);
+  openUsersModal(true);
+  if(state.config.mode === "firebase" && !delRes.ok){
+    showToast("Đã xóa cục bộ nhưng lỗi xóa trên Firebase: " + (delRes.error || ""));
+  } else {
+    showToast("Đã xóa thành viên " + u.name + " (tự động đăng xuất)");
+  }
 };
 
 /* ---- 9. AUDIT LOG MODAL + CSV EXPORT ---- */
@@ -8138,21 +8656,27 @@ window.openSettingsModal = function(){
   if(!canEdit() || isMember()) return;
   const rulesJson = `{
   "rules": {
+    "account_locks": {
+      ".read": "auth != null",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'"
+    },
     "users": {
       ".read": "auth != null",
-      "$uid": { ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin'" }
+      "$uid": {
+        ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || (auth != null && auth.uid === $uid)"
+      }
     },
     "app_config": {
-      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
       ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'"
     },
     "devices": {
-      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
-      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true"
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false"
     },
     "audit_logs": {
       ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'",
-      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true"
+      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false"
     }
   }
 }`;
@@ -8248,6 +8772,7 @@ async function silentRefreshFirebaseAuth(sess){
       if(r.ok && d.id_token){
         fbIdToken = d.id_token;
         fbRefreshToken = d.refresh_token || sess.refreshToken;
+        fbTokenFetchedAt = Date.now();
         saveSession({refreshToken: fbRefreshToken, force: true});
       }
     } else if(sess.u && sess.u.includes("@") && sess.p && key){
@@ -8259,6 +8784,7 @@ async function silentRefreshFirebaseAuth(sess){
       if(r.ok && d.idToken){
         fbIdToken = d.idToken;
         fbRefreshToken = d.refreshToken || null;
+        fbTokenFetchedAt = Date.now();
         saveSession({refreshToken: fbRefreshToken, force: true});
       }
     }
@@ -8336,6 +8862,9 @@ async function bootApp(){
         if(sess.fbApiKey) state.config.fbApiKey = sess.fbApiKey;
         fbRefreshToken = sess.refreshToken || null;
         currentUser = sess.user;
+        if(currentUser && Array.isArray(currentUser.allowedBranches)){
+          currentUser.allowedBranches = currentUser.allowedBranches.filter(x => x && x !== "__NONE__");
+        }
         hiddenUnlocked = false;
         editMode = false;
         const vb = visibleBranches();
@@ -8411,6 +8940,7 @@ async function bootApp(){
 window.addEventListener("pageshow", function(ev){
   if(ev && ev.persisted && currentUser){
     if(state.config.mode === "firebase"){
+      checkCurrentUserAccountStatus(true);
       if(activeStationId){
         const stInfo = getStation(activeStationId);
         if(stInfo){

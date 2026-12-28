@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=524">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=524">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=524">
+<link rel="manifest" href="manifest.json?v=526">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=526">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=526">
 <style>
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
@@ -652,7 +652,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.24 APK</span>
+          <span class="badge badge-sky">v5.26 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -716,7 +716,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.24</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.26</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -919,14 +919,24 @@ function defaultPins(p=2.3, a=11.4, on=1){
   };
 }
 
+function isLegacyDefaultAlertRule(r){
+  if(!r || typeof r !== "object" || r.custom === true) return false;
+  const n = String(r.name || "").trim();
+  const p = String(r.pin || "").trim().toUpperCase();
+  const c = String(r.cond || "").trim();
+  const v = Number(r.val);
+  return (
+    (n === "Mất áp lực đường ống" && p === "V10" && c === "lt" && Math.abs(v - 0.5) < 0.001) ||
+    (n === "Mất dòng điện khi bơm chạy" && p === "V8" && c === "lt" && Math.abs(v - 1.0) < 0.001) ||
+    (n === "Quá dòng Ampe bơm" && p === "V8" && c === "gt" && Math.abs(v - 18.0) < 0.001) ||
+    (n === "Quá áp đường ống" && p === "V10" && c === "gt" && Math.abs(v - 4.2) < 0.001)
+  );
+}
+
 function makeDefaultStationAlerts(sourceList=null){
-  const base = (Array.isArray(sourceList) && sourceList.length) ? sourceList : [
-    {id:"r1", name:"Mất áp lực đường ống", pin:"V10", cond:"lt", val:0.5, unit:"bar", requirePumpOn:false, pumpPin:"V1", cooldownSec:25, enabled:true},
-    {id:"r2", name:"Mất dòng điện khi bơm chạy", pin:"V8", cond:"lt", val:1.0, unit:"A", requirePumpOn:true, pumpPin:"V1", cooldownSec:25, enabled:true},
-    {id:"r3", name:"Quá dòng Ampe bơm", pin:"V8", cond:"gt", val:18.0, unit:"A", requirePumpOn:false, pumpPin:"V1", cooldownSec:25, enabled:true},
-    {id:"r4", name:"Quá áp đường ống", pin:"V10", cond:"gt", val:4.2, unit:"bar", requirePumpOn:false, pumpPin:"V1", cooldownSec:25, enabled:true}
-  ];
-  return base.map(r=>({
+  // Không tự tạo quy tắc mẫu mặc định; chỉ sao chép khi người dùng chọn chép quy tắc tự thiết lập từ trạm khác
+  if(!Array.isArray(sourceList) || !sourceList.length) return [];
+  return sourceList.filter(r => !isLegacyDefaultAlertRule(r)).map(r=>({
     id: uid("ar"),
     name: String(r.name || "Cảnh báo"),
     pin: String(r.pin || "V8").toUpperCase(),
@@ -936,21 +946,24 @@ function makeDefaultStationAlerts(sourceList=null){
     requirePumpOn: Boolean(r.requirePumpOn),
     pumpPin: String(r.pumpPin || "V1").toUpperCase(),
     cooldownSec: Math.max(5, Number(r.cooldownSec || 25)),
-    enabled: r.enabled !== false
+    enabled: Boolean(r.enabled),
+    custom: true
   }));
 }
 
 function ensureStationAlerts(st){
   if(!st) return [];
   if(!Array.isArray(st.alertRules)){
-    st.alertRules = makeDefaultStationAlerts(state && state.alertRules ? state.alertRules : null);
+    st.alertRules = [];
   } else {
+    st.alertRules = st.alertRules.filter(r => !isLegacyDefaultAlertRule(r));
     st.alertRules.forEach(r=>{
       if(!r.id) r.id = uid("ar");
       r.pin = String(r.pin || "V8").toUpperCase();
       if(!["lt","gt","eq","neq"].includes(r.cond)) r.cond = "gt";
       if(!r.pumpPin) r.pumpPin = "V1";
       if(!r.cooldownSec || isNaN(Number(r.cooldownSec))) r.cooldownSec = 25;
+      r.custom = true;
     });
   }
   if(typeof st.telegramChatId !== "string") st.telegramChatId = "";
@@ -958,14 +971,22 @@ function ensureStationAlerts(st){
 }
 
 function ensureAllStationsAlerts(targetState=state){
-  if(!targetState || !Array.isArray(targetState.branches)) return;
+  if(!targetState) return;
+  if(targetState.config && typeof targetState.config === "object"){
+    // Mặc định tắt toàn bộ thông báo khi mới cài hoặc nâng cấp từ bản cũ
+    if(targetState.config.alertsEnabled === undefined){
+      targetState.config.alertsEnabled = false;
+      targetState.config.soundOn = false;
+      targetState.config.vibrateOn = false;
+      targetState.config.notifyOn = false;
+    }
+  }
+  targetState.alertRules = [];
+  if(!Array.isArray(targetState.branches)) return;
   targetState.branches.forEach(b=>{
     if(Array.isArray(b.stations)){
       b.stations.forEach(st=>{
-        if(!Array.isArray(st.alertRules)){
-          st.alertRules = makeDefaultStationAlerts(targetState.alertRules || null);
-        }
-        if(typeof st.telegramChatId !== "string") st.telegramChatId = "";
+        ensureStationAlerts(st);
       });
     }
   });
@@ -981,8 +1002,9 @@ function createInitialState(){
       unlockPin: "1234",
       telegramToken: "",
       telegramChatId: "",
+      alertsEnabled: false,
       soundOn: false,
-      vibrateOn: true,
+      vibrateOn: false,
       notifyOn: false
     },
     users: [
@@ -1012,12 +1034,7 @@ function createInitialState(){
         ]
       }
     ],
-    alertRules: [
-      {id:"r1", name:"Mất áp lực đường ống", pin:"V10", cond:"lt", val:0.5, requirePumpOn:false, enabled:true},
-      {id:"r2", name:"Mất dòng điện khi bơm chạy", pin:"V8", cond:"lt", val:1.0, requirePumpOn:true, enabled:true},
-      {id:"r3", name:"Quá dòng Ampe bơm", pin:"V8", cond:"gt", val:18.0, requirePumpOn:false, enabled:true},
-      {id:"r4", name:"Quá áp đường ống", pin:"V10", cond:"gt", val:4.2, requirePumpOn:false, enabled:true}
-    ],
+    alertRules: [],
     auditLogs: [
       {id:"l1", time:Date.now()-3600000, user:"Nguyễn Trọng Nghĩa", role:"admin", branch:"CN MỘC HÓA", station:"TRẠM 3 BPT", action:"Khởi tạo hệ thống", detail:"Sẵn sàng vận hành"}
     ]
@@ -1754,7 +1771,15 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.24": ["Version v5.24", "版本 v5.24", "Version v5.24"],
+  "Phiên bản v5.26": ["Version v5.26", "版本 v5.26", "Version v5.26"],
+  "Tài khoản của bạn đã tạm khóa.": ["Your account has been temporarily locked.", "您的账号已被暂时锁定。", "Votre compte a été temporairement bloqué."],
+  "🔒 Thông báo tài khoản": ["🔒 Account Notice", "🔒 账号通知", "🔒 Avis de compte"],
+  "Đã hiểu": ["Got it", "我知道了", "Compris"],
+  "🔔 Bật thông báo cảnh báo": ["🔔 Enable alert notifications", "🔔 开启报警通知", "🔔 Activer les alertes"],
+  "+ Thêm thông báo": ["+ Add alert", "+ 添加通知", "+ Ajouter alerte"],
+  "Xóa hết": ["Clear all", "清空", "Tout effacer"],
+  "Đang tắt thông báo (mặc định)": ["Notifications off (default)", "通知已关闭（默认）", "Notifications désactivées"],
+  "Đang tắt thông báo": ["Notifications off", "通知已关闭", "Notifications désactivées"],
   "Đổi mật khẩu tài khoản": ["Change account password", "修改账号密码", "Changer le mot de passe"],
   "Cập nhật mật khẩu đăng nhập của bạn": ["Update your login password", "更新您的登录密码", "Mettre à jour votre mot de passe"],
   "🔑 Đổi mật khẩu": ["🔑 Password", "🔑 修改密码", "🔑 Mot de passe"],
@@ -2382,7 +2407,7 @@ async function fbPullConfig(silent=false){
             }
           });
         });
-        if(cfg.alertRules) state.alertRules = cfg.alertRules;
+        state.alertRules = [];
         if(cfg.telegram && typeof cfg.telegram === "object"){
           if(typeof cfg.telegram.token === "string") state.config.telegramToken = cfg.telegram.token;
           if(typeof cfg.telegram.chatId === "string") state.config.telegramChatId = cfg.telegram.chatId;
@@ -2681,23 +2706,33 @@ window.handleLogin = async function(){
         fbRefreshToken = authData.refreshToken || null;
         const localUid = authData.localId;
         let profile = null;
+        let profileKey = localUid;
         let allFbUsers = null;
         try{ profile = await fbRequest(`/users/${localUid}`, "GET"); }catch(e){}
-        if(!profile){
-          try{
-            allFbUsers = await fbRequest("/users", "GET");
-            if(allFbUsers && typeof allFbUsers === "object"){
-              const vals = Object.values(allFbUsers);
-              profile = vals.find(u=>u && (u.email===uVal || u.username===uVal)) || null;
-            }
-          }catch(e){}
+        try{ allFbUsers = await fbRequest("/users", "GET"); }catch(e){}
+        const matchedEntries = findMatchingUserEntries(allFbUsers, { id: localUid, email: uVal, username: uVal });
+        if(profile && profile.active === false){
+          fbIdToken = null; fbRefreshToken = null;
+          throw new Error(profile.lockNotice || "Tài khoản của bạn đã tạm khóa.");
         }
-        if(profile && profile.active === false) throw new Error("Tài khoản này đã bị Admin khóa.");
+        const lockedMatch = matchedEntries.find(x => x.u && x.u.active === false);
+        if(lockedMatch){
+          fbIdToken = null; fbRefreshToken = null;
+          throw new Error((lockedMatch.u && lockedMatch.u.lockNotice) || "Tài khoản của bạn đã tạm khóa.");
+        }
+        if(!profile && matchedEntries.length){
+          profile = matchedEntries[0].u;
+          profileKey = matchedEntries[0].key;
+        } else if(matchedEntries.length){
+          const alt = matchedEntries.find(x => x.key !== localUid);
+          if(alt) profileKey = alt.key;
+        }
         const hasOtherUsers = allFbUsers && Object.keys(allFbUsers).length > 0;
         const resolvedRole = (profile && profile.role) ? profile.role : (hasOtherUsers ? "member" : "admin");
         const localProf = getLocalSavedProfile(localUid, uVal);
         currentUser = {
           id: localUid,
+          profileKey: profileKey || localUid,
           username: uVal,
           email: uVal,
           name: (profile && profile.name) || (localProf && localProf.name) || uVal.split("@")[0],
@@ -2713,7 +2748,7 @@ window.handleLogin = async function(){
         fbIdToken = null;
         const found = state.users.find(x=>(x.username===uVal || x.email===uVal) && x.pass===pVal);
         if(!found) throw new Error("Sai tài khoản hoặc mật khẩu. (Nếu dùng Auth Firebase hãy nhập Email đầy đủ)");
-        if(!found.active) throw new Error("Tài khoản đã bị khóa.");
+        if(!found.active) throw new Error("Tài khoản của bạn đã tạm khóa.");
         currentUser = found;
       }
     } else {
@@ -2722,7 +2757,7 @@ window.handleLogin = async function(){
       fbIdToken = null;
       const found = state.users.find(x=>(x.username===uVal || x.email===uVal) && x.pass===pVal);
       if(!found) throw new Error("Sai tài khoản hoặc mật khẩu! Thử admin / 123456.");
-      if(!found.active) throw new Error("Tài khoản của bạn đã bị Admin khóa.");
+      if(!found.active) throw new Error("Tài khoản của bạn đã tạm khóa.");
       currentUser = found;
     }
 
@@ -2805,6 +2840,188 @@ window.logout = function(){
   document.getElementById("loginPass").value = "";
   applyI18nToDom(document.getElementById("loginView"));
 };
+
+let accountLockInProgress = false;
+let accountCheckInFlight = false;
+let lastFullAccountCheckAt = 0;
+
+function isUserRecordMatch(recKey, rec, target){
+  if(!rec || typeof rec !== "object" || !target) return false;
+  if(target.id && (recKey === target.id || rec.id === target.id)) return true;
+  const tMail = String(target.email || target.username || "").trim().toLowerCase();
+  const tUser = String(target.username || target.email || "").trim().toLowerCase();
+  const rMail = String(rec.email || "").trim().toLowerCase();
+  const rUser = String(rec.username || "").trim().toLowerCase();
+  if(tMail && (rMail === tMail || rUser === tMail)) return true;
+  if(tUser && (rMail === tUser || rUser === tUser)) return true;
+  return false;
+}
+
+function findMatchingUserEntries(allUsersObj, target){
+  const out = [];
+  if(!allUsersObj || typeof allUsersObj !== "object" || !target) return out;
+  Object.keys(allUsersObj).forEach(k=>{
+    const u = allUsersObj[k];
+    if(isUserRecordMatch(k, u, target)) out.push({ key: k, u });
+  });
+  return out;
+}
+
+function forceLogoutLockedAccount(reasonMsg="Tài khoản của bạn đã tạm khóa."){
+  if(accountLockInProgress) return;
+  accountLockInProgress = true;
+  const msg = String(reasonMsg || "Tài khoản của bạn đã tạm khóa.").trim();
+  try{ dismissAlertBanner(); }catch(_){}
+  try{ closeModal(); }catch(_){}
+  clearSession();
+  clearActiveViewState();
+  currentUser = null;
+  fbIdToken = null;
+  fbRefreshToken = null;
+  hiddenUnlocked = false;
+  editMode = false;
+  activeStationId = null;
+  activeTabId = null;
+  syncEditModeBodyClass();
+  stopBackgroundLoop();
+  const appEl = document.getElementById("appView");
+  const loginEl = document.getElementById("loginView");
+  if(appEl) appEl.classList.add("hidden");
+  if(loginEl) loginEl.classList.remove("hidden");
+  const passEl = document.getElementById("loginPass");
+  if(passEl) passEl.value = "";
+  applyI18nToDom(loginEl);
+  showLoginError(msg);
+  showToast(msg);
+  try{ if(navigator.vibrate) navigator.vibrate([220, 100, 220]); }catch(_){}
+  if("Notification" in window && Notification.permission === "granted"){
+    try{ new Notification("KWA IoT Studio", { body: trStr(msg) }); }catch(_){}
+  }
+  showModal("🔒 Thông báo tài khoản", `
+    <div style="text-align:center;padding:8px 4px 4px;">
+      <div style="width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#FEE2E2;color:#DC2626;display:flex;align-items:center;justify-content:center;font-size:26px;">🔒</div>
+      <div style="font-size:15px;font-weight:900;color:#991B1B;margin-bottom:6px;">${esc(msg)}</div>
+      <div style="font-size:12.5px;color:#475569;line-height:1.45;">
+        Bạn đã được tự động đăng xuất khỏi ứng dụng. Vui lòng liên hệ quản trị viên để được mở khóa lại.
+      </div>
+    </div>
+  `, `<button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal()">Đã hiểu</button>`);
+  setTimeout(()=>{ accountLockInProgress = false; }, 1200);
+}
+
+async function checkCurrentUserAccountStatus(forceFull=false){
+  if(!currentUser || accountCheckInFlight || accountLockInProgress) return true;
+  const userSnap = currentUser;
+
+  // Chế độ Demo / nội bộ
+  if(state.config.mode !== "firebase"){
+    const localRec = (state.users || []).find(u => isUserRecordMatch(u.id, u, userSnap));
+    if(localRec && localRec.active === false){
+      forceLogoutLockedAccount("Tài khoản của bạn đã tạm khóa.");
+      return false;
+    }
+    return true;
+  }
+
+  accountCheckInFlight = true;
+  try{
+    let primary = null;
+    if(userSnap.id){
+      try{ primary = await fbRequest(`/users/${userSnap.id}`, "GET", null, "", 5000); }catch(_){}
+    }
+    if(primary && primary.active === false){
+      forceLogoutLockedAccount(primary.lockNotice || "Tài khoản của bạn đã tạm khóa.");
+      return false;
+    }
+
+    let secondary = null;
+    if(userSnap.profileKey && userSnap.profileKey !== userSnap.id){
+      try{ secondary = await fbRequest(`/users/${userSnap.profileKey}`, "GET", null, "", 5000); }catch(_){}
+      if(secondary && secondary.active === false){
+        forceLogoutLockedAccount(secondary.lockNotice || "Tài khoản của bạn đã tạm khóa.");
+        return false;
+      }
+    }
+
+    let matchedProfile = primary || secondary;
+    const now = Date.now();
+    const needFullScan = forceFull || !matchedProfile || (now - lastFullAccountCheckAt > 12000);
+    if(needFullScan){
+      lastFullAccountCheckAt = now;
+      let allUsers = null;
+      try{ allUsers = await fbRequest("/users", "GET", null, "", 6000); }catch(_){}
+      if(allUsers && typeof allUsers === "object"){
+        const entries = findMatchingUserEntries(allUsers, userSnap);
+        const locked = entries.find(x => x.u && x.u.active === false);
+        if(locked){
+          forceLogoutLockedAccount((locked.u && locked.u.lockNotice) || "Tài khoản của bạn đã tạm khóa.");
+          return false;
+        }
+        if(entries.length){
+          const alt = entries.find(x => x.key !== userSnap.id) || entries[0];
+          if(currentUser && alt && alt.key) currentUser.profileKey = alt.key;
+          if(!matchedProfile) matchedProfile = alt.u;
+        }
+      }
+    }
+
+    // Đồng bộ nhẹ quyền/tên/chi nhánh nếu Admin vừa thay đổi từ xa
+    if(currentUser && matchedProfile && typeof matchedProfile === "object"){
+      let changed = false;
+      if(matchedProfile.role && matchedProfile.role !== currentUser.role){
+        currentUser.role = matchedProfile.role; changed = true;
+      }
+      if(Array.isArray(matchedProfile.allowedBranches)){
+        const prevB = JSON.stringify(currentUser.allowedBranches || []);
+        const nextB = JSON.stringify(matchedProfile.allowedBranches);
+        if(prevB !== nextB){ currentUser.allowedBranches = matchedProfile.allowedBranches; changed = true; }
+      }
+      if(matchedProfile.name && matchedProfile.name !== currentUser.name){
+        currentUser.name = matchedProfile.name; changed = true;
+      }
+      if(typeof matchedProfile.avatar === "string" && matchedProfile.avatar && matchedProfile.avatar !== currentUser.avatar){
+        currentUser.avatar = matchedProfile.avatar; changed = true;
+      }
+      if(matchedProfile.stationSort && mergeCloudStationSort(matchedProfile.stationSort)){
+        changed = true;
+      }
+      if(changed){
+        saveSession({ force: true });
+        if(!isDraggingWidgetNow && !editMode) renderApp();
+      }
+    }
+    return true;
+  }finally{
+    accountCheckInFlight = false;
+  }
+}
+
+async function syncMemberUpdateToFirebase(u, patchObj){
+  if(state.config.mode !== "firebase" || !state.config.fbUrl || !u) return;
+  const fullPatch = Object.assign({}, patchObj);
+  if(fullPatch.active !== undefined){
+    fullPatch.lockedAt = fullPatch.active ? 0 : Date.now();
+    fullPatch.lockNotice = fullPatch.active ? "" : "Tài khoản của bạn đã tạm khóa.";
+  }
+  const patchedKeys = new Set();
+  if(u.id){
+    patchedKeys.add(u.id);
+    fbRequest(`/users/${u.id}`, "PATCH", fullPatch).catch(()=>{});
+  }
+  // Đồng bộ tới mọi bản ghi /users có cùng Email/Username (tránh lệch ID giữa Auth UID và ID do Admin tạo)
+  try{
+    const allUsers = await fbRequest("/users", "GET", null, "", 6000);
+    if(allUsers && typeof allUsers === "object"){
+      const matches = findMatchingUserEntries(allUsers, u);
+      matches.forEach(m=>{
+        if(m.key && !patchedKeys.has(m.key)){
+          patchedKeys.add(m.key);
+          fbRequest(`/users/${m.key}`, "PATCH", fullPatch).catch(()=>{});
+        }
+      });
+    }
+  }catch(_){}
+}
 
 /* ==================== MAIN RENDERING ==================== */
 
@@ -3186,16 +3403,18 @@ window.saveUserProfile = async function(){
   saveSession({force: true});
   if(state.config.mode === "firebase" && currentUser.id){
     try{
-      await fbRequest(`/users/${currentUser.id}`, "PATCH", {
+      const profPatch = {
         id: currentUser.id,
         name: newName,
         avatar: tempProfileAvatar,
         username: currentUser.username || "",
-        email: currentUser.email || "",
-        role: currentUser.role || "member",
-        active: currentUser.active !== false,
-        allowedBranches: currentUser.allowedBranches || []
-      });
+        email: currentUser.email || ""
+      };
+      if(isAdmin()){
+        profPatch.role = currentUser.role || "admin";
+        profPatch.allowedBranches = currentUser.allowedBranches || [];
+      }
+      await fbRequest(`/users/${currentUser.id}`, "PATCH", profPatch);
     }catch(e){}
   }
 
@@ -3318,16 +3537,17 @@ window.openHeaderSettingsMenu = function(){
       </button>`;
   }
 
+  const alertsOn = !!(state.config && state.config.alertsEnabled);
   items += `
     <button type="button" class="hub-item" onclick="closeModal();openAlertsModal();">
       <span class="hub-item-left">
-        <span class="hub-ico" style="background:#FEE2E2;color:#DC2626;">${renderIcon('bell',17,'#DC2626')}</span>
+        <span class="hub-ico" style="background:${alertsOn?'#FEE2E2':'#F1F5F9'};color:${alertsOn?'#DC2626':'#64748B'};">${renderIcon('bell',17,alertsOn?'#DC2626':'#64748B')}</span>
         <span>
           <span>Cảnh báo điện thoại</span>
-          <span class="hub-sub">Âm thanh nhẹ nhàng, rung &amp; Telegram</span>
+          <span class="hub-sub">${alertsOn ? 'Đang bật — Âm thanh, rung &amp; Telegram' : 'Đang tắt thông báo (mặc định)'}</span>
         </span>
       </span>
-      <span style="color:#94A3B8;font-weight:800;">›</span>
+      <span class="badge ${alertsOn?'badge-emerald':'badge-slate'}">${alertsOn ? 'Đang bật' : 'Tắt'}</span>
     </button>`;
 
   if(canEdit()){
@@ -5850,7 +6070,9 @@ function checkStationAlerts(st, branch){
   }
   lastPumpPinSnap[st.id] = snap;
 
+  if(!state.config || !state.config.alertsEnabled) return;
   const rules = ensureStationAlerts(st);
+  if(!rules.length) return;
   rules.filter(r=>r.enabled).forEach(r=>{
     const pumpPin = String(r.pumpPin || "V1").toUpperCase();
     const anyPumpOn = pumpPins.some(p => Number(st.pins && st.pins[p]) > 0);
@@ -5914,7 +6136,7 @@ async function fbPollNextBackgroundStation(){
     b.stations.forEach(s=>{
       if(s.id === activeStationId) return;
       const rules = ensureStationAlerts(s);
-      if(!activeStationId || rules.some(r=>r.enabled)) list.push({branch:b, station:s});
+      if(!activeStationId || (state.config && state.config.alertsEnabled && rules.some(r=>r.enabled))) list.push({branch:b, station:s});
     });
   });
   if(!list.length) return;
@@ -5968,13 +6190,20 @@ function startBackgroundLoop(){
   pollTimer = setInterval(()=>{
     if(!currentUser) return;
     bgAlertTick++;
-    // Khi ẩn app xuống nền / tắt màn hình: giảm mạnh chu kỳ poll để tiết kiệm pin & không gây giật khi mở lại
+    // Khi ẩn app xuống nền / tắt màn hình: giảm chu kỳ poll, vẫn kiểm tra khóa tài khoản định kỳ
     if(document.hidden){
-      if(state.config.mode==="firebase" && bgAlertTick % 10 === 0){
-        if(activeStationId) fbPollActiveStation();
-        else fbPollNextBackgroundStation();
+      if(state.config.mode==="firebase"){
+        if(bgAlertTick % 4 === 0) checkCurrentUserAccountStatus(false);
+        if(bgAlertTick % 10 === 0){
+          if(activeStationId) fbPollActiveStation();
+          else fbPollNextBackgroundStation();
+        }
       }
       return;
+    }
+    // Kiểm tra trạng thái khóa tài khoản thời gian thực mỗi ~3 giây (kể cả khi đang ở màn hình trạm)
+    if(!isDraggingWidgetNow && state.config.mode==="firebase" && (bgAlertTick % 2 === 0)){
+      checkCurrentUserAccountStatus(false);
     }
     if(isDraggingWidgetNow || (activeStationId && editMode)) return;
     if(state.config.mode==="firebase"){
@@ -6045,6 +6274,7 @@ document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && currentUser){
     tickClockWidgets();
     if(state.config.mode === "firebase"){
+      checkCurrentUserAccountStatus(true);
       if(activeStationId) fbPollActiveStation();
       else fbPollNextBackgroundStation();
     }
@@ -6584,7 +6814,7 @@ window.openStationMenuModal = function(stId){
         <span class="hub-ico" style="background:#FEF3C7;color:#D97706;">${renderIcon('bell',17,'#D97706')}</span>
         <span>
           <span>Thông báo &amp; Cảnh báo</span>
-          <span class="hub-sub">${rulesCount} quy tắc đang bật</span>
+          <span class="hub-sub">${!(state.config && state.config.alertsEnabled) ? 'Đang tắt thông báo' : (rulesCount ? (rulesCount + ' quy tắc đang bật') : 'Chưa thiết lập quy tắc')}</span>
         </span>
       </span>
       <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -7280,33 +7510,29 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
       </select>
     </div>` : `<div style="padding:12px;background:#FEF2F2;color:#991B1B;border-radius:10px;margin-bottom:12px;font-size:12px;">Chưa có trạm bơm nào để cấu hình cảnh báo.</div>`;
 
-  // Per-station rules list
+  // Per-station rules list (chỉ hiển thị các quy tắc do người dùng tự thiết lập)
   let rulesHtml = "";
-  if(st){
-    if(!rules.length){
-      rulesHtml = `<div style="padding:14px;text-align:center;color:#64748B;font-size:12px;background:#F8FAFC;border-radius:10px;border:1px dashed #CBD5E1;">Trạm <b>${esc(st.name)}</b> chưa có quy tắc cảnh báo nào.${editable?' Bấm <b>+ Thêm quy tắc</b> để tạo mới.':''}</div>`;
-    } else {
-      rulesHtml = rules.map(r=>{
-        const unitTxt = r.unit ? " " + esc(r.unit) : "";
-        const pumpTxt = r.requirePumpOn ? ` • khi <b>${esc(r.pumpPin||'V1')}</b> đang bật` : "";
-        return `
-          <div class="flex-between" style="padding:9px 0;border-bottom:1px solid var(--border);gap:8px;">
-            <div style="min-width:0;flex:1;">
-              <b style="font-size:13px;color:#0F172A;">${esc(r.name)}</b>
-              <div style="font-size:11px;color:#64748B;margin-top:2px;">
-                Pin <b style="color:#0369A1;">${esc(r.pin)}</b> <b>${condLabel(r.cond)} ${r.val}${unitTxt}</b>${pumpTxt} • lặp ${r.cooldownSec||25}s
-              </div>
+  if(st && rules.length){
+    rulesHtml = rules.map(r=>{
+      const unitTxt = r.unit ? " " + esc(r.unit) : "";
+      const pumpTxt = r.requirePumpOn ? ` • khi <b>${esc(r.pumpPin||'V1')}</b> đang bật` : "";
+      return `
+        <div class="flex-between" style="padding:9px 0;border-bottom:1px solid var(--border);gap:8px;">
+          <div style="min-width:0;flex:1;">
+            <b style="font-size:13px;color:#0F172A;">${esc(r.name)}</b>
+            <div style="font-size:11px;color:#64748B;margin-top:2px;">
+              Pin <b style="color:#0369A1;">${esc(r.pin)}</b> <b>${condLabel(r.cond)} ${r.val}${unitTxt}</b>${pumpTxt} • lặp ${r.cooldownSec||25}s
             </div>
-            <div class="flex gap-6" style="flex-shrink:0;">
-              ${editable ? `
-                <button class="switch-toggle ${r.enabled?'on':''}" onclick="toggleStationRule('${st.id}','${r.id}')" title="Bật/Tắt"></button>
-                <button class="btn btn-ghost btn-sm" style="padding:5px 8px;" onclick="startEditAlertRule('${r.id}')" title="Sửa quy tắc">✎</button>
-                <button class="btn btn-danger btn-sm" style="padding:5px 8px;" onclick="deleteStationRule('${st.id}','${r.id}')" title="Xóa quy tắc">✕</button>
-              ` : `<span class="badge ${r.enabled?'badge-emerald':'badge-slate'}">${r.enabled?'Đang bật':'Tắt'}</span>`}
-            </div>
-          </div>`;
-      }).join("");
-    }
+          </div>
+          <div class="flex gap-6" style="flex-shrink:0;">
+            ${editable ? `
+              <button class="switch-toggle ${r.enabled?'on':''}" onclick="toggleStationRule('${st.id}','${r.id}')" title="Bật/Tắt"></button>
+              <button class="btn btn-ghost btn-sm" style="padding:5px 8px;" onclick="startEditAlertRule('${r.id}')" title="Sửa quy tắc">✎</button>
+              <button class="btn btn-danger btn-sm" style="padding:5px 8px;" onclick="deleteStationRule('${st.id}','${r.id}')" title="Xóa quy tắc">✕</button>
+            ` : `<span class="badge ${r.enabled?'badge-emerald':'badge-slate'}">${r.enabled?'Đang bật':'Tắt'}</span>`}
+          </div>
+        </div>`;
+    }).join("");
   }
 
   // Inline Add/Edit Rule Form (Admin/CTV only)
@@ -7357,13 +7583,13 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
       </div>`;
   }
 
-  // Copy from another station selector (if >= 2 stations)
-  const otherStations = st ? list.filter(x=>x.station.id !== st.id) : [];
-  const copyBarHtml = (editable && st && otherStations.length) ? `
+  // Chỉ hiện thanh sao chép khi có ít nhất 1 trạm khác đã tự thiết lập quy tắc
+  const otherStationsWithRules = st ? list.filter(x=>x.station.id !== st.id && ensureStationAlerts(x.station).length > 0) : [];
+  const copyBarHtml = (editable && st && otherStationsWithRules.length) ? `
     <div class="flex gap-6" style="margin-top:8px;align-items:center;">
       <select id="copyRuleSrcSt" style="padding:6px 8px;font-size:11px;flex:1;">
-        <option value="">-- Sao chép bộ quy tắc từ trạm khác --</option>
-        ${otherStations.map(x=>`<option value="${x.station.id}">${esc(x.station.name)} (${ensureStationAlerts(x.station).length} quy tắc)</option>`).join("")}
+        <option value="">-- Sao chép quy tắc từ trạm khác --</option>
+        ${otherStationsWithRules.map(x=>`<option value="${x.station.id}">${esc(x.station.name)} (${ensureStationAlerts(x.station).length} quy tắc)</option>`).join("")}
       </select>
       <button type="button" class="btn btn-outline btn-sm" onclick="copyRulesFromStation('${st.id}')">Chép</button>
     </div>` : "";
@@ -7378,14 +7604,28 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
       </div>
     </div>` : "";
 
+  const showStationBlock = Boolean(st && (editable || rules.length > 0));
+  const alertsMasterOn = !!(state.config && state.config.alertsEnabled);
+
   showModal("🔔 Cảnh báo riêng theo từng Trạm", `
     ${stSelectHtml}
-    ${st ? `
+    ${showStationBlock ? `
       <div style="margin-bottom:14px;">
-        <div class="flex-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-          <div style="font-size:12px;font-weight:800;color:#0F172A;">QUY TẮC CỦA ${esc(st.name)} (${rules.length})</div>
-          ${editable ? `<button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm quy tắc</button>` : ""}
-        </div>
+        ${rules.length > 0 ? `
+          <div class="flex-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+            <div style="font-size:12px;font-weight:800;color:#0F172A;">CẢNH BÁO TỰ THIẾT LẬP — ${esc(st.name)} (${rules.length})</div>
+            ${editable ? `
+              <div class="flex gap-6">
+                <button type="button" class="btn btn-ghost btn-sm" style="color:#DC2626;" onclick="clearStationRules('${st.id}')">Xóa hết</button>
+                <button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm</button>
+              </div>` : ""}
+          </div>
+        ` : (editable && !alertEditRuleId ? `
+          <div class="flex-between" style="padding:10px 12px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:11px;gap:8px;margin-bottom:6px;">
+            <span style="font-size:12px;color:#475569;font-weight:600;">Chưa cài thông báo cho <b>${esc(st.name)}</b></span>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm thông báo</button>
+          </div>
+        ` : "")}
         ${editorFormHtml}
         ${rulesHtml}
         ${copyBarHtml}
@@ -7394,6 +7634,13 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
 
     <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
       <div style="font-size:12px;font-weight:800;margin-bottom:8px;">KÊNH THÔNG BÁO TRÊN ĐIỆN THOẠI &amp; TELEGRAM CHUNG</div>
+      <div class="flex-between" style="padding:8px 10px;margin-bottom:10px;border-radius:10px;background:${alertsMasterOn?'#ECFDF5':'#F1F5F9'};border:1px solid ${alertsMasterOn?'#A7F3D0':'#CBD5E1'};">
+        <div>
+          <b style="font-size:12.5px;color:${alertsMasterOn?'#065F46':'#334155'};">🔔 Bật thông báo cảnh báo</b>
+          <div style="font-size:10.5px;color:#64748B;">${alertsMasterOn ? 'Đang bật theo dõi các quy tắc của bạn' : 'Mặc định tắt — bật lên khi muốn nhận báo'}</div>
+        </div>
+        <button class="switch-toggle ${alertsMasterOn?'on':''}" onclick="toggleCfg('alertsEnabled')"></button>
+      </div>
       <div class="flex-between" style="margin-bottom:8px;"><span>🔊 Còi hú Web Audio</span><button class="switch-toggle ${state.config.soundOn?'on':''}" onclick="toggleCfg('soundOn')"></button></div>
       <div class="flex-between" style="margin-bottom:8px;"><span>📳 Rung điện thoại</span><button class="switch-toggle ${state.config.vibrateOn?'on':''}" onclick="toggleCfg('vibrateOn')"></button></div>
       <div class="flex-between" style="margin-bottom:10px;"><span>📲 Thông báo hệ thống</span><button class="btn btn-outline btn-sm" onclick="reqNotifyPerm()">${state.config.notifyOn?'Đã bật':'Cấp quyền'}</button></div>
@@ -7448,14 +7695,17 @@ window.saveStationRule = function(stId){
   }
 
   if(alertEditRuleId === "__NEW__"){
-    rules.push({id:uid("ar"), name, pin, cond, val, unit, requirePumpOn, pumpPin, cooldownSec, enabled:true});
+    rules.push({id:uid("ar"), name, pin, cond, val, unit, requirePumpOn, pumpPin, cooldownSec, enabled:true, custom:true});
     addAudit("Thêm quy tắc cảnh báo", `${name} (${pin} ${condLabel(cond)} ${val}${unit})`, st, info.branch);
-    showToast(`Đã thêm cảnh báo cho ${st.name}!`);
+    showToast(state.config.alertsEnabled
+      ? `Đã thêm cảnh báo cho ${st.name}!`
+      : `Đã thêm cho ${st.name}! Bật công tắc thông báo bên dưới khi cần nhận báo.`);
   } else {
     const r = rules.find(x=>x.id===alertEditRuleId);
     if(r){
       r.name = name; r.pin = pin; r.cond = cond; r.val = val; r.unit = unit;
       r.requirePumpOn = requirePumpOn; r.pumpPin = pumpPin; r.cooldownSec = cooldownSec;
+      r.custom = true;
       addAudit("Sửa quy tắc cảnh báo", `${name} (${pin} ${condLabel(cond)} ${val}${unit})`, st, info.branch);
       showToast("Đã cập nhật quy tắc cảnh báo!");
     }
@@ -7486,6 +7736,17 @@ window.deleteStationRule = function(stId, rid){
   saveState(true);
   addAudit("Xóa quy tắc cảnh báo", r.name, info.station, info.branch);
   showToast("Đã xóa quy tắc cảnh báo!");
+  openAlertsModal(stId, false);
+};
+window.clearStationRules = function(stId){
+  if(!canEdit() || isMember()) return;
+  const info = getStation(stId);
+  if(!info) return;
+  if(!askConfirm(`Xóa toàn bộ quy tắc cảnh báo của ${info.station.name}?`)) return;
+  info.station.alertRules = [];
+  saveState(true);
+  addAudit("Xóa tất cả quy tắc cảnh báo", info.station.name, info.station, info.branch);
+  showToast(`Đã xóa hết quy tắc của ${info.station.name}!`);
   openAlertsModal(stId, false);
 };
 window.copyRulesFromStation = function(targetStId){
@@ -7763,12 +8024,12 @@ window.saveMemberSettings = function(uidStr){
     patchObj.pass = newMemberPass;
   }
   saveState(true);
-  if(state.config.mode==="firebase" && state.config.fbUrl){
-    fbRequest(`/users/${u.id}`, "PATCH", patchObj).catch(()=>{});
-  }
+  syncMemberUpdateToFirebase(u, patchObj);
   addAudit("Cài đặt thành viên", `${u.name} → ${role}, ${active?'Mở':'Khóa'} (${allowedBranches.length} CN)${newMemberPass ? ' + Đổi MK' : ''}`);
   openUsersModal();
-  showToast("Đã lưu cài đặt cho " + u.name);
+  showToast(active
+    ? ("Đã lưu cài đặt cho " + u.name)
+    : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
 };
 
 window.saveEditUserBranches = window.saveMemberSettings;
@@ -7823,11 +8084,10 @@ window.toggleUserActive = function(id){
   if(!u) return;
   u.active = !u.active;
   saveState(true);
-  if(state.config.mode==="firebase" && state.config.fbUrl){
-    fbRequest(`/users/${u.id}`, "PATCH", {active: u.active}).catch(()=>{});
-  }
+  syncMemberUpdateToFirebase(u, { active: u.active });
   addAudit(u.active?"Mở khóa tài khoản":"Khóa tài khoản", u.name);
   openUsersModal();
+  showToast(u.active ? ("Đã mở khóa " + u.name) : ("Đã khóa tài khoản " + u.name + " (tự động đăng xuất)"));
 };
 
 window.deleteUser = function(id){
@@ -8002,24 +8262,10 @@ async function silentRefreshFirebaseAuth(sess){
         saveSession({refreshToken: fbRefreshToken, force: true});
       }
     }
-    // Check if account was deactivated by Admin remotely
-    if(currentUser && currentUser.id){
-      let p = null;
-      try{ p = await fbRequest(`/users/${currentUser.id}`, "GET"); }catch(e){}
-      if(p && p.active === false){
-        showToast("Tài khoản đã bị Admin khóa.");
-        logout();
-        return;
-      }
-      if(p){
-        if(p.role) currentUser.role = p.role;
-        if(p.allowedBranches) currentUser.allowedBranches = p.allowedBranches;
-        if(p.name) currentUser.name = p.name;
-        if(typeof p.avatar === "string" && p.avatar) currentUser.avatar = p.avatar;
-        if(p.stationSort) mergeCloudStationSort(p.stationSort);
-        saveSession({force:true});
-        renderApp();
-      }
+    // Kiểm tra xem tài khoản có bị Admin khóa từ xa không (theo cả UID lẫn Email)
+    if(currentUser){
+      const stillActive = await checkCurrentUserAccountStatus(true);
+      if(!stillActive) return;
     }
     await fbPullConfig(true);
     if(activeStationId){

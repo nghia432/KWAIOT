@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=544">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=544">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=544">
+<link rel="manifest" href="manifest.json?v=545">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=545">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=545">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -175,10 +175,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .rel{position:relative;}
 
 /* Branch Bar */
-.branch-bar-wrap{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding-right:10px;}
-.branch-bar{flex:1;min-width:0;padding:8px 4px 8px 12px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+.branch-bar-wrap{background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding-right:10px;}
+.branch-bar{flex:1;min-width:0;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-padding-inline:12px;transform:translateZ(0);}
 .branch-bar::-webkit-scrollbar{display:none;}
-.branch-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#F1F5F9;color:#475569;font-weight:700;font-size:12px;white-space:nowrap;border:1.5px solid transparent;transition:all .15s;}
+.branch-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#F1F5F9;color:#475569;font-weight:700;font-size:12px;white-space:nowrap;flex-shrink:0;border:1.5px solid transparent;touch-action:pan-x pan-y;transition:background-color .15s,color .15s,border-color .15s;}
 .branch-pill.active{background:#E0F2FE;color:#0369A1;border-color:#0284C7;}
 .branch-pill img{width:18px;height:18px;border-radius:50%;object-fit:cover;}
 .branch-sort-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border-radius:999px;background:#F8FAFC;color:#475569;border:1px solid #CBD5E1;font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0;transition:all .15s;}
@@ -206,7 +206,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 /* Station Grid */
 .main-content{flex:1;padding:12px;max-width:1200px;width:100%;margin:0 auto;}
 .station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
-.station-card{background:#fff;border-radius:18px;padding:12px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,23,42,.06);position:relative;cursor:pointer;display:flex;flex-direction:column;gap:9px;contain:layout style;transition:transform .14s,box-shadow .18s;}
+.station-card{background:#fff;border-radius:18px;padding:12px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,23,42,.06);position:relative;cursor:pointer;display:flex;flex-direction:column;gap:9px;contain:layout style;touch-action:pan-y;transition:transform .12s ease,border-color .15s ease;}
 .station-card:active{transform:scale(.975);}
 .station-card:hover{box-shadow:0 8px 24px rgba(15,23,42,.1);}
 .st-top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;}
@@ -260,9 +260,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-pin-min-unit{font-size:12px;font-weight:800;margin-left:2px;opacity:.8;}
 
 /* Station Tabs */
-.st-tabs-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--border);scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+.st-tabs-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border);scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-padding-inline:12px;transform:translateZ(0);}
 .st-tabs-bar::-webkit-scrollbar{display:none;}
-.st-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;color:#64748B;background:#F8FAFC;border:1px solid transparent;white-space:nowrap;}
+.st-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;color:#64748B;background:#F8FAFC;border:1px solid transparent;white-space:nowrap;flex-shrink:0;touch-action:pan-x pan-y;transition:background-color .15s,color .15s,border-color .15s;}
 .st-tab.active{background:#0284C7;color:#fff;}
 .st-tab img{width:16px;height:16px;border-radius:4px;object-fit:cover;}
 .edit-toolbar{background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#92400E;}
@@ -450,7 +450,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 
 /* Multi-Pin SuperChart */
 .chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:3px;}
-.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;touch-action:pan-x;overscroll-behavior-x:contain;}
+.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:1px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
 .chart-range-bar::-webkit-scrollbar{display:none;}
 .chart-rng-btn{flex:0 0 auto;padding:3px 7px;border-radius:7px;font-size:9.5px;font-weight:800;background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;text-align:center;white-space:nowrap;transition:all .12s;line-height:1.2;}
 .chart-rng-btn.active{background:#0284C7;color:#fff;border-color:#0284C7;box-shadow:0 2px 6px rgba(2,132,199,.28);}
@@ -539,7 +539,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .w-xs .stepper-dual.dual-horiz .step-btn{width:20px;height:20px;font-size:12px;}
 .w-xs .stepper-dual.dual-horiz .step-val-btn{min-width:34px;}
 .w-xs .stepper-dual.dual-horiz .step-val-num{font-size:11.5px;}
-.w-range-slider{width:100%;height:30px;padding:0;margin:2px 0;border:none;background:transparent;accent-color:#0284C7;touch-action:none!important;cursor:pointer;}
+.w-range-slider{width:100%;height:32px;padding:0;margin:2px 0;border:none;background:transparent;accent-color:var(--primary);touch-action:pan-y;cursor:pointer;}
 .w-range-slider::-webkit-slider-thumb{width:22px;height:22px;}
 .w-slider-pill-wrap{width:100%;display:flex;align-items:center;gap:6px;background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:999px;padding:4px 8px;}
 .w-slider-pill-val{min-width:54px;text-align:center;font-size:13px;font-weight:900;color:#0369A1;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -697,8 +697,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.44) ===== */
-body{background-color:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;transition:background-color .25s ease,color .2s ease;}
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.45) ===== */
+body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
 .topbar-row{position:relative;z-index:2;}
 .login-hero{background:var(--topbar-bg);}
@@ -757,7 +758,7 @@ html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4
 
 /* Dark Mode Full Surface Polish */
 html.theme-dark body{color:var(--text);}
-html.theme-dark .branch-bar-wrap,html.theme-dark .st-tabs-bar{background:rgba(15,23,42,.92);border-bottom-color:var(--border);backdrop-filter:blur(10px);}
+html.theme-dark .branch-bar-wrap,html.theme-dark .st-tabs-bar{background:#0F172A;border-bottom-color:var(--border);}
 html.theme-dark .branch-pill,html.theme-dark .st-tab{background:rgba(30,41,59,.88);color:#CBD5E1;border-color:rgba(71,85,105,.45);}
 html.theme-dark .branch-pill.active{background:var(--primary-soft);color:#E0F2FE;border-color:var(--primary);}
 html.theme-dark .branch-sort-btn,html.theme-dark .st-mini-btn{background:rgba(30,41,59,.92);color:#CBD5E1;border-color:rgba(71,85,105,.55);}
@@ -932,7 +933,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.44 APK</span>
+          <span class="badge badge-sky">v5.45 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -997,7 +998,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.44</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.45</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2788,7 +2789,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.44": ["Version v5.44", "版本 v5.44", "Version v5.44"],
+  "Phiên bản v5.45": ["Version v5.45", "版本 v5.45", "Version v5.45"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5591,18 +5592,62 @@ function suggestUniqueDeviceId(base){
   return `${clean}_${n}`;
 }
 
-function renderHomeView(){
+function syncBranchBarDom(branches, scrollActiveIntoView=false){
+  const bar = document.getElementById("branchBar");
+  if(!bar) return;
+  const sig = branches.map(b => `${b.id}|${b.name||""}|${b.icon ? (b.icon.kind + ":" + (b.icon.name || (b.icon.src ? b.icon.src.length : ""))) : ""}`).join(";;");
+  if(bar.dataset.barSig !== sig){
+    const prevScroll = bar.scrollLeft;
+    bar.dataset.barSig = sig;
+    bar.innerHTML = branches.map(b=>`
+      <button type="button" class="branch-pill ${b.id===activeBranchId?'active':''}" data-bid="${b.id}" onclick="selectBranch('${b.id}')">
+        <span class="br-pill-ico" style="display:inline-flex;align-items:center;">${renderIcon(b.icon,16,'currentColor')}</span>
+        <span>${esc(b.name)}</span>
+      </button>`).join("");
+    bar.scrollLeft = prevScroll;
+  } else {
+    bar.querySelectorAll(".branch-pill").forEach(btn=>{
+      btn.classList.toggle("active", btn.getAttribute("data-bid") === activeBranchId);
+    });
+  }
+  if(scrollActiveIntoView && activeBranchId){
+    const actBtn = bar.querySelector(`.branch-pill[data-bid="${activeBranchId}"]`);
+    if(actBtn && typeof actBtn.scrollIntoView === "function"){
+      try{ actBtn.scrollIntoView({ behavior:"smooth", inline:"nearest", block:"nearest" }); }catch(_){}
+    }
+  }
+}
+
+function patchHomeStationCard(st){
+  if(!st || activeStationId) return false;
+  const grid = document.getElementById("stationGrid");
+  if(!grid) return false;
+  const card = grid.querySelector(`.station-card[data-stid="${st.id}"]`);
+  if(!card) return false;
+  const dot = card.querySelector(".st-dot");
+  if(dot){
+    dot.classList.toggle("online", !!st.online);
+    dot.classList.toggle("offline", !st.online);
+    dot.title = st.online ? "Online" : "Offline";
+  }
+  const slot = card.querySelector(".st-pin-slot");
+  if(slot){
+    const pInfo = getStationPressureInfo(st);
+    const nextHtml = renderStationPinDisplay(pInfo);
+    if(slot.dataset.pinHtml !== nextHtml){
+      slot.dataset.pinHtml = nextHtml;
+      slot.innerHTML = nextHtml;
+    }
+  }
+  return true;
+}
+
+function renderHomeView(scrollActiveBranch=false){
   const branches = visibleBranches();
   if(!activeBranchId || !branches.some(b=>b.id===activeBranchId)){
     activeBranchId = branches.length ? branches[0].id : null;
   }
-  const bar = document.getElementById("branchBar");
-  let bHtml = branches.map(b=>`
-    <button type="button" class="branch-pill ${b.id===activeBranchId?'active':''}" onclick="selectBranch('${b.id}')">
-      ${renderIcon(b.icon,16,b.id===activeBranchId?'#0369A1':'#64748B')}
-      <span>${esc(b.name)}</span>
-    </button>`).join("");
-  bar.innerHTML = bHtml;
+  syncBranchBarDom(branches, scrollActiveBranch);
 
   const br = getBranch(activeBranchId);
   const grid = document.getElementById("stationGrid");
@@ -5610,7 +5655,7 @@ function renderHomeView(){
 
   if(!br){
     if(sortBtn) sortBtn.classList.add("hidden");
-    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
     return;
   }
 
@@ -5626,7 +5671,7 @@ function renderHomeView(){
   }
 
   if(!br.stations.length){
-    grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #CBD5E1;border-radius:16px;padding:28px 18px;text-align:center;color:#64748B;">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:#0369A1;">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:var(--primary-d);">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
     return;
   }
 
@@ -5635,19 +5680,20 @@ function renderHomeView(){
     const pInfo = getStationPressureInfo(st);
     const noIcon = !!(st.icon && st.icon.kind === "none");
     const dotHtml = `<span class="st-dot ${st.online?'online':'offline'}" title="${st.online?'Online':'Offline'}"></span>`;
+    const pinHtml = renderStationPinDisplay(pInfo);
     return `
-      <div class="station-card" onclick="openStation('${st.id}')">
+      <div class="station-card" data-stid="${st.id}" onclick="openStation('${st.id}')">
         <div class="st-top-row">
-          ${noIcon ? `<div class="st-dot-corner-wrap">${dotHtml}</div>` : `<div class="st-icon-wrap">${renderIcon(st.icon,19,'#0284C7')}</div>`}
+          ${noIcon ? `<div class="st-dot-corner-wrap">${dotHtml}</div>` : `<div class="st-icon-wrap">${renderIcon(st.icon,19,'currentColor')}</div>`}
           <div class="st-actions" onclick="event.stopPropagation()">
-            <button type="button" class="st-mini-btn" title="Cài đặt trạm" onclick="openStationMenuModal('${st.id}')">${renderIcon('settings',15,'#475569')}</button>
+            <button type="button" class="st-mini-btn" title="Cài đặt trạm" onclick="openStationMenuModal('${st.id}')">${renderIcon('settings',15,'currentColor')}</button>
           </div>
         </div>
         <div class="st-name-row">
           ${noIcon ? "" : dotHtml}
           <div class="st-name">${esc(st.name)}</div>
         </div>
-        ${renderStationPinDisplay(pInfo)}
+        <div class="st-pin-slot">${pinHtml}</div>
       </div>`;
   }).join("");
   applyI18nToDom(document.getElementById("homeScreen"));
@@ -5655,9 +5701,10 @@ function renderHomeView(){
 
 window.setActiveBranchId = function(id){ if(id) activeBranchId = id; };
 window.selectBranch = function(id){
+  if(activeBranchId === id) return;
   activeBranchId = id;
   saveSession();
-  renderHomeView();
+  renderHomeView(true);
   if(state.config.mode==="firebase") fbPollNextBackgroundStation();
 };
 window.openStation = function(stId){
@@ -5728,22 +5775,37 @@ function renderStationView(){
     tb.classList.add("hidden");
   }
 
-  // Dynamic Tabs Bar
+  // Dynamic Tabs Bar (giữ nguyên DOM & vị trí cuộn ngang khi chuyển Tab để vuốt mượt không giật)
   const tabsBar = document.getElementById("stationTabsBar");
   const visTabs = getVisibleTabsForUser(st);
   const showTabs = (st.useTabs && visTabs.length > 0) || (editMode && visTabs.length > 1);
   if(showTabs){
     tabsBar.classList.remove("hidden");
-    let tHtml = visTabs.map(t=>`
-      <button type="button" class="st-tab ${t.id===activeTabId?'active':''}" onclick="selectStationTab('${t.id}')">
-        ${renderIcon(t.icon,14,t.id===activeTabId?'#fff':'#64748B')}
-        <span>${esc(t.name)}</span>
-        ${editMode && canEdit()?`<span style="margin-left:4px;opacity:.85;" onclick="event.stopPropagation();openTabModal('${t.id}')">✎</span>`:""}
-      </button>`).join("");
-    if(editMode && canEdit()){
-      tHtml += `<button type="button" class="st-tab" style="border:1px dashed #0284C7;color:#0284C7;" onclick="openTabModal()">+ Thêm Tab</button>`;
+    const editFlag = (editMode && canEdit()) ? "1" : "0";
+    const tabSig = st.id + "|" + editFlag + "|" + visTabs.map(t => `${t.id}:${t.name||""}:${t.icon?(t.icon.kind+"_"+(t.icon.name||"")):""}`).join(";;");
+    if(tabsBar.dataset.tabSig !== tabSig){
+      const prevTabScroll = tabsBar.scrollLeft;
+      tabsBar.dataset.tabSig = tabSig;
+      let tHtml = visTabs.map(t=>`
+        <button type="button" class="st-tab ${t.id===activeTabId?'active':''}" data-tid="${t.id}" onclick="selectStationTab('${t.id}')">
+          ${renderIcon(t.icon,14,'currentColor')}
+          <span>${esc(t.name)}</span>
+          ${editMode && canEdit()?`<span style="margin-left:4px;opacity:.85;" onclick="event.stopPropagation();openTabModal('${t.id}')">✎</span>`:""}
+        </button>`).join("");
+      if(editMode && canEdit()){
+        tHtml += `<button type="button" class="st-tab" style="border:1px dashed var(--primary);color:var(--primary);" onclick="openTabModal()">+ Thêm Tab</button>`;
+      }
+      tabsBar.innerHTML = tHtml;
+      tabsBar.scrollLeft = prevTabScroll;
+    } else {
+      tabsBar.querySelectorAll(".st-tab[data-tid]").forEach(btn=>{
+        btn.classList.toggle("active", btn.getAttribute("data-tid") === activeTabId);
+      });
     }
-    tabsBar.innerHTML = tHtml;
+    const actTabBtn = activeTabId ? tabsBar.querySelector(`.st-tab[data-tid="${activeTabId}"]`) : null;
+    if(actTabBtn && typeof actTabBtn.scrollIntoView === "function"){
+      try{ actTabBtn.scrollIntoView({ behavior:"smooth", inline:"nearest", block:"nearest" }); }catch(_){}
+    }
   } else {
     tabsBar.classList.add("hidden");
   }
@@ -7583,12 +7645,12 @@ function bindChartScrubEvents(st, w){
     if(touchGesture.mode === "pending"){
       const dx = Math.abs(cx - touchGesture.x0);
       const dy = Math.abs(cy - touchGesture.y0);
-      if(dy > 8 && dy > dx){
-        // Người dùng đang vuốt dọc lướt trang -> nhường hoàn toàn cho cuộn trang
+      if(dy >= 7 && dy >= dx * 0.9){
+        // Ưu tiên vuốt dọc lướt trang (kể cả vuốt hơi xéo) -> nhường hoàn toàn cho trình duyệt
         touchGesture.mode = "scroll";
         return;
       }
-      if(dx > 8){
+      if(dx >= 10 && dx > dy * 1.25){
         touchGesture.mode = "horiz";
         const pan = getChartPan(w.id);
         if(pan.mode === "pan") startPanDrag(touchGesture.x0);
@@ -7608,9 +7670,11 @@ function bindChartScrubEvents(st, w){
 
   box.addEventListener("touchend", () => {
     if(touchGesture && touchGesture.mode === "pending"){
-      // Chạm nhẹ 1 điểm để xem tooltip tại vị trí đó
-      showAt(touchGesture.x0, false);
-      scheduleAutoHide();
+      // Chỉ bật tooltip khi đang ở chế độ Soi (không che biểu đồ khi đang ở chế độ Kéo trượt)
+      if(getChartPan(w.id).mode !== "pan"){
+        showAt(touchGesture.x0, false);
+        scheduleAutoHide();
+      }
     }
     touchGesture = null;
     if(panDrag){ endPanDrag(); return; }
@@ -8428,7 +8492,7 @@ async function fbPollNextBackgroundStation(){
       const tr0 = espHeartbeatTrack[st.id];
       if(tr0) tr0.verified = false;
       st.online = false;
-      if(!activeStationId){ updateTopEspStatus(); if(prevOnline) renderHomeView(); }
+      if(!activeStationId){ updateTopEspStatus(); if(prevOnline && !patchHomeStationCard(st)) renderHomeView(); }
       return;
     }
     const statusRes = updateStationOnlineFromData(st, data, bgWindowMs);
@@ -8469,7 +8533,7 @@ async function fbPollNextBackgroundStation(){
     if(!activeStationId){
       updateTopEspStatus();
       if(prevOnline !== !!st.online || Math.abs(newPress - prevPress) >= 0.05 || prevRun !== newRun){
-        renderHomeView();
+        if(!patchHomeStationCard(st)) renderHomeView();
       }
     }
   }catch(e){
@@ -8478,7 +8542,7 @@ async function fbPollNextBackgroundStation(){
     if(!tr || !tr.verified || (Date.now() - tr.lastSeenAt) > bgWindowMs){
       if(tr) tr.verified = false;
       st.online = false;
-      if(!activeStationId && wasOn) renderHomeView();
+      if(!activeStationId && wasOn && !patchHomeStationCard(st)) renderHomeView();
     }
   } finally {
     bgPollInFlight = false;

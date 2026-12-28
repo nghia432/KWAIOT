@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=546">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=546">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=546">
+<link rel="manifest" href="manifest.json?v=548">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=548">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=548">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -699,7 +699,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.46) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.48) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -936,7 +936,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.46 APK</span>
+          <span class="badge badge-sky">v5.48 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1001,7 +1001,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.46</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.48</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2797,7 +2797,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.46": ["Version v5.46", "版本 v5.46", "Version v5.46"],
+  "Phiên bản v5.48": ["Version v5.48", "版本 v5.48", "Version v5.48"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -3410,15 +3410,21 @@ function showToast(msg, actionObj=null){
   el._t = setTimeout(()=>el.classList.remove("show", "has-action"), waitMs);
 }
 function addAudit(action, detail="", stationObj=null, branchObj=null, skipSave=false){
+  const now = Date.now();
+  const rnd = Math.random().toString(36).slice(2, 6);
+  const userName = currentUser ? (currentUser.name || currentUser.username || currentUser.email || "Thành viên") : "Hệ thống";
   const entry = {
-    id: uid("log"),
-    time: Date.now(),
-    user: currentUser ? currentUser.name : "Hệ thống",
-    role: currentUser ? currentUser.role : "system",
+    id: `log_${now}_${rnd}`,
+    time: now,
+    user: userName,
+    uid: currentUser && currentUser.id ? currentUser.id : "",
+    email: currentUser && currentUser.email ? currentUser.email : "",
+    role: currentUser ? (currentUser.role || "member") : "system",
     branch: branchObj ? branchObj.name : (activeBranchId && getBranch(activeBranchId) ? getBranch(activeBranchId).name : "-"),
     station: stationObj ? stationObj.name : (activeStationId && getStation(activeStationId) ? getStation(activeStationId).station.name : "-"),
     action, detail
   };
+  if(!Array.isArray(state.auditLogs)) state.auditLogs = [];
   state.auditLogs.unshift(entry);
   if(state.auditLogs.length > 500) state.auditLogs.length = 500;
   if(!skipSave) saveState();
@@ -3631,8 +3637,94 @@ async function fbSendControl(station, pin, val, onFailRevert=null){
     return false;
   }
 }
-async function fbPushAudit(entry){
-  try{ await fbRequest(`/audit_logs/${entry.id}`, "PUT", entry); }catch(e){}
+let auditPullInFlight = false;
+let auditModalFilter = "all";
+let auditSyncState = { status: "idle", err: "", countCloud: 0, lastAt: 0 };
+
+async function fbPushAudit(entry, _retried=false){
+  if(state.config.mode !== "firebase" || !entry || !entry.id) return false;
+  try{
+    await fbRequest(`/audit_logs/${entry.id}`, "PUT", entry, "", 6000);
+    return true;
+  }catch(e){
+    if(!_retried){
+      setTimeout(()=>{ fbPushAudit(entry, true); }, 2200);
+    }
+    return false;
+  }
+}
+
+async function fbPullAuditLogs(silent=false){
+  if(state.config.mode !== "firebase" || !canEdit()) return false;
+  if(auditPullInFlight) return false;
+  auditPullInFlight = true;
+  auditSyncState.status = "loading";
+  auditSyncState.err = "";
+  refreshAuditModalContent();
+  try{
+    const data = await fbRequest("/audit_logs", "GET", null, "", 8000);
+    const cloudList = [];
+    if(data && typeof data === "object"){
+      Object.keys(data).forEach(k=>{
+        const rec = data[k];
+        if(!rec || typeof rec !== "object") return;
+        const t = Number(rec.time || 0);
+        if(!t || isNaN(t)) return;
+        cloudList.push({
+          id: String(rec.id || k),
+          time: t,
+          user: String(rec.user || rec.email || "Thành viên"),
+          uid: String(rec.uid || ""),
+          email: String(rec.email || ""),
+          role: String(rec.role || "member"),
+          branch: String(rec.branch || "-"),
+          station: String(rec.station || "-"),
+          action: String(rec.action || ""),
+          detail: String(rec.detail || ""),
+          _fbKey: k
+        });
+      });
+    }
+
+    // Gộp bản ghi từ Firebase (gồm cả Member, CTV, Admin) với bản ghi cục bộ, chống trùng lặp theo id
+    const byId = new Map();
+    (Array.isArray(state.auditLogs) ? state.auditLogs : []).forEach(l=>{
+      if(l && l.id) byId.set(String(l.id), l);
+    });
+    cloudList.forEach(c=>{
+      const clean = {
+        id: c.id, time: c.time, user: c.user, uid: c.uid, email: c.email,
+        role: c.role, branch: c.branch, station: c.station, action: c.action, detail: c.detail
+      };
+      byId.set(clean.id, clean);
+    });
+    const merged = Array.from(byId.values()).sort((a,b)=>(Number(b.time)||0) - (Number(a.time)||0));
+    state.auditLogs = merged.slice(0, 500);
+    saveState(false);
+
+    auditSyncState = { status: "ok", err: "", countCloud: cloudList.length, lastAt: Date.now() };
+    refreshAuditModalContent();
+    if(!silent) showToast(`Đã đồng bộ ${cloudList.length} bản ghi nhật ký từ Firebase!`);
+
+    // Chỉ Admin mới tự dọn bớt bản ghi quá cũ trên Firebase khi vượt quá 500 dòng (giữ lại 420 dòng mới nhất)
+    if(isAdmin() && cloudList.length > 500){
+      const sortedCloud = cloudList.slice().sort((a,b)=>b.time - a.time);
+      const staleKeys = sortedCloud.slice(420).map(x => x._fbKey).filter(Boolean);
+      if(staleKeys.length){
+        const delPatch = {};
+        staleKeys.forEach(k => { delPatch[k] = null; });
+        fbRequest("/audit_logs", "PATCH", delPatch, "", 6000).catch(()=>{});
+      }
+    }
+    return true;
+  }catch(e){
+    auditSyncState = { status: "error", err: (e && e.message) ? e.message : "Không đọc được /audit_logs", countCloud: 0, lastAt: Date.now() };
+    refreshAuditModalContent();
+    if(!silent) showToast("Lỗi tải nhật ký Firebase: " + auditSyncState.err);
+    return false;
+  }finally{
+    auditPullInFlight = false;
+  }
 }
 async function fbPushConfig(silent=false){
   if(!canEdit() || isMember()){
@@ -3659,6 +3751,9 @@ async function fbPushConfig(silent=false){
     };
     if(isAdmin()){
       appCfgPayload.sharedTheme = getSharedThemeConfig();
+      if(state.config && typeof state.config.otaBaseUrl === "string"){
+        appCfgPayload.otaBaseUrl = state.config.otaBaseUrl.trim();
+      }
     }
     await fbRequest("/app_config", "PATCH", appCfgPayload);
     if(isAdmin()){
@@ -3722,7 +3817,7 @@ async function fbPullConfig(silent=false, force=false){
         const prevRuntime = {};
         (state.branches || []).forEach(b=>{
           (b.stations || []).forEach(s=>{
-            const snap = { history: s.history, pins: s.pins, subpages: s.subpages, online: s.online };
+            const snap = { history: s.history, pins: s.pins, subpages: s.subpages, online: s.online, fwVer: s.fwVer, rssi: s.rssi, ota: s.ota };
             if(s.id) prevRuntime["id:" + s.id] = snap;
             if(s.deviceId) prevRuntime["dev:" + s.deviceId] = snap;
           });
@@ -3743,6 +3838,9 @@ async function fbPullConfig(silent=false, force=false){
               }
               if(prev.subpages && typeof prev.subpages === "object") s.subpages = prev.subpages;
               if(prev.online !== undefined) s.online = prev.online;
+              if(prev.fwVer) s.fwVer = prev.fwVer;
+              if(prev.rssi != null) s.rssi = prev.rssi;
+              if(prev.ota && typeof prev.ota === "object") s.ota = prev.ota;
             }
           });
         });
@@ -3751,6 +3849,9 @@ async function fbPullConfig(silent=false, force=false){
         ensureAllStationsAlerts(state);
         if(state.config && typeof state.config === "object"){
           state.config.sharedTheme = sanitizeSharedTheme(cfg.sharedTheme);
+          if(typeof cfg.otaBaseUrl === "string" && cfg.otaBaseUrl.trim()){
+            state.config.otaBaseUrl = cfg.otaBaseUrl.trim();
+          }
         }
         state._updatedAt = cfg.updatedAt || Date.now();
         saveState(false);
@@ -4004,6 +4105,16 @@ async function fbPollActiveStation(){
       if(data.status.uptime_s != null){
         st.pins.UPTIME_S = Number(data.status.uptime_s);
       }
+      if(data.status.fw_ver != null && String(data.status.fw_ver).trim()){
+        st.fwVer = String(data.status.fw_ver).trim();
+      }
+      if(data.status.rssi != null && !isNaN(Number(data.status.rssi))){
+        st.rssi = Number(data.status.rssi);
+      }
+    }
+    if(data.ota && typeof data.ota === "object"){
+      st.ota = data.ota;
+      if(data.ota.current_ver && !st.fwVer) st.fwVer = String(data.ota.current_ver).trim();
     }
     if(data.subpages && typeof data.subpages === "object"){
       st.subpages = data.subpages;
@@ -4016,6 +4127,7 @@ async function fbPollActiveStation(){
     }
     if(!editMode) refreshGridValues();
     if(openSubpageCtx && openSubpageCtx.stId === st.id) refreshOpenSubpageModal();
+    if(openOtaCtx && openOtaCtx.stId === st.id) refreshOtaModalLiveStatus();
   }catch(e){
     const tr = espHeartbeatTrack[st.id];
     if(!tr || !tr.verified || (Date.now() - tr.lastSeenAt) > ESP_OFFLINE_TIMEOUT_MS){
@@ -5309,6 +5421,21 @@ window.openHeaderSettingsMenu = function(){
         </span>
         <span class="badge ${editMode?'badge-amber':'badge-slate'}">${editMode ? 'Đang bật' : 'TẮT'}</span>
       </button>`;
+    if(isAdmin()){
+      const _actInfo = getStation(activeStationId);
+      const _fwLbl = (_actInfo && _actInfo.station && _actInfo.station.fwVer) ? ("FW v" + _actInfo.station.fwVer) : "GitHub OTA";
+      items += `
+      <button type="button" class="hub-item" onclick="closeModal();openOtaModal('${activeStationId}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#EEF2FF;color:#4F46E5;font-size:15px;">🚀</span>
+          <span>
+            <span>Cập nhật Firmware từ xa (OTA)</span>
+            <span class="hub-sub">Nạp code ESP8266 qua GitHub không cần cắm dây</span>
+          </span>
+        </span>
+        <span class="badge badge-sky">${esc(_fwLbl)}</span>
+      </button>`;
+    }
   }
 
   if(curBr){
@@ -8248,6 +8375,7 @@ window.toggleTimerDay = function(pin, dayIdx){
     return;
   }
 
+  addAudit("Cập nhật ngày hẹn giờ", `${pin}: ngày [${t.days.join(",")}]`, st, info.branch, true);
   saveStateLocalSoon();
   fbSendControl(st, pin, t, ()=>{
     if(st.pins[pin] && typeof st.pins[pin] === "object"){
@@ -8294,6 +8422,7 @@ window.sendTerminalCmd = function(wid, pin){
       st.pins[pin].push(`[Offline] ${st.name} mất kết nối — không gửi lệnh.`);
     } else {
       st.pins[pin].push("[ESP] Đã gửi lệnh: " + cmd);
+      addAudit("Gửi lệnh Terminal", `${pin}: ${cmd}`, st, info.branch, true);
       fbSendControl(st, pin, cmd);
     }
   }
@@ -8718,6 +8847,7 @@ function showModal(title, bodyHtml, footHtml=""){
 }
 window.closeModal = function(){
   openSubpageCtx = null;
+  stopOtaModalLivePoll();
   document.documentElement.classList.remove("modal-open");
   document.body.classList.remove("modal-open");
   document.getElementById("modalRoot").innerHTML = "";
@@ -9298,6 +9428,17 @@ window.openStationMenuModal = function(stId){
         </span>
         <span style="color:#94A3B8;font-weight:800;">›</span>
       </button>
+      ${isAdmin() ? `
+      <button type="button" class="hub-item" onclick="closeModal();openOtaModal('${st.id}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#EEF2FF;color:#4F46E5;font-size:15px;">🚀</span>
+          <span>
+            <span>Cập nhật Firmware từ xa (OTA)</span>
+            <span class="hub-sub">${st.fwVer ? ('Đang chạy FW v' + esc(st.fwVer) + ' • ') : ''}Nạp .bin từ GitHub không cần cắm dây</span>
+          </span>
+        </span>
+        <span style="color:#94A3B8;font-weight:800;">›</span>
+      </button>` : ""}
       <button type="button" class="hub-item" onclick="closeModal();openEditStationModal('${st.id}');">
         <span class="hub-item-left">
           <span class="hub-ico" style="background:#F1F5F9;color:#334155;">${renderIcon('settings',17,'#334155')}</span>
@@ -9430,6 +9571,7 @@ window.openEspModal = function(stId){
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
       <button type="button" class="btn btn-emerald btn-sm" onclick="copyEspCode()">📋 Copy mã hiện tại</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="simEspPacket('${st.id}','normal')">⚡ Giả lập gói tin vận hành</button>
+      ${isAdmin() ? `<button type="button" class="btn btn-primary btn-sm" onclick="closeModal();openOtaModal('${st.id}')">🚀 Cập nhật OTA từ xa</button>` : ""}
     </div>
     <div style="margin-top:10px;background:#F8FAFC;border:1px solid var(--border);border-radius:11px;padding:9px 10px;">
       <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:6px;">🧪 Kịch bản giả lập dữ liệu Trạm bơm (Kiểm thử toàn bộ Widget)</div>
@@ -11328,20 +11470,103 @@ window.deleteUser = function(id){
   });
 };
 
-/* ---- 9. AUDIT LOG MODAL + CSV EXPORT ---- */
+/* ---- 9. AUDIT LOG MODAL + FIREBASE CLOUD SYNC + ROLE FILTER + CSV EXPORT ---- */
+function getFilteredAuditLogs(){
+  const all = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+  if(auditModalFilter === "member"){
+    return all.filter(l => String(l.role || "").toLowerCase() === "member");
+  }
+  if(auditModalFilter === "staff"){
+    return all.filter(l => {
+      const r = String(l.role || "").toLowerCase();
+      return r === "admin" || r === "collaborator";
+    });
+  }
+  return all;
+}
+
+function renderAuditModalBodyHtml(){
+  const allLogs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+  const filtered = getFilteredAuditLogs();
+  const memberCount = allLogs.filter(l => String(l.role || "").toLowerCase() === "member").length;
+
+  let syncLine = "";
+  if(state.config.mode === "firebase"){
+    if(auditSyncState.status === "loading"){
+      syncLine = `<span class="badge badge-sky">⏳ Đang đồng bộ nhật ký từ Firebase...</span>`;
+    } else if(auditSyncState.status === "error"){
+      syncLine = `<span class="badge badge-red" title="${esc(auditSyncState.err)}">⚠ Lỗi đọc /audit_logs (${esc(auditSyncState.err)})</span>`;
+    } else if(auditSyncState.status === "ok"){
+      syncLine = `<span class="badge badge-emerald">☁ Đã đồng bộ Firebase (${auditSyncState.countCloud} bản ghi)</span>`;
+    }
+  } else {
+    syncLine = `<span class="badge badge-slate">Chế độ Demo (chỉ lưu trên máy này)</span>`;
+  }
+
+  const roleBadge = role => {
+    const r = String(role || "").toLowerCase();
+    if(r === "member") return `<span class="badge badge-amber" style="font-size:9px;padding:1px 5px;margin-top:2px;">Member</span>`;
+    if(r === "collaborator") return `<span class="badge badge-sky" style="font-size:9px;padding:1px 5px;margin-top:2px;">CTV</span>`;
+    if(r === "admin") return `<span class="badge badge-emerald" style="font-size:9px;padding:1px 5px;margin-top:2px;">Admin</span>`;
+    return "";
+  };
+
+  const rows = filtered.slice(0, 120).map(l=>{
+    const dt = new Date(l.time).toLocaleString("vi-VN");
+    return `<tr>
+      <td style="white-space:nowrap;font-size:11px;">${dt}</td>
+      <td><div><b>${esc(l.user || "Hệ thống")}</b></div>${roleBadge(l.role)}</td>
+      <td style="font-size:11.5px;">${esc(l.station || "-")}</td>
+      <td>${esc(l.action || "")}<div style="font-size:10px;color:#64748B;">${esc(l.detail || "")}</div></td>
+    </tr>`;
+  }).join("");
+
+  const emptyRow = `<tr><td colspan="4" style="text-align:center;color:#64748B;padding:18px 8px;">${
+    auditModalFilter === "member"
+      ? "Chưa có bản ghi nào từ tài khoản Member. (Lưu ý: thao tác khi trạm mất kết nối ESP sẽ không gửi lệnh &amp; không ghi nhật ký.)"
+      : "Chưa có bản ghi nhật ký nào."
+  }</td></tr>`;
+
+  return `
+    <div class="flex-between gap-6" style="margin-bottom:8px;flex-wrap:wrap;">
+      ${syncLine}
+      <div class="flex gap-6">
+        ${state.config.mode === "firebase" ? `<button type="button" class="btn btn-outline btn-sm" style="padding:5px 9px;" onclick="refreshAuditFromCloud()">↻ Tải mới</button>` : ""}
+        <button type="button" class="btn btn-emerald btn-sm" style="padding:5px 9px;" onclick="exportAuditCsv()">⬇ Xuất Excel (CSV)</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-sm ${auditModalFilter==='all'?'btn-primary':'btn-ghost'}" style="padding:4px 9px;font-size:11px;" onclick="setAuditModalFilter('all')">Tất cả (${allLogs.length})</button>
+      <button type="button" class="btn btn-sm ${auditModalFilter==='member'?'btn-amber':'btn-ghost'}" style="padding:4px 9px;font-size:11px;" onclick="setAuditModalFilter('member')">👤 Member (${memberCount})</button>
+      <button type="button" class="btn btn-sm ${auditModalFilter==='staff'?'btn-primary':'btn-ghost'}" style="padding:4px 9px;font-size:11px;" onclick="setAuditModalFilter('staff')">🛡 Admin / CTV (${allLogs.length - memberCount})</button>
+      <span style="margin-left:auto;font-size:11px;color:#64748B;">Hiện ${Math.min(120, filtered.length)} / ${filtered.length}</span>
+    </div>
+    <div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>Thời gian</th><th>Người dùng</th><th>Trạm</th><th>Hành động</th></tr></thead><tbody>${rows || emptyRow}</tbody></table></div>`;
+}
+
+function refreshAuditModalContent(){
+  const wrap = document.getElementById("auditModalWrap");
+  if(!wrap) return;
+  wrap.innerHTML = renderAuditModalBodyHtml();
+  applyI18nToDom(wrap);
+}
+
+window.setAuditModalFilter = function(f){
+  auditModalFilter = ["all","member","staff"].includes(f) ? f : "all";
+  refreshAuditModalContent();
+};
+
+window.refreshAuditFromCloud = function(){
+  fbPullAuditLogs(false);
+};
+
 window.openAuditModal = function(){
   if(!canEdit()) return;
-  const rows = state.auditLogs.slice(0, 80).map(l=>{
-    const dt = new Date(l.time).toLocaleString("vi-VN");
-    return `<tr><td style="white-space:nowrap;">${dt}</td><td><b>${esc(l.user)}</b></td><td>${esc(l.station)}</td><td>${esc(l.action)}<div style="font-size:10px;color:#64748B;">${esc(l.detail)}</div></td></tr>`;
-  }).join("");
-  showModal("📋 Nhật ký thao tác (Audit Log)", `
-    <div class="flex-between" style="margin-bottom:10px;">
-      <span style="font-size:12px;color:#64748B;">Hiển thị ${Math.min(80,state.auditLogs.length)} / ${state.auditLogs.length} bản ghi gần nhất</span>
-      <button type="button" class="btn btn-emerald btn-sm" onclick="exportAuditCsv()">⬇ Xuất Excel (CSV)</button>
-    </div>
-    <div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>Thời gian</th><th>Người dùng</th><th>Trạm</th><th>Hành động</th></tr></thead><tbody>${rows}</tbody></table></div>
-  `, `<button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
+  auditModalFilter = "all";
+  showModal("📋 Nhật ký thao tác (Audit Log)", `<div id="auditModalWrap">${renderAuditModalBodyHtml()}</div>`, `<button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
+  if(state.config.mode === "firebase"){
+    fbPullAuditLogs(true);
+  }
 };
 window.exportAuditCsv = function(){
   const header = ["Thoi gian","Nguoi dung","Vai tro","Chi nhanh","Tram","Hanh dong","Chi tiet"];
@@ -11383,7 +11608,8 @@ window.openSettingsModal = function(){
     },
     "audit_logs": {
       ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'",
-      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false"
+      ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
+      ".indexOn": ["time"]
     }
   }
 }`;
@@ -11799,6 +12025,531 @@ window.resetAppThemeDefault = function(){
   if(activeStationId) refreshGridValues(true);
   showToast("Đã khôi phục giao diện KWA Hiện đại mặc định!");
   openThemeModal();
+};
+
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (GITHUB PAGES / RELEASES + BUMPLESS PCF8575) ---- */
+let openOtaCtx = null;
+let otaPollTimer = null;
+
+function stopOtaModalLivePoll(){
+  openOtaCtx = null;
+  if(otaPollTimer){
+    clearInterval(otaPollTimer);
+    otaPollTimer = null;
+  }
+}
+
+function getDefaultOtaBaseUrl(){
+  if(state.config && typeof state.config.otaBaseUrl === "string" && state.config.otaBaseUrl.trim()){
+    let u = state.config.otaBaseUrl.trim();
+    if(!u.endsWith("/")) u += "/";
+    return u;
+  }
+  try{
+    if(window.location && /^https?:$/i.test(window.location.protocol) && window.location.hostname && window.location.hostname !== "localhost"){
+      const basePath = window.location.pathname.replace(/[^/]*$/, "");
+      return `${window.location.origin}${basePath}ota/`;
+    }
+  }catch(_){}
+  return "https://ten-github.github.io/kwa-iot/ota/";
+}
+
+function buildAutoOtaBinUrl(baseUrl, deviceId, ver){
+  let base = String(baseUrl || "").trim();
+  if(!base) return "";
+  if(!base.endsWith("/")) base += "/";
+  const cleanVer = String(ver || "").trim().replace(/^v/i, "").replace(/[^a-zA-Z0-9._-]/g, "");
+  const dev = slugifyDeviceId(deviceId || "tram_1");
+  return cleanVer ? `${base}${dev}_v${cleanVer}.bin` : `${base}${dev}.bin`;
+}
+
+function suggestNextFwVer(curVer){
+  const s = String(curVer || "").trim().replace(/^v/i, "");
+  const m = s.match(/^(\d+)\.(\d+)$/);
+  if(m) return `${m[1]}.${Number(m[2]) + 1}`;
+  if(/^\d+$/.test(s)) return `${s}.1`;
+  return "2.1";
+}
+
+function formatOtaStatusBadge(ota){
+  if(!ota || typeof ota !== "object") return { cls:"badge-slate", txt:"Chưa từng nạp OTA" };
+  const st = String(ota.status || "").toLowerCase();
+  const ver = ota.version ? ` v${ota.version}` : "";
+  if(ota.cmd === 1 || st === "pending"){
+    return { cls:"badge-amber", txt:`⏳ Đang chờ ESP tải${ver}...` };
+  }
+  if(st.startsWith("downloading")){
+    return { cls:"badge-sky", txt:`📥 ESP đang tải & nạp Flash${ver}...` };
+  }
+  if(st === "ok" || st.startsWith("done") || st.startsWith("success")){
+    return { cls:"badge-emerald", txt:`✅ Đã cập nhật thành công${ver}` };
+  }
+  if(st === "cancelled"){
+    return { cls:"badge-slate", txt:"Đã hủy lệnh OTA trước đó" };
+  }
+  if(st.startsWith("err")){
+    return { cls:"badge-red", txt:`❌ ${ota.status}` };
+  }
+  return { cls:"badge-slate", txt: ota.status || "Sẵn sàng" };
+}
+
+function buildEspOtaCodeSnippets(st){
+  const dbUrl = fbCleanUrl();
+  const devId = st.deviceId || "tram_1";
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN (TẮT BƠM TRƯỚC KHI NẠP) ===
+// Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
+#include <ESP8266WiFi.h>
+#include <ESP8266httpUpdate.h>
+#include <WiFiClientSecureBearSSL.h>
+#include <Firebase_ESP_Client.h>
+
+#define DEVICE_ID       "${devId}"
+#define FW_VERSION      "2.0"   // Tăng số này (VD: "2.1") mỗi khi xuất file .bin mới!
+#define DATABASE_URL    "${dbUrl}"
+#define PIN_RELAY_B1    D1
+#define PIN_RELAY_B2    D2
+#define RELAY_OFF       HIGH    // Đổi LOW nếu relay kích mức cao
+
+extern FirebaseData fbdo;       // Dùng chung FirebaseData trong code trạm của bạn
+unsigned long lastOtaCheck = 0;
+
+// Gọi hàm này mỗi 3 giây cùng nhịp tim để App biết phiên bản FW & sóng WiFi
+void pushFwStatus() {
+  if (!Firebase.ready()) return;
+  String p = "/devices/" + String(DEVICE_ID) + "/status";
+  FirebaseJson j;
+  j.set("fw_ver", FW_VERSION);
+  j.set("rssi",   (int)WiFi.RSSI());
+  Firebase.RTDB.updateNode(&fbdo, p.c_str(), &j);
+}
+
+// Gọi checkRemoteOta() trong loop() mỗi 5 giây
+void checkRemoteOta() {
+  if (millis() - lastOtaCheck < 5000UL || !Firebase.ready()) return;
+  lastOtaCheck = millis();
+
+  String otaPath = "/devices/" + String(DEVICE_ID) + "/ota";
+  if (!Firebase.RTDB.getJSON(&fbdo, otaPath.c_str())) return;
+  FirebaseJson &j = fbdo.jsonObject();
+  FirebaseJsonData dCmd, dVer, dUrl;
+  if (!j.get(dCmd, "cmd") || dCmd.intValue != 1) return;
+
+  String newVer = j.get(dVer, "version") ? dVer.stringValue : "";
+  String binUrl = j.get(dUrl, "url")     ? dUrl.stringValue : "";
+  if (binUrl.length() < 10) return;
+
+  // Chống lặp vô hạn nếu ESP đã chạy đúng phiên bản này rồi
+  if (newVer.length() > 0 && newVer == String(FW_VERSION)) {
+    FirebaseJson ok; ok.set("cmd", 0); ok.set("status", "ok:" + newVer);
+    Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &ok);
+    return;
+  }
+
+  // 1. TẮT BƠM AN TOÀN trước khi nạp Flash
+  digitalWrite(PIN_RELAY_B1, RELAY_OFF);
+  digitalWrite(PIN_RELAY_B2, RELAY_OFF);
+  Firebase.RTDB.setInt(&fbdo, ("/devices/" + String(DEVICE_ID) + "/controls/V1").c_str(), 0);
+  Firebase.RTDB.setInt(&fbdo, ("/devices/" + String(DEVICE_ID) + "/controls/V2").c_str(), 0);
+
+  // 2. Xóa cờ cmd=0 & báo "downloading" TRƯỚC KHI giải phóng RAM Firebase
+  FirebaseJson ack; ack.set("cmd", 0); ack.set("status", "downloading:" + newVer);
+  Firebase.RTDB.updateNode(&fbdo, otaPath.c_str(), &ack);
+  fbdo.clear();
+  delay(250);
+
+  // 3. Tải file .bin từ GitHub HTTPS (tối ưu RAM cho ESP8266)
+  BearSSL::WiFiClientSecure client;
+  client.setInsecure();
+  client.setBufferSizes(1024, 512);
+  ESPhttpUpdate.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
+  ESPhttpUpdate.rebootOnUpdate(true);
+
+  t_httpUpdate_return ret = ESPhttpUpdate.update(client, binUrl);
+  if (ret == HTTP_UPDATE_FAILED) {
+    Firebase.RTDB.setString(&fbdo, (otaPath + "/status").c_str(),
+      "err:" + ESPhttpUpdate.getLastErrorString());
+  }
+}`;
+
+  const bumplessCode = `// === CODE OTA KHÔNG TẮT BƠM (CHO MẠCH PCF8575 / MẠCH TỰ GIỮ XUNG) ===
+// Nguyên lý: PCF8575 giữ nguyên trạng thái chốt đầu ra khi ESP8266 mềm-reboot!
+// CẢNH BÁO: Chỉ bật chế độ này khi tủ điện có bảo vệ phần cứng độc lập (rơ-le nhiệt / biến tần).
+#include <LittleFS.h>
+#include <user_interface.h>   // Đọc lý do reset (cúp điện thật vs mềm-reboot OTA)
+
+bool isBumplessOtaReboot() {
+  // Chỉ giữ bơm nếu ĐÚNG là mềm-reboot sau OTA + có cờ /ota_keep.flag trong LittleFS
+  // Nếu cúp điện thật (REASON_DEFAULT_RST) -> trả về false -> VẪN TẮT BƠM AN TOÀN 100%!
+  rst_info *ri = ESP.getResetInfoPtr();
+  bool isSoft = (ri && ri->reason == REASON_SOFT_RESTART);
+  if (isSoft && LittleFS.begin() && LittleFS.exists("/ota_keep.flag")) {
+    LittleFS.remove("/ota_keep.flag"); // Xóa ngay cờ dùng 1 lần
+    return true;
+  }
+  return false;
+}
+
+// Trong setup():
+//   bool keepPump = isBumplessOtaReboot();
+//   if (!keepPump) {
+//     // Mất điện thật hoặc bật nguồn mới -> Tắt hết bơm trên PCF8575 + ghi V1=0, V2=0
+//     pcf8575_allRelaysOff();
+//     bootSafeOffDone = false;
+//   } else {
+//     // Vừa nạp OTA xong -> KHÔNG ghi tắt PCF8575, giữ nguyên bơm đang chạy!
+//     bootSafeOffDone = true;
+//     // Báo lên Firebase là OTA đã thành công (sau khi kết nối lại)
+//   }
+
+// Trong checkRemoteOta() khi đọc được keepPump = true từ /devices/${devId}/ota/keepPump:
+//   if (keepPumpFlag) {
+//     if (LittleFS.begin()) { File f = LittleFS.open("/ota_keep.flag", "w"); if (f) { f.print("1"); f.close(); } }
+//     // BỎ QUA bước tắt relay PCF8575 -> tải file .bin trực tiếp -> tự mềm-reboot!
+//   } else {
+//     // Chế độ thường -> tắt bơm an toàn trước khi nạp
+//   }`;
+
+  return [safeCode, bumplessCode];
+}
+
+function renderOtaLiveBoxHtml(st){
+  const isOn = (state.config.mode === "firebase") ? canSendControlToStation(st, false) : (st.online !== false);
+  const fwTxt = st.fwVer ? `v${st.fwVer}` : "Chưa báo về";
+  const rssi = (st.rssi != null && !isNaN(Number(st.rssi))) ? Number(st.rssi) : null;
+  let rssiHtml = `<span class="badge badge-slate">WiFi: --</span>`;
+  if(rssi !== null){
+    const rCls = rssi >= -67 ? "badge-emerald" : (rssi >= -78 ? "badge-amber" : "badge-red");
+    const rLbl = rssi >= -67 ? "Mạnh" : (rssi >= -78 ? "Khá" : "Yếu");
+    rssiHtml = `<span class="badge ${rCls}">📶 ${rssi} dBm (${rLbl})</span>`;
+  }
+  const p1On = isTruthyPin(st.pins && st.pins.V1);
+  const p2On = isTruthyPin(st.pins && st.pins.V2);
+  const pumpAnyOn = p1On || p2On;
+  const otaBadge = formatOtaStatusBadge(st.ota);
+  const hasPending = Boolean(st.ota && st.ota.cmd === 1);
+
+  return `
+    <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="badge ${isOn?'badge-emerald':'badge-red'}">${isOn?'● ESP Online':'○ ESP Offline'}</span>
+          <span class="badge badge-sky">FW: ${esc(fwTxt)}</span>
+          ${rssiHtml}
+        </div>
+        <span class="badge ${pumpAnyOn?'badge-amber':'badge-slate'}">${pumpAnyOn?'⚙ Bơm đang chạy':'⏹ Bơm đang dừng'}</span>
+      </div>
+      <div class="flex-between gap-6" style="flex-wrap:wrap;">
+        <span class="badge ${otaBadge.cls}" style="font-size:11px;">${esc(otaBadge.txt)}</span>
+        ${hasPending ? `<button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:11px;" onclick="cancelRemoteOta('${st.id}')">✖ Hủy lệnh chờ</button>` : ""}
+      </div>
+    </div>`;
+}
+
+function refreshOtaModalLiveStatus(){
+  if(!openOtaCtx) return;
+  const box = document.getElementById("otaLiveStatusBox");
+  if(!box) return;
+  const info = getStation(openOtaCtx.stId);
+  if(!info) return;
+  box.innerHTML = renderOtaLiveBoxHtml(info.station);
+  const sendBtn = document.getElementById("btnTriggerOta");
+  if(sendBtn){
+    const isOn = (state.config.mode === "firebase") ? canSendControlToStation(info.station, false) : (info.station.online !== false);
+    sendBtn.disabled = !isOn;
+    sendBtn.style.opacity = isOn ? "1" : "0.5";
+  }
+}
+
+async function pollOtaStationDirect(stId){
+  if(state.config.mode !== "firebase") return;
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  try{
+    const data = await fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 5000);
+    if(!data) return;
+    updateStationOnlineFromData(st, data, ESP_OFFLINE_TIMEOUT_MS);
+    if(data.status && typeof data.status === "object"){
+      if(data.status.fw_ver != null && String(data.status.fw_ver).trim()) st.fwVer = String(data.status.fw_ver).trim();
+      if(data.status.rssi != null && !isNaN(Number(data.status.rssi))) st.rssi = Number(data.status.rssi);
+    }
+    if(data.ota && typeof data.ota === "object") st.ota = data.ota;
+    if(data.controls && typeof data.controls === "object"){
+      if(data.controls.V1 !== undefined) st.pins.V1 = data.controls.V1;
+      if(data.controls.V2 !== undefined) st.pins.V2 = data.controls.V2;
+    }
+    refreshOtaModalLiveStatus();
+  }catch(_){}
+}
+
+window.openOtaModal = function(stId){
+  if(!isAdmin()){
+    return showToast("Chỉ tài khoản Admin mới có quyền cập nhật Firmware từ xa!");
+  }
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  stopOtaModalLivePoll();
+  openOtaCtx = { stId: st.id, codeTab: 0 };
+
+  const baseUrl = getDefaultOtaBaseUrl();
+  const defVer = suggestNextFwVer(st.fwVer);
+  const autoUrl = buildAutoOtaBinUrl(baseUrl, st.deviceId, defVer);
+  const codes = buildEspOtaCodeSnippets(st);
+  window._otaCodes = codes;
+  const isOn = (state.config.mode === "firebase") ? canSendControlToStation(st, false) : (st.online !== false);
+
+  showModal(`🚀 Cập nhật Firmware OTA — ${st.name}`, `
+    <div id="otaLiveStatusBox">${renderOtaLiveBoxHtml(st)}</div>
+
+    <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">1. Thông tin file Firmware (.bin) trên GitHub</div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <label style="font-size:11px;">Thư mục OTA mặc định trên GitHub Pages (lưu chung mọi trạm)</label>
+        <input id="otaBaseUrlIn" value="${esc(baseUrl)}" placeholder="https://ten-github.github.io/kwa-iot/ota/" style="font-size:12px;padding:7px 9px;font-family:monospace;" oninput="onOtaInputAutoBuild()">
+      </div>
+      <div class="flex gap-8" style="margin-bottom:8px;">
+        <div class="input-group" style="flex:0.6;margin-bottom:0;">
+          <label style="font-size:11px;">Phiên bản mới (FW_VERSION)</label>
+          <input id="otaVerIn" value="${esc(defVer)}" placeholder="2.1" style="font-size:13px;font-weight:800;padding:7px 9px;" oninput="onOtaInputAutoBuild()">
+        </div>
+        <div class="input-group" style="flex:1.4;margin-bottom:0;">
+          <label style="font-size:11px;">Tên file gợi ý trên GitHub</label>
+          <input id="otaFileHint" value="${esc(slugifyDeviceId(st.deviceId))}_v${esc(defVer)}.bin" readonly style="font-size:11.5px;padding:7px 9px;font-family:monospace;opacity:.82;">
+        </div>
+      </div>
+      <div class="input-group" style="margin-bottom:6px;">
+        <label style="font-size:11px;">Đường dẫn tải trực tiếp file .bin (tự ghép hoặc dán link GitHub Releases)</label>
+        <input id="otaUrlIn" value="${esc(autoUrl)}" placeholder="https://.../firmware.bin" style="font-size:11.5px;padding:7px 9px;font-family:monospace;">
+      </div>
+      <div class="flex-between gap-6" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" style="font-size:11px;padding:5px 9px;" onclick="testOtaBinUrl()">🔗 Kiểm tra link .bin</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="font-size:11px;padding:5px 9px;" onclick="saveOtaBaseUrlOnly()">💾 Lưu thư mục GitHub</button>
+      </div>
+      <div id="otaUrlTestRes" style="font-size:11px;margin-top:6px;display:none;"></div>
+    </div>
+
+    <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">2. Chế độ an toàn với máy bơm khi nạp</div>
+      <select id="otaKeepPumpSel" style="font-weight:700;font-size:12px;padding:8px 10px;" onchange="onOtaModeHintChange(this.value)">
+        <option value="0" selected>🛡️ An toàn — Tắt bơm trước khi nạp (Khuyên dùng)</option>
+        <option value="1">⚡ Không tắt bơm — Giữ nguyên trạng thái (chỉ mạch PCF8575 / tự giữ)</option>
+      </select>
+      <div id="otaModeHint" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4;">
+        ESP8266 sẽ tắt toàn bộ relay bơm trước khi tải file .bin và khởi động lại (~20 giây).
+      </div>
+    </div>
+
+    <details style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:8px 10px;">
+      <summary style="font-size:12px;font-weight:800;color:var(--primary-d);cursor:pointer;">💻 Code mẫu nạp vào ESP8266 (chỉ cần nạp dây 1 lần đầu)</summary>
+      <div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap;">
+        <button type="button" id="otaCodeTab0" class="btn btn-primary btn-sm" style="font-size:11px;" onclick="switchOtaCodeTab(0)">1. OTA Chuẩn (An toàn)</button>
+        <button type="button" id="otaCodeTab1" class="btn btn-ghost btn-sm" style="font-size:11px;" onclick="switchOtaCodeTab(1)">2. OTA Không tắt bơm (PCF8575)</button>
+        <button type="button" class="btn btn-emerald btn-sm" style="font-size:11px;margin-left:auto;" onclick="copyOtaEspCode()">📋 Copy code</button>
+      </div>
+      <pre class="code-pre" id="otaCodePre" style="max-height:220px;">${esc(codes[0])}</pre>
+    </details>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>
+    <button type="button" id="btnTriggerOta" class="btn btn-emerald" ${!isOn?'disabled style="opacity:.5;"':''} onclick="triggerRemoteOta('${st.id}')">🚀 Gửi lệnh cập nhật OTA</button>
+  `);
+
+  if(state.config.mode === "firebase"){
+    pollOtaStationDirect(st.id);
+    otaPollTimer = setInterval(()=>{
+      if(!openOtaCtx) { stopOtaModalLivePoll(); return; }
+      pollOtaStationDirect(openOtaCtx.stId);
+    }, 2200);
+  }
+};
+
+window.onOtaInputAutoBuild = function(){
+  if(!openOtaCtx) return;
+  const info = getStation(openOtaCtx.stId);
+  if(!info) return;
+  const base = document.getElementById("otaBaseUrlIn")?.value || "";
+  const ver = document.getElementById("otaVerIn")?.value || "";
+  const cleanVer = String(ver).trim().replace(/^v/i, "").replace(/[^a-zA-Z0-9._-]/g, "");
+  const dev = slugifyDeviceId(info.station.deviceId || "tram_1");
+  const hintEl = document.getElementById("otaFileHint");
+  if(hintEl) hintEl.value = cleanVer ? `${dev}_v${cleanVer}.bin` : `${dev}.bin`;
+  const urlEl = document.getElementById("otaUrlIn");
+  if(urlEl) urlEl.value = buildAutoOtaBinUrl(base, info.station.deviceId, ver);
+};
+
+window.onOtaModeHintChange = function(val){
+  const el = document.getElementById("otaModeHint");
+  if(!el) return;
+  if(val === "1"){
+    el.innerHTML = `<span style="color:#B45309;font-weight:700;">⚠️ Chỉ chọn khi tủ điện dùng PCF8575 (chốt trạng thái) hoặc khởi động từ tự giữ + có rơ-le nhiệt / bảo vệ biến tần độc lập. Trong ~20 giây nạp Flash, ESP tạm ngừng đọc cảm biến.</span>`;
+  } else {
+    el.textContent = "ESP8266 sẽ tắt toàn bộ relay bơm trước khi tải file .bin và khởi động lại (~20 giây).";
+  }
+};
+
+window.switchOtaCodeTab = function(idx){
+  if(openOtaCtx) openOtaCtx.codeTab = idx;
+  [0,1].forEach(i=>{
+    const b = document.getElementById("otaCodeTab" + i);
+    if(b) b.className = "btn btn-sm " + (i===idx ? "btn-primary" : "btn-ghost");
+  });
+  const pre = document.getElementById("otaCodePre");
+  if(pre && Array.isArray(window._otaCodes) && window._otaCodes[idx]){
+    pre.textContent = window._otaCodes[idx];
+  }
+};
+
+window.copyOtaEspCode = function(){
+  const idx = (openOtaCtx && openOtaCtx.codeTab) ? openOtaCtx.codeTab : 0;
+  const code = (Array.isArray(window._otaCodes) && window._otaCodes[idx]) ? window._otaCodes[idx] : "";
+  if(!code) return;
+  navigator.clipboard?.writeText(code)
+    .then(()=>showToast("Đã copy code OTA cho ESP8266!"))
+    .catch(()=>showToast("Hãy bôi đen đoạn code và copy thủ công"));
+};
+
+window.saveOtaBaseUrlOnly = function(){
+  if(!isAdmin()) return;
+  let base = String(document.getElementById("otaBaseUrlIn")?.value || "").trim();
+  if(!base || !/^https?:\/\//i.test(base)){
+    return showToast("Nhập đường dẫn bắt đầu bằng https:// !");
+  }
+  if(!base.endsWith("/")) base += "/";
+  state.config.otaBaseUrl = base;
+  saveState(true);
+  showToast("Đã lưu thư mục OTA mặc định!");
+};
+
+window.testOtaBinUrl = async function(){
+  const url = String(document.getElementById("otaUrlIn")?.value || "").trim();
+  const resEl = document.getElementById("otaUrlTestRes");
+  if(!url || !/^https?:\/\//i.test(url)){
+    return showToast("Đường dẫn file .bin chưa hợp lệ!");
+  }
+  if(resEl){
+    resEl.style.display = "block";
+    resEl.style.color = "var(--primary-d)";
+    resEl.textContent = "⏳ Đang kiểm tra file .bin trên máy chủ...";
+  }
+  try{
+    const resp = await fetch(url, { method: "HEAD", cache: "no-store" });
+    if(resp.ok){
+      const len = Number(resp.headers.get("content-length") || 0);
+      const kbTxt = len > 0 ? ` (${Math.round(len/1024)} KB)` : "";
+      if(len > 1024 * 1024){
+        if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `⚠️ File quá lớn${kbTxt} (> 1 MB), ESP8266 bản 4MB có thể không đủ vùng OTA!`; }
+      } else {
+        if(resEl){ resEl.style.color = "#059669"; resEl.textContent = `✅ Tìm thấy file hợp lệ trên GitHub${kbTxt} — Sẵn sàng gửi xuống ESP!`; }
+      }
+    } else {
+      if(resEl){ resEl.style.color = "#DC2626"; resEl.textContent = `❌ Không thấy file (HTTP ${resp.status}). Kiểm tra đã đẩy đúng tên file lên GitHub Pages chưa!`; }
+    }
+  }catch(_){
+    if(resEl){ resEl.style.color = "#B45309"; resEl.textContent = "ℹ️ Trình duyệt chặn đọc trước CORS (thường gặp với link GitHub Releases), nhưng ESP8266 vẫn có thể tải trực tiếp được."; }
+  }
+};
+
+window.triggerRemoteOta = function(stId){
+  if(!isAdmin()) return;
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  const isOn = (state.config.mode === "firebase") ? canSendControlToStation(st, false) : (st.online !== false);
+  if(!isOn){
+    return showToast(`${st.name} đang mất kết nối — chỉ nạp OTA khi ESP8266 đang Online!`);
+  }
+  const base = String(document.getElementById("otaBaseUrlIn")?.value || "").trim();
+  const ver = String(document.getElementById("otaVerIn")?.value || "").trim().replace(/^v/i, "");
+  const binUrl = String(document.getElementById("otaUrlIn")?.value || "").trim();
+  const keepPump = document.getElementById("otaKeepPumpSel")?.value === "1";
+
+  if(!ver) return showToast("Vui lòng nhập số phiên bản mới (VD: 2.1)!");
+  if(!binUrl || !/^https?:\/\//i.test(binUrl)) return showToast("Đường dẫn file .bin phải bắt đầu bằng https:// hoặc http://!");
+  if(st.fwVer && st.fwVer === ver){
+    return showToast(`ESP8266 đã đang chạy đúng phiên bản v${ver}! Hãy đổi số phiên bản mới.`);
+  }
+
+  const pumpRunning = isTruthyPin(st.pins && st.pins.V1) || isTruthyPin(st.pins && st.pins.V2);
+  let warnMsg = `Gửi lệnh nạp Firmware v${ver} cho "${st.name}" (${st.deviceId}) từ link:\n${binUrl}`;
+  if(keepPump){
+    warnMsg += "\n\n⚡ Chế độ KHÔNG TẮT BƠM: ESP sẽ giữ nguyên trạng thái chốt PCF8575/mạch tự giữ khi mềm-reboot. Đảm bảo tủ có rơ-le nhiệt/biến tần bảo vệ độc lập!";
+  } else if(pumpRunning){
+    warnMsg += "\n\n⚠️ Bơm đang chạy — ESP sẽ tự TẮT bơm về trạng thái an toàn trước khi nạp (~20 giây).";
+  }
+
+  openConfirmModal({
+    title: `🚀 Xác nhận nạp OTA v${ver}`,
+    msg: warnMsg,
+    okLabel: "Bắt đầu nạp OTA",
+    danger: !keepPump && pumpRunning,
+    onConfirm: async function(){
+      if(base && /^https?:\/\//i.test(base)){
+        state.config.otaBaseUrl = base.endsWith("/") ? base : (base + "/");
+      }
+      const payload = {
+        cmd: 1,
+        version: ver,
+        url: binUrl,
+        keepPump: !!keepPump,
+        status: "pending",
+        requestedAt: Date.now(),
+        requestedBy: (currentUser && (currentUser.name || currentUser.username)) || "Admin"
+      };
+      st.ota = payload;
+      addAudit("Cập nhật OTA ESP8266", `${st.deviceId} → v${ver} (${keepPump ? "Giữ bơm" : "Tắt bơm an toàn"})`, st, info.branch, true);
+      saveState(true);
+      refreshOtaModalLiveStatus();
+
+      if(state.config.mode === "firebase"){
+        try{
+          await fbRequest(`/devices/${st.deviceId}/ota`, "PUT", payload, "", 7000);
+          showToast(`🚀 Đã gửi lệnh OTA v${ver} xuống ${st.name}! Đang chờ ESP tải...`);
+          refreshOtaModalLiveStatus();
+        }catch(e){
+          st.ota.status = "err:" + (e.message || "Không ghi được Firebase");
+          st.ota.cmd = 0;
+          refreshOtaModalLiveStatus();
+          showToast("Lỗi gửi lệnh OTA: " + e.message);
+        }
+      } else {
+        // Mô phỏng quy trình OTA đầy đủ ở chế độ Demo để người dùng trải nghiệm ngay
+        showToast(`[Demo] Đang giả lập ESP8266 tải Firmware v${ver}...`);
+        setTimeout(()=>{
+          if(!st.ota || st.ota.cmd !== 1) return;
+          st.ota.cmd = 0;
+          st.ota.status = "downloading:" + ver;
+          if(!keepPump){ st.pins.V1 = 0; st.pins.V2 = 0; }
+          refreshOtaModalLiveStatus();
+          if(activeStationId === st.id) refreshGridValues(true);
+          setTimeout(()=>{
+            st.fwVer = ver;
+            st.ota.status = "ok:" + ver;
+            st.pins.UPTIME_S = 2;
+            refreshOtaModalLiveStatus();
+            showToast(`✅ [Demo] ${st.name} đã cập nhật thành công Firmware v${ver}!`);
+          }, 2200);
+        }, 1200);
+      }
+    }
+  });
+};
+
+window.cancelRemoteOta = async function(stId){
+  if(!isAdmin()) return;
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  if(!st.ota) st.ota = {};
+  st.ota.cmd = 0;
+  st.ota.status = "cancelled";
+  if(state.config.mode === "firebase"){
+    try{
+      await fbRequest(`/devices/${st.deviceId}/ota`, "PATCH", { cmd: 0, status: "cancelled" }, "", 5000);
+    }catch(_){}
+  }
+  addAudit("Hủy lệnh OTA ESP8266", st.deviceId, st, info.branch, true);
+  refreshOtaModalLiveStatus();
+  showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
 /* ---- 11. SUBPAGE MODAL (LIVE PINS + DYNAMIC FIREBASE JSON + CSV + RESET + ESP CODE) ---- */

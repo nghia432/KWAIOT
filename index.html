@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=528">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=528">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=528">
+<link rel="manifest" href="manifest.json?v=530">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=530">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=530">
 <style>
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
@@ -476,25 +476,60 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .term-in-row input{padding:5px 8px;font-size:12px;border-radius:7px;font-family:monospace;}
 
 /* Clock / Time Widget */
-.clk-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;}
+.clk-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0;}
 .clk-time{font-size:26px;font-weight:900;color:#0F172A;letter-spacing:1px;line-height:1.08;font-variant-numeric:tabular-nums;}
 .clk-date{font-size:11px;font-weight:700;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .clk-led7{font-family:"Courier New",monospace;background:#090F1A;color:#22C55E;padding:6px 10px;border-radius:9px;border:2px solid #1E293B;width:100%;text-align:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);}
-.clk-led7-t{font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);line-height:1.1;}
-.clk-led7-d{font-size:10px;color:#86EFAC;margin-top:2px;letter-spacing:.5px;}
+.clk-led7-t{font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);line-height:1.1;font-variant-numeric:tabular-nums;}
+.clk-led7-d{font-size:10px;color:#86EFAC;margin-top:2px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.clk-sep{color:#94A3B8;font-size:11px;font-weight:800;flex-shrink:0;line-height:1;}
+.clk-led7-sep{color:rgba(134,239,172,.55);font-size:11px;font-weight:700;flex-shrink:0;line-height:1;}
 .clk-compact{display:inline-flex;align-items:center;gap:6px;background:#F0F9FF;border:1px solid #BAE6FD;color:#0369A1;padding:5px 10px;border-radius:999px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;max-width:100%;}
-.clk-input-box{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.clk-input-box{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;}
 .clk-input-box input[type="time"]{text-align:center;font-size:18px;font-weight:900;color:#0369A1;padding:6px 8px;border:1.5px solid #BAE6FD;background:#F0F9FF;}
 .w-sm .clk-time{font-size:19px;}
 .w-sm .clk-led7-t{font-size:17px;letter-spacing:1px;}
 .w-sm .clk-date{font-size:10px;}
 .w-sm .clk-compact{font-size:12px;padding:4px 8px;}
 .w-xs .clk-time{font-size:13px;letter-spacing:0;}
-.w-xs .clk-date,.w-xs .clk-led7-d{display:none;}
-.w-xs .clk-led7{padding:3px 4px;}
-.w-xs .clk-led7-t{font-size:12px;letter-spacing:0;}
+.w-xs .clk-led7{padding:3px 6px;}
+.w-xs .clk-led7-t{font-size:12.5px;letter-spacing:.5px;}
+.w-xs .clk-led7-d{font-size:9.5px;margin-top:1px;letter-spacing:.2px;}
+.w-xs .clk-date{font-size:9.5px;}
 .w-xs .clk-compact{font-size:11px;padding:2px 6px;}
 .w-xs .clk-input-box input[type="time"]{font-size:12px;padding:3px 4px;}
+.clk-hide-date .clk-date,.clk-hide-date .clk-led7-d,.clk-hide-date .clk-sep,.clk-hide-date .clk-led7-sep{display:none!important;}
+/* Thu gọn chiều cao -> tự động xếp Giờ + Ngày nằm gọn trên cùng 1 dòng */
+.clk-wrap.clk-row{flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:0 4px;}
+.clk-wrap.clk-row .clk-time{font-size:14px;letter-spacing:.5px;line-height:1;white-space:nowrap;flex-shrink:0;}
+.clk-wrap.clk-row .clk-date{display:inline-block!important;font-size:11px;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.clk-wrap.clk-row .clk-led7{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:100%;padding:2px 10px;border-width:1.5px;border-radius:8px;min-width:0;}
+.clk-wrap.clk-row .clk-led7-t{font-size:13.5px;letter-spacing:1px;line-height:1;white-space:nowrap;flex-shrink:0;}
+.clk-wrap.clk-row .clk-led7-d{display:inline-block!important;font-size:11px;font-weight:700;line-height:1;margin-top:0;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.clk-wrap.clk-row .clk-compact{flex-shrink:0;white-space:nowrap;padding:2px 8px;font-size:11.5px;gap:4px;}
+.clk-wrap.clk-row .clk-analog-svg{width:auto!important;height:100%!important;max-height:22px!important;max-width:22px!important;flex-shrink:0;}
+.clk-input-box.clk-row{flex-direction:row;align-items:center;justify-content:center;gap:6px;height:100%;padding:0 4px;}
+.clk-input-box.clk-row input[type="time"]{width:auto;min-width:82px;padding:2px 6px;font-size:12px;}
+.clk-input-box.clk-row .clk-date{display:inline-block!important;font-size:10.5px;min-width:0;}
+/* Hàng đơn cao 2 ô (h=2, w>=5): chữ to và thoáng hơn trên cùng 1 dòng */
+.clk-wrap.clk-row.clk-row-md{gap:10px;padding:0 8px;}
+.clk-wrap.clk-row.clk-row-md .clk-time{font-size:18px;letter-spacing:.8px;}
+.clk-wrap.clk-row.clk-row-md .clk-date{font-size:12.5px;}
+.clk-wrap.clk-row.clk-row-md .clk-led7{gap:10px;padding:5px 12px;border-width:2px;}
+.clk-wrap.clk-row.clk-row-md .clk-led7-t{font-size:17px;letter-spacing:1.4px;}
+.clk-wrap.clk-row.clk-row-md .clk-led7-d{font-size:12px;}
+.clk-wrap.clk-row.clk-row-md .clk-led7-sep{font-size:13px;}
+.clk-wrap.clk-row.clk-row-md .clk-compact{font-size:13.5px;padding:4px 10px;}
+.clk-wrap.clk-row.clk-row-md .clk-analog-svg{max-height:34px!important;max-width:34px!important;}
+/* Thanh hẹp (w=3..5, h=1): co gọn chữ & khoảng cách để giữ đủ giờ + ngày trên 1 dòng */
+.clk-wrap.clk-row.clk-row-tight{gap:4px;padding:0 2px;}
+.clk-wrap.clk-row.clk-row-tight .clk-time{font-size:11.5px;letter-spacing:0;}
+.clk-wrap.clk-row.clk-row-tight .clk-date{font-size:9.5px;}
+.clk-wrap.clk-row.clk-row-tight .clk-led7{gap:5px;padding:2px 5px;}
+.clk-wrap.clk-row.clk-row-tight .clk-led7-t{font-size:11px;letter-spacing:0;}
+.clk-wrap.clk-row.clk-row-tight .clk-led7-d{font-size:9.5px;letter-spacing:0;}
+.clk-wrap.clk-row.clk-row-tight .clk-led7-sep,.clk-wrap.clk-row.clk-row-tight .clk-sep{font-size:9.5px;}
+.clk-wrap.clk-row.clk-row-tight .clk-compact{font-size:10px;padding:1px 5px;gap:3px;}
 
 /* Timer */
 .day-chip{width:22px;height:22px;border-radius:6px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:#F1F5F9;color:#64748B;}
@@ -652,7 +687,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.28 APK</span>
+          <span class="badge badge-sky">v5.30 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -716,7 +751,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.28</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.30</span>
             <span class="top-station-sep hidden" id="topStationSep">•</span>
             <span class="top-station-name hidden" id="topStationName"></span>
           </div>
@@ -758,6 +793,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 const DEFAULT_FB_URL = "https://nghiakwa-default-rtdb.asia-southeast1.firebasedatabase.app";
 const DEFAULT_FB_KEY = "AIzaSyCVArRRt9rBsoNzQ0Ky7cr8njRiuNOZ3es";
 const STORAGE_KEY = "kwa_iot_studio_v3_state";
+const LOCAL_ALERTS_KEY = "kwa_iot_local_alerts_v1";
+let localAlertsStore = null;
 
 /* ==================== 30+ INLINE SVG ICON LIBRARY ==================== */
 const ICON_PATHS = {
@@ -933,60 +970,194 @@ function isLegacyDefaultAlertRule(r){
   );
 }
 
-function makeDefaultStationAlerts(sourceList=null){
-  // Không tự tạo quy tắc mẫu mặc định; chỉ sao chép khi người dùng chọn chép quy tắc tự thiết lập từ trạm khác
-  if(!Array.isArray(sourceList) || !sourceList.length) return [];
-  return sourceList.filter(r => !isLegacyDefaultAlertRule(r)).map(r=>({
-    id: uid("ar"),
-    name: String(r.name || "Cảnh báo"),
-    pin: String(r.pin || "V8").toUpperCase(),
+function normalizeLocalAlertRule(r, freshId=false){
+  if(!r || typeof r !== "object" || isLegacyDefaultAlertRule(r)) return null;
+  const rawDelay = (r.delaySec !== undefined && r.delaySec !== null && r.delaySec !== "") ? Number(r.delaySec) : 10;
+  return {
+    id: (freshId || !r.id) ? uid("ar") : String(r.id),
+    name: String(r.name || "Cảnh báo").trim() || "Cảnh báo",
+    pin: String(r.pin || "V8").trim().toUpperCase() || "V8",
     cond: ["lt","gt","eq","neq"].includes(r.cond) ? r.cond : "gt",
-    val: Number(r.val ?? 0),
-    unit: String(r.unit || ""),
+    val: isNaN(Number(r.val)) ? 0 : Number(r.val),
+    unit: String(r.unit || "").trim(),
     requirePumpOn: Boolean(r.requirePumpOn),
-    pumpPin: String(r.pumpPin || "V1").toUpperCase(),
-    cooldownSec: Math.max(5, Number(r.cooldownSec || 25)),
-    enabled: Boolean(r.enabled),
+    pumpPin: String(r.pumpPin || "V1").trim().toUpperCase() || "V1",
+    delaySec: isNaN(rawDelay) ? 10 : Math.max(0, Math.min(600, Math.floor(rawDelay))),
+    cooldownSec: Math.max(5, Number(r.cooldownSec || 25) || 25),
+    enabled: r.enabled !== false,
     custom: true
-  }));
+  };
+}
+
+function createEmptyLocalAlertsStore(){
+  return {
+    config: {
+      alertsEnabled: false,
+      soundOn: false,
+      vibrateOn: false,
+      notifyOn: false,
+      telegramToken: "",
+      telegramChatId: ""
+    },
+    stations: {}
+  };
+}
+
+function sanitizeLocalAlertsStore(rawObj){
+  const base = createEmptyLocalAlertsStore();
+  if(!rawObj || typeof rawObj !== "object") return base;
+  if(rawObj.config && typeof rawObj.config === "object"){
+    base.config.alertsEnabled = Boolean(rawObj.config.alertsEnabled);
+    base.config.soundOn = Boolean(rawObj.config.soundOn);
+    base.config.vibrateOn = Boolean(rawObj.config.vibrateOn);
+    base.config.notifyOn = Boolean(rawObj.config.notifyOn);
+    base.config.telegramToken = typeof rawObj.config.telegramToken === "string" ? rawObj.config.telegramToken : "";
+    base.config.telegramChatId = typeof rawObj.config.telegramChatId === "string" ? rawObj.config.telegramChatId : "";
+  }
+  if(rawObj.stations && typeof rawObj.stations === "object"){
+    Object.keys(rawObj.stations).forEach(k=>{
+      const b = rawObj.stations[k];
+      if(!b || typeof b !== "object") return;
+      const rules = Array.isArray(b.rules)
+        ? b.rules.map(r => normalizeLocalAlertRule(r, false)).filter(Boolean)
+        : [];
+      base.stations[k] = {
+        deviceId: typeof b.deviceId === "string" ? b.deviceId : "",
+        rules,
+        telegramChatId: typeof b.telegramChatId === "string" ? b.telegramChatId : ""
+      };
+    });
+  }
+  return base;
+}
+
+function getLocalAlertsStore(){
+  if(localAlertsStore) return localAlertsStore;
+  try{
+    const raw = localStorage.getItem(LOCAL_ALERTS_KEY);
+    if(raw){
+      localAlertsStore = sanitizeLocalAlertsStore(JSON.parse(raw));
+      return localAlertsStore;
+    }
+  }catch(_){}
+  localAlertsStore = createEmptyLocalAlertsStore();
+  return localAlertsStore;
+}
+
+function saveLocalAlertsStore(){
+  const store = getLocalAlertsStore();
+  const str = JSON.stringify(store);
+  try{ localStorage.setItem(LOCAL_ALERTS_KEY, str); }catch(_){}
+  try{ if(typeof idbSet === "function") idbSet(LOCAL_ALERTS_KEY, str); }catch(_){}
+}
+
+function migrateLegacyLocalAlertsOnce(srcState){
+  let hasStored = false;
+  try{ hasStored = !!localStorage.getItem(LOCAL_ALERTS_KEY); }catch(_){}
+  if(hasStored) return;
+  const store = getLocalAlertsStore();
+  if(srcState && srcState.config && typeof srcState.config === "object"){
+    store.config.alertsEnabled = Boolean(srcState.config.alertsEnabled);
+    store.config.soundOn = Boolean(srcState.config.soundOn);
+    store.config.vibrateOn = Boolean(srcState.config.vibrateOn);
+    store.config.notifyOn = Boolean(srcState.config.notifyOn);
+    if(typeof srcState.config.telegramToken === "string") store.config.telegramToken = srcState.config.telegramToken;
+    if(typeof srcState.config.telegramChatId === "string") store.config.telegramChatId = srcState.config.telegramChatId;
+  }
+  if(srcState && Array.isArray(srcState.branches)){
+    srcState.branches.forEach(b=>{
+      (b.stations || []).forEach(st=>{
+        if(!st || !st.id) return;
+        const customRules = Array.isArray(st.alertRules)
+          ? st.alertRules.map(r => normalizeLocalAlertRule(r, false)).filter(Boolean)
+          : [];
+        const tg = (typeof st.telegramChatId === "string") ? st.telegramChatId.trim() : "";
+        if(customRules.length || tg){
+          store.stations[st.id] = {
+            deviceId: st.deviceId || "",
+            rules: customRules,
+            telegramChatId: tg
+          };
+        }
+      });
+    });
+  }
+  saveLocalAlertsStore();
+}
+
+async function restoreLocalAlertsFromIdb(){
+  let hasLocal = false;
+  try{ hasLocal = !!localStorage.getItem(LOCAL_ALERTS_KEY); }catch(_){}
+  if(hasLocal) return;
+  try{
+    const idbRaw = await idbGet(LOCAL_ALERTS_KEY);
+    if(idbRaw){
+      localAlertsStore = sanitizeLocalAlertsStore(JSON.parse(idbRaw));
+      try{ localStorage.setItem(LOCAL_ALERTS_KEY, JSON.stringify(localAlertsStore)); }catch(_){}
+      return;
+    }
+  }catch(_){}
+  migrateLegacyLocalAlertsOnce(state);
+}
+
+function getLocalAlertConfig(){
+  return getLocalAlertsStore().config;
+}
+
+function getLocalStationAlertBucket(st, createIfMissing=false){
+  if(!st) return { deviceId:"", rules:[], telegramChatId:"" };
+  const store = getLocalAlertsStore();
+  const stId = String(st.id || "").trim();
+  const devId = String(st.deviceId || "").trim();
+  let key = stId || devId;
+  let bucket = (stId && store.stations[stId]) || (devId && store.stations[devId]) || null;
+  if(!bucket && devId){
+    const foundKey = Object.keys(store.stations).find(k => store.stations[k] && store.stations[k].deviceId === devId);
+    if(foundKey) bucket = store.stations[foundKey];
+  }
+  if(!bucket){
+    bucket = { deviceId: devId, rules: [], telegramChatId: "" };
+    if(createIfMissing && key){
+      store.stations[key] = bucket;
+    }
+  } else {
+    if(devId && !bucket.deviceId) bucket.deviceId = devId;
+    if(createIfMissing && stId && store.stations[stId] !== bucket){
+      store.stations[stId] = bucket;
+    }
+  }
+  return bucket;
+}
+
+function getStationLocalTelegramChatId(st){
+  return getLocalStationAlertBucket(st, false).telegramChatId || "";
+}
+
+function makeDefaultStationAlerts(sourceList=null){
+  // Không tự tạo quy tắc mẫu mặc định; chỉ sao chép khi người dùng chủ động chép quy tắc tự thiết lập
+  if(!Array.isArray(sourceList) || !sourceList.length) return [];
+  return sourceList.map(r => normalizeLocalAlertRule(r, true)).filter(Boolean);
 }
 
 function ensureStationAlerts(st){
   if(!st) return [];
-  if(!Array.isArray(st.alertRules)){
-    st.alertRules = [];
-  } else {
-    st.alertRules = st.alertRules.filter(r => !isLegacyDefaultAlertRule(r));
-    st.alertRules.forEach(r=>{
-      if(!r.id) r.id = uid("ar");
-      r.pin = String(r.pin || "V8").toUpperCase();
-      if(!["lt","gt","eq","neq"].includes(r.cond)) r.cond = "gt";
-      if(!r.pumpPin) r.pumpPin = "V1";
-      if(!r.cooldownSec || isNaN(Number(r.cooldownSec))) r.cooldownSec = 25;
-      r.custom = true;
-    });
-  }
-  if(typeof st.telegramChatId !== "string") st.telegramChatId = "";
-  return st.alertRules;
+  const bucket = getLocalStationAlertBucket(st, true);
+  if(!Array.isArray(bucket.rules)) bucket.rules = [];
+  bucket.rules = bucket.rules.map(r => normalizeLocalAlertRule(r, false)).filter(Boolean);
+  return bucket.rules;
 }
 
 function ensureAllStationsAlerts(targetState=state){
   if(!targetState) return;
-  if(targetState.config && typeof targetState.config === "object"){
-    // Mặc định tắt toàn bộ thông báo khi mới cài hoặc nâng cấp từ bản cũ
-    if(targetState.config.alertsEnabled === undefined){
-      targetState.config.alertsEnabled = false;
-      targetState.config.soundOn = false;
-      targetState.config.vibrateOn = false;
-      targetState.config.notifyOn = false;
-    }
-  }
   targetState.alertRules = [];
   if(!Array.isArray(targetState.branches)) return;
   targetState.branches.forEach(b=>{
     if(Array.isArray(b.stations)){
       b.stations.forEach(st=>{
-        ensureStationAlerts(st);
+        if(st && typeof st === "object"){
+          delete st.alertRules;
+          delete st.telegramChatId;
+        }
       });
     }
   });
@@ -1043,6 +1214,7 @@ function createInitialState(){
 
 /* ==================== APP RUNTIME STATE ==================== */
 let state = loadState();
+migrateLegacyLocalAlertsOnce(state);
 let currentUser = null;
 let fbIdToken = null;
 let activeBranchId = null;
@@ -1771,7 +1943,11 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.28": ["Version v5.28", "版本 v5.28", "Version v5.28"],
+  "Phiên bản v5.30": ["Version v5.30", "版本 v5.30", "Version v5.30"],
+  "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
+  "Tự thiết lập riêng trên máy (đang tắt)": ["Custom per-device alerts (off)", "本机独立设置（已关闭）", "Alertes locales (désactivées)"],
+  "🔔 Thông báo riêng trên máy này": ["🔔 Local Alerts (This Device Only)", "🔔 本机独立报警设置", "🔔 Alertes locales (cet appareil)"],
+  "Lưu trên máy này": ["Save on this device", "保存到本机", "Enregistrer localement"],
   "Đang lưu...": ["Saving...", "正在保存...", "Enregistrement..."],
   "Đang tạo...": ["Creating...", "正在创建...", "Création..."],
   "Tài khoản của bạn đã tạm khóa.": ["Your account has been temporarily locked.", "您的账号已被暂时锁定。", "Votre compte a été temporairement bloqué."],
@@ -1911,7 +2087,6 @@ const I18N_DICT = {
   "Cấp quyền": ["Enable", "授权开启", "Autoriser"],
   "Telegram Bot Token (Dùng chung toàn hệ thống)": ["Telegram Bot Token (Global)", "Telegram 机器人 Token（全局）", "Token Bot Telegram (Global)"],
   "Telegram Chat ID mặc định": ["Default Telegram Chat ID", "默认 Telegram Chat ID", "Chat ID Telegram par défaut"],
-  "⬆ Đồng bộ cảnh báo lên Firebase": ["⬆ Sync Alerts to Firebase", "⬆ 同步报警规则到 Firebase", "⬆ Synchroniser vers Firebase"],
   "🚨 Thử Mất áp": ["🚨 Test Low Pressure", "🚨 测试失压报警", "🚨 Test Basse Pression"],
   "⚡ Thử Quá dòng": ["⚡ Test Overcurrent", "⚡ 测试过流报警", "⚡ Test Surintensité"],
   "Đang bật": ["Enabled", "已启用", "Actif"],
@@ -2425,11 +2600,10 @@ async function fbPushConfig(silent=false){
     const ts = Date.now();
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
-    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => (k === "history" ? undefined : v)));
+    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "alertRules" || k === "telegramChatId") ? undefined : v)));
     await fbRequest("/app_config", "PUT", {
       branches: cleanBranches,
-      alertRules: state.alertRules,
-      telegram: { token: state.config.telegramToken || "", chatId: state.config.telegramChatId || "" },
+      alertRules: [],
       updatedAt: ts
     });
     if(isAdmin()){
@@ -2511,11 +2685,8 @@ async function fbPullConfig(silent=false, force=false){
             }
           });
         });
+        // Quy tắc cảnh báo & Telegram được lưu riêng trên từng máy — KHÔNG ghi đè từ Firebase
         state.alertRules = [];
-        if(cfg.telegram && typeof cfg.telegram === "object"){
-          if(typeof cfg.telegram.token === "string") state.config.telegramToken = cfg.telegram.token;
-          if(typeof cfg.telegram.chatId === "string") state.config.telegramChatId = cfg.telegram.chatId;
-        }
         ensureAllStationsAlerts(state);
         state._updatedAt = cfg.updatedAt || Date.now();
         saveState(false);
@@ -3958,14 +4129,16 @@ window.openHeaderSettingsMenu = function(){
       </button>`;
   }
 
-  const alertsOn = !!(state.config && state.config.alertsEnabled);
+  const localAlCfg = getLocalAlertConfig();
+  const alertsOn = !!localAlCfg.alertsEnabled;
+  const totalLocalRules = getAccessibleStationsList().reduce((sum, x) => sum + ensureStationAlerts(x.station).filter(r=>r.enabled).length, 0);
   items += `
     <button type="button" class="hub-item" onclick="closeModal();openAlertsModal();">
       <span class="hub-item-left">
         <span class="hub-ico" style="background:${alertsOn?'#FEE2E2':'#F1F5F9'};color:${alertsOn?'#DC2626':'#64748B'};">${renderIcon('bell',17,alertsOn?'#DC2626':'#64748B')}</span>
         <span>
-          <span>Cảnh báo điện thoại</span>
-          <span class="hub-sub">${alertsOn ? 'Đang bật — Âm thanh, rung &amp; Telegram' : 'Đang tắt thông báo (mặc định)'}</span>
+          <span>Cảnh báo trên máy này</span>
+          <span class="hub-sub">${alertsOn ? (totalLocalRules ? (totalLocalRules + ' quy tắc riêng đang bật') : 'Đang bật • Chạm để thêm quy tắc') : 'Tự thiết lập riêng trên máy (đang tắt)'}</span>
         </span>
       </span>
       <span class="badge ${alertsOn?'badge-emerald':'badge-slate'}">${alertsOn ? 'Đang bật' : 'Tắt'}</span>
@@ -5255,11 +5428,18 @@ function renderWidgetInner(st, w){
     const showSec = w.showSec !== false;
     const showDate = w.showDate !== false;
     const pad2 = n => String(n).padStart(2, "0");
+    const isRow1 = (w.h <= 1 && w.w >= 3);
+    const isWideRow2 = (w.h === 2 && w.w >= 5);
+    const isInlineRow = isRow1 || isWideRow2;
+    const isHideDate = (w.w <= 2 && w.h <= 1);
+    const clkCls = isInlineRow
+      ? ("clk-row" + (w.h >= 2 ? " clk-row-md" : "") + (w.w <= 5 && w.h <= 1 ? " clk-row-tight" : ""))
+      : (isHideDate ? "clk-hide-date" : "");
 
     if(mode === "timeinput"){
       const curTime = (typeof val === "string" && /^\d{2}:\d{2}/.test(val)) ? val.slice(0,5) : "06:00";
       return `
-        <div class="clk-input-box">
+        <div class="clk-input-box ${clkCls}">
           <input type="time" value="${esc(curTime)}" onchange="setPinVal('${w.pin}',this.value,'${escJs(w.title)}')">
           <div class="clk-date">Gửi giờ lên ${esc(w.pin||"V6")}</div>
         </div>`;
@@ -5289,16 +5469,17 @@ function renderWidgetInner(st, w){
 
     if(style === "led7"){
       return `
-        <div class="clk-wrap">
+        <div class="clk-wrap ${clkCls}">
           <div class="clk-led7">
             <div class="clk-led7-t">${esc(timeStr)}</div>
+            ${showDate && isInlineRow ? `<span class="clk-led7-sep">|</span>` : ""}
             ${showDate ? `<div class="clk-led7-d">${esc(subStr)}</div>` : ""}
           </div>
         </div>`;
     }
     if(style === "compact"){
       return `
-        <div class="clk-wrap">
+        <div class="clk-wrap ${clkCls}">
           <div class="clk-compact">🕒 <span>${esc(timeStr)}</span></div>
           ${showDate ? `<div class="clk-date">${esc(subStr)}</div>` : ""}
         </div>`;
@@ -5308,8 +5489,8 @@ function renderWidgetInner(st, w){
       const mAng = (m + s / 60) * 6;
       const sAng = s * 6;
       return `
-        <div class="clk-wrap">
-          <svg viewBox="0 0 100 100" style="width:100%;max-width:96px;max-height:82%;height:auto;">
+        <div class="clk-wrap ${clkCls}">
+          <svg class="clk-analog-svg" viewBox="0 0 100 100" style="width:100%;max-width:96px;max-height:82%;height:auto;">
             <circle cx="50" cy="50" r="45" fill="#F8FAFC" stroke="#0284C7" stroke-width="4"/>
             <line x1="50" y1="10" x2="50" y2="16" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
             <line x1="90" y1="50" x2="84" y2="50" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
@@ -5325,8 +5506,9 @@ function renderWidgetInner(st, w){
     }
     // digital SCADA default
     return `
-      <div class="clk-wrap">
+      <div class="clk-wrap ${clkCls}">
         <div class="clk-time">${esc(timeStr)}</div>
+        ${showDate && isInlineRow ? `<span class="clk-sep">•</span>` : ""}
         ${showDate ? `<div class="clk-date">${esc(subStr)}</div>` : ""}
       </div>`;
   }
@@ -6431,7 +6613,7 @@ window.sendTerminalCmd = function(wid, pin){
 
 /* ==================== PHONE ALERTS (SIREN + VIBRATE + NOTIFY + TELEGRAM) ==================== */
 function playSiren(){
-  if(!state.config.soundOn) return;
+  if(!getLocalAlertConfig().soundOn) return;
   try{
     stopSiren();
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -6456,22 +6638,23 @@ function playSiren(){
   }catch(e){}
 }
 function stopSiren(){
-  if(sirenTimer){ clearInterval(sirenTimer); sirenTimer=null; }
+  if(sirenTimer){ clearTimeout(sirenTimer); sirenTimer=null; }
   if(sirenOsc){ try{sirenOsc.stop();}catch(e){} sirenOsc=null; }
   if(sirenCtx){ try{sirenCtx.close();}catch(e){} sirenCtx=null; }
 }
 function triggerAlert(title, msg, customChatId=""){
+  const alCfg = getLocalAlertConfig();
   document.getElementById("alertBannerTitle").textContent = trStr(title);
   document.getElementById("alertBannerMsg").textContent = trStr(msg);
   document.getElementById("alertBanner").classList.add("show");
   playSiren();
-  if(state.config.vibrateOn && navigator.vibrate) navigator.vibrate([300,150,300,150,400]);
-  if(state.config.notifyOn && "Notification" in window && Notification.permission==="granted"){
+  if(alCfg.vibrateOn && navigator.vibrate) navigator.vibrate([300,150,300,150,400]);
+  if(alCfg.notifyOn && "Notification" in window && Notification.permission==="granted"){
     try{ new Notification(title, {body:msg}); }catch(e){}
   }
-  const targetChatId = String(customChatId || state.config.telegramChatId || "").trim();
-  if(state.config.telegramToken && targetChatId){
-    fetch(`https://api.telegram.org/bot${encodeURIComponent(state.config.telegramToken)}/sendMessage`,{
+  const targetChatId = String(customChatId || alCfg.telegramChatId || "").trim();
+  if(alCfg.telegramToken && targetChatId){
+    fetch(`https://api.telegram.org/bot${encodeURIComponent(alCfg.telegramToken)}/sendMessage`,{
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({chat_id:targetChatId, text:`🚨 ${title}\n${msg}`})
     }).catch(()=>{});
@@ -6511,12 +6694,13 @@ function checkStationAlerts(st, branch){
   }
   lastPumpPinSnap[st.id] = snap;
 
-  if(!state.config || !state.config.alertsEnabled) return;
+  const alCfg = getLocalAlertConfig();
+  if(!alCfg.alertsEnabled) return;
   const rules = ensureStationAlerts(st);
   if(!rules.length) return;
+  const stChatId = getStationLocalTelegramChatId(st);
   rules.filter(r=>r.enabled).forEach(r=>{
     const pumpPin = String(r.pumpPin || "V1").toUpperCase();
-    const anyPumpOn = pumpPins.some(p => Number(st.pins && st.pins[p]) > 0);
     if(r.requirePumpOn && !Number(st.pins[pumpPin])) return;
     const rawVal = st.pins[r.pin];
     if(rawVal === undefined || rawVal === null || rawVal === "") return;
@@ -6530,13 +6714,8 @@ function checkStationAlerts(st, branch){
              || (r.cond==="neq" && Math.abs(v - thr) >= 0.0001);
     const key = st.id + "_" + r.id;
 
-    // Nếu người vận hành tắt bơm thì bỏ qua cảnh báo tụt/mất áp lực
-    if(r.cond === "lt" && !anyPumpOn && (now < (manualStopGraceUntil[st.id] || 0) || !r.requirePumpOn)){
-      delete alertHoldSince[key];
-      return;
-    }
-    // Đang đổi bơm thì giữ bộ đếm trễ để tránh báo giả
-    if(now < (pumpSwapGraceUntil[st.id] || 0)){
+    // Khi bơm vừa chuyển trạng thái thì tạm hoãn báo giả cho các quy tắc có tick "Chỉ báo khi bơm đang chạy"
+    if(r.requirePumpOn && now < (pumpSwapGraceUntil[st.id] || 0)){
       return;
     }
 
@@ -6544,12 +6723,14 @@ function checkStationAlerts(st, branch){
       delete alertHoldSince[key];
       return;
     }
-    if(!alertHoldSince[key]){
-      alertHoldSince[key] = now;
-      return;
+    const holdMs = Math.max(0, Number(r.delaySec != null ? r.delaySec : 10)) * 1000;
+    if(holdMs > 0){
+      if(!alertHoldSince[key]){
+        alertHoldSince[key] = now;
+        return;
+      }
+      if(now - alertHoldSince[key] < holdMs) return;
     }
-    const holdMs = Math.max(5, Number(r.delaySec != null ? r.delaySec : 30)) * 1000;
-    if(now - alertHoldSince[key] < holdMs) return;
 
     const cdMs = Math.max(5, Number(r.cooldownSec || 25)) * 1000;
     if(!lastAlertAt[key] || now - lastAlertAt[key] > cdMs){
@@ -6559,9 +6740,8 @@ function checkStationAlerts(st, branch){
       triggerAlert(
         `CẢNH BÁO: ${st.name}`,
         `${r.name} (${r.pin} = ${valStr}${unitTxt}, ngưỡng ${condLabel(r.cond)} ${thr}${unitTxt})`,
-        st.telegramChatId || ""
+        stChatId
       );
-      addAudit("Cảnh báo tự động", `${r.name}: ${r.pin}=${valStr}${unitTxt}`, st, branch);
     }
   });
 }
@@ -6577,7 +6757,7 @@ async function fbPollNextBackgroundStation(){
     b.stations.forEach(s=>{
       if(s.id === activeStationId) return;
       const rules = ensureStationAlerts(s);
-      if(!activeStationId || (state.config && state.config.alertsEnabled && rules.some(r=>r.enabled))) list.push({branch:b, station:s});
+      if(!activeStationId || (getLocalAlertConfig().alertsEnabled && rules.some(r=>r.enabled))) list.push({branch:b, station:s});
     });
   });
   if(!list.length) return;
@@ -7243,12 +7423,18 @@ window.confirmCloneStation = function(srcStId){
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase",
     heartbeat: 1,
-    alertRules: (copyAlerts && Array.isArray(src.alertRules))
-      ? src.alertRules.map(r=>({...JSON.parse(JSON.stringify(r)), id:uid("al")}))
-      : makeDefaultStationAlerts(),
-    telegramChatId: copyAlerts ? (src.telegramChatId || "") : "",
     history: {V8:[0,0,0,0,0,0], V10:[0,0,0,0,0,0], V25:[65,65,65,65,65,65]}
   };
+
+  if(copyAlerts){
+    const srcLocal = getLocalStationAlertBucket(src, false);
+    if((srcLocal.rules && srcLocal.rules.length) || srcLocal.telegramChatId){
+      const dstLocal = getLocalStationAlertBucket(newSt, true);
+      dstLocal.rules = makeDefaultStationAlerts(srcLocal.rules);
+      dstLocal.telegramChatId = srcLocal.telegramChatId || "";
+      saveLocalAlertsStore();
+    }
+  }
 
   targetBr.stations.push(newSt);
   activeBranchId = targetBr.id;
@@ -7270,8 +7456,8 @@ window.openStationMenuModal = function(stId){
       <span class="hub-item-left">
         <span class="hub-ico" style="background:#FEF3C7;color:#D97706;">${renderIcon('bell',17,'#D97706')}</span>
         <span>
-          <span>Thông báo &amp; Cảnh báo</span>
-          <span class="hub-sub">${!(state.config && state.config.alertsEnabled) ? 'Đang tắt thông báo' : (rulesCount ? (rulesCount + ' quy tắc đang bật') : 'Chưa thiết lập quy tắc')}</span>
+          <span>Thông báo riêng trên máy</span>
+          <span class="hub-sub">${!getLocalAlertConfig().alertsEnabled ? 'Đang tắt • Tự thiết lập trên máy này' : (rulesCount ? (rulesCount + ' quy tắc đang bật trên máy này') : 'Chưa cài quy tắc cho trạm này')}</span>
         </span>
       </span>
       <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -7944,7 +8130,32 @@ function getAccessibleStationsList(){
   return list;
 }
 
+function collectStationPinHints(st){
+  const seen = new Set();
+  const out = [];
+  if(!st || !Array.isArray(st.tabs)) return out;
+  st.tabs.forEach(t=>{
+    (t.widgets || []).forEach(w=>{
+      if(!w || !w.pin) return;
+      if(w.protected && isMember()) return;
+      const pin = String(w.pin).trim().toUpperCase();
+      if(!pin || seen.has(pin)) return;
+      seen.add(pin);
+      const title = String(w.title || "").trim();
+      const unit = String(w.unit || "").trim();
+      out.push({ pin, title, unit });
+    });
+  });
+  return out;
+}
+
+function canUserAccessAlertStation(stId){
+  if(!currentUser || !stId) return false;
+  return getAccessibleStationsList().some(x => x.station.id === stId);
+}
+
 window.openAlertsModal = function(targetStId=null, keepForm=false){
+  if(!currentUser) return;
   const list = getAccessibleStationsList();
   if(!keepForm) alertEditRuleId = null;
 
@@ -7955,67 +8166,95 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
       alertModalStationId = activeStationId;
     } else {
       const br = getBranch(activeBranchId);
-      alertModalStationId = (br && br.stations.length) ? br.stations[0].id : (list.length ? list[0].station.id : null);
+      const visBrSt = (br && Array.isArray(br.stations)) ? br.stations.find(s => list.some(x=>x.station.id===s.id)) : null;
+      alertModalStationId = visBrSt ? visBrSt.id : (list.length ? list[0].station.id : null);
     }
   }
 
   const info = alertModalStationId ? getStation(alertModalStationId) : null;
   const st = info ? info.station : null;
   const rules = st ? ensureStationAlerts(st) : [];
-  const editable = canEdit() && !isMember();
+  const alCfg = getLocalAlertConfig();
+  const stChatId = st ? getStationLocalTelegramChatId(st) : "";
+  const editable = Boolean(currentUser);
+  const pinHints = st ? collectStationPinHints(st) : [];
+
+  // Banner nhấn mạnh lưu cục bộ trên máy này
+  const localBannerHtml = `
+    <div style="display:flex;align-items:center;gap:8px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:11px;padding:8px 10px;margin-bottom:10px;font-size:11.5px;color:#0369A1;line-height:1.35;">
+      <span style="font-size:15px;flex-shrink:0;">📱</span>
+      <span><b>Thiết lập riêng trên máy này</b> — mọi quy tắc, âm thanh, rung &amp; Telegram chỉ lưu trên thiết bị của bạn, <b>không đồng bộ sang máy khác</b>.</span>
+    </div>`;
 
   // Station selector dropdown
   const stSelectHtml = list.length ? `
     <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px;margin-bottom:12px;">
-      <label style="display:block;font-size:11px;font-weight:800;color:#1E40AF;margin-bottom:5px;text-transform:uppercase;">Chọn trạm bơm cần cấu hình cảnh báo</label>
+      <label style="display:block;font-size:11px;font-weight:800;color:#1E40AF;margin-bottom:5px;text-transform:uppercase;">Chọn trạm bơm cần cài thông báo</label>
       <select id="alertStSel" onchange="switchAlertStation(this.value)" style="font-weight:800;font-size:13px;padding:8px 10px;">
-        ${list.map(x=>`<option value="${x.station.id}" ${st && x.station.id===st.id?'selected':''}>${esc(x.branch.name)} — ${esc(x.station.name)} (${esc(x.station.deviceId)})</option>`).join("")}
+        ${list.map(x=>{
+          const cnt = ensureStationAlerts(x.station).length;
+          return `<option value="${x.station.id}" ${st && x.station.id===st.id?'selected':''}>${esc(x.branch.name)} — ${esc(x.station.name)}${cnt?` (${cnt} quy tắc)`:''}</option>`;
+        }).join("")}
       </select>
-    </div>` : `<div style="padding:12px;background:#FEF2F2;color:#991B1B;border-radius:10px;margin-bottom:12px;font-size:12px;">Chưa có trạm bơm nào để cấu hình cảnh báo.</div>`;
+    </div>` : `<div style="padding:12px;background:#FEF2F2;color:#991B1B;border-radius:10px;margin-bottom:12px;font-size:12px;">Chưa có trạm bơm nào được cấp phép để cài thông báo.</div>`;
 
-  // Per-station rules list (chỉ hiển thị các quy tắc do người dùng tự thiết lập)
+  // Per-station local rules list
   let rulesHtml = "";
   if(st && rules.length){
     rulesHtml = rules.map(r=>{
       const unitTxt = r.unit ? " " + esc(r.unit) : "";
-      const pumpTxt = r.requirePumpOn ? ` • khi <b>${esc(r.pumpPin||'V1')}</b> đang bật` : "";
+      const pumpTxt = r.requirePumpOn ? ` • khi <b>${esc(r.pumpPin||'V1')}</b> bật` : "";
+      const delayTxt = Number(r.delaySec || 0) > 0 ? ` • giữ ${r.delaySec}s` : ` • báo ngay`;
       return `
         <div class="flex-between" style="padding:9px 0;border-bottom:1px solid var(--border);gap:8px;">
           <div style="min-width:0;flex:1;">
             <b style="font-size:13px;color:#0F172A;">${esc(r.name)}</b>
             <div style="font-size:11px;color:#64748B;margin-top:2px;">
-              Pin <b style="color:#0369A1;">${esc(r.pin)}</b> <b>${condLabel(r.cond)} ${r.val}${unitTxt}</b>${pumpTxt} • lặp ${r.cooldownSec||25}s
+              Pin <b style="color:#0369A1;">${esc(r.pin)}</b> <b>${condLabel(r.cond)} ${r.val}${unitTxt}</b>${pumpTxt}${delayTxt} • lặp ${r.cooldownSec||25}s
             </div>
           </div>
           <div class="flex gap-6" style="flex-shrink:0;">
-            ${editable ? `
-              <button class="switch-toggle ${r.enabled?'on':''}" onclick="toggleStationRule('${st.id}','${r.id}')" title="Bật/Tắt"></button>
-              <button class="btn btn-ghost btn-sm" style="padding:5px 8px;" onclick="startEditAlertRule('${r.id}')" title="Sửa quy tắc">✎</button>
-              <button class="btn btn-danger btn-sm" style="padding:5px 8px;" onclick="deleteStationRule('${st.id}','${r.id}')" title="Xóa quy tắc">✕</button>
-            ` : `<span class="badge ${r.enabled?'badge-emerald':'badge-slate'}">${r.enabled?'Đang bật':'Tắt'}</span>`}
+            <button type="button" class="switch-toggle ${r.enabled?'on':''}" onclick="toggleStationRule('${st.id}','${r.id}')" title="Bật/Tắt"></button>
+            <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 8px;" onclick="startEditAlertRule('${r.id}')" title="Sửa quy tắc">✎</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:5px 8px;" onclick="deleteStationRule('${st.id}','${r.id}')" title="Xóa quy tắc">✕</button>
           </div>
         </div>`;
     }).join("");
   }
 
-  // Inline Add/Edit Rule Form (Admin/CTV only)
+  // Inline Add/Edit Rule Form (mở cho MỌI thành viên!)
   let editorFormHtml = "";
   if(editable && st && alertEditRuleId){
+    const defaultPin = pinHints.length ? pinHints[0].pin : "V10";
+    const defaultUnit = pinHints.length ? (pinHints[0].unit || "") : "";
     const editingRule = alertEditRuleId === "__NEW__"
-      ? {name:"", pin:"V4", cond:"gt", val:15, unit:"A", requirePumpOn:false, pumpPin:"V1", cooldownSec:25, enabled:true}
-      : (rules.find(x=>x.id===alertEditRuleId) || {name:"", pin:"V4", cond:"gt", val:15, unit:"A", requirePumpOn:false, pumpPin:"V1", cooldownSec:25, enabled:true});
+      ? {name:"", pin:defaultPin, cond:"lt", val:0.5, unit:defaultUnit, requirePumpOn:false, pumpPin:"V1", delaySec:10, cooldownSec:25, enabled:true}
+      : (rules.find(x=>x.id===alertEditRuleId) || {name:"", pin:defaultPin, cond:"lt", val:0.5, unit:defaultUnit, requirePumpOn:false, pumpPin:"V1", delaySec:10, cooldownSec:25, enabled:true});
+
+    const pinQuickChips = pinHints.length ? `
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        ${pinHints.slice(0, 8).map(h=>`<button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;border-color:#BAE6FD;color:#0369A1;background:#fff;" onclick="pickAlertPinHint('${escJs(h.pin)}','${escJs(h.title)}','${escJs(h.unit)}')">${esc(h.pin)}${h.title ? ' • ' + esc(h.title) : ''}</button>`).join("")}
+      </div>` : "";
+
     editorFormHtml = `
       <div style="background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:12px;padding:12px;margin:10px 0;">
         <div class="flex-between" style="margin-bottom:8px;">
-          <b style="font-size:13px;color:#92400E;">${alertEditRuleId==='__NEW__'?'+ Thêm quy tắc cảnh báo mới':'✎ Chỉnh sửa quy tắc cảnh báo'}</b>
+          <b style="font-size:13px;color:#92400E;">${alertEditRuleId==='__NEW__'?'+ Thêm thông báo riêng cho máy này':'✎ Sửa thông báo riêng'}</b>
           <button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditAlertRule()">Đóng</button>
         </div>
+        ${pinHints.length ? `<div style="font-size:10.5px;font-weight:700;color:#92400E;margin-bottom:4px;">Chọn nhanh chân Pin đang có trên ${esc(st.name)}:</div>${pinQuickChips}` : ""}
         <div class="input-group" style="margin-bottom:8px;">
-          <label>Tên cảnh báo</label>
-          <input id="arName" value="${esc(editingRule.name)}" placeholder="VD: Quá dòng Bơm 1, Mất áp, Cạn bể...">
+          <label>Tên thông báo</label>
+          <input id="arName" value="${esc(editingRule.name)}" placeholder="VD: Tụt áp đường ống, Quá dòng Bơm 1, Cạn bể...">
         </div>
         <div class="flex gap-8" style="margin-bottom:8px;">
-          <div style="flex:1;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Chân Pin đo</label><input id="arPin" value="${esc(editingRule.pin)}" placeholder="V4, V8, V10"></div>
+          <div style="flex:1;">
+            <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Chân Pin đo</label>
+            <input id="arPin" list="arPinList" value="${esc(editingRule.pin)}" placeholder="V8, V10, V25">
+            <datalist id="arPinList">
+              ${pinHints.map(h=>`<option value="${esc(h.pin)}">${esc(h.title || h.pin)}</option>`).join("")}
+            </datalist>
+          </div>
           <div style="flex:1.1;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Điều kiện</label>
             <select id="arCond">
               <option value="gt" ${editingRule.cond==='gt'?'selected':''}>Lớn hơn (&gt;)</option>
@@ -8027,8 +8266,11 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
         </div>
         <div class="flex gap-8" style="margin-bottom:8px;">
           <div style="flex:1;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Ngưỡng báo</label><input id="arVal" type="number" step="0.1" value="${editingRule.val}"></div>
-          <div style="flex:0.8;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Đơn vị</label><input id="arUnit" value="${esc(editingRule.unit||'')}" placeholder="A, bar, %"></div>
-          <div style="flex:0.8;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Lặp lại (giây)</label><input id="arCool" type="number" min="5" value="${editingRule.cooldownSec||25}"></div>
+          <div style="flex:0.8;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Đơn vị</label><input id="arUnit" value="${esc(editingRule.unit||'')}" placeholder="bar, A, %"></div>
+        </div>
+        <div class="flex gap-8" style="margin-bottom:8px;">
+          <div style="flex:1;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Giữ ngưỡng (giây)</label><input id="arDelay" type="number" min="0" max="600" value="${editingRule.delaySec != null ? editingRule.delaySec : 10}"></div>
+          <div style="flex:1;"><label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">Nhắc lại sau (giây)</label><input id="arCool" type="number" min="5" value="${editingRule.cooldownSec||25}"></div>
         </div>
         <div class="flex gap-8" style="align-items:center;margin-bottom:10px;flex-wrap:wrap;">
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;">
@@ -8041,49 +8283,39 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
         </div>
         <div class="flex gap-8" style="justify-content:flex-end;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditAlertRule()">Hủy</button>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="saveStationRule('${st.id}')">Lưu quy tắc</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="saveStationRule('${st.id}')">Lưu trên máy này</button>
         </div>
       </div>`;
   }
 
-  // Chỉ hiện thanh sao chép khi có ít nhất 1 trạm khác đã tự thiết lập quy tắc
+  // Chỉ hiện thanh sao chép khi có ít nhất 1 trạm khác trên máy này đã tự thiết lập quy tắc
   const otherStationsWithRules = st ? list.filter(x=>x.station.id !== st.id && ensureStationAlerts(x.station).length > 0) : [];
   const copyBarHtml = (editable && st && otherStationsWithRules.length) ? `
     <div class="flex gap-6" style="margin-top:8px;align-items:center;">
       <select id="copyRuleSrcSt" style="padding:6px 8px;font-size:11px;flex:1;">
-        <option value="">-- Sao chép quy tắc từ trạm khác --</option>
+        <option value="">-- Sao chép quy tắc riêng từ trạm khác --</option>
         ${otherStationsWithRules.map(x=>`<option value="${x.station.id}">${esc(x.station.name)} (${ensureStationAlerts(x.station).length} quy tắc)</option>`).join("")}
       </select>
       <button type="button" class="btn btn-outline btn-sm" onclick="copyRulesFromStation('${st.id}')">Chép</button>
     </div>` : "";
 
-  // Per-station Telegram Chat ID override
-  const stTgHtml = (editable && st) ? `
-    <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:9px;margin-top:10px;">
-      <div style="font-size:11px;font-weight:800;color:#166534;margin-bottom:5px;">TELEGRAM CHAT ID RIÊNG CHO ${esc(st.name)} (TÙY CHỌN)</div>
-      <div class="flex gap-6">
-        <input id="stTgChatIn" value="${esc(st.telegramChatId||'')}" placeholder="Để trống = dùng Chat ID chung bên dưới" style="padding:7px 9px;font-size:12px;flex:1;">
-        <button type="button" class="btn btn-emerald btn-sm" onclick="saveStationTelegram('${st.id}')">Lưu</button>
-      </div>
-    </div>` : "";
+  const alertsMasterOn = !!alCfg.alertsEnabled;
+  const hasPersonalTg = Boolean(alCfg.telegramToken || alCfg.telegramChatId || stChatId);
 
-  const showStationBlock = Boolean(st && (editable || rules.length > 0));
-  const alertsMasterOn = !!(state.config && state.config.alertsEnabled);
-
-  showModal("🔔 Cảnh báo riêng theo từng Trạm", `
+  showModal("🔔 Thông báo riêng trên máy này", `
+    ${localBannerHtml}
     ${stSelectHtml}
-    ${showStationBlock ? `
+    ${st ? `
       <div style="margin-bottom:14px;">
         ${rules.length > 0 ? `
           <div class="flex-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-            <div style="font-size:12px;font-weight:800;color:#0F172A;">CẢNH BÁO TỰ THIẾT LẬP — ${esc(st.name)} (${rules.length})</div>
-            ${editable ? `
-              <div class="flex gap-6">
-                <button type="button" class="btn btn-ghost btn-sm" style="color:#DC2626;" onclick="clearStationRules('${st.id}')">Xóa hết</button>
-                <button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm</button>
-              </div>` : ""}
+            <div style="font-size:12px;font-weight:800;color:#0F172A;">THÔNG BÁO CỦA BẠN — ${esc(st.name)} (${rules.length})</div>
+            <div class="flex gap-6">
+              <button type="button" class="btn btn-ghost btn-sm" style="color:#DC2626;" onclick="clearStationRules('${st.id}')">Xóa hết</button>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm</button>
+            </div>
           </div>
-        ` : (editable && !alertEditRuleId ? `
+        ` : (!alertEditRuleId ? `
           <div class="flex-between" style="padding:10px 12px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:11px;gap:8px;margin-bottom:6px;">
             <span style="font-size:12px;color:#475569;font-weight:600;">Chưa cài thông báo cho <b>${esc(st.name)}</b></span>
             <button type="button" class="btn btn-emerald btn-sm" onclick="startEditAlertRule('__NEW__')">+ Thêm thông báo</button>
@@ -8092,44 +8324,54 @@ window.openAlertsModal = function(targetStId=null, keepForm=false){
         ${editorFormHtml}
         ${rulesHtml}
         ${copyBarHtml}
-        ${stTgHtml}
       </div>` : ""}
 
     <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
-      <div style="font-size:12px;font-weight:800;margin-bottom:8px;">KÊNH THÔNG BÁO TRÊN ĐIỆN THOẠI &amp; TELEGRAM CHUNG</div>
+      <div style="font-size:12px;font-weight:800;margin-bottom:8px;">KÊNH THÔNG BÁO TRÊN ĐIỆN THOẠI NÀY</div>
       <div class="flex-between" style="padding:8px 10px;margin-bottom:10px;border-radius:10px;background:${alertsMasterOn?'#ECFDF5':'#F1F5F9'};border:1px solid ${alertsMasterOn?'#A7F3D0':'#CBD5E1'};">
         <div>
           <b style="font-size:12.5px;color:${alertsMasterOn?'#065F46':'#334155'};">🔔 Bật thông báo cảnh báo</b>
-          <div style="font-size:10.5px;color:#64748B;">${alertsMasterOn ? 'Đang bật theo dõi các quy tắc của bạn' : 'Mặc định tắt — bật lên khi muốn nhận báo'}</div>
+          <div style="font-size:10.5px;color:#64748B;">${alertsMasterOn ? 'Đang bật theo dõi các quy tắc riêng của bạn' : 'Mặc định tắt — bật lên khi muốn nhận báo'}</div>
         </div>
-        <button class="switch-toggle ${alertsMasterOn?'on':''}" onclick="toggleCfg('alertsEnabled')"></button>
+        <button type="button" class="switch-toggle ${alertsMasterOn?'on':''}" onclick="toggleCfg('alertsEnabled')"></button>
       </div>
-      <div class="flex-between" style="margin-bottom:8px;"><span>🔊 Còi hú Web Audio</span><button class="switch-toggle ${state.config.soundOn?'on':''}" onclick="toggleCfg('soundOn')"></button></div>
-      <div class="flex-between" style="margin-bottom:8px;"><span>📳 Rung điện thoại</span><button class="switch-toggle ${state.config.vibrateOn?'on':''}" onclick="toggleCfg('vibrateOn')"></button></div>
-      <div class="flex-between" style="margin-bottom:10px;"><span>📲 Thông báo hệ thống</span><button class="btn btn-outline btn-sm" onclick="reqNotifyPerm()">${state.config.notifyOn?'Đã bật':'Cấp quyền'}</button></div>
-      ${editable ? `
-        <div class="input-group" style="margin-bottom:6px;"><label>Telegram Bot Token (Dùng chung toàn hệ thống)</label><input id="tgTok" value="${esc(state.config.telegramToken||'')}" placeholder="123456:ABC-DEF..."></div>
-        <div class="input-group" style="margin-bottom:8px;"><label>Telegram Chat ID mặc định</label><input id="tgChat" value="${esc(state.config.telegramChatId||'')}" placeholder="-100xxxxxxxx"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn btn-primary btn-sm" onclick="saveTgCfg()">Lưu Telegram</button>
-          ${state.config.mode==="firebase" ? `<button class="btn btn-emerald btn-sm" onclick="fbPushConfig(false)">⬆ Đồng bộ cảnh báo lên Firebase</button>` : ""}
+      <div class="flex-between" style="margin-bottom:8px;"><span>🔊 Còi hú Web Audio</span><button type="button" class="switch-toggle ${alCfg.soundOn?'on':''}" onclick="toggleCfg('soundOn')"></button></div>
+      <div class="flex-between" style="margin-bottom:8px;"><span>📳 Rung điện thoại</span><button type="button" class="switch-toggle ${alCfg.vibrateOn?'on':''}" onclick="toggleCfg('vibrateOn')"></button></div>
+      <div class="flex-between" style="margin-bottom:10px;"><span>📲 Thông báo hệ thống</span><button type="button" class="btn btn-outline btn-sm" onclick="reqNotifyPerm()">${alCfg.notifyOn?'Đã bật':'Cấp quyền'}</button></div>
+
+      <details ${hasPersonalTg ? 'open' : ''} style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:10px;">
+        <summary style="font-size:11.5px;font-weight:800;color:#0369A1;cursor:pointer;list-style:none;">📨 Telegram cá nhân (tùy chọn — chỉ lưu trên máy này) ▾</summary>
+        <div style="margin-top:8px;">
+          <div class="input-group" style="margin-bottom:6px;"><label>Telegram Bot Token của bạn</label><input id="tgTok" value="${esc(alCfg.telegramToken||'')}" placeholder="123456:ABC-DEF..."></div>
+          <div class="input-group" style="margin-bottom:6px;"><label>Telegram Chat ID mặc định</label><input id="tgChat" value="${esc(alCfg.telegramChatId||'')}" placeholder="-100xxxxxxxx hoặc Chat ID cá nhân"></div>
+          ${st ? `<div class="input-group" style="margin-bottom:8px;"><label>Chat ID riêng cho ${esc(st.name)} (để trống = dùng mặc định)</label><input id="stTgChatIn" value="${esc(stChatId)}" placeholder="Tùy chọn"></div>` : ""}
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveTgCfg('${st ? st.id : ''}')">Lưu Telegram trên máy này</button>
         </div>
-      ` : ""}
+      </details>
+
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-danger btn-sm" onclick="testStationAlert('press')">🚨 Thử Mất áp</button>
-        <button class="btn btn-amber btn-sm" onclick="testStationAlert('amp')">⚡ Thử Quá dòng</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="testStationAlert('press')">🚨 Thử Mất áp</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="testStationAlert('amp')">⚡ Thử Quá dòng</button>
       </div>
     </div>
-  `, `<button class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
+  `, `<button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>`);
 };
 
+window.pickAlertPinHint = function(pin, title, unit){
+  const pEl = document.getElementById("arPin");
+  const uEl = document.getElementById("arUnit");
+  const nEl = document.getElementById("arName");
+  if(pEl) pEl.value = pin;
+  if(uEl && unit) uEl.value = unit;
+  if(nEl && !nEl.value.trim() && title) nEl.value = "Cảnh báo " + title;
+};
 window.switchAlertStation = function(stId){
   alertModalStationId = stId;
   alertEditRuleId = null;
   openAlertsModal(stId, false);
 };
 window.startEditAlertRule = function(rid){
-  if(!canEdit() || isMember()) return;
+  if(!currentUser) return;
   alertEditRuleId = rid;
   openAlertsModal(alertModalStationId, true);
 };
@@ -8138,7 +8380,7 @@ window.cancelEditAlertRule = function(){
   openAlertsModal(alertModalStationId, false);
 };
 window.saveStationRule = function(stId){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(stId)) return;
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
@@ -8149,96 +8391,94 @@ window.saveStationRule = function(stId){
   const cond = document.getElementById("arCond").value;
   const val = Number(document.getElementById("arVal").value);
   const unit = (document.getElementById("arUnit").value || "").trim();
+  const rawDelay = document.getElementById("arDelay")?.value;
+  const delaySec = (rawDelay !== undefined && rawDelay !== "" && !isNaN(Number(rawDelay))) ? Math.max(0, Math.min(600, Math.floor(Number(rawDelay)))) : 10;
   const cooldownSec = Math.max(5, Number(document.getElementById("arCool").value) || 25);
   const requirePumpOn = document.getElementById("arReqPump").checked;
   const pumpPin = ((document.getElementById("arPumpPin").value || "").trim().toUpperCase()) || "V1";
 
   if(!name || !pin || isNaN(val)){
-    return showToast("Vui lòng nhập đủ Tên cảnh báo, Chân Pin và Ngưỡng số!");
+    return showToast("Vui lòng nhập đủ Tên thông báo, Chân Pin và Ngưỡng số!");
   }
 
   if(alertEditRuleId === "__NEW__"){
-    rules.push({id:uid("ar"), name, pin, cond, val, unit, requirePumpOn, pumpPin, cooldownSec, enabled:true, custom:true});
-    addAudit("Thêm quy tắc cảnh báo", `${name} (${pin} ${condLabel(cond)} ${val}${unit})`, st, info.branch);
-    showToast(state.config.alertsEnabled
-      ? `Đã thêm cảnh báo cho ${st.name}!`
-      : `Đã thêm cho ${st.name}! Bật công tắc thông báo bên dưới khi cần nhận báo.`);
+    rules.push({id:uid("ar"), name, pin, cond, val, unit, requirePumpOn, pumpPin, delaySec, cooldownSec, enabled:true, custom:true});
+    showToast(getLocalAlertConfig().alertsEnabled
+      ? `Đã lưu thông báo riêng cho ${st.name} trên máy này!`
+      : `Đã lưu cho ${st.name}! Bật công tắc thông báo bên dưới khi cần nhận báo.`);
   } else {
     const r = rules.find(x=>x.id===alertEditRuleId);
     if(r){
       r.name = name; r.pin = pin; r.cond = cond; r.val = val; r.unit = unit;
-      r.requirePumpOn = requirePumpOn; r.pumpPin = pumpPin; r.cooldownSec = cooldownSec;
+      r.requirePumpOn = requirePumpOn; r.pumpPin = pumpPin; r.delaySec = delaySec; r.cooldownSec = cooldownSec;
       r.custom = true;
-      addAudit("Sửa quy tắc cảnh báo", `${name} (${pin} ${condLabel(cond)} ${val}${unit})`, st, info.branch);
-      showToast("Đã cập nhật quy tắc cảnh báo!");
+      showToast("Đã cập nhật thông báo trên máy này!");
     }
   }
   alertEditRuleId = null;
-  saveState(true);
+  saveLocalAlertsStore();
   openAlertsModal(stId, false);
 };
 window.toggleStationRule = function(stId, rid){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(stId)) return;
   const info = getStation(stId);
   if(!info) return;
   const r = ensureStationAlerts(info.station).find(x=>x.id===rid);
   if(!r) return;
   r.enabled = !r.enabled;
-  saveState(true);
-  addAudit(r.enabled?"Bật quy tắc cảnh báo":"Tắt quy tắc cảnh báo", r.name, info.station, info.branch);
+  saveLocalAlertsStore();
   openAlertsModal(stId, false);
 };
 window.deleteStationRule = function(stId, rid){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(stId)) return;
   const info = getStation(stId);
   if(!info) return;
-  const rules = ensureStationAlerts(info.station);
-  const r = rules.find(x=>x.id===rid);
-  if(!r || !askConfirm(`Xóa quy tắc "${r.name}" khỏi trạm ${info.station.name}?`)) return;
-  info.station.alertRules = rules.filter(x=>x.id!==rid);
-  saveState(true);
-  addAudit("Xóa quy tắc cảnh báo", r.name, info.station, info.branch);
-  showToast("Đã xóa quy tắc cảnh báo!");
+  const bucket = getLocalStationAlertBucket(info.station, true);
+  const r = (bucket.rules || []).find(x=>x.id===rid);
+  if(!r || !askConfirm(`Xóa thông báo "${r.name}" khỏi máy này?`)) return;
+  bucket.rules = bucket.rules.filter(x=>x.id!==rid);
+  saveLocalAlertsStore();
+  showToast("Đã xóa thông báo trên máy này!");
   openAlertsModal(stId, false);
 };
 window.clearStationRules = function(stId){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(stId)) return;
   const info = getStation(stId);
   if(!info) return;
-  if(!askConfirm(`Xóa toàn bộ quy tắc cảnh báo của ${info.station.name}?`)) return;
-  info.station.alertRules = [];
-  saveState(true);
-  addAudit("Xóa tất cả quy tắc cảnh báo", info.station.name, info.station, info.branch);
-  showToast(`Đã xóa hết quy tắc của ${info.station.name}!`);
+  if(!askConfirm(`Xóa toàn bộ thông báo của ${info.station.name} trên máy này?`)) return;
+  const bucket = getLocalStationAlertBucket(info.station, true);
+  bucket.rules = [];
+  saveLocalAlertsStore();
+  showToast(`Đã xóa hết thông báo của ${info.station.name} trên máy này!`);
   openAlertsModal(stId, false);
 };
 window.copyRulesFromStation = function(targetStId){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(targetStId)) return;
   const srcId = document.getElementById("copyRuleSrcSt").value;
-  if(!srcId) return showToast("Chọn trạm nguồn để sao chép!");
+  if(!srcId || !canUserAccessAlertStation(srcId)) return showToast("Chọn trạm nguồn để sao chép!");
   const srcInfo = getStation(srcId);
   const dstInfo = getStation(targetStId);
   if(!srcInfo || !dstInfo) return;
-  if(!askConfirm(`Ghi đè quy tắc cảnh báo của ${dstInfo.station.name} bằng bộ quy tắc từ ${srcInfo.station.name}?`)) return;
-  dstInfo.station.alertRules = makeDefaultStationAlerts(ensureStationAlerts(srcInfo.station));
-  saveState(true);
-  addAudit("Sao chép quy tắc cảnh báo", `Từ ${srcInfo.station.name} sang ${dstInfo.station.name}`, dstInfo.station, dstInfo.branch);
-  showToast(`Đã sao chép quy tắc sang ${dstInfo.station.name}!`);
+  if(!askConfirm(`Ghi đè quy tắc của ${dstInfo.station.name} bằng bộ quy tắc từ ${srcInfo.station.name} (chỉ trên máy này)?`)) return;
+  const dstBucket = getLocalStationAlertBucket(dstInfo.station, true);
+  dstBucket.rules = makeDefaultStationAlerts(ensureStationAlerts(srcInfo.station));
+  saveLocalAlertsStore();
+  showToast(`Đã sao chép quy tắc sang ${dstInfo.station.name} trên máy này!`);
   openAlertsModal(targetStId, false);
 };
 window.saveStationTelegram = function(stId){
-  if(!canEdit() || isMember()) return;
+  if(!canUserAccessAlertStation(stId)) return;
   const info = getStation(stId);
   if(!info) return;
-  info.station.telegramChatId = (document.getElementById("stTgChatIn").value || "").trim();
-  saveState(true);
-  addAudit("Cập nhật Telegram trạm", info.station.telegramChatId || "(Dùng nhóm chung)", info.station, info.branch);
-  showToast(`Đã lưu Chat ID Telegram riêng cho ${info.station.name}!`);
+  const bucket = getLocalStationAlertBucket(info.station, true);
+  bucket.telegramChatId = (document.getElementById("stTgChatIn")?.value || "").trim();
+  saveLocalAlertsStore();
+  showToast(`Đã lưu Chat ID Telegram riêng cho ${info.station.name} trên máy này!`);
 };
 window.testStationAlert = function(kind){
   const info = alertModalStationId ? getStation(alertModalStationId) : null;
   const stName = info ? info.station.name : "TRẠM BƠM";
-  const chatId = info ? (info.station.telegramChatId || "") : "";
+  const chatId = info ? getStationLocalTelegramChatId(info.station) : "";
   if(kind==="press"){
     triggerAlert(`THỬ CẢNH BÁO: ${stName}`, `${stName}: Áp lực tụt xuống 0.2 bar (< 0.5 bar)`, chatId);
   } else {
@@ -8246,21 +8486,36 @@ window.testStationAlert = function(kind){
   }
 };
 window.toggleCfg = function(k){
-  state.config[k] = !state.config[k]; saveState(false); openAlertsModal(alertModalStationId, true);
+  if(!currentUser) return;
+  const cfg = getLocalAlertConfig();
+  cfg[k] = !cfg[k];
+  saveLocalAlertsStore();
+  openAlertsModal(alertModalStationId, true);
 };
 window.reqNotifyPerm = function(){
+  if(!currentUser) return;
   if(!("Notification" in window)) return showToast("Trình duyệt/WebView này không hỗ trợ Notification API");
   Notification.requestPermission().then(p=>{
-    state.config.notifyOn = (p==="granted");
-    saveState(false); openAlertsModal(alertModalStationId, true);
+    getLocalAlertConfig().notifyOn = (p==="granted");
+    saveLocalAlertsStore();
+    openAlertsModal(alertModalStationId, true);
     showToast(p==="granted"?"Đã bật thông báo điện thoại!":"Bạn chưa cấp quyền thông báo");
   });
 };
-window.saveTgCfg = function(){
-  if(!canEdit() || isMember()) return;
-  state.config.telegramToken = document.getElementById("tgTok").value.trim();
-  state.config.telegramChatId = document.getElementById("tgChat").value.trim();
-  saveState(true); showToast("Đã lưu & đồng bộ Telegram Bot!");
+window.saveTgCfg = function(stId=""){
+  if(!currentUser) return;
+  const cfg = getLocalAlertConfig();
+  cfg.telegramToken = (document.getElementById("tgTok")?.value || "").trim();
+  cfg.telegramChatId = (document.getElementById("tgChat")?.value || "").trim();
+  if(stId && canUserAccessAlertStation(stId)){
+    const info = getStation(stId);
+    if(info){
+      const bucket = getLocalStationAlertBucket(info.station, true);
+      bucket.telegramChatId = (document.getElementById("stTgChatIn")?.value || "").trim();
+    }
+  }
+  saveLocalAlertsStore();
+  showToast("Đã lưu Telegram riêng trên máy này!");
 };
 
 /* ---- 8. USERS & RBAC MANAGEMENT (ADMIN ONLY) ---- */
@@ -8847,6 +9102,7 @@ async function bootApp(){
   }
 
   purgeLegacyPhoneHistory();
+  await restoreLocalAlertsFromIdb();
 
   // Restore saved auto-login session from localStorage or IndexedDB
   let sessRaw = null;

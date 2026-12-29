@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=572">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=572">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=572">
+<link rel="manifest" href="manifest.json?v=573">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=573">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=573">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.72) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.73) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.72) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.73) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -921,15 +921,28 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.72) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.73) ===== */
 .main-content{padding:12px 10px 24px;}
-.station-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-@media(min-width:720px){.station-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}}
+.station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
+.station-card{grid-column:span 3;}
+.station-card.span-third{grid-column:span 2;}
+.station-card.span-half{grid-column:span 3;}
+.station-card.span-full,.station-grid.single-station .station-card{grid-column:1 / -1;}
+@media(min-width:720px){
+  .station-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;}
+  .station-card{grid-column:span 4;}
+  .station-card.span-third{grid-column:span 3;}
+  .station-card.span-half{grid-column:span 4;}
+  .station-card.span-full,.station-grid.single-station .station-card{grid-column:1 / -1;}
+}
 
 .station-card{
+  --card-scale:1;
+  --st-pad-y:calc(13px * var(--card-scale));
+  --st-pad-x:calc(12px * var(--card-scale));
   background:#FFFFFF;
   border-radius:10px;
-  padding:14px 13px 13px;
+  padding:var(--st-pad-y) var(--st-pad-x) var(--st-pad-y);
   border:1px solid #E5E7EB;
   box-shadow:0 1px 4px rgba(15,23,42,.05);
   position:relative;
@@ -938,8 +951,8 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  min-height:142px;
-  gap:8px;
+  min-height:var(--card-min-h, calc(142px * var(--card-scale)));
+  gap:calc(7px * var(--card-scale));
   contain:layout style;
   touch-action:pan-y;
   transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
@@ -947,7 +960,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 /* Status indicator modes: topbar (default 4px teal/red), topbar_pill (4px + pill), dot (classic corner dot) */
 .station-card::before{content:none;display:none;}
 .station-card.ind-topbar,
-.station-card.ind-topbar_pill{padding-top:17px;}
+.station-card.ind-topbar_pill{padding-top:calc(var(--st-pad-y, 13px) + 4px);}
 .station-card.ind-topbar::before,
 .station-card.ind-topbar_pill::before{
   content:"";
@@ -970,7 +983,8 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .station-card.is-online,.station-card.is-offline{border-color:#E5E7EB;}
 .station-card:hover{box-shadow:0 4px 14px rgba(15,23,42,.09);border-color:#CBD5E1;}
 .station-card:active{transform:scale(.982);background:#F8FAFC;}
-.station-card.span-full,.station-grid.single-station .station-card{grid-column:1 / -1;min-height:132px;}
+.station-card.span-full,.station-grid.single-station .station-card{grid-column:1 / -1;min-height:var(--card-min-h, calc(132px * var(--card-scale)));}
+.station-card.span-third{min-height:var(--card-min-h, calc(114px * var(--card-scale)));}
 .st-status-chip{
   display:inline-flex;align-items:center;gap:4px;
   padding:2px 7px;border-radius:999px;
@@ -1097,9 +1111,27 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-metric-edit-row input,.st-metric-edit-row select{padding:5px 7px;font-size:11.5px;font-weight:700;border-radius:8px;}
 .st-card-preview-wrap{background:#F1F5F9;border:1px dashed #CBD5E1;border-radius:12px;padding:10px;margin-bottom:10px;}
 .st-card-preview-lbl{font-size:10px;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
-.st-card-preview-wrap .station-card{cursor:default;pointer-events:none;min-height:112px;}
+.st-card-preview-wrap .station-card{cursor:default;pointer-events:none;margin:0 auto;}
+.st-card-preview-meta{font-size:10px;font-weight:700;color:#0369A1;background:#E0F2FE;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.st-size-panel{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:12px;}
+.st-size-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.st-size-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:9px;}
+.st-size-btn{padding:6px 4px;border-radius:9px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:11px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
+.st-size-btn span{display:block;font-size:9.5px;font-weight:600;color:#64748B;margin-top:1px;}
+.st-size-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
+.st-size-btn.active span{color:var(--primary-d);}
+.st-size-slider-row{display:flex;align-items:center;gap:8px;margin-top:3px;}
+.st-size-slider-row input[type=range]{flex:1;padding:0;margin:0;border:none;background:transparent;accent-color:var(--primary);height:26px;}
+.st-size-val-badge{min-width:54px;text-align:center;font-size:11px;font-weight:800;color:#0369A1;background:#E0F2FE;border-radius:7px;padding:3px 6px;font-variant-numeric:tabular-nums;}
+.st-pin-slot{padding-top:max(4px, calc(12px * var(--card-scale)));}
+.st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
+.st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
+.st-card-fit-wrap{width:100%;overflow:hidden;}
+html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
+html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
+html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.72) */
+/* Dark Mode Polish (v5.73) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1186,7 +1218,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.72 APK</span>
+          <span class="badge badge-sky">v5.73 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1251,7 +1283,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.72</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.73</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -3238,7 +3270,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.72": ["Version v5.72", "版本 v5.72", "Version v5.72"],
+  "Phiên bản v5.73": ["Version v5.73", "版本 v5.73", "Version v5.73"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -6216,6 +6248,267 @@ function getStationStatusMode(st){
   return "topbar";
 }
 
+const STATION_CARD_SIZE_PRESETS = [
+  { id:"sm", label:"Nhỏ (S)",     scale:80,  minH:104 },
+  { id:"md", label:"Vừa (M)",     scale:100, minH:142 },
+  { id:"lg", label:"Lớn (L)",     scale:122, minH:182 },
+  { id:"xl", label:"Rất lớn (XL)",scale:144, minH:226 }
+];
+
+function getStationCardSizeCfg(st, metricsCount=1){
+  const rawScale = Number(st && st.cardScale);
+  const scale = (!isNaN(rawScale) && rawScale >= 65 && rawScale <= 160) ? Math.round(rawScale) : 100;
+  const rawH = Number(st && st.cardHeight);
+  const height = (!isNaN(rawH) && rawH >= 80 && rawH <= 320) ? Math.round(rawH) : 0;
+  const autoScale = (!st || st.cardAutoScale !== false);
+  const spanMode = String((st && st.cardSpan) || "auto");
+  const spanKey = (spanMode === "2") ? "full" : (spanMode === "3" ? "third" : (spanMode === "1" ? "half" : (metricsCount >= 2 ? "full" : "half")));
+  const baseH = spanKey === "third" ? 114 : (spanKey === "full" ? 132 : 142);
+  const effMinH = height > 0 ? height : Math.round(baseH * (scale / 100));
+  return { scale, scaleFactor: scale / 100, height, effMinH, autoScale, spanMode, spanKey };
+}
+
+function getStationCardSpanCls(spanKey){
+  if(spanKey === "full") return "span-full";
+  if(spanKey === "third") return "span-third";
+  return "span-half";
+}
+
+function getStationCardSizeInlineStyle(cfg){
+  return `--card-scale:${cfg.scaleFactor.toFixed(3)};--card-min-h:${cfg.effMinH}px;`;
+}
+
+function estimateEmWidth(text){
+  const s = String(text || "");
+  let em = 0;
+  for(let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if(ch === "." || ch === "," || ch === ":") em += 0.30;
+    else if(ch === "-" || ch === "/" || ch === " ") em += 0.36;
+    else if(ch === "1") em += 0.54;
+    else em += 0.62;
+  }
+  return em;
+}
+
+function fitStationCardMetrics(card){
+  if(!card || !card.isConnected) return null;
+  const cw = card.clientWidth;
+  if(cw < 40) return null;
+
+  const scaleFactor = Math.max(0.65, Math.min(1.6, Number(card.dataset.cscale || 1) || 1));
+  const autoScale = (card.dataset.cauto !== "0");
+  const minH = Number(card.dataset.cminh || Math.round(142 * scaleFactor)) || 142;
+  const hasTopBar = card.classList.contains("ind-topbar") || card.classList.contains("ind-topbar_pill");
+  const isFull = card.classList.contains("span-full");
+  const isThird = card.classList.contains("span-third");
+  const ch = Math.max(card.clientHeight || 0, minH);
+
+  // Proportional padding & chrome scaling
+  const refW = isFull ? 320 : (isThird ? 115 : 175);
+  const wFactor = Math.max(0.68, Math.min(1.55, cw / refW));
+  const effUi = autoScale
+    ? Math.max(0.72, Math.min(1.42, (scaleFactor * 0.62) + (wFactor * 0.38)))
+    : scaleFactor;
+
+  const padX = Math.max(7, Math.min(18, Math.round((isThird ? 8 : 11) + (effUi - 0.8) * 5)));
+  const padY = Math.max(7, Math.min(18, Math.round((isThird ? 8 : 11) + (effUi - 0.8) * 6)));
+  const padTop = padY + (hasTopBar ? 4 : 0);
+  const cardGap = Math.max(3, Math.min(14, Math.round(6 * effUi)));
+  card.style.padding = `${padTop}px ${padX}px ${padY}px`;
+  card.style.gap = `${cardGap}px`;
+
+  const innerW = Math.max(52, cw - padX * 2);
+
+  // Scale station title, inline icon, dot & settings gear
+  const nameEl = card.querySelector(".st-name");
+  let nameFs = 15.5;
+  if(nameEl){
+    const nameLen = (nameEl.textContent || "").trim().length;
+    const baseName = isFull ? 17.5 : (isThird ? 13 : 15.5);
+    const lenFactor = nameLen > 24 ? 0.78 : (nameLen > 16 ? 0.88 : 1.0);
+    nameFs = Math.max(10.5, Math.min(28, baseName * lenFactor * (autoScale ? Math.max(0.76, Math.min(1.42, effUi)) : scaleFactor)));
+    nameEl.style.fontSize = nameFs.toFixed(1) + "px";
+  }
+  const icoEl = card.querySelector(".st-icon-inline");
+  if(icoEl){
+    const isz = Math.max(14, Math.min(30, Math.round(19 * effUi)));
+    icoEl.style.width = isz + "px";
+    icoEl.style.height = isz + "px";
+  }
+  const gearBtn = card.querySelector(".st-mini-btn");
+  if(gearBtn){
+    const gsz = Math.max(20, Math.min(34, Math.round(24 * Math.min(1.28, effUi))));
+    gearBtn.style.width = gsz + "px";
+    gearBtn.style.height = gsz + "px";
+  }
+  const dotEl = card.querySelector(".st-dot");
+  if(dotEl){
+    const dsz = Math.max(8, Math.min(14, Math.round(10 * Math.min(1.3, effUi))));
+    dotEl.style.width = dsz + "px";
+    dotEl.style.height = dsz + "px";
+  }
+  const chipEl = card.querySelector(".st-status-chip");
+  if(chipEl){
+    const cfs = Math.max(8.5, Math.min(13, 10 * Math.min(1.26, effUi)));
+    chipEl.style.fontSize = cfs.toFixed(1) + "px";
+    chipEl.style.padding = `${Math.max(1.5, Math.round(2 * effUi))}px ${Math.max(5, Math.round(7 * effUi))}px`;
+  }
+
+  // Estimate vertical room left for metrics
+  const topRow = card.querySelector(".st-top-row");
+  const headH = topRow ? Math.max(topRow.offsetHeight, nameFs * 1.24) : (nameFs * 1.25);
+  const chipH = chipEl ? (chipEl.offsetHeight + cardGap) : 0;
+  const slotPadTop = Math.max(3, Math.min(18, Math.round((isThird ? 5 : 10) * effUi)));
+  const slot = card.querySelector(".st-pin-slot");
+  if(slot) slot.style.paddingTop = slotPadTop + "px";
+  const availH = Math.max(28, ch - padTop - padY - headH - chipH - slotPadTop - cardGap);
+
+  // 1. Blynk / Minimal numeric metrics
+  const blynkItems = card.querySelectorAll(".st-blynk-item");
+  if(blynkItems.length){
+    const multiWrap = card.querySelector(".st-blynk-multi");
+    let cols = 1;
+    let colGap = 0;
+    let rowGap = 0;
+    if(multiWrap){
+      const cs = window.getComputedStyle ? window.getComputedStyle(multiWrap) : null;
+      if(cs && cs.gridTemplateColumns){
+        const trk = cs.gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+        if(trk >= 1 && trk <= 6) cols = trk;
+      } else {
+        cols = Number(multiWrap.style.getPropertyValue("--m-cols") || 2) || 2;
+      }
+      colGap = Math.max(5, Math.min(16, Math.round(10 * Math.min(1.15, effUi))));
+      rowGap = Math.max(6, Math.min(16, Math.round(10 * Math.min(1.15, effUi))));
+      multiWrap.style.gap = `${rowGap}px ${colGap}px`;
+    }
+    const n = blynkItems.length;
+    const rows = Math.max(1, Math.ceil(n / cols));
+    const colW = Math.max(36, (innerW - (cols - 1) * colGap) / cols);
+    const rowH = Math.max(24, (availH - (rows - 1) * rowGap) / rows);
+
+    let hasAnyLbl = false;
+    let maxValEm = 2.4;
+    blynkItems.forEach(it => {
+      const lbl = it.querySelector(".st-blynk-lbl");
+      if(lbl && !lbl.classList.contains("empty-lbl") && lbl.textContent.trim()) hasAnyLbl = true;
+      const numEl = it.querySelector(".st-blynk-num");
+      const unitEl = it.querySelector(".st-blynk-unit");
+      const valEm = estimateEmWidth(numEl ? numEl.textContent.trim() : "0.00");
+      const unitTxt = unitEl ? unitEl.textContent.trim() : "";
+      const unitEm = unitTxt ? (0.10 + estimateEmWidth(unitTxt) * 0.50) : 0;
+      const tot = valEm + unitEm;
+      if(tot > maxValEm) maxValEm = tot;
+    });
+
+    let numFs = 29;
+    if(autoScale){
+      const fsByW = (colW * 0.92) / Math.max(2.4, maxValEm);
+      const fsByH = rowH / (hasAnyLbl ? 1.52 : 1.14);
+      const rawCap = Math.min(64, Math.max(12, Math.min(fsByW, fsByH)));
+      const baseRefH = (isThird ? 114 : (isFull ? 132 : 142)) * scaleFactor;
+      const hBoost = Math.max(0.84, Math.min(1.55, Math.sqrt(ch / Math.max(80, baseRefH))));
+      const baseNum = cols >= 4 ? 21 : (cols === 3 ? 23.5 : (isThird ? 22 : (isFull ? 35 : 29.5)));
+      const targetFs = baseNum * scaleFactor * hBoost;
+      numFs = Math.max(12, Math.min(rawCap, targetFs));
+    } else {
+      const baseManual = (cols >= 4 ? 20 : (cols === 3 ? 23 : (isThird ? 21 : 29)));
+      numFs = Math.max(11, Math.min(64, baseManual * scaleFactor));
+    }
+
+    const applyBlynkFs = (fs)=>{
+      const uFs = Math.max(8.5, Math.min(26, fs * 0.46));
+      const lFs = Math.max(8.5, Math.min(18, Math.max(9, fs * 0.38)));
+      blynkItems.forEach(it => {
+        const numEl = it.querySelector(".st-blynk-num");
+        const unitEl = it.querySelector(".st-blynk-unit");
+        const lblEl = it.querySelector(".st-blynk-lbl");
+        if(numEl) numEl.style.fontSize = fs.toFixed(1) + "px";
+        if(unitEl){
+          unitEl.style.fontSize = uFs.toFixed(1) + "px";
+          unitEl.style.marginTop = Math.max(1, Math.round(fs * 0.06)) + "px";
+        }
+        if(lblEl){
+          lblEl.style.fontSize = lFs.toFixed(1) + "px";
+          lblEl.style.minHeight = Math.ceil(lFs * 1.2) + "px";
+        }
+      });
+    };
+    applyBlynkFs(numFs);
+
+    // Exact pixel overflow guard (guarantees ZERO clipping on any font/unit/device)
+    if(autoScale){
+      let worstRatio = 1;
+      blynkItems.forEach(it => {
+        const rowEl = it.querySelector(".st-blynk-val-row");
+        const avail = it.clientWidth;
+        if(rowEl && avail > 10 && rowEl.scrollWidth > avail + 0.5){
+          const r = (avail / rowEl.scrollWidth) * 0.96;
+          if(r < worstRatio) worstRatio = r;
+        }
+      });
+      if(worstRatio < 1){
+        numFs = Math.max(10.5, numFs * worstRatio);
+        applyBlynkFs(numFs);
+      }
+    }
+    return { numFs: Math.round(numFs), cw: Math.round(cw), ch: Math.round(ch) };
+  }
+
+  // 2. Non-Blynk optional styles (card, led7, bar, arc)
+  const multiStyled = card.querySelector(".st-multi-styled");
+  let colsS = 1;
+  if(multiStyled){
+    colsS = Number(multiStyled.style.getPropertyValue("--m-cols") || 2) || 2;
+  }
+  const colWS = Math.max(54, (innerW - (colsS - 1) * 8) / colsS);
+  const sFactor = autoScale
+    ? Math.max(0.68, Math.min(1.65, Math.min(colWS / 150, availH / 76) * 0.72 + scaleFactor * 0.28))
+    : scaleFactor;
+  const approxFs = Math.round(Math.max(12, Math.min(54, 28 * sFactor)));
+
+  card.querySelectorAll(".st-press-hero").forEach(el => {
+    el.style.padding = `${Math.max(5, Math.round(10 * sFactor))}px ${Math.max(4, Math.round(8 * sFactor))}px`;
+    const nEl = el.querySelector(".st-press-num");
+    const uEl = el.querySelector(".st-press-unit");
+    const lEl = el.querySelector(".st-press-lbl");
+    if(nEl) nEl.style.fontSize = approxFs + "px";
+    if(uEl) uEl.style.fontSize = Math.max(9, Math.round(approxFs * 0.43)) + "px";
+    if(lEl) lEl.style.fontSize = Math.max(8, Math.round(9.5 * Math.min(1.35, sFactor))) + "px";
+  });
+  card.querySelectorAll(".st-pin-led7").forEach(el => {
+    el.style.padding = `${Math.max(5, Math.round(9 * sFactor))}px ${Math.max(4, Math.round(8 * sFactor))}px`;
+    const nEl = el.querySelector(".st-led-num");
+    const uEl = el.querySelector(".st-led-unit");
+    const lEl = el.querySelector(".st-led-lbl");
+    const lFs = Math.max(11, Math.min(48, Math.round(25 * sFactor)));
+    if(nEl) nEl.style.fontSize = lFs + "px";
+    if(uEl) uEl.style.fontSize = Math.max(8.5, Math.round(lFs * 0.42)) + "px";
+    if(lEl) lEl.style.fontSize = Math.max(7.5, Math.round(9 * Math.min(1.35, sFactor))) + "px";
+  });
+  card.querySelectorAll(".st-pin-bar").forEach(el => {
+    el.style.padding = `${Math.max(5, Math.round(8 * sFactor))}px ${Math.max(5, Math.round(10 * sFactor))}px`;
+    const vEl = el.querySelector(".st-pin-bar-val");
+    const lEl = el.querySelector(".st-pin-bar-lbl");
+    const trEl = el.querySelector(".st-pin-bar-track");
+    if(vEl) vEl.style.fontSize = Math.max(11, Math.min(34, Math.round(19 * sFactor))) + "px";
+    if(lEl) lEl.style.fontSize = Math.max(8, Math.round(9.5 * Math.min(1.35, sFactor))) + "px";
+    if(trEl) trEl.style.height = Math.max(5, Math.min(14, Math.round(8 * sFactor))) + "px";
+  });
+  card.querySelectorAll(".st-pin-arc svg").forEach(svg => {
+    const maxArc = Math.max(66, Math.min(260, Math.round(Math.min(colWS * 0.96, availH * 1.65))));
+    svg.style.maxWidth = maxArc + "px";
+  });
+  return { numFs: approxFs, cw: Math.round(cw), ch: Math.round(ch) };
+}
+
+function fitAllStationCards(rootEl=null){
+  const scope = rootEl || document.getElementById("stationGrid");
+  if(!scope) return;
+  scope.querySelectorAll(".station-card").forEach(c => { fitStationCardMetrics(c); });
+}
+
 function getStationPressureInfo(st){
   if(!st) return { pin:"V10", val:0, unit:"bar", low:0.5, high:4.5, style:"card", label:"ÁP LỰC" };
   let pin = String(st.pressurePin || "").trim().toUpperCase();
@@ -6381,6 +6674,7 @@ function getStationCardMetrics(st){
 function getStationCardSpan(st, metricsCount=1){
   const sp = String((st && st.cardSpan) || "auto");
   if(sp === "2") return 2;
+  if(sp === "3") return 3;
   if(sp === "1") return 1;
   return metricsCount >= 2 ? 2 : 1;
 }
@@ -6392,7 +6686,8 @@ function getStationCardMetricsSig(st){
   const style = String(st.pressureStyle || "blynk");
   const showIco = st.cardShowIcon ? 1 : 0;
   const stMode = getStationStatusMode(st);
-  return `${st.online?1:0}|${sp}|${style}|${showIco}|${stMode}|` + ms.map(m => `${m.pin}:${m.label}:${m.unit}:${m.decimals}:${m.color}:${m.val}`).join("|");
+  const sz = getStationCardSizeCfg(st, ms.length);
+  return `${st.online?1:0}|${sp}|${style}|${showIco}|${stMode}|${sz.scale}|${sz.height}|${sz.autoScale?1:0}|` + ms.map(m => `${m.pin}:${m.label}:${m.unit}:${m.decimals}:${m.color}:${m.val}`).join("|");
 }
 
 function renderStationCardMetricsHtml(st, overrideStyle=null){
@@ -6489,13 +6784,17 @@ function patchHomeStationCard(st){
   const card = grid.querySelector(`.station-card[data-stid="${st.id}"]`);
   if(!card) return false;
   const metrics = getStationCardMetrics(st);
-  const isSpanFull = getStationCardSpan(st, metrics.length) === 2;
+  const szCfg = getStationCardSizeCfg(st, metrics.length);
   const stMode = getStationStatusMode(st);
-  card.classList.remove("ind-topbar", "ind-topbar_pill", "ind-dot");
-  card.classList.add("ind-" + stMode);
+  card.classList.remove("ind-topbar", "ind-topbar_pill", "ind-dot", "span-full", "span-half", "span-third");
+  card.classList.add("ind-" + stMode, getStationCardSpanCls(szCfg.spanKey));
   card.classList.toggle("is-online", !!st.online);
   card.classList.toggle("is-offline", !st.online);
-  card.classList.toggle("span-full", isSpanFull);
+  card.style.setProperty("--card-scale", szCfg.scaleFactor.toFixed(3));
+  card.style.setProperty("--card-min-h", szCfg.effMinH + "px");
+  card.dataset.cscale = szCfg.scaleFactor.toFixed(3);
+  card.dataset.cauto = szCfg.autoScale ? "1" : "0";
+  card.dataset.cminh = String(szCfg.effMinH);
   const lbl = st.online ? "Online" : "Offline";
   const dot = card.querySelector(".st-dot");
   if(dot){
@@ -6517,6 +6816,7 @@ function patchHomeStationCard(st){
       slot.innerHTML = nextHtml;
     }
   }
+  fitStationCardMetrics(card);
   return true;
 }
 
@@ -6559,7 +6859,8 @@ function renderHomeView(scrollActiveBranch=false){
   grid.classList.toggle("single-station", orderedStations.length === 1);
   grid.innerHTML = orderedStations.map(st=>{
     const metrics = getStationCardMetrics(st);
-    const isSpanFull = getStationCardSpan(st, metrics.length) === 2;
+    const szCfg = getStationCardSizeCfg(st, metrics.length);
+    const spanCls = getStationCardSpanCls(szCfg.spanKey);
     const showIco = !!(st.cardShowIcon && st.icon && st.icon.kind !== "none");
     const isOn = !!st.online;
     const statusLabel = isOn ? "Online" : "Offline";
@@ -6574,7 +6875,7 @@ function renderHomeView(scrollActiveBranch=false){
       ? `<div class="st-status-chip ${isOn?'online':'offline'}">${statusLabel}</div>`
       : "";
     return `
-      <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${isSpanFull?'span-full':''}" data-stid="${st.id}" onclick="openStation('${st.id}')">
+      <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${spanCls}" data-stid="${st.id}" data-cscale="${szCfg.scaleFactor.toFixed(3)}" data-cauto="${szCfg.autoScale?1:0}" data-cminh="${szCfg.effMinH}" style="${getStationCardSizeInlineStyle(szCfg)}" onclick="openStation('${st.id}')">
         <div class="st-top-row">
           <div class="st-title-group">
             ${showIco ? `<span class="st-icon-inline">${renderIcon(st.icon,16,'currentColor')}</span>` : ""}
@@ -6590,6 +6891,8 @@ function renderHomeView(scrollActiveBranch=false){
       </div>`;
   }).join("");
   applyI18nToDom(document.getElementById("homeScreen"));
+  fitAllStationCards(grid);
+  requestAnimationFrame(()=>{ fitAllStationCards(grid); });
 }
 
 window.setActiveBranchId = function(id){ if(id) activeBranchId = id; };
@@ -10013,6 +10316,9 @@ window.createNewStation = function(){
     cardSpan: "auto",
     cardShowIcon: false,
     cardStatusStyle: "topbar",
+    cardScale: 100,
+    cardHeight: 0,
+    cardAutoScale: true,
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase", heartbeat: 1,
     alertRules,
@@ -10251,6 +10557,9 @@ window.confirmCloneStation = function(srcStId){
     cardSpan: src.cardSpan || "auto",
     cardShowIcon: !!src.cardShowIcon,
     cardStatusStyle: getStationStatusMode(src),
+    cardScale: getStationCardSizeCfg(src, 1).scale,
+    cardHeight: getStationCardSizeCfg(src, 1).height,
+    cardAutoScale: src.cardAutoScale !== false,
     cardMetrics: Array.isArray(src.cardMetrics) && src.cardMetrics.length ? src.cardMetrics.map((m, idx) => idx===0 ? { ...m, pin: pressPin, unit: pressUnit, low: pressLow, high: pressHigh, label: String(document.getElementById("clPressLblIn")?.value || "").trim() } : { ...m }) : undefined,
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase",
@@ -10431,6 +10740,9 @@ window.refreshEdStCardPreview = function(){
   const span = document.getElementById("edStCardSpan")?.value || "auto";
   const showIco = !!document.getElementById("edStShowIcon")?.checked;
   const stMode = document.getElementById("edStStatusMode")?.value || "topbar";
+  const scaleVal = Number(document.getElementById("edStCardScale")?.value || 100);
+  const heightVal = Number(document.getElementById("edStCardHeight")?.value || 0);
+  const autoScaleVal = (document.getElementById("edStAutoScale") ? !!document.getElementById("edStAutoScale").checked : true);
   const metrics = (window._edStMetrics || []).map(m => ({
     label: m.label, pin: String(m.pin||"V10").toUpperCase(), unit: m.unit,
     decimals: Number(m.decimals), color: m.color || "auto",
@@ -10445,12 +10757,16 @@ window.refreshEdStCardPreview = function(){
     online: isOn,
     pressureStyle: style,
     cardSpan: span,
+    cardScale: scaleVal,
+    cardHeight: heightVal >= 80 ? heightVal : 0,
+    cardAutoScale: autoScaleVal,
     cardShowIcon: showIco,
     cardStatusStyle: stMode,
     cardMetrics: metrics,
     pins: src.pins || {}
   };
-  const isSpan = getStationCardSpan(fakeSt, metrics.length) === 2;
+  const szCfg = getStationCardSizeCfg(fakeSt, metrics.length);
+  const spanCls = getStationCardSpanCls(szCfg.spanKey);
   const pinHtml = renderStationCardMetricsHtml(fakeSt, style);
   const nameLen = name.length;
   const nameSizeCls = nameLen > 20 ? "long-name" : "";
@@ -10458,13 +10774,25 @@ window.refreshEdStCardPreview = function(){
   const chipHtml = (stMode === "topbar_pill") ? `<div class="st-status-chip ${isOn?'online':'offline'}">${statusLabel}</div>` : "";
   const togBtn = document.getElementById("edStPrevOnlineBtn");
   if(togBtn){
-    togBtn.textContent = isOn ? "Xem thử: Online" : "Xem thử: Offline";
+    togBtn.textContent = isOn ? "Online" : "Offline";
     togBtn.style.background = isOn ? "rgba(0,210,196,.15)" : "rgba(239,68,68,.14)";
     togBtn.style.color = isOn ? "#0F766E" : "#DC2626";
     togBtn.style.borderColor = isOn ? "#00D2C4" : "#EF4444";
   }
+  const scLbl = document.getElementById("edStScaleValLbl");
+  if(scLbl) scLbl.textContent = szCfg.scale + "%";
+  const hLbl = document.getElementById("edStHeightValLbl");
+  if(hLbl) hLbl.textContent = szCfg.height > 0 ? (szCfg.height + "px") : "Tự động";
+  // Sync preset buttons highlight
+  document.querySelectorAll(".st-size-btn[data-szpreset]").forEach(btn => {
+    const pid = btn.getAttribute("data-szpreset");
+    const pr = STATION_CARD_SIZE_PRESETS.find(p => p.id === pid);
+    btn.classList.toggle("active", Boolean(pr && Math.abs(szCfg.scale - pr.scale) <= 2 && (szCfg.height === 0 || Math.abs(szCfg.height - pr.minH) <= 4)));
+  });
+
+  const maxWStyle = szCfg.spanKey === "full" ? "width:100%;" : (szCfg.spanKey === "third" ? "width:118px;max-width:36%;" : "width:188px;max-width:54%;");
   box.innerHTML = `
-    <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${isSpan?'span-full':''}" style="${isSpan?'':'max-width:210px;'}">
+    <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${spanCls}" data-cscale="${szCfg.scaleFactor.toFixed(3)}" data-cauto="${szCfg.autoScale?1:0}" data-cminh="${szCfg.effMinH}" style="${getStationCardSizeInlineStyle(szCfg)}${maxWStyle}">
       <div class="st-top-row">
         <div class="st-title-group">
           ${(showIco && tempIcon && tempIcon.kind!=='none') ? `<span class="st-icon-inline">${renderIcon(tempIcon,16,'currentColor')}</span>` : ""}
@@ -10478,6 +10806,47 @@ window.refreshEdStCardPreview = function(){
       ${chipHtml}
       <div class="st-pin-slot">${pinHtml}</div>
     </div>`;
+
+  const cardEl = box.querySelector(".station-card");
+  const fitInfo = cardEl ? fitStationCardMetrics(cardEl) : null;
+  const metaEl = document.getElementById("edStPrevSizeMeta");
+  if(metaEl){
+    const spanTxt = szCfg.spanKey === "full" ? "1/1" : (szCfg.spanKey === "third" ? "1/3" : "1/2");
+    const fsTxt = fitInfo ? ` • Số ${fitInfo.numFs}px` : "";
+    metaEl.textContent = `${spanTxt} • ${szCfg.scale}% • ${szCfg.effMinH}px${fsTxt}`;
+  }
+};
+
+window.applyEdStSizePreset = function(presetId){
+  const pr = STATION_CARD_SIZE_PRESETS.find(p => p.id === presetId);
+  if(!pr) return;
+  const scEl = document.getElementById("edStCardScale");
+  const hEl = document.getElementById("edStCardHeight");
+  const autoEl = document.getElementById("edStAutoScale");
+  if(scEl) scEl.value = pr.scale;
+  if(hEl) hEl.value = 0; // Let min-height scale naturally with preset scale
+  if(autoEl) autoEl.checked = true;
+  window.refreshEdStCardPreview();
+};
+
+window.applyCardSizeToAllStations = function(){
+  const scale = Number(document.getElementById("edStCardScale")?.value || 100);
+  const rawH = Number(document.getElementById("edStCardHeight")?.value || 0);
+  const height = rawH >= 80 ? Math.round(rawH) : 0;
+  const autoScale = (document.getElementById("edStAutoScale") ? !!document.getElementById("edStAutoScale").checked : true);
+  let count = 0;
+  allStations().forEach(x => {
+    if(x && x.station){
+      x.station.cardScale = scale;
+      x.station.cardHeight = height;
+      x.station.cardAutoScale = autoScale;
+      count++;
+    }
+  });
+  saveState(true);
+  renderHomeView();
+  window.refreshEdStCardPreview();
+  showToast(`✅ Đã đồng bộ kích thước ${scale}%${height ? (" • cao " + height + "px") : ""} cho ${count} trạm!`);
 };
 
 window.updateEdStMetric = function(idx, field, val){
@@ -10553,6 +10922,7 @@ window.openEditStationModal = function(stId){
   const st = info.station;
   const curStyle = String(st.pressureStyle || "blynk");
   const curSpan = String(st.cardSpan || "auto");
+  const curSz = getStationCardSizeCfg(st, getStationCardMetrics(st).length);
   const showIco = !!st.cardShowIcon;
   const curStatusMode = getStationStatusMode(st);
   window._edStPreviewOnline = !!st.online;
@@ -10567,11 +10937,43 @@ window.openEditStationModal = function(stId){
     <div class="input-group"><label>Tên trạm</label><input id="edStName" value="${esc(st.name)}" oninput="refreshEdStCardPreview()"></div>
     <div class="input-group"><label>Device ID (ESP8266)</label><input id="edStDev" value="${esc(st.deviceId)}" style="font-family:monospace;"></div>
     <div class="st-card-preview-wrap">
-      <div class="flex-between gap-6" style="margin-bottom:6px;">
-        <div class="st-card-preview-lbl" style="margin-bottom:0;">Xem trước thẻ trạm</div>
-        <button type="button" id="edStPrevOnlineBtn" class="btn btn-sm" style="padding:3px 9px;font-size:10.5px;border:1px solid #00D2C4;background:rgba(0,210,196,.15);color:#0F766E;border-radius:999px;" onclick="toggleEdStPreviewOnline()">Xem thử: Online</button>
+      <div class="flex-between gap-6" style="margin-bottom:7px;flex-wrap:wrap;">
+        <div class="flex gap-6" style="align-items:center;">
+          <div class="st-card-preview-lbl" style="margin-bottom:0;">Xem trước</div>
+          <span id="edStPrevSizeMeta" class="st-card-preview-meta">1/2 • 100%</span>
+        </div>
+        <button type="button" id="edStPrevOnlineBtn" class="btn btn-sm" style="padding:2px 9px;font-size:10.5px;border:1px solid #00D2C4;background:rgba(0,210,196,.15);color:#0F766E;border-radius:999px;" onclick="toggleEdStPreviewOnline()">Online</button>
       </div>
       <div id="edStCardPreview"></div>
+    </div>
+    <div class="st-size-panel">
+      <div class="st-size-head">
+        <div style="font-size:11.5px;font-weight:800;color:#0369A1;">Kích thước thẻ &amp; Tự thu phóng số liệu</div>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:10.5px;white-space:nowrap;" onclick="applyCardSizeToAllStations()" title="Đồng bộ tỷ lệ, chiều cao &amp; chế độ tự thu phóng cho toàn bộ các trạm">Áp dụng tất cả</button>
+      </div>
+      <div class="st-size-presets">
+        ${STATION_CARD_SIZE_PRESETS.map(p => `<button type="button" class="st-size-btn ${Math.abs(curSz.scale-p.scale)<=2 && curSz.height===0?'active':''}" data-szpreset="${p.id}" onclick="applyEdStSizePreset('${p.id}')">${p.label}<span>${p.scale}%</span></button>`).join("")}
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <div class="flex-between"><label style="font-size:10.5px;margin:0;">Tỷ lệ cỡ thẻ &amp; số liệu (65% – 160%)</label><span id="edStScaleValLbl" class="st-size-val-badge">${curSz.scale}%</span></div>
+        <div class="st-size-slider-row">
+          <span style="font-size:10px;color:#64748B;">Nhỏ</span>
+          <input id="edStCardScale" type="range" min="65" max="160" step="2" value="${curSz.scale}" oninput="refreshEdStCardPreview()">
+          <span style="font-size:10px;color:#64748B;">Lớn</span>
+        </div>
+      </div>
+      <div class="input-group" style="margin-bottom:8px;">
+        <div class="flex-between"><label style="font-size:10.5px;margin:0;">Chiều cao tối thiểu (0 = tự động theo tỷ lệ)</label><span id="edStHeightValLbl" class="st-size-val-badge">${curSz.height>0?(curSz.height+'px'):'Tự động'}</span></div>
+        <div class="st-size-slider-row">
+          <span style="font-size:10px;color:#64748B;">Auto</span>
+          <input id="edStCardHeight" type="range" min="0" max="280" step="10" value="${curSz.height}" oninput="if(Number(this.value)>0 && Number(this.value)<80)this.value=80;refreshEdStCardPreview()">
+          <span style="font-size:10px;color:#64748B;">280px</span>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;cursor:pointer;margin:0;">
+        <input type="checkbox" id="edStAutoScale" ${curSz.autoScale?'checked':''} style="width:auto;" onchange="refreshEdStCardPreview()">
+        Tự động thu phóng số liệu, đơn vị &amp; tên trạm vừa khít thẻ
+      </label>
     </div>
     <div class="input-group" style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;">
       <div class="flex-between gap-6" style="margin-bottom:8px;flex-wrap:wrap;">
@@ -10589,8 +10991,9 @@ window.openEditStationModal = function(stId){
           <label style="font-size:10.5px;">Độ rộng thẻ</label>
           <select id="edStCardSpan" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="refreshEdStCardPreview()">
             <option value="auto" ${curSpan==='auto'?'selected':''}>Tự động (mở rộng khi ≥2 mục)</option>
-            <option value="2" ${curSpan==='2'?'selected':''}>Rộng cả hàng (như Trạm Tân Lập)</option>
-            <option value="1" ${curSpan==='1'?'selected':''}>Gọn 1/2 hàng (2 cột)</option>
+            <option value="2" ${curSpan==='2'?'selected':''}>Rộng cả hàng (1/1 — như Trạm Tân Lập)</option>
+            <option value="1" ${curSpan==='1'?'selected':''}>Nửa hàng (1/2 — 2 thẻ/hàng)</option>
+            <option value="3" ${curSpan==='3'?'selected':''}>Nhỏ gọn (1/3 — 3 thẻ/hàng)</option>
           </select>
         </div>
       </div>
@@ -10654,6 +11057,11 @@ window.saveEditStation = function(stId){
   info.station.deviceId = nextDevId;
   info.station.cardMetrics = cleanMetrics;
   info.station.cardSpan = String(document.getElementById("edStCardSpan")?.value || "auto");
+  const _scRaw = Number(document.getElementById("edStCardScale")?.value || 100);
+  info.station.cardScale = (!isNaN(_scRaw) && _scRaw >= 65 && _scRaw <= 160) ? Math.round(_scRaw) : 100;
+  const _hRaw = Number(document.getElementById("edStCardHeight")?.value || 0);
+  info.station.cardHeight = (_hRaw >= 80 && _hRaw <= 320) ? Math.round(_hRaw) : 0;
+  info.station.cardAutoScale = (document.getElementById("edStAutoScale") ? !!document.getElementById("edStAutoScale").checked : true);
   info.station.cardShowIcon = !!document.getElementById("edStShowIcon")?.checked;
   info.station.cardStatusStyle = String(document.getElementById("edStStatusMode")?.value || "topbar");
   info.station.pressurePin = first.pin;
@@ -13405,7 +13813,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.72 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.73 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -13595,7 +14003,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.72 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.73 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -14189,7 +14597,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.72) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.73) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -16343,7 +16751,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.72:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.73:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -17268,6 +17676,8 @@ window.addEventListener("resize", ()=>{
     clearTimeout(resizeRenderTimer);
     resizeRenderTimer = setTimeout(()=>{
       if(activeStationId && !editMode && !isInteractingWithBoard()) renderGridBoard();
+      else if(!activeStationId) fitAllStationCards();
+      if(document.getElementById("edStCardPreview")) window.refreshEdStCardPreview();
     }, 150);
   }
 });

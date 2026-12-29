@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=569">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=569">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=569">
+<link rel="manifest" href="manifest.json?v=572">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=572">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=572">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.69) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.72) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.69) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.72) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -920,6 +920,200 @@ html.theme-dark .ai-pin-fs-chip:not(.active){background:#17253B;border-color:#2A
 html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-color:#38BDF8!important;color:#7DD3FC!important;}
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
+
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.72) ===== */
+.main-content{padding:12px 10px 24px;}
+.station-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media(min-width:720px){.station-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}}
+
+.station-card{
+  background:#FFFFFF;
+  border-radius:10px;
+  padding:14px 13px 13px;
+  border:1px solid #E5E7EB;
+  box-shadow:0 1px 4px rgba(15,23,42,.05);
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:142px;
+  gap:8px;
+  contain:layout style;
+  touch-action:pan-y;
+  transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
+}
+/* Status indicator modes: topbar (default 4px teal/red), topbar_pill (4px + pill), dot (classic corner dot) */
+.station-card::before{content:none;display:none;}
+.station-card.ind-topbar,
+.station-card.ind-topbar_pill{padding-top:17px;}
+.station-card.ind-topbar::before,
+.station-card.ind-topbar_pill::before{
+  content:"";
+  display:block;
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  border-radius:10px 10px 0 0;
+  background:#CBD5E1;
+  z-index:2;
+}
+.station-card.ind-topbar.is-online::before,
+.station-card.ind-topbar_pill.is-online::before{
+  background:#00D2C4;
+}
+.station-card.ind-topbar.is-offline::before,
+.station-card.ind-topbar_pill.is-offline::before{
+  background:#EF4444;
+}
+.station-card.is-online,.station-card.is-offline{border-color:#E5E7EB;}
+.station-card:hover{box-shadow:0 4px 14px rgba(15,23,42,.09);border-color:#CBD5E1;}
+.station-card:active{transform:scale(.982);background:#F8FAFC;}
+.station-card.span-full,.station-grid.single-station .station-card{grid-column:1 / -1;min-height:132px;}
+.st-status-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.2px;line-height:1.3;
+  white-space:nowrap;width:fit-content;margin-top:2px;
+}
+.st-status-chip::before{content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.st-status-chip.online{background:rgba(0,210,196,.14);color:#0F766E;}
+.st-status-chip.online::before{background:#00D2C4;}
+.st-status-chip.offline{background:rgba(239,68,68,.12);color:#DC2626;}
+.st-status-chip.offline::before{background:#EF4444;}
+
+.st-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:24px;}
+.st-title-group{display:flex;align-items:center;gap:6px;min-width:0;flex:1;}
+.st-icon-inline{width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;overflow:hidden;}
+.st-icon-inline img{width:100%;height:100%;object-fit:cover;border-radius:4px;}
+.st-name{
+  font-weight:700;
+  font-size:15.5px;
+  line-height:1.22;
+  letter-spacing:.1px;
+  color:#111827;
+  text-align:left;
+  white-space:normal;
+  word-break:break-word;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1;
+  min-width:0;
+}
+.st-name.long-name{font-size:14px;line-height:1.22;}
+.station-card.span-full .st-name,.station-grid.single-station .st-name{font-size:17px;}
+.st-top-right{display:flex;align-items:center;gap:5px;flex-shrink:0;padding-top:2px;}
+.st-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.st-dot.online{background:#00D2C4;box-shadow:0 0 0 2px rgba(0,210,196,.22);animation:none;}
+.st-dot.offline{background:#EF4444;box-shadow:0 0 0 2px rgba(239,68,68,.2);}
+.st-mini-btn{
+  width:24px;height:24px;border-radius:6px;
+  background:transparent;color:#94A3B8;border:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .14s,color .14s;
+}
+.st-mini-btn:hover,.st-mini-btn:active{background:#F1F5F9;color:#334155;}
+
+.st-pin-slot{margin-top:auto;padding-top:16px;min-width:0;width:100%;}
+.st-blynk-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-width:0;}
+.st-blynk-lbl{
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:.25px;
+  text-transform:uppercase;
+  color:var(--m-col,#111827);
+  min-height:14px;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.st-blynk-lbl.empty-lbl{visibility:hidden;}
+.st-blynk-val-row{
+  display:inline-flex;
+  align-items:flex-start;
+  gap:2px;
+  max-width:100%;
+  white-space:nowrap;
+  color:var(--m-col,#111827);
+}
+.st-blynk-num{
+  font-size:29px;
+  font-weight:500;
+  line-height:1.06;
+  letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;
+  color:var(--m-col,#111827);
+}
+.st-blynk-unit{
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.25;
+  margin-top:2px;
+  color:var(--m-col,#111827);
+  opacity:.92;
+}
+.st-blynk-multi{
+  display:grid;
+  grid-template-columns:repeat(var(--m-cols,3),minmax(0,1fr));
+  gap:10px 10px;
+  align-items:end;
+  width:100%;
+}
+.st-blynk-multi.cols-3 .st-blynk-num{font-size:23px;}
+.st-blynk-multi.cols-3 .st-blynk-unit{font-size:11.5px;margin-top:1px;}
+.st-blynk-multi.cols-3 .st-blynk-lbl{font-size:11px;}
+.st-blynk-multi.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.st-blynk-multi.cols-4 .st-blynk-num{font-size:20px;}
+.st-blynk-multi.cols-4 .st-blynk-unit{font-size:10.5px;}
+@media(max-width:420px){
+  .st-blynk-multi.cols-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;}
+  .st-blynk-multi.cols-4 .st-blynk-num{font-size:24px;}
+  .st-blynk-multi.cols-4 .st-blynk-unit{font-size:12px;}
+}
+@media(max-width:350px){
+  .st-blynk-num{font-size:24px;}
+  .st-blynk-multi.cols-3 .st-blynk-num{font-size:19px;}
+  .st-blynk-multi.cols-3 .st-blynk-unit{font-size:10px;}
+}
+
+/* Keep non-Blynk optional metric styles tidy inside the clean card shell */
+.st-press-hero,.st-pin-led7,.st-pin-bar,.st-pin-arc{margin-top:0;}
+.st-multi-styled{display:grid;grid-template-columns:repeat(var(--m-cols,2),minmax(0,1fr));gap:8px;width:100%;}
+.st-press-num,.st-pin-bar-val,.st-led-num{font-variant-numeric:tabular-nums;}
+
+/* Multi-Metric Editor inside Edit Station Modal */
+.st-metric-edit-list{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
+.st-metric-edit-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;}
+.st-metric-edit-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#0369A1;}
+.st-metric-edit-grid3{display:grid;grid-template-columns:1.25fr 0.78fr 0.62fr;gap:6px;}
+.st-metric-edit-grid2{display:grid;grid-template-columns:0.75fr 1.25fr;gap:6px;}
+.st-metric-thr-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.st-metric-edit-row label{font-size:10px;font-weight:700;color:#64748B;display:block;margin-bottom:2px;}
+.st-metric-edit-row input,.st-metric-edit-row select{padding:5px 7px;font-size:11.5px;font-weight:700;border-radius:8px;}
+.st-card-preview-wrap{background:#F1F5F9;border:1px dashed #CBD5E1;border-radius:12px;padding:10px;margin-bottom:10px;}
+.st-card-preview-lbl{font-size:10px;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
+.st-card-preview-wrap .station-card{cursor:default;pointer-events:none;min-height:112px;}
+
+/* Dark Mode Polish (v5.72) */
+html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
+html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
+html.theme-dark .station-card:active{background:#182740;}
+html.theme-dark .st-name{color:#F1F5F9;}
+html.theme-dark .st-mini-btn{background:transparent;color:#64748B;border:none;}
+html.theme-dark .st-mini-btn:hover,html.theme-dark .st-mini-btn:active{background:#1E293B;color:#E2E8F0;}
+html.theme-dark .st-metric-edit-row{background:#17253B;border-color:#2A3D5C;}
+html.theme-dark .st-card-preview-wrap{background:#0F172A;border-color:#334155;}
+html.theme-dark .station-card.ind-topbar.is-online::before,
+html.theme-dark .station-card.ind-topbar_pill.is-online::before{background:#00D2C4;box-shadow:0 1px 8px rgba(0,210,196,.35);}
+html.theme-dark .station-card.ind-topbar.is-offline::before,
+html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4444;box-shadow:0 1px 8px rgba(239,68,68,.35);}
+html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
+html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 </style>
 </head>
 <body>
@@ -992,7 +1186,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.69 APK</span>
+          <span class="badge badge-sky">v5.72 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1057,7 +1251,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.69</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.72</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -3044,7 +3238,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.69": ["Version v5.69", "版本 v5.69", "Version v5.69"],
+  "Phiên bản v5.72": ["Version v5.72", "版本 v5.72", "Version v5.72"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5992,12 +6186,35 @@ window.openHeaderSettingsMenu = function(){
 
 /* ==================== HOME VIEW (BRANCHES & STATIONS) ==================== */
 const STATION_PIN_STYLES = [
+  { id:"blynk",   label:"Blynk Tối giản (Mặc định, như ảnh mẫu)" },
   { id:"card",    label:"Thẻ màu nổi" },
   { id:"arc",     label:"Đồng hồ cung 180°" },
   { id:"led7",    label:"LED 7 thanh" },
   { id:"bar",     label:"Thanh đo mức" },
   { id:"minimal", label:"Tối giản (Số lớn)" }
 ];
+
+const STATION_METRIC_COLORS = [
+  { id:"auto",   label:"Theo ngưỡng (Vàng / Đỏ)", hex:"" },
+  { id:"dark",   label:"Đen (Tự sáng nền tối)",   hex:"#111827" },
+  { id:"amber",  label:"Cam / Vàng",              hex:"#E59A28" },
+  { id:"blue",   label:"Xanh dương",              hex:"#1F9BD8" },
+  { id:"red",    label:"Đỏ",                      hex:"#E85D4A" },
+  { id:"green",  label:"Xanh lá",                 hex:"#10B981" },
+  { id:"purple", label:"Tím",                     hex:"#7C3AED" }
+];
+
+const STATION_STATUS_MODES = [
+  { id:"topbar",      label:"Dải màu đỉnh thẻ 4px (Xanh ngọc / Đỏ — Mặc định)" },
+  { id:"topbar_pill", label:"Dải màu đỉnh thẻ 4px + Nhãn Online / Offline" },
+  { id:"dot",         label:"Chấm tròn góc phải (Blynk cổ điển)" }
+];
+
+function getStationStatusMode(st){
+  const m = String((st && st.cardStatusStyle) || "topbar").trim();
+  if(m === "topbar" || m === "topbar_pill" || m === "dot") return m;
+  return "topbar";
+}
 
 function getStationPressureInfo(st){
   if(!st) return { pin:"V10", val:0, unit:"bar", low:0.5, high:4.5, style:"card", label:"ÁP LỰC" };
@@ -6023,9 +6240,11 @@ function getStationPressureInfo(st){
   const highNum = (st.pressureHigh !== undefined && st.pressureHigh !== "" && st.pressureHigh !== null) ? Number(st.pressureHigh) : 4.5;
   const low  = (!isNaN(lowNum)  && isFinite(lowNum))  ? lowNum  : 0.5;
   const high = (!isNaN(highNum) && isFinite(highNum)) ? highNum : 4.5;
-  const style = String(st.pressureStyle || "card");
+  const style = String(st.pressureStyle || "blynk");
   const label = (st.pressureLabel !== undefined) ? String(st.pressureLabel).trim() : "ÁP LỰC";
-  return { pin, val: (isNaN(num) || !isFinite(num)) ? 0 : num, unit, low, high, style, label };
+  const decimals = (st.pressureDecimals === 0 || st.pressureDecimals === 1 || st.pressureDecimals === 2) ? st.pressureDecimals : 2;
+  const color = String(st.pressureColor || "auto");
+  return { pin, val: (isNaN(num) || !isFinite(num)) ? 0 : num, unit, low, high, style, label, decimals, color };
 }
 
 function renderStationPinDisplay(pInfo){
@@ -6071,11 +6290,18 @@ function renderStationPinDisplay(pInfo){
         </svg>
       </div>`;
   }
-  if(pInfo.style === "minimal"){
+  if(pInfo.style === "blynk" || pInfo.style === "minimal"){
+    const dec = (pInfo.decimals === 0 || pInfo.decimals === 1 || pInfo.decimals === 2) ? pInfo.decimals : 2;
+    const valTxt = formatMetricVal(pVal, dec);
+    const colCss = resolveMetricDisplayColor({ color: pInfo.color || "auto", val: pVal, low: pInfo.low, high: pInfo.high });
+    const hasLbl = !!String(pInfo.label || "").trim();
     return `
-      <div class="st-pin-min ${pTone}" title="${titleAttr}">
-        <div class="st-pin-min-lbl">${esc(pInfo.label)}</div>
-        <div class="st-pin-min-val">${pr}<span class="st-pin-min-unit">${esc(pInfo.unit)}</span></div>
+      <div class="st-blynk-item" style="--m-col:${colCss};" title="${titleAttr}">
+        <div class="st-blynk-lbl ${hasLbl?'':'empty-lbl'}">${hasLbl ? esc(pInfo.label) : "&nbsp;"}</div>
+        <div class="st-blynk-val-row">
+          <span class="st-blynk-num">${valTxt}</span>
+          ${pInfo.unit ? `<span class="st-blynk-unit">${esc(pInfo.unit)}</span>` : ""}
+        </div>
       </div>`;
   }
   // Default: card
@@ -6087,6 +6313,126 @@ function renderStationPinDisplay(pInfo){
         <span class="st-press-unit">${esc(pInfo.unit)}</span>
       </div>
     </div>`;
+}
+
+function formatMetricVal(v, dec=2){
+  const n = Number(v);
+  if(isNaN(n) || !isFinite(n)) return (0).toFixed(dec);
+  if(dec === 0) return String(Math.round(n));
+  if(dec === 1) return n.toFixed(1);
+  return n.toFixed(2);
+}
+
+function resolveMetricDisplayColor(m){
+  const tk = cachedThemeTokens || resolveActiveThemeTokens();
+  const isDk = !!(tk && tk.dark);
+  const darkBase = isDk ? "#F1F5F9" : "#111827";
+  const c = String((m && m.color) || "auto").trim().toLowerCase();
+  if(c === "dark" || c === "#111827" || c === "#0f172a") return darkBase;
+  if(c === "amber" || c === "#e59a28" || c === "#f59e0b" || c === "#d97706") return isDk ? "#FBBF24" : "#E59A28";
+  if(c === "blue" || c === "#1f9bd8" || c === "#0284c7") return isDk ? "#38BDF8" : "#1F9BD8";
+  if(c === "red" || c === "#e85d4a" || c === "#ef4444" || c === "#dc2626") return isDk ? "#F87171" : "#E85D4A";
+  if(c === "green" || c === "#10b981" || c === "#059669") return isDk ? "#34D399" : "#10B981";
+  if(c === "purple" || c === "#7c3aed") return isDk ? "#A78BFA" : "#7C3AED";
+  if(/^#[0-9a-f]{6}$/i.test(c)) return c;
+  const val = Number(m && m.val);
+  const low = Number(m && m.low);
+  const high = Number(m && m.high);
+  if(!isNaN(val) && !isNaN(high) && val >= high) return isDk ? "#F87171" : "#E85D4A";
+  if(!isNaN(val) && !isNaN(low) && val <= low) return isDk ? "#FBBF24" : "#E59A28";
+  return darkBase;
+}
+
+function getStationCardMetrics(st){
+  if(!st) return [{ label:"ÁP LỰC", pin:"V10", unit:"bar", decimals:2, color:"auto", low:0.5, high:4.5, val:0 }];
+  if(Array.isArray(st.cardMetrics) && st.cardMetrics.length > 0){
+    return st.cardMetrics.slice(0, 6).map(raw => {
+      const pin = String(raw.pin || "V10").trim().toUpperCase() || "V10";
+      const valNum = Number(st.pins ? st.pins[pin] : 0);
+      const lowN = (raw.low !== undefined && raw.low !== "" && raw.low !== null && !isNaN(Number(raw.low))) ? Number(raw.low) : 0.5;
+      const highN = (raw.high !== undefined && raw.high !== "" && raw.high !== null && !isNaN(Number(raw.high))) ? Number(raw.high) : 4.5;
+      const decRaw = Number(raw.decimals);
+      const decimals = (decRaw === 0 || decRaw === 1 || decRaw === 2) ? decRaw : 2;
+      return {
+        label: raw.label !== undefined ? String(raw.label).trim() : "",
+        pin,
+        unit: raw.unit !== undefined ? String(raw.unit).trim() : "",
+        decimals,
+        color: String(raw.color || "auto"),
+        low: lowN,
+        high: highN,
+        val: (isNaN(valNum) || !isFinite(valNum)) ? 0 : valNum
+      };
+    });
+  }
+  const pInfo = getStationPressureInfo(st);
+  return [{
+    label: pInfo.label,
+    pin: pInfo.pin,
+    unit: pInfo.unit,
+    decimals: pInfo.decimals,
+    color: pInfo.color,
+    low: pInfo.low,
+    high: pInfo.high,
+    val: pInfo.val
+  }];
+}
+
+function getStationCardSpan(st, metricsCount=1){
+  const sp = String((st && st.cardSpan) || "auto");
+  if(sp === "2") return 2;
+  if(sp === "1") return 1;
+  return metricsCount >= 2 ? 2 : 1;
+}
+
+function getStationCardMetricsSig(st){
+  if(!st) return "";
+  const ms = getStationCardMetrics(st);
+  const sp = getStationCardSpan(st, ms.length);
+  const style = String(st.pressureStyle || "blynk");
+  const showIco = st.cardShowIcon ? 1 : 0;
+  const stMode = getStationStatusMode(st);
+  return `${st.online?1:0}|${sp}|${style}|${showIco}|${stMode}|` + ms.map(m => `${m.pin}:${m.label}:${m.unit}:${m.decimals}:${m.color}:${m.val}`).join("|");
+}
+
+function renderStationCardMetricsHtml(st, overrideStyle=null){
+  const metrics = getStationCardMetrics(st);
+  const style = String(overrideStyle || (st && st.pressureStyle) || "blynk");
+
+  if(metrics.length <= 1){
+    const m = metrics[0];
+    return renderStationPinDisplay({
+      pin: m.pin, val: m.val, unit: m.unit, low: m.low, high: m.high,
+      style, label: m.label, decimals: m.decimals, color: m.color
+    });
+  }
+
+  // Multi-metric (VD: TRẠM TÂN LẬP: TÂN LẬP 2.48 bar | ẤP 5 0.05 bar | KÊNH 12 0.14 bar)
+  const n = metrics.length;
+  const cols = n <= 2 ? 2 : (n === 3 ? 3 : (n === 4 ? 4 : 3));
+  if(style === "blynk" || style === "minimal"){
+    const itemsHtml = metrics.map(m => {
+      const colCss = resolveMetricDisplayColor(m);
+      const valTxt = formatMetricVal(m.val, m.decimals);
+      const hasLbl = !!String(m.label || "").trim();
+      const titleAttr = `${esc(m.pin)}: ≤${m.low} (Vàng) | ≥${m.high} (Đỏ)`;
+      return `
+        <div class="st-blynk-item" style="--m-col:${colCss};" title="${titleAttr}">
+          <div class="st-blynk-lbl ${hasLbl?'':'empty-lbl'}">${hasLbl ? esc(m.label) : "&nbsp;"}</div>
+          <div class="st-blynk-val-row">
+            <span class="st-blynk-num">${valTxt}</span>
+            ${m.unit ? `<span class="st-blynk-unit">${esc(m.unit)}</span>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    return `<div class="st-blynk-multi cols-${cols}" style="--m-cols:${cols};">${itemsHtml}</div>`;
+  }
+
+  const styledHtml = metrics.map(m => renderStationPinDisplay({
+    pin: m.pin, val: m.val, unit: m.unit, low: m.low, high: m.high,
+    style, label: m.label, decimals: m.decimals, color: m.color
+  })).join("");
+  return `<div class="st-multi-styled" style="--m-cols:${cols};">${styledHtml}</div>`;
 }
 
 function deepCloneTabs(tabs){
@@ -6142,16 +6488,30 @@ function patchHomeStationCard(st){
   if(!grid) return false;
   const card = grid.querySelector(`.station-card[data-stid="${st.id}"]`);
   if(!card) return false;
+  const metrics = getStationCardMetrics(st);
+  const isSpanFull = getStationCardSpan(st, metrics.length) === 2;
+  const stMode = getStationStatusMode(st);
+  card.classList.remove("ind-topbar", "ind-topbar_pill", "ind-dot");
+  card.classList.add("ind-" + stMode);
+  card.classList.toggle("is-online", !!st.online);
+  card.classList.toggle("is-offline", !st.online);
+  card.classList.toggle("span-full", isSpanFull);
+  const lbl = st.online ? "Online" : "Offline";
   const dot = card.querySelector(".st-dot");
   if(dot){
     dot.classList.toggle("online", !!st.online);
     dot.classList.toggle("offline", !st.online);
-    dot.title = st.online ? "Online" : "Offline";
+    dot.title = lbl;
+  }
+  const chip = card.querySelector(".st-status-chip");
+  if(chip){
+    chip.classList.toggle("online", !!st.online);
+    chip.classList.toggle("offline", !st.online);
+    if(chip.textContent !== lbl) chip.textContent = lbl;
   }
   const slot = card.querySelector(".st-pin-slot");
   if(slot){
-    const pInfo = getStationPressureInfo(st);
-    const nextHtml = renderStationPinDisplay(pInfo);
+    const nextHtml = renderStationCardMetricsHtml(st);
     if(slot.dataset.pinHtml !== nextHtml){
       slot.dataset.pinHtml = nextHtml;
       slot.innerHTML = nextHtml;
@@ -6172,6 +6532,7 @@ function renderHomeView(scrollActiveBranch=false){
   const sortBtn = document.getElementById("btnHomeSort");
 
   if(!br){
+    grid.classList.remove("single-station");
     if(sortBtn) sortBtn.classList.add("hidden");
     grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
     return;
@@ -6189,28 +6550,42 @@ function renderHomeView(scrollActiveBranch=false){
   }
 
   if(!br.stations.length){
+    grid.classList.remove("single-station");
     grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:var(--primary-d);">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
     return;
   }
 
   const orderedStations = getOrderedStations(br);
+  grid.classList.toggle("single-station", orderedStations.length === 1);
   grid.innerHTML = orderedStations.map(st=>{
-    const pInfo = getStationPressureInfo(st);
-    const noIcon = !!(st.icon && st.icon.kind === "none");
-    const dotHtml = `<span class="st-dot ${st.online?'online':'offline'}" title="${st.online?'Online':'Offline'}"></span>`;
-    const pinHtml = renderStationPinDisplay(pInfo);
+    const metrics = getStationCardMetrics(st);
+    const isSpanFull = getStationCardSpan(st, metrics.length) === 2;
+    const showIco = !!(st.cardShowIcon && st.icon && st.icon.kind !== "none");
+    const isOn = !!st.online;
+    const statusLabel = isOn ? "Online" : "Offline";
+    const nameLen = String(st.name || "").trim().length;
+    const nameSizeCls = nameLen > 20 ? "long-name" : "";
+    const stMode = getStationStatusMode(st);
+    const pinHtml = renderStationCardMetricsHtml(st);
+    const dotHtml = (stMode === "dot")
+      ? `<span class="st-dot ${isOn?'online':'offline'}" title="${statusLabel}"></span>`
+      : "";
+    const chipHtml = (stMode === "topbar_pill")
+      ? `<div class="st-status-chip ${isOn?'online':'offline'}">${statusLabel}</div>`
+      : "";
     return `
-      <div class="station-card" data-stid="${st.id}" onclick="openStation('${st.id}')">
+      <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${isSpanFull?'span-full':''}" data-stid="${st.id}" onclick="openStation('${st.id}')">
         <div class="st-top-row">
-          ${noIcon ? `<div class="st-dot-corner-wrap">${dotHtml}</div>` : `<div class="st-icon-wrap">${renderIcon(st.icon,19,'currentColor')}</div>`}
-          <div class="st-actions" onclick="event.stopPropagation()">
-            <button type="button" class="st-mini-btn" title="Cài đặt trạm" onclick="openStationMenuModal('${st.id}')">${renderIcon('settings',15,'currentColor')}</button>
+          <div class="st-title-group">
+            ${showIco ? `<span class="st-icon-inline">${renderIcon(st.icon,16,'currentColor')}</span>` : ""}
+            <div class="st-name ${nameSizeCls}">${esc(st.name)}</div>
+          </div>
+          <div class="st-top-right">
+            ${dotHtml}
+            <button type="button" class="st-mini-btn" title="Cài đặt trạm" onclick="event.stopPropagation();openStationMenuModal('${st.id}')">${renderIcon('settings',14,'currentColor')}</button>
           </div>
         </div>
-        <div class="st-name-row">
-          ${noIcon ? "" : dotHtml}
-          <div class="st-name">${esc(st.name)}</div>
-        </div>
+        ${chipHtml}
         <div class="st-pin-slot">${pinHtml}</div>
       </div>`;
   }).join("");
@@ -9081,7 +9456,7 @@ async function fbPollNextBackgroundStation(){
   const bgPollStartedAt = Date.now();
   try{
     const prevOnline = !!st.online;
-    const prevPress = getStationPressureInfo(st).val;
+    const prevCardSig = getStationCardMetricsSig(st);
     const prevRun = Boolean(st.pins && st.pins.V1);
     const data = await fbRequest(`/devices/${st.deviceId}`, "GET");
     if(!data){
@@ -9135,11 +9510,11 @@ async function fbPollNextBackgroundStation(){
     if(statusRes.online){
       checkStationAlerts(st, item.branch);
     }
-    const newPress = getStationPressureInfo(st).val;
+    const newCardSig = getStationCardMetricsSig(st);
     const newRun = Boolean(st.pins && st.pins.V1);
     if(!activeStationId){
       updateTopEspStatus();
-      if(prevOnline !== !!st.online || Math.abs(newPress - prevPress) >= 0.05 || prevRun !== newRun){
+      if(prevOnline !== !!st.online || newCardSig !== prevCardSig || prevRun !== newRun){
         if(!patchHomeStationCard(st)) renderHomeView();
       }
     }
@@ -9631,8 +10006,13 @@ window.createNewStation = function(){
     id: uid("st"), deviceId, name, icon: tempIcon,
     useTabs, tabs,
     pressurePin, pressureUnit, pressureLow, pressureHigh,
-    pressureStyle: String(document.getElementById("stPressStyleIn")?.value || "card"),
+    pressureStyle: String(document.getElementById("stPressStyleIn")?.value || "blynk"),
     pressureLabel: String(document.getElementById("stPressLblIn")?.value || "").trim(),
+    pressureColor: "auto",
+    pressureDecimals: 2,
+    cardSpan: "auto",
+    cardShowIcon: false,
+    cardStatusStyle: "topbar",
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase", heartbeat: 1,
     alertRules,
@@ -9864,8 +10244,14 @@ window.confirmCloneStation = function(srcStId){
     pressureUnit: pressUnit,
     pressureLow: pressLow,
     pressureHigh: pressHigh,
-    pressureStyle: String(document.getElementById("clPressStyleIn")?.value || srcP.style || "card"),
+    pressureStyle: String(document.getElementById("clPressStyleIn")?.value || srcP.style || "blynk"),
     pressureLabel: String(document.getElementById("clPressLblIn")?.value || "").trim(),
+    pressureColor: src.pressureColor || "auto",
+    pressureDecimals: (src.pressureDecimals===0||src.pressureDecimals===1||src.pressureDecimals===2) ? src.pressureDecimals : 2,
+    cardSpan: src.cardSpan || "auto",
+    cardShowIcon: !!src.cardShowIcon,
+    cardStatusStyle: getStationStatusMode(src),
+    cardMetrics: Array.isArray(src.cardMetrics) && src.cardMetrics.length ? src.cardMetrics.map((m, idx) => idx===0 ? { ...m, pin: pressPin, unit: pressUnit, low: pressLow, high: pressHigh, label: String(document.getElementById("clPressLblIn")?.value || "").trim() } : { ...m }) : undefined,
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase",
     heartbeat: 1,
@@ -9957,7 +10343,7 @@ window.openStationMenuModal = function(stId){
           <span class="hub-ico" style="background:#F1F5F9;color:#334155;">${renderIcon('settings',17,'#334155')}</span>
           <span>
             <span>Sửa tên, ID &amp; Thông số hiển thị</span>
-            <span class="hub-sub">${esc(pInfo.pin)} (${esc(pInfo.unit)}) • Vàng ≤${pInfo.low} | Đỏ ≥${pInfo.high}</span>
+            <span class="hub-sub">${(function(){ const ms = getStationCardMetrics(st); if(ms.length >= 2) return ms.length + " thông số: " + ms.map(x=>esc(x.pin)).join(", ") + " • Rộng cả hàng"; return esc(pInfo.pin) + (pInfo.unit ? " (" + esc(pInfo.unit) + ")" : "") + " • Vàng ≤" + pInfo.low + " | Đỏ ≥" + pInfo.high; })()}</span>
           </span>
         </span>
         <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -9979,31 +10365,249 @@ window.openStationMenuModal = function(stId){
   `, `<button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>`);
 };
 
+window._edStMetrics = [];
+window._edStPreviewCtx = null;
+
+function renderEdStMetricsListHtml(){
+  const list = Array.isArray(window._edStMetrics) ? window._edStMetrics : [];
+  return list.map((m, idx) => {
+    const isAuto = (String(m.color || "auto") === "auto");
+    return `
+      <div class="st-metric-edit-row" data-midx="${idx}">
+        <div class="st-metric-edit-head">
+          <span>${idx === 0 ? "★ Thông số chính (#1)" : ("Thông số #" + (idx + 1))}</span>
+          ${list.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px;color:#DC2626;" onclick="removeEdStMetric(${idx})">✕ Xóa</button>` : ""}
+        </div>
+        <div class="st-metric-edit-grid3">
+          <div>
+            <label>Nhãn (trống = ẩn)</label>
+            <input value="${esc(m.label)}" placeholder="VD: TÂN LẬP" oninput="updateEdStMetric(${idx},'label',this.value)">
+          </div>
+          <div>
+            <label>Chân Pin</label>
+            <input value="${esc(m.pin)}" placeholder="V10" style="text-transform:uppercase;font-family:monospace;" oninput="updateEdStMetric(${idx},'pin',this.value)">
+          </div>
+          <div>
+            <label>Đơn vị</label>
+            <input value="${esc(m.unit)}" placeholder="bar" oninput="updateEdStMetric(${idx},'unit',this.value)">
+          </div>
+        </div>
+        <div class="st-metric-edit-grid2">
+          <div>
+            <label>Số lẻ</label>
+            <select onchange="updateEdStMetric(${idx},'decimals',Number(this.value))">
+              <option value="2" ${Number(m.decimals)===2?'selected':''}>2 số lẻ (2.48)</option>
+              <option value="1" ${Number(m.decimals)===1?'selected':''}>1 số lẻ (2.4)</option>
+              <option value="0" ${Number(m.decimals)===0?'selected':''}>Nguyên (2)</option>
+            </select>
+          </div>
+          <div>
+            <label>Màu hiển thị</label>
+            <select onchange="updateEdStMetric(${idx},'color',this.value)">
+              ${STATION_METRIC_COLORS.map(c => `<option value="${c.id}" ${String(m.color||'auto')===c.id?'selected':''}>${c.label}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div class="st-metric-thr-row ${isAuto?'':'hidden'}" id="edStMetricThr_${idx}">
+          <div>
+            <label style="color:#B45309;">Ngưỡng Vàng (≤)</label>
+            <input type="number" step="0.1" value="${m.low}" style="color:#B45309;border-color:#FDE68A;background:#FFFBEB;" oninput="updateEdStMetric(${idx},'low',this.value)">
+          </div>
+          <div>
+            <label style="color:#B91C1C;">Ngưỡng Đỏ (≥)</label>
+            <input type="number" step="0.1" value="${m.high}" style="color:#B91C1C;border-color:#FECACA;background:#FEF2F2;" oninput="updateEdStMetric(${idx},'high',this.value)">
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+window.refreshEdStCardPreview = function(){
+  const box = document.getElementById("edStCardPreview");
+  if(!box || !window._edStPreviewCtx) return;
+  const src = window._edStPreviewCtx;
+  const name = (document.getElementById("edStName")?.value || src.name || "TRẠM MẪU").trim();
+  const style = document.getElementById("edStPressStyle")?.value || "blynk";
+  const span = document.getElementById("edStCardSpan")?.value || "auto";
+  const showIco = !!document.getElementById("edStShowIcon")?.checked;
+  const stMode = document.getElementById("edStStatusMode")?.value || "topbar";
+  const metrics = (window._edStMetrics || []).map(m => ({
+    label: m.label, pin: String(m.pin||"V10").toUpperCase(), unit: m.unit,
+    decimals: Number(m.decimals), color: m.color || "auto",
+    low: Number(m.low), high: Number(m.high)
+  }));
+  const isOn = (window._edStPreviewOnline !== undefined) ? !!window._edStPreviewOnline : !!src.online;
+  const statusLabel = isOn ? "Online" : "Offline";
+  const fakeSt = {
+    id: src.id,
+    name,
+    icon: tempIcon,
+    online: isOn,
+    pressureStyle: style,
+    cardSpan: span,
+    cardShowIcon: showIco,
+    cardStatusStyle: stMode,
+    cardMetrics: metrics,
+    pins: src.pins || {}
+  };
+  const isSpan = getStationCardSpan(fakeSt, metrics.length) === 2;
+  const pinHtml = renderStationCardMetricsHtml(fakeSt, style);
+  const nameLen = name.length;
+  const nameSizeCls = nameLen > 20 ? "long-name" : "";
+  const dotHtml = (stMode === "dot") ? `<span class="st-dot ${isOn?'online':'offline'}"></span>` : "";
+  const chipHtml = (stMode === "topbar_pill") ? `<div class="st-status-chip ${isOn?'online':'offline'}">${statusLabel}</div>` : "";
+  const togBtn = document.getElementById("edStPrevOnlineBtn");
+  if(togBtn){
+    togBtn.textContent = isOn ? "Xem thử: Online" : "Xem thử: Offline";
+    togBtn.style.background = isOn ? "rgba(0,210,196,.15)" : "rgba(239,68,68,.14)";
+    togBtn.style.color = isOn ? "#0F766E" : "#DC2626";
+    togBtn.style.borderColor = isOn ? "#00D2C4" : "#EF4444";
+  }
+  box.innerHTML = `
+    <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${isSpan?'span-full':''}" style="${isSpan?'':'max-width:210px;'}">
+      <div class="st-top-row">
+        <div class="st-title-group">
+          ${(showIco && tempIcon && tempIcon.kind!=='none') ? `<span class="st-icon-inline">${renderIcon(tempIcon,16,'currentColor')}</span>` : ""}
+          <div class="st-name ${nameSizeCls}">${esc(name)}</div>
+        </div>
+        <div class="st-top-right">
+          ${dotHtml}
+          <span class="st-mini-btn">${renderIcon('settings',14,'currentColor')}</span>
+        </div>
+      </div>
+      ${chipHtml}
+      <div class="st-pin-slot">${pinHtml}</div>
+    </div>`;
+};
+
+window.updateEdStMetric = function(idx, field, val){
+  const m = window._edStMetrics && window._edStMetrics[idx];
+  if(!m) return;
+  if(field === "pin") m.pin = String(val || "").trim().toUpperCase();
+  else if(field === "label") m.label = String(val || "");
+  else if(field === "unit") m.unit = String(val || "");
+  else if(field === "decimals") m.decimals = (Number(val) === 0 || Number(val) === 1 || Number(val) === 2) ? Number(val) : 2;
+  else if(field === "low") m.low = val === "" ? 0 : Number(val);
+  else if(field === "high") m.high = val === "" ? 0 : Number(val);
+  else if(field === "color"){
+    m.color = String(val || "auto");
+    const thrRow = document.getElementById("edStMetricThr_" + idx);
+    if(thrRow) thrRow.classList.toggle("hidden", m.color !== "auto");
+  }
+  window.refreshEdStCardPreview();
+};
+
+window.addEdStMetric = function(){
+  if(!Array.isArray(window._edStMetrics)) window._edStMetrics = [];
+  if(window._edStMetrics.length >= 6){
+    return showToast("Tối đa 6 thông số hiển thị trên 1 thẻ trạm!");
+  }
+  const n = window._edStMetrics.length;
+  const presetColors = ["amber", "blue", "dark", "green", "red", "purple"];
+  window._edStMetrics.push({
+    label: "THÔNG SỐ " + (n + 1),
+    pin: "V" + (10 + n),
+    unit: "bar",
+    decimals: 2,
+    color: presetColors[n % presetColors.length],
+    low: 0.5,
+    high: 4.5
+  });
+  const listEl = document.getElementById("edStMetricsList");
+  if(listEl) listEl.innerHTML = renderEdStMetricsListHtml();
+  window.refreshEdStCardPreview();
+};
+
+window.removeEdStMetric = function(idx){
+  if(!Array.isArray(window._edStMetrics) || window._edStMetrics.length <= 1) return;
+  window._edStMetrics.splice(idx, 1);
+  const listEl = document.getElementById("edStMetricsList");
+  if(listEl) listEl.innerHTML = renderEdStMetricsListHtml();
+  window.refreshEdStCardPreview();
+};
+
+window.applyStatusModeToAllStations = function(){
+  const mode = String(document.getElementById("edStStatusMode")?.value || "topbar");
+  let count = 0;
+  allStations().forEach(x => {
+    if(x && x.station){
+      x.station.cardStatusStyle = mode;
+      count++;
+    }
+  });
+  saveState(true);
+  renderHomeView();
+  window.refreshEdStCardPreview();
+  const labelObj = STATION_STATUS_MODES.find(m => m.id === mode);
+  showToast(`✅ Đã áp dụng "${labelObj ? labelObj.label : mode}" cho ${count} trạm!`);
+};
+
+window.toggleEdStPreviewOnline = function(){
+  window._edStPreviewOnline = !window._edStPreviewOnline;
+  window.refreshEdStCardPreview();
+};
+
 window.openEditStationModal = function(stId){
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
-  const pInfo = getStationPressureInfo(st);
+  const curStyle = String(st.pressureStyle || "blynk");
+  const curSpan = String(st.cardSpan || "auto");
+  const showIco = !!st.cardShowIcon;
+  const curStatusMode = getStationStatusMode(st);
+  window._edStPreviewOnline = !!st.online;
+  window._edStMetrics = getStationCardMetrics(st).map(m => ({
+    label: m.label, pin: m.pin, unit: m.unit,
+    decimals: m.decimals, color: m.color || "auto",
+    low: m.low, high: m.high
+  }));
+  window._edStPreviewCtx = { id: st.id, name: st.name, online: !!st.online, pins: st.pins || {} };
+
   showModal("Cài đặt Trạm bơm", `
-    <div class="input-group"><label>Tên trạm</label><input id="edStName" value="${esc(st.name)}"></div>
+    <div class="input-group"><label>Tên trạm</label><input id="edStName" value="${esc(st.name)}" oninput="refreshEdStCardPreview()"></div>
     <div class="input-group"><label>Device ID (ESP8266)</label><input id="edStDev" value="${esc(st.deviceId)}" style="font-family:monospace;"></div>
-    <div class="input-group" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px;">
-      <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
-      <div class="flex gap-8" style="margin-bottom:8px;">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="edStPressLbl" value="${esc(pInfo.label)}" placeholder="VD: Áp lực, Ampe, Hz" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
-        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="edStPressPin" value="${esc(pInfo.pin)}" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
-        <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="edStPressUnit" value="${esc(pInfo.unit)}" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
+    <div class="st-card-preview-wrap">
+      <div class="flex-between gap-6" style="margin-bottom:6px;">
+        <div class="st-card-preview-lbl" style="margin-bottom:0;">Xem trước thẻ trạm</div>
+        <button type="button" id="edStPrevOnlineBtn" class="btn btn-sm" style="padding:3px 9px;font-size:10.5px;border:1px solid #00D2C4;background:rgba(0,210,196,.15);color:#0F766E;border-radius:999px;" onclick="toggleEdStPreviewOnline()">Xem thử: Online</button>
+      </div>
+      <div id="edStCardPreview"></div>
+    </div>
+    <div class="input-group" style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;">
+      <div class="flex-between gap-6" style="margin-bottom:8px;flex-wrap:wrap;">
+        <div style="font-size:11.5px;font-weight:800;color:#0369A1;">Thông số hiển thị trên thẻ (1–6)</div>
+        <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:11px;" onclick="addEdStMetric()">+ Thêm thông số</button>
+      </div>
+      <div class="flex gap-8" style="margin-bottom:8px;flex-wrap:wrap;">
+        <div class="input-group" style="flex:1;min-width:130px;margin-bottom:0;">
+          <label style="font-size:10.5px;">Kiểu hiển thị</label>
+          <select id="edStPressStyle" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="refreshEdStCardPreview()">
+            ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}" ${curStyle===s.id?'selected':''}>${s.label}</option>`).join("")}
+          </select>
+        </div>
+        <div class="input-group" style="flex:1;min-width:130px;margin-bottom:0;">
+          <label style="font-size:10.5px;">Độ rộng thẻ</label>
+          <select id="edStCardSpan" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="refreshEdStCardPreview()">
+            <option value="auto" ${curSpan==='auto'?'selected':''}>Tự động (mở rộng khi ≥2 mục)</option>
+            <option value="2" ${curSpan==='2'?'selected':''}>Rộng cả hàng (như Trạm Tân Lập)</option>
+            <option value="1" ${curSpan==='1'?'selected':''}>Gọn 1/2 hàng (2 cột)</option>
+          </select>
+        </div>
       </div>
       <div class="input-group" style="margin-bottom:8px;">
-        <label style="font-size:11px;">Kiểu hiển thị trên thẻ</label>
-        <select id="edStPressStyle" style="padding:6px 8px;font-size:12px;font-weight:700;">
-          ${STATION_PIN_STYLES.map(s=>`<option value="${s.id}" ${pInfo.style===s.id?'selected':''}>${s.label}</option>`).join("")}
-        </select>
+        <label style="font-size:10.5px;">Kiểu báo trạng thái Online / Offline</label>
+        <div class="flex gap-6">
+          <select id="edStStatusMode" style="flex:1;min-width:0;padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="refreshEdStCardPreview()">
+            ${STATION_STATUS_MODES.map(m=>`<option value="${m.id}" ${curStatusMode===m.id?'selected':''}>${m.label}</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 8px;font-size:10.5px;white-space:nowrap;" onclick="applyStatusModeToAllStations()" title="Áp dụng kiểu báo Online/Offline này cho toàn bộ các trạm">Áp dụng tất cả</button>
+        </div>
       </div>
-      <div class="flex gap-8">
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B45309;">Ngưỡng thấp (Vàng, ≤)</label><input id="edStPressLow" type="number" step="0.1" value="${pInfo.low}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B45309;border-color:#FDE68A;background:#FFFBEB;"></div>
-        <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;color:#B91C1C;">Ngưỡng cao (Đỏ, ≥)</label><input id="edStPressHigh" type="number" step="0.1" value="${pInfo.high}" style="padding:6px 8px;font-size:12px;font-weight:700;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;"></div>
-      </div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;cursor:pointer;margin-bottom:6px;">
+        <input type="checkbox" id="edStShowIcon" ${showIco?'checked':''} style="width:auto;" onchange="refreshEdStCardPreview()">
+        Hiện icon nhỏ cạnh tên trạm
+      </label>
+      <div id="edStMetricsList" class="st-metric-edit-list">${renderEdStMetricsListHtml()}</div>
     </div>
     ${buildIconPickerHtml(st.icon)}
   `, `
@@ -10012,31 +10616,56 @@ window.openEditStationModal = function(stId){
     <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
     <button type="button" class="btn btn-primary" onclick="saveEditStation('${st.id}')">Lưu</button>
   `);
+  window.refreshEdStCardPreview();
 };
 window.saveEditStation = function(stId){
   const info = getStation(stId);
   if(!info) return;
-  const rawLow  = document.getElementById("edStPressLow")?.value;
-  const rawHigh = document.getElementById("edStPressHigh")?.value;
-  const lowNum  = (rawLow !== undefined && rawLow !== "") ? Number(rawLow) : 0.5;
-  const highNum = (rawHigh !== undefined && rawHigh !== "") ? Number(rawHigh) : 4.5;
-  if(isNaN(lowNum) || isNaN(highNum) || lowNum >= highNum){
-    return showToast("Ngưỡng thấp phải nhỏ hơn ngưỡng cao!");
+  const rawList = Array.isArray(window._edStMetrics) && window._edStMetrics.length
+    ? window._edStMetrics
+    : [{ label:"ÁP LỰC", pin:"V10", unit:"bar", decimals:2, color:"auto", low:0.5, high:4.5 }];
+  const cleanMetrics = [];
+  for(let i = 0; i < rawList.length; i++){
+    const m = rawList[i];
+    const pin = String(m.pin || "").trim().toUpperCase();
+    if(!pin) return showToast(`Vui lòng nhập Chân Pin cho Thông số #${i+1}!`);
+    const lowNum = (!isNaN(Number(m.low)) && isFinite(Number(m.low))) ? Number(m.low) : 0.5;
+    const highNum = (!isNaN(Number(m.high)) && isFinite(Number(m.high))) ? Number(m.high) : 4.5;
+    if(String(m.color || "auto") === "auto" && lowNum >= highNum){
+      return showToast(`Thông số #${i+1}: Ngưỡng Vàng phải nhỏ hơn Ngưỡng Đỏ!`);
+    }
+    const dec = (Number(m.decimals) === 0 || Number(m.decimals) === 1 || Number(m.decimals) === 2) ? Number(m.decimals) : 2;
+    cleanMetrics.push({
+      label: String(m.label || "").trim(),
+      pin,
+      unit: String(m.unit || "").trim(),
+      decimals: dec,
+      color: String(m.color || "auto"),
+      low: lowNum,
+      high: highNum
+    });
   }
   const nextDevId = slugifyDeviceId(document.getElementById("edStDev").value) || info.station.deviceId;
   if(allStations().some(x => x.station.id !== stId && x.station.deviceId === nextDevId)){
     return showToast("Device ID này đã trùng với trạm khác!");
   }
+  const first = cleanMetrics[0];
   info.station.name = document.getElementById("edStName").value.trim() || info.station.name;
   info.station.deviceId = nextDevId;
-  info.station.pressurePin = String(document.getElementById("edStPressPin")?.value || "").trim().toUpperCase() || "V10";
-  info.station.pressureUnit = String(document.getElementById("edStPressUnit")?.value || "").trim() || "bar";
-  info.station.pressureLow = lowNum;
-  info.station.pressureHigh = highNum;
-  info.station.pressureStyle = String(document.getElementById("edStPressStyle")?.value || "card");
-  info.station.pressureLabel = String(document.getElementById("edStPressLbl")?.value || "").trim();
+  info.station.cardMetrics = cleanMetrics;
+  info.station.cardSpan = String(document.getElementById("edStCardSpan")?.value || "auto");
+  info.station.cardShowIcon = !!document.getElementById("edStShowIcon")?.checked;
+  info.station.cardStatusStyle = String(document.getElementById("edStStatusMode")?.value || "topbar");
+  info.station.pressurePin = first.pin;
+  info.station.pressureUnit = first.unit;
+  info.station.pressureLow = first.low;
+  info.station.pressureHigh = first.high;
+  info.station.pressureStyle = String(document.getElementById("edStPressStyle")?.value || "blynk");
+  info.station.pressureLabel = first.label;
+  info.station.pressureColor = first.color;
+  info.station.pressureDecimals = first.decimals;
   info.station.icon = tempIcon;
-  addAudit("Sửa cài đặt trạm", `${info.station.name} (${nextDevId})`, info.station, info.branch);
+  addAudit("Sửa cài đặt trạm", `${info.station.name} (${nextDevId}, ${cleanMetrics.length} thông số)`, info.station, info.branch);
   saveState(true); closeModal(); renderApp();
   showToast("Đã lưu cài đặt trạm " + info.station.name);
 };
@@ -12776,7 +13405,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.69 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.72 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12966,7 +13595,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.69 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.72 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13560,7 +14189,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.69) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.72) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -15714,7 +16343,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.69:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.72:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

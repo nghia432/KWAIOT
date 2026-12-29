@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=561">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=561">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=561">
+<link rel="manifest" href="manifest.json?v=564">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=564">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=564">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -29,8 +29,8 @@
   --notch-pad:0px; --safe-top:max(env(safe-area-inset-top, 0px), var(--notch-pad, 0px));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{margin:0;padding:0;overflow-x:clip;overscroll-behavior:none;overscroll-behavior-y:none;}
-body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip;overscroll-behavior:none;overscroll-behavior-y:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;}
+html{margin:0;padding:0;overflow-x:clip;overscroll-behavior-x:none;overscroll-behavior-y:auto;}
+body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip;overscroll-behavior-x:none;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;}
 html.edit-mode-active,body.edit-mode-active{overscroll-behavior-y:none!important;}
 html.modal-open,body.modal-open{overscroll-behavior:none!important;overflow:hidden!important;}
 html.modal-open .fx-item,html.modal-open .wave-1,html.modal-open .wave-2,html.modal-open .wave-3,html.modal-open .tank-wave{animation-play-state:paused!important;}
@@ -700,7 +700,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.61) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.64) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -866,7 +866,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.61) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.64) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -956,7 +956,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.61 APK</span>
+          <span class="badge badge-sky">v5.64 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1021,7 +1021,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.61</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.64</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2662,7 +2662,7 @@ document.addEventListener("click", function(ev){
 document.addEventListener("touchstart", function(ev){
   if(!ev.touches || ev.touches.length !== 1) return;
   const t = ev.target;
-  if(t && t.closest && t.closest("button, .btn, .confirm-box, .sw-icon-wrap, .sw-card-btn, .sw-round, .sw-rocker, .push-btn, .step-btn, .seg-item")){
+  if(t && t.closest && t.closest("button, .btn, .confirm-box, .modal, .sw-icon-wrap, .sw-card-btn, .sw-round, .sw-rocker, .push-btn, .step-btn, .seg-item, input[type=range]")){
     window._kwaBtnTouchStartY = ev.touches[0].clientY;
   } else {
     window._kwaBtnTouchStartY = null;
@@ -2981,7 +2981,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.61": ["Version v5.61", "版本 v5.61", "Version v5.61"],
+  "Phiên bản v5.64": ["Version v5.64", "版本 v5.64", "Version v5.64"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -9270,6 +9270,7 @@ function showModal(title, bodyHtml, footHtml=""){
 window.closeModal = function(){
   openSubpageCtx = null;
   stopOtaModalLivePoll();
+  if(_aiConvertAbortCtrl){ try{ _aiConvertAbortCtrl.abort(); }catch(_){} _aiConvertAbortCtrl = null; }
   _backdropDownKind = "";
   activateModalClickShield(260);
   const mr = document.getElementById("modalRoot");
@@ -12702,7 +12703,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.61 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.64 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12892,7 +12893,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.61 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.64 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13486,24 +13487,35 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.61) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.64) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
-const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v1";
+const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
 const GEMINI_UNSUPPORTED_KEY = "kwa_iot_gemini_unsupported_v1";
 const GEMINI_SELECTED_MODEL_KEY = "kwa_iot_gemini_selected_model_v1";
 
-// Danh sách model hiện hành mặc định (cập nhật cuối 2026 — đã loại bỏ hoàn toàn gemini-2.5-flash & các bản cũ)
+// Danh sách mặc định cho quét UI nhanh (ưu tiên phản hồi nhanh)
 const GEMINI_DEFAULT_ACTIVE_MODELS = [
   "gemini-3.8-flash",
   "gemini-helium",
-  "gemini-4-hydrogen",
   "gemini-4-neon",
+  "gemini-4-hydrogen",
   "gemini-3.5-flash",
   "gemini-3.5-flash-lite",
   "gemini-4-carbon",
   "gemini-4-argon",
   "gemini-3.1-flash-lite"
+];
+
+// Danh sách mặc định ưu tiên cho xuất/chuyển đổi mã nguồn C++ (ưu tiên dòng chuyên lập trình, suy luận sâu, output lớn)
+const GEMINI_DEFAULT_CODE_MODELS = [
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-3.8-flash",
+  "gemini-helium",
+  "gemini-3.5-flash"
 ];
 
 function getUnsupportedGeminiModelsSet(){
@@ -13572,34 +13584,117 @@ function isGeminiModelDeprecatedOrNonText(idRaw, descRaw=""){
   return false;
 }
 
-function scoreGeminiModelForCoding(idRaw){
+function scoreGeminiModelForTask(idRaw, meta={}, task="ui"){
   const id = String(idRaw || "").replace(/^models\//i, "").trim().toLowerCase();
-  // Điểm ưu tiên theo thế hệ mới nhất & tốc độ/chi phí tốt cho đọc/chuyển code
-  const explicit = {
+  const desc = String((meta && (meta.description || meta.desc)) || "").toLowerCase();
+  const outLimit = Number((meta && (meta.outputTokenLimit || meta.outLimit)) || 0);
+  const inLimit = Number((meta && (meta.inputTokenLimit || meta.inLimit)) || 0);
+  const hasThinking = Boolean(meta && meta.thinking) || /thinking|reason/i.test(id + " " + desc);
+
+  let sc = 0;
+  if(task === "code"){
+    // Hồ sơ CHUYÊN LẬP TRÌNH C++: ưu tiên dòng Pro / Flagship / Thinking / Output >= 65K để không cắt code & giữ chuẩn logic bảo vệ
+    const explicitCode = {
+      "gemini-4-argon": 1120,
+      "gemini-4-carbon": 1100,
+      "gemini-4-hydrogen": 1070,
+      "gemini-4-neon": 1030,
+      "gemini-3.8-flash": 1010,
+      "gemini-helium": 990,
+      "gemini-3.5-pro": 1040,
+      "gemini-3.5-flash": 950,
+      "gemini-3-pro": 1000,
+      "gemini-3.5-flash-lite": 810,
+      "gemini-3.1-flash-lite": 790
+    };
+    if(explicitCode[id] != null){
+      sc = explicitCode[id];
+    } else {
+      sc = 720;
+      const verM = id.match(/^gemini-(\d+)(?:\.(\d+))?/);
+      if(verM){
+        const maj = Number(verM[1]) || 0;
+        const min = Number(verM[2]) || 0;
+        sc = maj * 220 + min * 22;
+      }
+      if(/\b(pro|ultra|code|coder|argon|carbon|hydrogen)\b/.test(id)) sc += 120;
+      else if(id.includes("flash") && !id.includes("lite")) sc += 65;
+      else if(/\b(lite|nano|mini|8b)\b/.test(id)) sc -= 110;
+      if(id.includes("preview") || id.includes("exp")) sc -= 12;
+    }
+    // Thưởng/phạt theo giới hạn token thực tế từ Google v1beta/models
+    if(outLimit >= 65536) sc += 130;
+    else if(outLimit >= 32768) sc += 70;
+    else if(outLimit > 0 && outLimit < 16384) sc -= 220;
+    if(inLimit >= 200000) sc += 35;
+    if(hasThinking) sc += 40;
+    if(/(coding|code|program|software|reason|complex|agentic|most capable|flagship|advanced)/i.test(desc)) sc += 45;
+    if(/(lightweight|cost-efficient|high-frequency|simple tasks|smallest)/i.test(desc)) sc -= 60;
+    return sc;
+  }
+
+  // Hồ sơ UI NHANH (quét JSON bố cục 7 Tab trong 3–8 giây)
+  const explicitUi = {
     "gemini-3.8-flash": 980,
     "gemini-helium": 970,
-    "gemini-4-hydrogen": 960,
-    "gemini-4-neon": 950,
-    "gemini-3.5-flash": 930,
+    "gemini-4-neon": 960,
+    "gemini-4-hydrogen": 950,
+    "gemini-3.5-flash": 935,
     "gemini-3.5-flash-lite": 920,
     "gemini-4-carbon": 910,
     "gemini-4-argon": 900,
-    "gemini-3.1-flash-lite": 880
+    "gemini-3.1-flash-lite": 885
   };
-  if(explicit[id] != null) return explicit[id];
-  // Tự động chấm điểm cho các thế hệ tương lai Google phát hành sau này (VD: gemini-4.5-flash, gemini-5-flash...)
-  let sc = 700;
+  if(explicitUi[id] != null) return explicitUi[id];
+  sc = 700;
   const verM = id.match(/^gemini-(\d+)(?:\.(\d+))?/);
   if(verM){
     const maj = Number(verM[1]) || 0;
     const min = Number(verM[2]) || 0;
     sc = maj * 200 + min * 18;
   }
-  if(id.includes("flash") && !id.includes("lite")) sc += 45;
-  else if(id.includes("flash-lite")) sc += 30;
-  else if(id.includes("pro")) sc += 35;
+  if(id.includes("flash") && !id.includes("lite")) sc += 50;
+  else if(id.includes("flash-lite")) sc += 35;
+  else if(id.includes("pro")) sc += 30;
   if(id.includes("preview") || id.includes("exp")) sc -= 15;
   return sc;
+}
+
+function getGeminiModelMetaById(modelId){
+  const target = String(modelId || "").replace(/^models\//i, "").trim().toLowerCase();
+  if(!target) return null;
+  const cache = getGeminiModelsCache();
+  if(cache && Array.isArray(cache.models)){
+    const hit = cache.models.find(m => String(m.id || "").toLowerCase() === target);
+    if(hit) return hit;
+  }
+  return null;
+}
+
+function buildGeminiRequestBodyForModel(requestBody, modelId){
+  const mMeta = getGeminiModelMetaById(modelId);
+  if(requestBody && requestBody.generationConfig && mMeta && mMeta.outLimit > 0){
+    const reqMax = Number(requestBody.generationConfig.maxOutputTokens);
+    if(reqMax > mMeta.outLimit){
+      return Object.assign({}, requestBody, {
+        generationConfig: Object.assign({}, requestBody.generationConfig, {
+          maxOutputTokens: mMeta.outLimit
+        })
+      });
+    }
+  }
+  return requestBody;
+}
+
+function formatGeminiModelCodeTag(m){
+  if(!m) return "";
+  const parts = [];
+  if(m.outLimit >= 65536) parts.push("65K");
+  else if(m.outLimit >= 32768) parts.push("32K");
+  else if(m.outLimit > 0) parts.push(Math.round(m.outLimit / 1024) + "K");
+  if(Number(m.scoreCode || 0) >= 1120) parts.push("Chuyên Code");
+  else if(Number(m.scoreCode || 0) >= 1000) parts.push("Code tốt");
+  return parts.length ? (" [" + parts.join(" • ") + "]") : "";
 }
 
 async function fetchSupportedGeminiModels(apiKey, forceRefresh=false){
@@ -13633,14 +13728,26 @@ async function fetchSupportedGeminiModels(apiKey, forceRefresh=false){
         removedCount++;
         return;
       }
+      const outLimit = Number(m.outputTokenLimit) || 0;
+      const inLimit = Number(m.inputTokenLimit) || 0;
+      const desc = String(m.description || "").slice(0, 220);
+      const thinking = Boolean(m.thinking);
+      const scoreUi = scoreGeminiModelForTask(id, m, "ui");
+      const scoreCode = scoreGeminiModelForTask(id, m, "code");
       alive.push({
         id,
         label: String(m.displayName || id),
-        score: scoreGeminiModelForCoding(id)
+        desc,
+        outLimit,
+        inLimit,
+        thinking,
+        score: scoreUi,
+        scoreUi,
+        scoreCode
       });
     });
 
-    alive.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    alive.sort((a, b) => (b.scoreUi - a.scoreUi) || a.id.localeCompare(b.id));
     if(alive.length){
       try{
         localStorage.setItem(GEMINI_MODELS_CACHE_KEY, JSON.stringify({
@@ -13656,7 +13763,9 @@ async function fetchSupportedGeminiModels(apiKey, forceRefresh=false){
   }
 }
 
-function getOrderedGeminiCandidateIds(){
+function getOrderedGeminiCandidateIds(task="ui", opts={}){
+  const isCodeTask = (task === "code");
+  const preferBestCode = isCodeTask && (opts.preferBestCode !== false);
   const unsupported = getUnsupportedGeminiModelsSet();
   const cache = getGeminiModelsCache();
   const pref = getSavedGeminiModelPref();
@@ -13670,11 +13779,28 @@ function getOrderedGeminiCandidateIds(){
     seen.add(low);
     out.push(c);
   };
-  if(pref && pref !== "auto") pushIfOk(pref);
-  if(cache && Array.isArray(cache.models)){
-    cache.models.forEach(m => pushIfOk(m.id));
+  // Nếu không ở chế độ "Tự ưu tiên AI chuyên Code" thì tôn trọng model người dùng chọn đích danh trước
+  if(pref && pref !== "auto" && !preferBestCode){
+    pushIfOk(pref);
   }
-  GEMINI_DEFAULT_ACTIVE_MODELS.forEach(pushIfOk);
+  if(cache && Array.isArray(cache.models)){
+    const sorted = cache.models.slice().sort((a, b) => {
+      if(isCodeTask){
+        const scA = Number(a.scoreCode != null ? a.scoreCode : scoreGeminiModelForTask(a.id, a, "code"));
+        const scB = Number(b.scoreCode != null ? b.scoreCode : scoreGeminiModelForTask(b.id, b, "code"));
+        return (scB - scA) || a.id.localeCompare(b.id);
+      }
+      const scA = Number(a.scoreUi != null ? a.scoreUi : scoreGeminiModelForTask(a.id, a, "ui"));
+      const scB = Number(b.scoreUi != null ? b.scoreUi : scoreGeminiModelForTask(b.id, b, "ui"));
+      return (scB - scA) || a.id.localeCompare(b.id);
+    });
+    sorted.forEach(m => pushIfOk(m.id));
+  }
+  if(pref && pref !== "auto" && preferBestCode){
+    pushIfOk(pref);
+  }
+  const defaults = isCodeTask ? GEMINI_DEFAULT_CODE_MODELS : GEMINI_DEFAULT_ACTIVE_MODELS;
+  defaults.forEach(pushIfOk);
   return out;
 }
 
@@ -13698,8 +13824,9 @@ async function callGeminiWithAutoFallback(apiKey, requestBody, opts={}){
     // Nếu lỗi tạm thời vẫn tiếp tục dùng danh sách mặc định hiện hành
   }
 
-  let candidates = getOrderedGeminiCandidateIds();
-  if(!candidates.length) candidates = GEMINI_DEFAULT_ACTIVE_MODELS.slice();
+  const task = opts.task || "ui";
+  let candidates = getOrderedGeminiCandidateIds(task, { preferBestCode: opts.preferBestCode });
+  if(!candidates.length) candidates = (task === "code" ? GEMINI_DEFAULT_CODE_MODELS : GEMINI_DEFAULT_ACTIVE_MODELS).slice();
   const maxTry = Math.min(candidates.length, 5);
   let lastErr = "Không kết nối được Gemini AI";
   const autoRemoved = [];
@@ -13713,7 +13840,7 @@ async function callGeminiWithAutoFallback(apiKey, requestBody, opts={}){
       const resp = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestBody),
+        body: JSON.stringify(buildGeminiRequestBodyForModel(requestBody, modelId)),
         signal: ctrl ? ctrl.signal : undefined
       });
       const data = await resp.json().catch(()=>({}));
@@ -13752,15 +13879,225 @@ async function callGeminiWithAutoFallback(apiKey, requestBody, opts={}){
   throw new Error(lastErr);
 }
 
+let _aiConvertAbortCtrl = null;
+
+function parseGeminiSseLine(line, acc){
+  const trimmed = String(line || "").trim();
+  if(!trimmed.startsWith("data:")) return;
+  const jsonStr = trimmed.slice(5).trim();
+  if(!jsonStr || jsonStr === "[DONE]") return;
+  try{
+    const obj = JSON.parse(jsonStr);
+    const cand = obj && obj.candidates && obj.candidates[0];
+    if(!cand) return;
+    if(cand.finishReason) acc.finishReason = cand.finishReason;
+    const parts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+    for(let i = 0; i < parts.length; i++){
+      const p = parts[i];
+      if(!p || typeof p.text !== "string") continue;
+      if(p.thought){
+        acc.thinkingChars += p.text.length;
+      } else {
+        acc.text += p.text;
+        acc.chars = acc.text.length;
+        for(let k = 0; k < p.text.length; k++){
+          if(p.text.charCodeAt(k) === 10) acc.lines++;
+        }
+      }
+    }
+  }catch(_){}
+}
+
+async function callGeminiStreamWithAutoFallback(apiKey, requestBody, opts={}){
+  const idleTimeoutMs = Number(opts.idleTimeoutMs) > 0 ? Number(opts.idleTimeoutMs) : 70000;
+  const maxTotalMs = Number(opts.maxTotalMs) > 0 ? Number(opts.maxTotalMs) : 240000;
+  const onProgress = (typeof opts.onProgress === "function") ? opts.onProgress : null;
+  const extSignal = opts.externalSignal || null;
+  const startedAt = Date.now();
+
+  try{
+    await fetchSupportedGeminiModels(apiKey, false);
+  }catch(_){}
+
+  const task = opts.task || "code";
+  let candidates = getOrderedGeminiCandidateIds(task, { preferBestCode: opts.preferBestCode });
+  if(!candidates.length) candidates = (task === "code" ? GEMINI_DEFAULT_CODE_MODELS : GEMINI_DEFAULT_ACTIVE_MODELS).slice();
+  const maxTry = Math.min(candidates.length, Number(opts.maxTry) > 0 ? Number(opts.maxTry) : 2);
+  let lastErr = "Không kết nối được Gemini AI";
+  const autoRemoved = [];
+
+  for(let i = 0; i < maxTry; i++){
+    if(extSignal && extSignal.aborted){
+      throw new Error("Đã hủy chuyển đổi theo yêu cầu.");
+    }
+    const modelId = candidates[i];
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    let timedOutReason = "";
+    let idleTimer = null;
+    let totalTimer = null;
+
+    const resetIdleTimer = ()=>{
+      if(!ctrl) return;
+      if(idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(()=>{
+        timedOutReason = `Quá ${Math.round(idleTimeoutMs/1000)}s không nhận thêm dữ liệu từ ${modelId}`;
+        try{ ctrl.abort(); }catch(_){}
+      }, idleTimeoutMs);
+    };
+    const onExtAbort = ()=>{
+      timedOutReason = "USER_CANCEL";
+      if(ctrl){ try{ ctrl.abort(); }catch(_){} }
+    };
+    if(extSignal){
+      extSignal.addEventListener("abort", onExtAbort, { once: true });
+    }
+    if(ctrl){
+      resetIdleTimer();
+      totalTimer = setTimeout(()=>{
+        timedOutReason = `Quá giới hạn tổng ${Math.round(maxTotalMs/1000)}s trên ${modelId}`;
+        try{ ctrl.abort(); }catch(_){}
+      }, maxTotalMs);
+    }
+
+    if(onProgress){
+      onProgress({ phase:"connecting", modelId, chars:0, lines:0, thinkingChars:0, attempt:i+1, maxTry, elapsedSec:Math.floor((Date.now()-startedAt)/1000) });
+    }
+
+    try{
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildGeminiRequestBodyForModel(requestBody, modelId)),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if(!resp.ok){
+        const errData = await resp.json().catch(()=>({}));
+        const errMsg = (errData && errData.error && errData.error.message) ? errData.error.message : ("HTTP " + resp.status);
+        lastErr = `${modelId}: ${errMsg}`;
+        if(isInvalidApiKeyError(resp.status, errMsg)){
+          throw new Error("API Key không hợp lệ hoặc chưa bật quyền (" + errMsg + ")");
+        }
+        if(isUnsupportedModelError(resp.status, errMsg)){
+          markGeminiModelUnsupported(modelId);
+          autoRemoved.push(modelId);
+          continue;
+        }
+        if(resp.status === 429 || resp.status === 503 || resp.status === 500){
+          continue;
+        }
+        throw new Error(lastErr);
+      }
+
+      const acc = { text:"", chars:0, lines:1, thinkingChars:0, finishReason:"" };
+      let lastReportAt = 0;
+
+      if(resp.body && typeof resp.body.getReader === "function" && typeof TextDecoder !== "undefined"){
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buf = "";
+        while(true){
+          const chunk = await reader.read();
+          if(chunk.done) break;
+          resetIdleTimer();
+          buf += decoder.decode(chunk.value, { stream: true });
+          let nlIdx;
+          while((nlIdx = buf.indexOf("\n")) !== -1){
+            const line = buf.slice(0, nlIdx);
+            buf = buf.slice(nlIdx + 1);
+            parseGeminiSseLine(line, acc);
+          }
+          const now = Date.now();
+          if(onProgress && (now - lastReportAt) >= 250){
+            lastReportAt = now;
+            onProgress({
+              phase: acc.chars > 0 ? "streaming" : "thinking",
+              modelId,
+              chars: acc.chars,
+              lines: acc.lines,
+              thinkingChars: acc.thinkingChars,
+              attempt: i + 1,
+              maxTry,
+              elapsedSec: Math.floor((now - startedAt) / 1000)
+            });
+          }
+        }
+        buf += decoder.decode();
+        if(buf.trim()){
+          buf.split(/\r?\n/).forEach(l => parseGeminiSseLine(l, acc));
+        }
+      } else {
+        const fullTxt = await resp.text();
+        fullTxt.split(/\r?\n/).forEach(l => parseGeminiSseLine(l, acc));
+      }
+
+      if(acc.text.trim().length >= 80){
+        return { text: acc.text, finishReason: acc.finishReason, modelId, autoRemoved };
+      }
+      lastErr = `${modelId}: Phản hồi rỗng hoặc bị cắt ngắn`;
+      continue;
+    }catch(e){
+      if(timedOutReason === "USER_CANCEL" || (extSignal && extSignal.aborted)){
+        throw new Error("Đã hủy chuyển đổi theo yêu cầu.");
+      }
+      if(e && e.name === "AbortError"){
+        lastErr = timedOutReason || `${modelId}: Quá thời gian chờ`;
+        // Nếu model đầu đã quá thời gian, chỉ thử thêm 1 model dự phòng kế tiếp rồi báo rõ lỗi
+        continue;
+      }
+      if(i === maxTry - 1 || /API Key không hợp lệ/i.test(String(e && e.message || ""))){
+        throw e;
+      }
+      lastErr = e && e.message ? e.message : String(e);
+    }finally{
+      if(idleTimer) clearTimeout(idleTimer);
+      if(totalTimer) clearTimeout(totalTimer);
+      if(extSignal){ try{ extSignal.removeEventListener("abort", onExtAbort); }catch(_){} }
+    }
+  }
+  throw new Error(lastErr);
+}
+
 function renderGeminiModelOptionsHtml(){
   const pref = getSavedGeminiModelPref();
-  const cands = getOrderedGeminiCandidateIds();
-  const topLabel = cands.length ? ` (đang ưu tiên: ${cands[0]})` : "";
-  const opts = [`<option value="auto" ${pref==='auto'?'selected':''}>🤖 Tự động chọn AI mới nhất${esc(topLabel)}</option>`];
-  cands.slice(0, 12).forEach(id => {
-    opts.push(`<option value="${esc(id)}" ${pref===id?'selected':''}>${esc(id)}</option>`);
+  const uiCands = getOrderedGeminiCandidateIds("ui");
+  const codeCands = getOrderedGeminiCandidateIds("code", { preferBestCode: true });
+  const topUi = uiCands[0] || "";
+  const topCode = codeCands[0] || "";
+  const autoDesc = (topCode && topUi && topCode !== topUi)
+    ? ` (UI: ${topUi} • C++: ${topCode})`
+    : (topCode ? ` (đang ưu tiên: ${topCode})` : "");
+  const opts = [`<option value="auto" ${pref==='auto'?'selected':''}>🤖 Tự động chọn AI tốt nhất${esc(autoDesc)}</option>`];
+  const merged = [];
+  const seen = new Set();
+  codeCands.concat(uiCands).forEach(id => {
+    const k = id.toLowerCase();
+    if(!seen.has(k)){ seen.add(k); merged.push(id); }
+  });
+  merged.slice(0, 14).forEach(id => {
+    const meta = getGeminiModelMetaById(id);
+    const tag = formatGeminiModelCodeTag(meta);
+    opts.push(`<option value="${esc(id)}" ${pref===id?'selected':''}>${esc(id + tag)}</option>`);
   });
   return opts.join("");
+}
+
+function renderBestCodeModelHintHtml(){
+  const preferCode = !aiUiCtx || aiUiCtx.convPreferCodeAi !== false;
+  const codeCands = getOrderedGeminiCandidateIds("code", { preferBestCode: preferCode });
+  const top1 = codeCands[0] || "gemini-4-argon";
+  const top2 = codeCands[1] || "";
+  const m1 = getGeminiModelMetaById(top1);
+  const tag1 = formatGeminiModelCodeTag(m1);
+  if(preferCode){
+    return `🎯 Tự ưu tiên AI mạnh lập trình C++: <b>${esc(top1)}${esc(tag1)}</b>${top2 ? ` → dự phòng <b>${esc(top2)}</b>` : ""}`;
+  }
+  return `🎯 Đang dùng model đã chọn thủ công: <b>${esc(top1)}${esc(tag1)}</b>`;
+}
+
+function refreshBestCodeModelHint(){
+  const el = document.getElementById("aiBestCodeModelHint");
+  if(el) el.innerHTML = renderBestCodeModelHintHtml();
 }
 
 const SMART_TAB_CATALOG = [
@@ -14623,7 +14960,8 @@ window.openAiCodeUiModal = function(stId=null){
     convertedCode: "",
     convertedMeta: null,
     convIncludeOta: true,
-    convKeepPcf: true
+    convKeepPcf: true,
+    convPreferCodeAi: true
   };
   const savedKey = getSavedGeminiKey();
 
@@ -14674,8 +15012,16 @@ window.openAiCodeUiModal = function(stId=null){
           <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;">
             <input type="checkbox" id="aiConvPcfChk" checked style="width:auto;" onchange="setAiConvOpt('pcf',this.checked)"> Giữ bơm PCF8575 khi OTA
           </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;">
+            <input type="checkbox" id="aiConvBestCodeChk" checked style="width:auto;" onchange="setAiConvOpt('bestcode',this.checked)"> 🧠 Tự ưu tiên AI chuyên Code C++
+          </label>
         </div>
-        <button type="button" id="btnConvertBlynkToFb" class="btn btn-emerald btn-sm" style="width:100%;" onclick="runBlynkToFirebaseConvert()">🔄 Chuyển Code Blynk → Firebase (Gemini AI)</button>
+        <div id="aiBestCodeModelHint" style="font-size:10.5px;color:var(--primary-d);margin-bottom:6px;line-height:1.35;">${renderBestCodeModelHintHtml()}</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" id="btnConvertBlynkToFb" class="btn btn-emerald btn-sm" style="flex:1;" onclick="runBlynkToFirebaseConvert()">🔄 Chuyển Code Blynk → Firebase (Gemini AI)</button>
+          <button type="button" id="btnCancelConvertFb" class="btn btn-danger btn-sm hidden" style="padding:6px 10px;" onclick="cancelBlynkToFirebaseConvert()">⏹ Hủy</button>
+        </div>
+        <div id="aiConvertProgressBox" class="hidden" style="margin-top:6px;padding:7px 9px;border-radius:9px;font-size:11px;line-height:1.4;"></div>
       </div>
     </div>
     <div id="aiConvertResultBox">${renderAiConvertResultHtml()}</div>
@@ -14823,7 +15169,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.61:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.64:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -14864,17 +15210,24 @@ ${otaReq}
 MÃ NGUỒN BLYNK GỐC CẦN CHUYỂN ĐỔI:
 ${trimmedCode}`;
 
-  const callRes = await callGeminiWithAutoFallback(apiKey, {
+  const callRes = await callGeminiStreamWithAutoFallback(apiKey, {
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: {
       temperature: 0.12,
       maxOutputTokens: 65536
     }
-  }, { timeoutMs: 95000 });
-  const data = callRes.data;
+  }, {
+    task: "code",
+    preferBestCode: opts.preferBestCode !== false,
+    idleTimeoutMs: 70000,
+    maxTotalMs: 240000,
+    maxTry: 3,
+    externalSignal: opts.signal || null,
+    onProgress: opts.onProgress || null
+  });
   const usedModelId = callRes.modelId;
-  const cand = data?.candidates?.[0];
-  const rawTxt = (cand?.content?.parts || []).map(p => p.text || "").join("");
+  const rawTxt = callRes.text || "";
+  const finishReason = callRes.finishReason || "";
   const cleanCode = rawTxt
     .replace(/^```(?:cpp|c\+\+|arduino|ino)?\s*\r?\n?/i, "")
     .replace(/\r?\n?```\s*$/i, "")
@@ -14882,7 +15235,7 @@ ${trimmedCode}`;
   if(!cleanCode || cleanCode.length < 80){
     throw new Error("Gemini AI trả về mã nguồn rỗng hoặc không hợp lệ.");
   }
-  const truncated = (cand && cand.finishReason === "MAX_TOKENS");
+  const truncated = (finishReason === "MAX_TOKENS");
   return {
     code: cleanCode,
     lines: cleanCode.split(/\r?\n/).length,
@@ -14916,6 +15269,7 @@ function renderAiConvertResultHtml(){
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
         <button type="button" class="btn btn-emerald btn-sm" style="font-size:11.5px;" onclick="downloadConvertedFirebaseCode()">⬇ Tải main_firebase.cpp</button>
         <button type="button" class="btn btn-primary btn-sm" style="font-size:11.5px;" onclick="copyConvertedFirebaseCode()">📋 Copy code</button>
+        <button type="button" class="btn btn-amber btn-sm" style="font-size:11.5px;" onclick="shareConvertedFirebaseCode()">📤 Chia sẻ / Lưu (APK)</button>
         <button type="button" class="btn btn-outline btn-sm" style="font-size:11px;" onclick="loadConvertedCodeBackToUi()">⚡ Quét tạo UI từ code mới</button>
       </div>
       <pre class="code-pre" id="aiConvertedCodePre" style="max-height:240px;">${esc(aiUiCtx.convertedCode)}</pre>
@@ -14932,6 +15286,41 @@ window.setAiConvOpt = function(which, checked){
   if(!aiUiCtx) return;
   if(which === "ota") aiUiCtx.convIncludeOta = !!checked;
   else if(which === "pcf") aiUiCtx.convKeepPcf = !!checked;
+  else if(which === "bestcode"){
+    aiUiCtx.convPreferCodeAi = !!checked;
+    refreshBestCodeModelHint();
+  }
+};
+
+function setAiConvProgressUi(kind, msgHtml){
+  const box = document.getElementById("aiConvertProgressBox");
+  if(!box) return;
+  if(!msgHtml){
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  box.classList.remove("hidden");
+  if(kind === "err"){
+    box.style.background = "#FEF2F2";
+    box.style.border = "1px solid #FECACA";
+    box.style.color = "#991B1B";
+  } else if(kind === "ok"){
+    box.style.background = "#ECFDF5";
+    box.style.border = "1px solid #A7F3D0";
+    box.style.color = "#065F46";
+  } else {
+    box.style.background = "#EFF6FF";
+    box.style.border = "1px solid #BFDBFE";
+    box.style.color = "#1E40AF";
+  }
+  box.innerHTML = msgHtml;
+}
+
+window.cancelBlynkToFirebaseConvert = function(){
+  if(_aiConvertAbortCtrl){
+    try{ _aiConvertAbortCtrl.abort(); }catch(_){}
+  }
 };
 
 window.runBlynkToFirebaseConvert = async function(){
@@ -14954,26 +15343,71 @@ window.runBlynkToFirebaseConvert = async function(){
   window.saveGeminiKeyLocal(apiKey);
   aiUiCtx.code = code;
 
+  if(_aiConvertAbortCtrl){ try{ _aiConvertAbortCtrl.abort(); }catch(_){} }
+  _aiConvertAbortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+
   const btn = document.getElementById("btnConvertBlynkToFb");
-  if(btn){
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Gemini AI đang chuyển đổi C++ (15–40 giây)...';
-  }
+  const cancelBtn = document.getElementById("btnCancelConvertFb");
+  const srcLines = code.split(/\r?\n/).length;
+  const srcKb = (code.length / 1024).toFixed(1);
+  const t0 = Date.now();
+  let lastProg = { phase:"connecting", modelId:"Gemini AI", chars:0, lines:0, thinkingChars:0 };
+
+  const renderLiveTicker = ()=>{
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    if(btn){
+      btn.innerHTML = `<span class="spinner"></span> Đang chuyển đổi (${sec}s)...`;
+    }
+    const kbOut = (lastProg.chars / 1024).toFixed(1);
+    let detail = "";
+    if(lastProg.phase === "streaming" && lastProg.chars > 0){
+      detail = `✍️ <b>${esc(lastProg.modelId)}</b> đang viết mã C++: <b>${lastProg.lines} dòng (${kbOut} KB)</b> • ${sec}s`;
+    } else if(lastProg.phase === "thinking"){
+      detail = `🧠 <b>${esc(lastProg.modelId)}</b> đang phân tích logic phần cứng (${srcLines} dòng / ${srcKb} KB)... • ${sec}s`;
+    } else {
+      detail = `📡 Đang gửi ${srcLines} dòng (${srcKb} KB) tới <b>${esc(lastProg.modelId)}</b>... • ${sec}s`;
+    }
+    setAiConvProgressUi("info", detail);
+  };
+
+  if(btn) btn.disabled = true;
+  if(cancelBtn) cancelBtn.classList.remove("hidden");
+  renderLiveTicker();
+  const tickerTimer = setInterval(renderLiveTicker, 1000);
+
   try{
     const res = await convertBlynkCodeToFirebaseWithGemini(code, apiKey, info.station, {
       includeOta: aiUiCtx.convIncludeOta !== false,
-      includePcfKeep: aiUiCtx.convKeepPcf !== false
+      includePcfKeep: aiUiCtx.convKeepPcf !== false,
+      preferBestCode: aiUiCtx.convPreferCodeAi !== false,
+      signal: _aiConvertAbortCtrl ? _aiConvertAbortCtrl.signal : null,
+      onProgress: p => {
+        lastProg = p;
+        renderLiveTicker();
+      }
     });
+    const totalSec = Math.max(1, Math.floor((Date.now() - t0) / 1000));
     aiUiCtx.convertedCode = res.code;
     aiUiCtx.convertedMeta = res;
     const mSel = document.getElementById("aiModelSelect");
     if(mSel) mSel.innerHTML = renderGeminiModelOptionsHtml();
+    refreshBestCodeModelHint();
     refreshAiConvertResultBox();
+    setAiConvProgressUi("ok", `✅ Chuyển xong <b>${res.lines} dòng C++</b> bằng <b>${esc(res.modelId || "Gemini AI")}</b> trong ${totalSec}s — bấm <b>⬇ Tải main_firebase.cpp</b> hoặc <b>📋 Copy code</b> bên dưới.`);
+    const resBox = document.getElementById("aiConvertResultBox");
+    if(resBox && typeof resBox.scrollIntoView === "function"){
+      setTimeout(()=>{ try{ resBox.scrollIntoView({ behavior:"smooth", block:"nearest" }); }catch(_){} }, 80);
+    }
     addAudit("Chuyển Code Blynk → Firebase (AI)", `${info.station.deviceId} (${res.lines} dòng, ${res.modelId || "AI"}, FW v${res.fwVer})`, info.station, info.branch, true);
-    showToast(`✅ Đã chuyển xong main_firebase.cpp (${res.lines} dòng)! Bấm Tải về để Build trên VS Code.`);
+    showToast(`✅ Đã chuyển xong main_firebase.cpp (${res.lines} dòng)!`);
   }catch(e){
-    showToast("Lỗi chuyển đổi Gemini AI: " + (e.message || "Kiểm tra API Key / kết nối mạng"));
+    const errMsg = (e && e.message) ? e.message : "Kiểm tra API Key / kết nối mạng";
+    setAiConvProgressUi("err", `❌ <b>Chưa hoàn tất chuyển đổi:</b> ${esc(errMsg)}<br><span style="opacity:.85;">Mẹo: Nếu file trên 1.500 dòng bị quá giờ, hãy mở mục 🔑 đổi sang model <b>flash-lite</b> hoặc chia nhỏ bớt phần chú thích thừa rồi thử lại.</span>`);
+    showToast("Lỗi chuyển đổi AI: " + errMsg);
   }finally{
+    clearInterval(tickerTimer);
+    _aiConvertAbortCtrl = null;
+    if(cancelBtn) cancelBtn.classList.add("hidden");
     if(btn){
       btn.disabled = false;
       btn.textContent = "🔄 Chuyển Code Blynk → Firebase (Gemini AI)";
@@ -14981,20 +15415,47 @@ window.runBlynkToFirebaseConvert = async function(){
   }
 };
 
+window.shareConvertedFirebaseCode = async function(){
+  if(!aiUiCtx || !aiUiCtx.convertedCode){
+    return showToast("Chưa có mã nguồn Firebase để chia sẻ!");
+  }
+  const codeTxt = aiUiCtx.convertedCode;
+  try{
+    if(navigator.share){
+      const fileObj = (typeof File !== "undefined") ? new File([codeTxt], "main_firebase.cpp", { type:"text/plain" }) : null;
+      if(fileObj && navigator.canShare && navigator.canShare({ files:[fileObj] })){
+        await navigator.share({ title:"main_firebase.cpp", files:[fileObj] });
+        showToast("✅ Đã mở hộp chia sẻ file main_firebase.cpp!");
+        return;
+      }
+      await navigator.share({ title:"main_firebase.cpp", text: codeTxt });
+      showToast("✅ Đã mở chia sẻ mã nguồn!");
+      return;
+    }
+  }catch(e){
+    if(e && e.name === "AbortError") return;
+  }
+  window.copyConvertedFirebaseCode();
+};
+
 window.downloadConvertedFirebaseCode = function(){
   if(!aiUiCtx || !aiUiCtx.convertedCode){
     return showToast("Chưa có mã nguồn Firebase để tải về!");
   }
-  const blob = new Blob([aiUiCtx.convertedCode], { type: "text/plain;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "main_firebase.cpp";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
-  showToast("⬇ Đã tải file main_firebase.cpp về máy!");
+  try{
+    const blob = new Blob([aiUiCtx.convertedCode], { type: "text/plain;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "main_firebase.cpp";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(_){} }, 2500);
+    showToast("⬇ Đã gửi lệnh tải main_firebase.cpp! (Nếu dùng APK không tải được, hãy bấm 📋 Copy hoặc 📤 Chia sẻ)");
+  }catch(_){
+    window.shareConvertedFirebaseCode();
+  }
 };
 
 window.copyConvertedFirebaseCode = function(){
@@ -15014,7 +15475,8 @@ window.loadConvertedCodeBackToUi = function(){
 
 window.onGeminiModelPrefChange = function(val){
   saveGeminiModelPref(val || "auto");
-  showToast(val === "auto" ? "Đã bật chế độ tự động chọn AI mới nhất!" : ("Đã chọn ưu tiên model: " + val));
+  refreshBestCodeModelHint();
+  showToast(val === "auto" ? "Đã bật chế độ tự động chọn AI tốt nhất!" : ("Đã chọn model: " + val));
 };
 
 window.testAndRefreshGeminiModels = async function(){
@@ -15042,11 +15504,13 @@ window.testAndRefreshGeminiModels = async function(){
     }, { timeoutMs: 20000 });
 
     if(sel) sel.innerHTML = renderGeminiModelOptionsHtml();
-    const totalAlive = (listRes && Array.isArray(listRes.models)) ? listRes.models.length : getOrderedGeminiCandidateIds().length;
+    refreshBestCodeModelHint();
+    const topCodeModel = getOrderedGeminiCandidateIds("code", { preferBestCode: true })[0] || pingRes.modelId;
+    const totalAlive = (listRes && Array.isArray(listRes.models)) ? listRes.models.length : getOrderedGeminiCandidateIds("ui").length;
     const removedTotal = (listRes ? (listRes.removedCount || 0) : 0) + (pingRes.autoRemoved ? pingRes.autoRemoved.length : 0);
-    const msg = `✅ Kết nối thành công: ${pingRes.modelId} (${totalAlive} AI khả dụng, đã tự lọc bỏ ${removedTotal} model cũ/không hỗ trợ).`;
+    const msg = `✅ Kết nối OK (${totalAlive} AI khả dụng, đã lọc bỏ ${removedTotal} model cũ) • Quét UI: ${pingRes.modelId} • Chuyên xuất C++: ${topCodeModel}.`;
     if(statusEl){ statusEl.style.color = "#059669"; statusEl.textContent = msg; }
-    showToast(`✅ Đang dùng AI mới nhất: ${pingRes.modelId}`);
+    showToast(`✅ AI xuất C++ tốt nhất: ${topCodeModel}`);
   }catch(e){
     const errTxt = (e && e.message) ? e.message : "Không kết nối được Google AI";
     if(statusEl){ statusEl.style.color = "#DC2626"; statusEl.textContent = "❌ " + errTxt; }

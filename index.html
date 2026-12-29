@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=549">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=549">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=549">
+<link rel="manifest" href="manifest.json?v=558">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=558">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=558">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -699,7 +699,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.49) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.58) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -864,6 +864,25 @@ html.theme-dark .modal-body details{background:#17253B!important;border-color:#2
 html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
+
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.58) ===== */
+.ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
+.ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
+.ai-layout-card:active{transform:scale(.97);}
+.ai-layout-card.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px rgba(2,132,199,.16);}
+.ai-layout-card b{font-size:12px;color:var(--text);line-height:1.25;}
+.ai-layout-card span{font-size:10.5px;color:var(--muted);line-height:1.3;}
+.ai-pin-list{display:flex;flex-direction:column;gap:7px;max-height:38vh;overflow-y:auto;padding:2px 1px;overscroll-behavior:contain;}
+.ai-pin-row{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:8px 9px;display:flex;flex-direction:column;gap:6px;}
+.ai-pin-row.disabled{opacity:.48;}
+.ai-pin-top{display:flex;align-items:center;gap:6px;}
+.ai-pin-bot{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;}
+@media(max-width:420px){.ai-pin-bot{grid-template-columns:1fr 1fr;}}
+.ai-tab-summary{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.ai-tab-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;background:var(--card-soft);border:1px solid var(--border);color:var(--text);}
+.ai-tab-chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-d);}
+html.theme-dark .ai-layout-card,html.theme-dark .ai-pin-row{background:#17253B;border-color:#2A3D5C;}
+html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-color:#38BDF8;}
 </style>
 </head>
 <body>
@@ -936,7 +955,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.49 APK</span>
+          <span class="badge badge-sky">v5.58 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1001,7 +1020,7 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.49</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.58</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1052,6 +1071,11 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
 const DEFAULT_FB_URL = "https://nghiakwa-default-rtdb.asia-southeast1.firebasedatabase.app";
 const DEFAULT_FB_KEY = "AIzaSyCVArRRt9rBsoNzQ0Ky7cr8njRiuNOZ3es";
 const STORAGE_KEY = "kwa_iot_studio_v3_state";
+const STORAGE_KEY_DEMO = "kwa_iot_studio_demo_state_v1";
+const STORAGE_KEY_FIREBASE = "kwa_iot_studio_fb_state_v1";
+function getStorageKeyForMode(mode){
+  return (mode === "firebase") ? STORAGE_KEY_FIREBASE : STORAGE_KEY_DEMO;
+}
 const LOCAL_ALERTS_KEY = "kwa_iot_local_alerts_v1";
 let localAlertsStore = null;
 const THEME_KEY = "kwa_iot_theme_v1";
@@ -1979,9 +2003,7 @@ function createInitialState(){
       }
     ],
     alertRules: [],
-    auditLogs: [
-      {id:"l1", time:Date.now()-3600000, user:"Nguyễn Trọng Nghĩa", role:"admin", branch:"CN MỘC HÓA", station:"TRẠM 3 BPT", action:"Khởi tạo hệ thống", detail:"Sẵn sàng vận hành"}
-    ]
+    auditLogs: []
   };
 }
 
@@ -2429,43 +2451,124 @@ function idbDel(k){
   })).catch(()=>{ _idbPromise = null; });
 }
 
-function loadState(){
+function loadStateForMode(mode="demo"){
+  const targetMode = (mode === "firebase") ? "firebase" : "demo";
+  const key = getStorageKeyForMode(targetMode);
   try{
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(key);
     if(raw){
       const parsed = JSON.parse(raw);
       if(parsed && parsed.branches && parsed.users){
+        if(!parsed.config || typeof parsed.config !== "object") parsed.config = createInitialState().config;
+        parsed.config.mode = targetMode;
+        if(targetMode !== "firebase") parsed.auditLogs = [];
         ensureAllStationsAlerts(parsed);
         return parsed;
       }
     }
   }catch(e){}
+  // Tương thích ngược 1 lần từ khóa cũ STORAGE_KEY nếu đúng chế độ
+  try{
+    const legacyRaw = localStorage.getItem(STORAGE_KEY);
+    if(legacyRaw){
+      const parsed = JSON.parse(legacyRaw);
+      const legMode = (parsed && parsed.config && parsed.config.mode === "firebase") ? "firebase" : "demo";
+      if(parsed && parsed.branches && parsed.users && legMode === targetMode){
+        parsed.config.mode = targetMode;
+        ensureAllStationsAlerts(parsed);
+        try{ localStorage.setItem(key, legacyRaw); }catch(_){}
+        return parsed;
+      }
+    }
+  }catch(e){}
   const init = createInitialState();
+  init.config.mode = targetMode;
   ensureAllStationsAlerts(init);
   return init;
 }
 
+function loadState(){
+  let prefMode = "demo";
+  try{
+    const sRaw = localStorage.getItem(SESSION_KEY);
+    if(sRaw){
+      const s = JSON.parse(sRaw);
+      if(s && s.mode === "firebase") prefMode = "firebase";
+    } else {
+      const lRaw = localStorage.getItem(STORAGE_KEY);
+      if(lRaw){
+        const lp = JSON.parse(lRaw);
+        if(lp && lp.config && lp.config.mode === "firebase") prefMode = "firebase";
+      }
+    }
+  }catch(_){}
+  return loadStateForMode(prefMode);
+}
+
+async function restoreStateFromIdbForMode(mode){
+  const targetMode = (mode === "firebase") ? "firebase" : "demo";
+  const key = getStorageKeyForMode(targetMode);
+  let localRaw = null;
+  try{ localRaw = localStorage.getItem(key); }catch(e){}
+  if(localRaw) return false;
+  let idbRaw = await idbGet(key);
+  if(!idbRaw){
+    const leg = await idbGet(STORAGE_KEY);
+    if(leg){
+      try{
+        const lp = JSON.parse(leg);
+        const legMode = (lp && lp.config && lp.config.mode === "firebase") ? "firebase" : "demo";
+        if(legMode === targetMode) idbRaw = leg;
+      }catch(_){}
+    }
+  }
+  if(idbRaw){
+    try{
+      const parsed = JSON.parse(idbRaw);
+      if(parsed && parsed.branches && parsed.users){
+        if(!parsed.config || typeof parsed.config !== "object") parsed.config = createInitialState().config;
+        parsed.config.mode = targetMode;
+        if(targetMode !== "firebase") parsed.auditLogs = [];
+        ensureAllStationsAlerts(parsed);
+        state = parsed;
+        try{ localStorage.setItem(key, idbRaw); }catch(e){}
+        return true;
+      }
+    }catch(e){}
+  }
+  return false;
+}
+
 function saveState(syncCloud=false){
-  state._updatedAt = Date.now();
-  // Không lưu lịch sử biểu đồ vào bộ nhớ điện thoại (chỉ lưu trên Firebase)
-  const str = JSON.stringify(state, (k, v) => ((k === "history" || k === "subpages") ? undefined : v));
-  try{ localStorage.setItem(STORAGE_KEY, str); }catch(e){}
-  idbSet(STORAGE_KEY, str);
-  if(syncCloud && state.config.mode==="firebase" && canEdit() && !isMember()){
+  const isFb = Boolean(state && state.config && state.config.mode === "firebase");
+  if(syncCloud && isFb){
+    state._updatedAt = Date.now();
+  }
+  const key = getStorageKeyForMode(isFb ? "firebase" : "demo");
+  // Không lưu lịch sử biểu đồ vào bộ nhớ điện thoại; ở chế độ Demo không lưu auditLogs xuống bộ nhớ để tự xóa khi thoát
+  const str = JSON.stringify(state, (k, v) => {
+    if(k === "history" || k === "subpages") return undefined;
+    if(!isFb && k === "auditLogs") return [];
+    return v;
+  });
+  try{ localStorage.setItem(key, str); }catch(e){}
+  idbSet(key, str);
+  if(syncCloud && isFb && canEdit() && !isMember()){
     scheduleAutoPush();
   }
 }
 
 let hasPendingCloudPush = false;
 let fbPushInFlight = false;
+let cloudConfigNeedsPull = false;
 function scheduleAutoPush(){
-  if(!canEdit() || isMember() || state.config.mode!=="firebase") return;
+  if(!canEdit() || isMember() || state.config.mode!=="firebase" || cloudConfigNeedsPull) return;
   hasPendingCloudPush = true;
   clearTimeout(autoPushTimer);
   autoPushTimer = setTimeout(()=>{ fbPushConfig(true); }, 650);
 }
 async function flushPendingCloudPush(){
-  if(!hasPendingCloudPush || !canEdit() || isMember() || state.config.mode!=="firebase") return;
+  if(!hasPendingCloudPush || !canEdit() || isMember() || state.config.mode!=="firebase" || cloudConfigNeedsPull) return;
   clearTimeout(autoPushTimer);
   autoPushTimer = null;
   try{
@@ -2488,7 +2591,7 @@ function saveSession(extra={}){
     fbApiKey: state.config.fbApiKey || DEFAULT_FB_KEY,
     u: extra.u !== undefined ? extra.u : (prev.u || currentUser.email || currentUser.username || ""),
     p: extra.p !== undefined ? extra.p : (prev.p || ""),
-    refreshToken: extra.refreshToken !== undefined ? extra.refreshToken : (fbRefreshToken || prev.refreshToken || null),
+    refreshToken: extra.refreshToken !== undefined ? extra.refreshToken : (state.config.mode === "firebase" ? (fbRefreshToken || prev.refreshToken || null) : null),
     user: currentUser,
     lastBranchId: activeBranchId,
     lastStationId: activeStationId || null,
@@ -2541,7 +2644,7 @@ function openConfirmModal(opts){
   document.documentElement.classList.add("modal-open");
   document.body.classList.add("modal-open");
   root.innerHTML = `
-    <div class="confirm-backdrop" onclick="if(event.target===this)closeConfirmModal()">
+    <div class="confirm-backdrop" ${opts && opts.noBackdropClose ? '' : 'onclick="if(event.target===this)closeConfirmModal()"'}>
       <div class="confirm-box">
         <div class="confirm-body">
           <div class="confirm-title"><span>${icon}</span><span>${esc(trStr(title))}</span></div>
@@ -2797,7 +2900,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.49": ["Version v5.49", "版本 v5.49", "Version v5.49"],
+  "Phiên bản v5.58": ["Version v5.58", "版本 v5.58", "Version v5.58"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -3410,6 +3513,8 @@ function showToast(msg, actionObj=null){
   el._t = setTimeout(()=>el.classList.remove("show", "has-action"), waitMs);
 }
 function addAudit(action, detail="", stationObj=null, branchObj=null, skipSave=false){
+  if(!state || !state.config) return;
+  const isFb = (state.config.mode === "firebase");
   const now = Date.now();
   const rnd = Math.random().toString(36).slice(2, 6);
   const userName = currentUser ? (currentUser.name || currentUser.username || currentUser.email || "Thành viên") : "Hệ thống";
@@ -3426,9 +3531,12 @@ function addAudit(action, detail="", stationObj=null, branchObj=null, skipSave=f
   };
   if(!Array.isArray(state.auditLogs)) state.auditLogs = [];
   state.auditLogs.unshift(entry);
-  if(state.auditLogs.length > 500) state.auditLogs.length = 500;
-  if(!skipSave) saveState();
-  if(state.config.mode==="firebase") fbPushAudit(entry);
+  const maxLogs = isFb ? 500 : 200;
+  if(state.auditLogs.length > maxLogs) state.auditLogs.length = maxLogs;
+  if(isFb){
+    if(!skipSave) saveState();
+    fbPushAudit(entry);
+  }
 }
 
 /* ==================== IMAGE COMPRESSION FROM PHONE ALBUM ==================== */
@@ -3531,7 +3639,32 @@ async function refreshFirebaseIdToken(force=false){
   return _tokenRefreshPromise;
 }
 
+function clearFirebaseAuthTokens(){
+  cloudConfigNeedsPull = false;
+  delete state._needsCloudPull;
+  clearFirebaseAuthTokens();
+  clearFbRuntimeCaches();
+  fbTokenFetchedAt = 0;
+  _tokenRefreshPromise = null;
+  clearTimeout(autoPushTimer);
+  autoPushTimer = null;
+  hasPendingCloudPush = false;
+}
+
+function clearFbRuntimeCaches(){
+  Object.keys(espHeartbeatTrack).forEach(k => { delete espHeartbeatTrack[k]; });
+  Object.keys(fbHistMonthCache).forEach(k => { delete fbHistMonthCache[k]; });
+  Object.keys(fbHistCleanedDev).forEach(k => { delete fbHistCleanedDev[k]; });
+  Object.keys(pendingControlLock).forEach(k => { delete pendingControlLock[k]; });
+  Object.keys(otaLocalWriteMeta).forEach(k => { delete otaLocalWriteMeta[k]; });
+  Object.keys(otaLastNotifiedStatus).forEach(k => { delete otaLastNotifiedStatus[k]; });
+  clearOfflineLocalTouch();
+}
+
 async function fbRequest(path, method="GET", body=null, query="", timeoutMs=7000, _retried=false){
+  if(state.config.mode !== "firebase"){
+    throw new Error("Đang ở chế độ Demo — đã chặn kết nối Firebase.");
+  }
   // Tự động làm mới idToken Firebase trước khi hết hạn 60 phút
   if(!_retried && state.config.mode === "firebase" && fbRefreshToken && (!fbIdToken || (fbTokenFetchedAt && Date.now() - fbTokenFetchedAt > 50 * 60 * 1000))){
     await refreshFirebaseIdToken(false);
@@ -3594,7 +3727,7 @@ function canSendControlToStation(st, notify=false){
 }
 
 async function fbSendControl(station, pin, val, onFailRevert=null){
-  if(state.config.mode !== "firebase" || !station) return false;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !station) return false;
   // Khi mất kết nối ESP8266 hoặc mất mạng: KHÔNG gửi / KHÔNG lưu lệnh lên Firebase (nhưng không khóa widget trên giao diện)
   if(!canSendControlToStation(station, true)){
     return false;
@@ -3642,7 +3775,7 @@ let auditModalFilter = "all";
 let auditSyncState = { status: "idle", err: "", countCloud: 0, lastAt: 0 };
 
 async function fbPushAudit(entry, _retried=false){
-  if(state.config.mode !== "firebase" || !entry || !entry.id) return false;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !entry || !entry.id) return false;
   try{
     await fbRequest(`/audit_logs/${entry.id}`, "PUT", entry, "", 6000);
     return true;
@@ -3727,9 +3860,17 @@ async function fbPullAuditLogs(silent=false){
   }
 }
 async function fbPushConfig(silent=false){
+  if(state.config.mode !== "firebase"){
+    if(!silent) showToast("Đang ở chế độ Demo — đã khóa đẩy cấu hình lên Firebase.");
+    return false;
+  }
+  if(cloudConfigNeedsPull){
+    if(!silent) showToast("Chưa tải xong cấu hình thật từ Firebase — đã khóa đẩy để tránh ghi đè dữ liệu Demo.");
+    return false;
+  }
   if(!canEdit() || isMember()){
     if(!silent) showToast("Tài khoản Member không có quyền đẩy cấu hình lên Firebase.");
-    return;
+    return false;
   }
   if(fbPushInFlight){
     hasPendingCloudPush = true;
@@ -3808,23 +3949,39 @@ async function fbPushConfig(silent=false){
     }
   }
 }
-async function fbPullConfig(silent=false, force=false){
+async function fbPullConfig(silent=false, force=false, opts={}){
+  if(state.config.mode !== "firebase"){
+    if(!silent) showToast("Đang ở chế độ Demo — đã khóa tải cấu hình từ Firebase.");
+    return { ok: false, blocked: true, error: "demo_mode" };
+  }
+  const skipRuntimeMerge = Boolean(opts && opts.skipRuntimeMerge);
   try{
     const cfg = await fbRequest("/app_config", "GET");
     if(cfg && Array.isArray(cfg.branches) && cfg.branches.length){
       if(force || !silent || !state._updatedAt || (cfg.updatedAt && cfg.updatedAt >= state._updatedAt)){
-        // Giữ nguyên lịch sử biểu đồ & trạng thái live của các trạm đang có trong RAM trước khi cập nhật cấu hình
+        // Khi đang chuyển từ Demo -> Firebase (skipRuntimeMerge=true), KHÔNG trộn dữ liệu giả lập cũ vào trạm thật!
         const prevRuntime = {};
-        (state.branches || []).forEach(b=>{
-          (b.stations || []).forEach(s=>{
-            const snap = { history: s.history, pins: s.pins, subpages: s.subpages, online: s.online, fwVer: s.fwVer, rssi: s.rssi, ota: s.ota };
-            if(s.id) prevRuntime["id:" + s.id] = snap;
-            if(s.deviceId) prevRuntime["dev:" + s.deviceId] = snap;
+        if(!skipRuntimeMerge){
+          (state.branches || []).forEach(b=>{
+            (b.stations || []).forEach(s=>{
+              const snap = { history: s.history, pins: s.pins, subpages: s.subpages, online: s.online, fwVer: s.fwVer, rssi: s.rssi, ota: s.ota };
+              if(s.id) prevRuntime["id:" + s.id] = snap;
+              if(s.deviceId) prevRuntime["dev:" + s.deviceId] = snap;
+            });
           });
-        });
+        }
         state.branches = cfg.branches;
         (state.branches || []).forEach(b=>{
           (b.stations || []).forEach(s=>{
+            if(skipRuntimeMerge){
+              s.online = false;
+              s.history = {};
+              s.subpages = {};
+              delete s.fwVer;
+              delete s.rssi;
+              delete s.ota;
+              return;
+            }
             const prev = (s.id && prevRuntime["id:" + s.id]) || (s.deviceId && prevRuntime["dev:" + s.deviceId]);
             if(prev){
               if(prev.history && typeof prev.history === "object"){
@@ -3844,6 +4001,19 @@ async function fbPullConfig(silent=false, force=false){
             }
           });
         });
+        if(skipRuntimeMerge){
+          // Kiểm tra lại trạm/chi nhánh đang mở sau khi nạp cấu hình thật từ Firebase
+          if(activeStationId && !getStation(activeStationId)){
+            activeStationId = null;
+            activeTabId = null;
+            clearActiveViewState();
+          }
+          const vb = visibleBranches();
+          if(!activeBranchId || !vb.some(b => b.id === activeBranchId)){
+            activeBranchId = vb.length ? vb[0].id : null;
+          }
+          saveSession({ refreshToken: fbRefreshToken || null, force: true });
+        }
         // Quy tắc cảnh báo & Telegram được lưu riêng trên từng máy — KHÔNG ghi đè từ Firebase
         state.alertRules = [];
         ensureAllStationsAlerts(state);
@@ -3853,20 +4023,34 @@ async function fbPullConfig(silent=false, force=false){
             state.config.otaBaseUrl = cfg.otaBaseUrl.trim();
           }
         }
+        cloudConfigNeedsPull = false;
+        delete state._needsCloudPull;
         state._updatedAt = cfg.updatedAt || Date.now();
         saveState(false);
         applyAppTheme();
         renderApp();
         if(!silent) showToast("Đã tải cấu hình mới nhất từ Firebase!");
+      } else {
+        cloudConfigNeedsPull = false;
+        if(state._needsCloudPull){ delete state._needsCloudPull; saveState(false); }
       }
       if(isAdmin()){
         try{ await syncUsersFromCloud(true); }catch(_){}
       }
-    }else if(!silent){
-      showToast("Chưa có cấu hình trạm trên Firebase.");
+      return { ok: true, empty: false };
+    } else {
+      cloudConfigNeedsPull = false;
+      if(state._needsCloudPull){ delete state._needsCloudPull; saveState(false); }
+      if(!silent){
+        showToast("Chưa có cấu hình trạm trên Firebase.");
+      }
+      return { ok: true, empty: true };
     }
   }catch(e){
-    if(!silent) showToast("Lỗi tải Firebase: "+e.message);
+    const msg = (e && e.message) ? String(e.message) : "Lỗi kết nối";
+    const isAuth = /HTTP\s*401|HTTP\s*403|Permission denied/i.test(msg);
+    if(!silent) showToast("Lỗi tải Firebase: " + msg);
+    return { ok: false, error: msg, isAuth };
   }
 }
 const espHeartbeatTrack = {};
@@ -4036,7 +4220,7 @@ function updateTopEspStatus(){
 }
 
 async function fbPollActiveStation(){
-  if(state.config.mode !== "firebase" || !activeStationId || activePollInFlight) return;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !activeStationId || activePollInFlight) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -4269,14 +4453,19 @@ window.handleLogin = async function(){
 
   await new Promise(r=>setTimeout(r, 380));
 
+  const prevModeBeforeLogin = state.config.mode || "demo";
   try{
     if(loginMode === "firebase"){
       const url = document.getElementById("loginFbUrl").value.trim() || DEFAULT_FB_URL;
       const key = document.getElementById("loginFbKey").value.trim() || DEFAULT_FB_KEY;
+      const curLang = getAppLang();
+      state = loadStateForMode("firebase");
+      await restoreStateFromIdbForMode("firebase");
+      state.config.lang = curLang;
       state.config.mode = "firebase";
       state.config.fbUrl = url;
       state.config.fbApiKey = key;
-      saveState();
+      saveState(false);
 
       // If email format & API key provided, try Firebase Auth REST API first
       if(uVal.includes("@") && key){
@@ -4364,9 +4553,16 @@ window.handleLogin = async function(){
         currentUser = found;
       }
     } else {
+      const curLang = getAppLang();
+      cloudConfigNeedsPull = false;
+      clearFirebaseAuthTokens();
+      clearFbRuntimeCaches();
+      state = loadStateForMode("demo");
+      await restoreStateFromIdbForMode("demo");
+      state.config.lang = curLang;
       state.config.mode = "demo";
-      saveState();
-      fbIdToken = null;
+      delete state._needsCloudPull;
+      saveState(false);
       const found = state.users.find(x=>(x.username===uVal || x.email===uVal) && x.pass===pVal);
       if(!found) throw new Error("Sai tài khoản hoặc mật khẩu! Thử admin / 123456.");
       if(!found.active) throw new Error("Tài khoản của bạn đã tạm khóa.");
@@ -4384,7 +4580,7 @@ window.handleLogin = async function(){
 
     if(document.getElementById("loginRemember").checked){
       try{ localStorage.setItem("kwa_last_user", JSON.stringify({mode:loginMode, u:uVal})); }catch(e){}
-      saveSession({u:uVal, p:pVal, refreshToken:fbRefreshToken, force:true});
+      saveSession({u:uVal, p:(state.config.mode==="firebase"?pVal:""), refreshToken:(state.config.mode==="firebase"?fbRefreshToken:null), force:true});
     } else {
       clearSession();
     }
@@ -4397,7 +4593,9 @@ window.handleLogin = async function(){
     renderApp();
     startBackgroundLoop();
     if(state.config.mode==="firebase"){
-      fbPullConfig(true).then(()=>{
+      cloudConfigNeedsPull = false;
+      delete state._needsCloudPull;
+      fbPullConfig(true, true, { skipRuntimeMerge: prevModeBeforeLogin !== "firebase" }).then(()=>{
         if(activeStationId){
           const stInfo = getStation(activeStationId);
           if(stInfo){
@@ -4408,6 +4606,11 @@ window.handleLogin = async function(){
       });
     }
   }catch(err){
+    if(loginMode === "firebase" && !currentUser){
+      state.config.mode = prevModeBeforeLogin;
+      if(prevModeBeforeLogin !== "firebase") clearFirebaseAuthTokens();
+      saveState(false);
+    }
     showLoginError(err.message || "Đăng nhập thất bại.");
   }finally{
     btn.disabled = false;
@@ -4438,7 +4641,11 @@ window.reloadAppPage = async function(){
 };
 window.logout = async function(){
   await flushPendingCloudPush();
-  addAudit("Đăng xuất", currentUser ? currentUser.name : "");
+  if(state.config.mode === "firebase"){
+    addAudit("Đăng xuất", currentUser ? currentUser.name : "");
+  } else if(Array.isArray(state.auditLogs)){
+    state.auditLogs = [];
+  }
   clearSession();
   clearActiveViewState();
   currentUser = null;
@@ -5422,6 +5629,17 @@ window.openHeaderSettingsMenu = function(){
         </span>
         <span class="badge ${editMode?'badge-amber':'badge-slate'}">${editMode ? 'Đang bật' : 'TẮT'}</span>
       </button>`;
+      items += `
+      <button type="button" class="hub-item" onclick="closeModal();openAiCodeUiModal('${activeStationId}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#FEF3C7;color:#D97706;font-size:15px;">✨</span>
+          <span>
+            <span>Tạo giao diện từ Code ESP (AI)</span>
+            <span class="hub-sub">Quét Offline / Gemini AI • Chia Tab Bơm Cấp 1, Cấp 2, Bể chứa</span>
+          </span>
+        </span>
+        <span class="badge badge-amber">Mới</span>
+      </button>`;
     if(isAdmin()){
       const _actInfo = getStation(activeStationId);
       const _fwLbl = (_actInfo && _actInfo.station && _actInfo.station.fwVer) ? ("FW v" + normalizeFwVer(_actInfo.station.fwVer)) : "GitHub OTA";
@@ -5903,6 +6121,7 @@ function renderStationView(){
       <div class="flex gap-6"><b>LƯỚI Ô VUÔNG (12×N)</b><span>Chạm nút <b>⋮⋮</b> góc trái để di chuyển • Vuốt bình thường để cuộn trang • Kéo góc <b>↘</b> đổi cỡ</span></div>
       <div class="flex gap-6">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAddWidgetModal()">+ Thêm Widget</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="openAiCodeUiModal()">✨ AI Tạo từ Code</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="openTabModal()">+ Tab</button>
         ${st.useTabs && st.tabs.length>1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="mergeAllTabs()">Bỏ Tab (1 màn hình)</button>`:""}
         <button type="button" class="btn btn-emerald btn-sm" onclick="toggleEditMode()">Xong</button>
@@ -8579,7 +8798,7 @@ function checkStationAlerts(st, branch){
 let bgAlertTick = 0;
 let remoteCfgCheckInFlight = false;
 async function checkRemoteConfigUpdate(){
-  if(state.config.mode !== "firebase" || !currentUser || remoteCfgCheckInFlight || fbPushInFlight || hasPendingCloudPush || editMode || isDraggingWidgetNow) return;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !currentUser || remoteCfgCheckInFlight || fbPushInFlight || hasPendingCloudPush || editMode || isDraggingWidgetNow) return;
   const mr = document.getElementById("modalRoot");
   if(mr && mr.innerHTML.trim()) return;
   remoteCfgCheckInFlight = true;
@@ -8596,7 +8815,7 @@ async function checkRemoteConfigUpdate(){
 let bgStationCursor = 0;
 
 async function fbPollNextBackgroundStation(){
-  if(state.config.mode !== "firebase" || !currentUser || bgPollInFlight) return;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !currentUser || bgPollInFlight) return;
   if(isPhoneOffline()){
     let anyChanged = false;
     visibleBranches().forEach(b=>b.stations.forEach(s=>{
@@ -9428,6 +9647,16 @@ window.openStationMenuModal = function(stId){
           <span>
             <span>Sao chép trạm này</span>
             <span class="hub-sub">Nhân bản toàn bộ Widget sang trạm mới</span>
+          </span>
+        </span>
+        <span style="color:#94A3B8;font-weight:800;">›</span>
+      </button>
+      <button type="button" class="hub-item" onclick="closeModal();openAiCodeUiModal('${st.id}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#FEF3C7;color:#D97706;font-size:15px;">✨</span>
+          <span>
+            <span>Tạo giao diện từ Code ESP (AI)</span>
+            <span class="hub-sub">Đọc code nhận diện chân Pin &amp; chia Tab tự động</span>
           </span>
         </span>
         <span style="color:#94A3B8;font-weight:800;">›</span>
@@ -11514,7 +11743,7 @@ function renderAuditModalBodyHtml(){
       syncLine = `<span class="badge badge-emerald">☁ Đã đồng bộ Firebase (${auditSyncState.countCloud} bản ghi)</span>`;
     }
   } else {
-    syncLine = `<span class="badge badge-slate">Chế độ Demo (chỉ lưu trên máy này)</span>`;
+    syncLine = `<span class="badge badge-amber">🧪 Demo tạm (tự xóa khi thoát để nhẹ máy)</span>`;
   }
 
   const roleBadge = role => {
@@ -11594,6 +11823,7 @@ window.exportAuditCsv = function(){
   a.href = URL.createObjectURL(blob);
   a.download = "KWA_Audit_Log.csv";
   a.click();
+  setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(_){} }, 1500);
   showToast("Đã xuất file KWA_Audit_Log.csv!");
 };
 
@@ -11640,7 +11870,7 @@ window.openSettingsModal = function(){
     </div>
     <div class="input-group">
       <label>Chế độ vận hành</label>
-      <select id="cfgMode">
+      <select id="cfgMode" onchange="onSettingsModeSelectChange(this.value)">
         <option value="demo" ${state.config.mode==='demo'?'selected':''}>Giả lập Demo (Chạy offline không cần mạng)</option>
         <option value="firebase" ${state.config.mode==='firebase'?'selected':''}>Firebase Realtime Database (Thực tế với ESP8266)</option>
       </select>
@@ -11648,16 +11878,189 @@ window.openSettingsModal = function(){
     <div class="input-group"><label>Firebase Realtime Database URL</label><input id="cfgUrl" value="${esc(state.config.fbUrl||DEFAULT_FB_URL)}"></div>
     <div class="input-group"><label>Firebase Web API Key</label><input id="cfgKey" value="${esc(state.config.fbApiKey||DEFAULT_FB_KEY)}"></div>
     <div class="input-group"><label>Mã PIN mở khóa Widget ẩn (Admin/CTV)</label><input id="cfgPin" value="${esc(state.config.unlockPin||'1234')}"></div>
+    <div id="cfgModeSyncHint" style="font-size:11px;line-height:1.4;margin-bottom:8px;padding:7px 10px;border-radius:10px;${state.config.mode!=='firebase'?'background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;':(cloudConfigNeedsPull?'background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;':'background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;')}">
+      ${state.config.mode!=='firebase'
+        ? '🔒 Đang ở chế độ <b>Demo</b> — 2 nút Đẩy/Tải cấu hình đã khóa cứng để không ảnh hưởng dữ liệu thật trên Firebase.'
+        : (cloudConfigNeedsPull
+          ? '⚠ Chưa tải xong cấu hình thật từ Firebase — nút Đẩy đang tạm khóa. Hãy bấm <b>Tải cấu hình</b> hoặc đăng nhập lại.'
+          : '☁ Đang ở chế độ <b>Firebase Cloud</b> — có thể đồng bộ cấu hình.')}
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-      ${(canEdit() && !isMember()) ? `<button type="button" class="btn btn-emerald btn-sm" onclick="fbPushConfig(false)">⬆ Đẩy cấu hình lên Firebase</button>` : ""}
-      <button type="button" class="btn btn-outline btn-sm" onclick="fbPullConfig()">⬇ Tải cấu hình từ Firebase</button>
+      ${(canEdit() && !isMember()) ? `<button type="button" id="btnSettingsFbPush" class="btn btn-emerald btn-sm" ${(state.config.mode!=='firebase' || cloudConfigNeedsPull)?'disabled style="opacity:.45;cursor:not-allowed;"':''} onclick="fbPushConfig(false)">⬆ Đẩy cấu hình lên Firebase</button>` : ""}
+      <button type="button" id="btnSettingsFbPull" class="btn btn-outline btn-sm" ${state.config.mode!=='firebase'?'disabled style="opacity:.45;cursor:not-allowed;"':''} onclick="retryForcePullFromSettings()">⬇ Tải cấu hình từ Firebase</button>
+      ${state.config.mode==='demo' ? `<button type="button" class="btn btn-ghost btn-sm" onclick="resetDemoWorkspace()">↺ Đặt lại dữ liệu Demo</button>` : ""}
     </div>
     <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Firebase Security Rules (Phân quyền 3 cấp)</div>
     <pre class="code-pre">${esc(rulesJson)}</pre>
     <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;" onclick="navigator.clipboard?.writeText(window._fbRulesText).then(()=>showToast('Đã copy FB Rules!'))">📋 Copy bộ Rules bảo mật</button>
   `, `<button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button><button type="button" class="btn btn-primary" onclick="saveSettings()">Lưu &amp; Áp dụng</button>`);
 };
-window.saveSettings = function(){
+window.onSettingsModeSelectChange = function(selMode){
+  const pushBtn = document.getElementById("btnSettingsFbPush");
+  const pullBtn = document.getElementById("btnSettingsFbPull");
+  const hint = document.getElementById("cfgModeSyncHint");
+  const curMode = state.config.mode;
+  const setDisabled = (el, off) => {
+    if(!el) return;
+    el.disabled = !!off;
+    el.style.opacity = off ? "0.45" : "1";
+    el.style.cursor = off ? "not-allowed" : "pointer";
+  };
+  if(selMode === "demo"){
+    setDisabled(pushBtn, true);
+    setDisabled(pullBtn, true);
+    if(hint){
+      hint.style.background = "#FFFBEB";
+      hint.style.borderColor = "#FDE68A";
+      hint.style.color = "#92400E";
+      hint.innerHTML = curMode === "firebase"
+        ? "🔒 Khi bấm <b>Lưu &amp; Áp dụng</b> sẽ <b>xóa token Firebase cũ</b>, hủy lệnh chờ và khóa cứng 2 nút Đẩy/Tải."
+        : "🔒 Đang ở chế độ <b>Demo</b> — 2 nút Đẩy/Tải cấu hình đã khóa cứng để không ảnh hưởng dữ liệu thật trên Firebase.";
+    }
+  } else {
+    if(curMode !== "firebase"){
+      // Vẫn đang ở Demo chưa Lưu -> khóa cứng 2 nút để không đẩy nhầm dữ liệu Demo!
+      setDisabled(pushBtn, true);
+      setDisabled(pullBtn, true);
+      if(hint){
+        hint.style.background = "#EFF6FF";
+        hint.style.borderColor = "#BFDBFE";
+        hint.style.color = "#1E40AF";
+        hint.innerHTML = "ℹ Bấm <b>Lưu &amp; Áp dụng</b> để chuyển sang Firebase và <b>ép tải lại cấu hình thật</b> (2 nút vẫn khóa cho tới khi lưu).";
+      }
+    } else {
+      setDisabled(pullBtn, false);
+      setDisabled(pushBtn, !!cloudConfigNeedsPull);
+      if(hint){
+        if(cloudConfigNeedsPull){
+          hint.style.background = "#FEF2F2";
+          hint.style.borderColor = "#FECACA";
+          hint.style.color = "#991B1B";
+          hint.innerHTML = "⚠ Chưa tải xong cấu hình thật từ Firebase — nút Đẩy đang tạm khóa. Hãy bấm <b>Tải cấu hình</b> hoặc đăng nhập lại.";
+        } else {
+          hint.style.background = "#ECFDF5";
+          hint.style.borderColor = "#A7F3D0";
+          hint.style.color = "#065F46";
+          hint.innerHTML = "☁ Đang ở chế độ <b>Firebase Cloud</b> — có thể đồng bộ cấu hình.";
+        }
+      }
+    }
+  }
+};
+
+window.retryForcePullFromSettings = async function(){
+  if(state.config.mode !== "firebase"){
+    return showToast("Đang ở chế độ Demo — đã khóa tải cấu hình từ Firebase.");
+  }
+  const useSkip = !!cloudConfigNeedsPull;
+  const res = await fbPullConfig(false, true, { skipRuntimeMerge: useSkip });
+  if(res && res.ok){
+    if(typeof onSettingsModeSelectChange === "function"){
+      const sel = document.getElementById("cfgMode");
+      if(sel) onSettingsModeSelectChange(sel.value);
+    }
+    if(activeStationId){
+      const stInfo = getStation(activeStationId);
+      if(stInfo){
+        fbPollActiveStation();
+        fbLoadVisibleChartsHistory(stInfo.station, true);
+      }
+    }
+  }
+};
+
+function switchBackToDemoSafely(notifyMsg="Đã chuyển sang không gian Demo độc lập (không kết nối Firebase)."){
+  const curLang = getAppLang();
+  clearFirebaseAuthTokens();
+  stopOtaModalLivePoll();
+  clearFbRuntimeCaches();
+  cloudConfigNeedsPull = false;
+  // Nạp hoàn toàn kho dữ liệu Demo riêng biệt trên máy
+  state = loadStateForMode("demo");
+  state.config.lang = curLang;
+  state.config.mode = "demo";
+  delete state._needsCloudPull;
+  (state.branches || []).forEach(b=>{
+    (b.stations || []).forEach(s=>{ if(s) s.online = true; });
+  });
+  activeStationId = null;
+  activeTabId = null;
+  editMode = false;
+  clearActiveViewState();
+  const vb = visibleBranches();
+  activeBranchId = vb.length ? vb[0].id : null;
+  saveState(false);
+  saveSession({ p: "", refreshToken: null, force: true });
+  renderApp();
+  startBackgroundLoop();
+  showToast(notifyMsg);
+}
+
+window.resetDemoWorkspace = function(){
+  if(state.config.mode !== "demo") return;
+  openConfirmModal({
+    title: "↺ Khôi phục dữ liệu Demo mặc định",
+    msg: "Đặt lại toàn bộ chi nhánh, trạm bơm và bố cục trong chế độ Demo về mặc định ban đầu? Dữ liệu thật trên Firebase hoàn toàn KHÔNG bị ảnh hưởng.",
+    okLabel: "Khôi phục Demo",
+    danger: true,
+    onConfirm: function(){
+      const curLang = getAppLang();
+      const fresh = createInitialState();
+      fresh.config.mode = "demo";
+      fresh.config.lang = curLang;
+      ensureAllStationsAlerts(fresh);
+      state = fresh;
+      activeStationId = null;
+      activeTabId = null;
+      editMode = false;
+      clearActiveViewState();
+      const vb = visibleBranches();
+      activeBranchId = vb.length ? vb[0].id : null;
+      saveState(false);
+      closeModal();
+      renderApp();
+      showToast("Đã khôi phục không gian Demo về mặc định (Firebase không thay đổi)!");
+    }
+  });
+};
+
+async function performForcedFirebasePullAfterSwitch(){
+  const pullRes = await fbPullConfig(false, true, { skipRuntimeMerge: true });
+  if(pullRes && pullRes.ok){
+    if(activeStationId){
+      const stInfo = getStation(activeStationId);
+      if(stInfo){
+        fbPollActiveStation();
+        fbLoadVisibleChartsHistory(stInfo.station, true);
+        fbCleanupStationHistory(stInfo.station);
+      }
+    } else {
+      fbPollNextBackgroundStation();
+    }
+    return;
+  }
+  const errTxt = (pullRes && pullRes.error) ? pullRes.error : "Không kết nối được Firebase";
+  const authHint = (pullRes && pullRes.isAuth)
+    ? "
+
+Do phiên hiện tại không có token Firebase hợp lệ (thường gặp khi đăng nhập Demo hoặc vừa xóa token cũ), nút Đẩy cấu hình đang bị khóa cứng để bảo vệ dữ liệu thật."
+    : "
+
+Nút Đẩy cấu hình đang tạm khóa cho tới khi tải được cấu hình thật từ Firebase.";
+  openConfirmModal({
+    title: "⚠ Chưa tải được cấu hình thật",
+    msg: `Không thể ép tải cấu hình từ Firebase (${errTxt}).${authHint}`,
+    icon: "🔒",
+    noBackdropClose: true,
+    buttons: [
+      { label: "Quay về Demo", cls: "btn-ghost", onClick: () => switchBackToDemoSafely("Đã quay về chế độ Demo — dữ liệu thật trên Firebase được giữ an toàn.") },
+      { label: "Đăng nhập Firebase", cls: "btn-primary", onClick: () => logout() },
+      { label: "Thử tải lại", cls: "btn-emerald", onClick: () => performForcedFirebasePullAfterSwitch() }
+    ]
+  });
+}
+
+window.saveSettings = async function(){
   const cfgLangEl = document.getElementById("cfgLang");
   if(cfgLangEl && LANG_META[cfgLangEl.value]){
     state.config.lang = cfgLangEl.value;
@@ -11665,15 +12068,79 @@ window.saveSettings = function(){
     idbSet(LANG_KEY, cfgLangEl.value);
   }
   const prevMode = state.config.mode;
-  state.config.mode = document.getElementById("cfgMode").value;
+  const nextMode = document.getElementById("cfgMode").value === "firebase" ? "firebase" : "demo";
   state.config.fbUrl = document.getElementById("cfgUrl").value.trim() || DEFAULT_FB_URL;
   state.config.fbApiKey = document.getElementById("cfgKey").value.trim() || DEFAULT_FB_KEY;
   state.config.unlockPin = document.getElementById("cfgPin").value.trim() || "1234";
-  saveState(false); saveSession({ force: true }); closeModal(); renderApp();
-  startBackgroundLoop();
-  if(state.config.mode === "firebase" && prevMode !== "firebase"){
-    fbPullConfig(true);
+
+  const nextUrl = state.config.fbUrl;
+  const nextKey = state.config.fbApiKey;
+  const nextPin = state.config.unlockPin;
+  const nextLang = state.config.lang;
+
+  if(nextMode === "demo"){
+    const wasFirebase = (prevMode === "firebase");
+    if(wasFirebase){
+      // Lưu nguyên trạng thái Firebase vào kho riêng trước khi sang kho Demo độc lập
+      saveState(false);
+      closeModal();
+      switchBackToDemoSafely("Đã chuyển sang không gian Demo độc lập — đã xóa token Firebase cũ.");
+      state.config.unlockPin = nextPin;
+      saveState(false);
+      return;
+    }
+    clearFirebaseAuthTokens();
+    cloudConfigNeedsPull = false;
+    delete state._needsCloudPull;
+    state.config.mode = "demo";
+    saveState(false);
+    saveSession({ refreshToken: null, force: true });
+    closeModal();
+    renderApp();
+    startBackgroundLoop();
+    showToast("Đã lưu cài đặt (không gian Demo độc lập trên máy).");
+    return;
   }
+
+  // Chế độ đích là Firebase
+  if(prevMode !== "firebase"){
+    // Lưu nguyên không gian Demo vào kho Demo riêng, rồi nạp kho Firebase riêng biệt
+    saveState(false);
+    clearTimeout(autoPushTimer);
+    autoPushTimer = null;
+    hasPendingCloudPush = false;
+    stopOtaModalLivePoll();
+    clearFbRuntimeCaches();
+    state = loadStateForMode("firebase");
+    await restoreStateFromIdbForMode("firebase");
+    state.config.lang = nextLang;
+    state.config.mode = "firebase";
+    state.config.fbUrl = nextUrl;
+    state.config.fbApiKey = nextKey;
+    state.config.unlockPin = nextPin;
+    cloudConfigNeedsPull = true;
+    state._needsCloudPull = true;
+    state._updatedAt = 0;
+    activeStationId = null;
+    activeTabId = null;
+    editMode = false;
+    clearActiveViewState();
+    resetStationsOnlineStateOnStart();
+    saveState(false);
+    saveSession({ refreshToken: fbRefreshToken || null, force: true });
+    closeModal();
+    renderApp();
+    startBackgroundLoop();
+    showToast("Đã chuyển sang kho Firebase — đang ép tải lại cấu hình thật...");
+    await performForcedFirebasePullAfterSwitch();
+    return;
+  }
+
+  saveState(false);
+  saveSession({ force: true });
+  closeModal();
+  renderApp();
+  startBackgroundLoop();
   showToast("Đã lưu cài đặt hệ thống!");
 };
 
@@ -12041,7 +12508,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.49 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.58 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12231,7 +12698,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.49 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.58 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -12612,7 +13079,7 @@ window.saveOtaBaseUrlOnly = async function(){
   if(inp) inp.value = base;
   state.config.otaBaseUrl = base;
   saveState(false);
-  if(state.config.mode === "firebase"){
+  if(state.config.mode === "firebase" && !cloudConfigNeedsPull){
     try{
       await fbRequest("/app_config", "PATCH", { otaBaseUrl: base, updatedAt: Date.now() }, "", 5000);
       showToast("Đã lưu & đồng bộ thư mục OTA lên Firebase!");
@@ -12695,6 +13162,9 @@ window.testOtaBinUrl = async function(){
 
 window.triggerRemoteOta = function(stId){
   if(!isAdmin()) return;
+  if(state.config.mode === "firebase" && cloudConfigNeedsPull){
+    return showToast("Chưa tải xong cấu hình thật từ Firebase — vui lòng tải lại trước khi nạp OTA!");
+  }
   const info = getStation(stId);
   if(!info) return;
   const st = info.station;
@@ -12812,7 +13282,7 @@ window.cancelRemoteOta = async function(stId){
   if(!st.ota) st.ota = {};
   st.ota.cmd = 0;
   st.ota.status = "cancelled";
-  if(state.config.mode === "firebase"){
+  if(state.config.mode === "firebase" && !cloudConfigNeedsPull){
     try{
       await fbRequest(`/devices/${st.deviceId}/ota`, "PATCH", { cmd: 0, status: "cancelled" }, "", 5000);
     }catch(_){}
@@ -12820,6 +13290,1612 @@ window.cancelRemoteOta = async function(stId){
   addAudit("Hủy lệnh OTA ESP8266", st.deviceId, st, info.branch, true);
   refreshOtaModalLiveStatus();
   showToast("Đã hủy lệnh chờ nạp OTA!");
+};
+
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.58) ---- */
+const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
+const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
+const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v1";
+const GEMINI_UNSUPPORTED_KEY = "kwa_iot_gemini_unsupported_v1";
+const GEMINI_SELECTED_MODEL_KEY = "kwa_iot_gemini_selected_model_v1";
+
+// Danh sách model hiện hành mặc định (cập nhật cuối 2026 — đã loại bỏ hoàn toàn gemini-2.5-flash & các bản cũ)
+const GEMINI_DEFAULT_ACTIVE_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-helium",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-4-carbon",
+  "gemini-4-argon",
+  "gemini-3.1-flash-lite"
+];
+
+function getUnsupportedGeminiModelsSet(){
+  const baseRetired = [
+    "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite",
+    "gemini-2.0-flash", "gemini-2.0-flash-lite",
+    "gemini-1.5-flash", "gemini-1.5-flash-001", "gemini-1.5-flash-002",
+    "gemini-1.5-pro", "gemini-1.5-pro-001", "gemini-1.5-pro-002",
+    "gemini-1.0-pro", "gemini-1.0-pro-001", "gemini-1.0-pro-002"
+  ];
+  const s = new Set(baseRetired);
+  try{
+    const arr = JSON.parse(localStorage.getItem(GEMINI_UNSUPPORTED_KEY) || "[]");
+    if(Array.isArray(arr)) arr.forEach(x => { if(x) s.add(String(x).trim().toLowerCase()); });
+  }catch(_){}
+  return s;
+}
+
+function markGeminiModelUnsupported(modelId){
+  const clean = String(modelId || "").replace(/^models\//i, "").trim().toLowerCase();
+  if(!clean) return;
+  try{
+    const cur = JSON.parse(localStorage.getItem(GEMINI_UNSUPPORTED_KEY) || "[]");
+    const list = Array.isArray(cur) ? cur : [];
+    if(!list.includes(clean)){
+      list.push(clean);
+      localStorage.setItem(GEMINI_UNSUPPORTED_KEY, JSON.stringify(list.slice(-60)));
+    }
+    // Xóa luôn model bị ngừng hỗ trợ khỏi cache model đang sống
+    const cache = getGeminiModelsCache();
+    if(cache && Array.isArray(cache.models)){
+      cache.models = cache.models.filter(m => String(m.id || "").toLowerCase() !== clean);
+      localStorage.setItem(GEMINI_MODELS_CACHE_KEY, JSON.stringify(cache));
+    }
+    if(getSavedGeminiModelPref().toLowerCase() === clean){
+      saveGeminiModelPref("auto");
+    }
+  }catch(_){}
+}
+
+function getGeminiModelsCache(){
+  try{
+    const obj = JSON.parse(localStorage.getItem(GEMINI_MODELS_CACHE_KEY) || "null");
+    if(obj && Array.isArray(obj.models)) return obj;
+  }catch(_){}
+  return null;
+}
+
+function getSavedGeminiModelPref(){
+  try{ return localStorage.getItem(GEMINI_SELECTED_MODEL_KEY) || "auto"; }catch(_){ return "auto"; }
+}
+function saveGeminiModelPref(val){
+  try{ localStorage.setItem(GEMINI_SELECTED_MODEL_KEY, String(val || "auto")); }catch(_){}
+}
+
+function isGeminiModelDeprecatedOrNonText(idRaw, descRaw=""){
+  const id = String(idRaw || "").replace(/^models\//i, "").trim().toLowerCase();
+  const desc = String(descRaw || "").toLowerCase();
+  if(!id || !id.startsWith("gemini-")) return true;
+  // Loại các thế hệ đã ngừng hỗ trợ (1.0, 1.5, 2.0, 2.5)
+  if(/^gemini-(1\.0|1\.5|2\.0|2\.5)\b/.test(id)) return true;
+  // Loại các model không phải sinh text/code (ảnh, âm thanh, video, nhúng, live realtime, TTS, dịch trực tiếp...)
+  if(/(embedding|imagen|veo|lyria|live|tts|audio|image|transcribe|robotics|decision|nano-banana|genie|aqa|vision|cyber-permissive|omni)/i.test(id)) return true;
+  // Loại các model có mô tả báo đã ngừng hỗ trợ
+  if(/(deprecated|retired|shut\s*down|legacy\s+model|no\s+longer\s+supported)/i.test(desc)) return true;
+  return false;
+}
+
+function scoreGeminiModelForCoding(idRaw){
+  const id = String(idRaw || "").replace(/^models\//i, "").trim().toLowerCase();
+  // Điểm ưu tiên theo thế hệ mới nhất & tốc độ/chi phí tốt cho đọc/chuyển code
+  const explicit = {
+    "gemini-3.8-flash": 980,
+    "gemini-helium": 970,
+    "gemini-4-hydrogen": 960,
+    "gemini-4-neon": 950,
+    "gemini-3.5-flash": 930,
+    "gemini-3.5-flash-lite": 920,
+    "gemini-4-carbon": 910,
+    "gemini-4-argon": 900,
+    "gemini-3.1-flash-lite": 880
+  };
+  if(explicit[id] != null) return explicit[id];
+  // Tự động chấm điểm cho các thế hệ tương lai Google phát hành sau này (VD: gemini-4.5-flash, gemini-5-flash...)
+  let sc = 700;
+  const verM = id.match(/^gemini-(\d+)(?:\.(\d+))?/);
+  if(verM){
+    const maj = Number(verM[1]) || 0;
+    const min = Number(verM[2]) || 0;
+    sc = maj * 200 + min * 18;
+  }
+  if(id.includes("flash") && !id.includes("lite")) sc += 45;
+  else if(id.includes("flash-lite")) sc += 30;
+  else if(id.includes("pro")) sc += 35;
+  if(id.includes("preview") || id.includes("exp")) sc -= 15;
+  return sc;
+}
+
+async function fetchSupportedGeminiModels(apiKey, forceRefresh=false){
+  const cache = getGeminiModelsCache();
+  const unsupported = getUnsupportedGeminiModelsSet();
+  const cacheFresh = cache && cache.updatedAt && (Date.now() - cache.updatedAt < 24 * 3600 * 1000) && cache.models.length > 0;
+  if(!forceRefresh && cacheFresh){
+    const alive = cache.models.filter(m => !unsupported.has(String(m.id || "").toLowerCase()));
+    if(alive.length) return { models: alive, fromCache: true, removedCount: cache.removedCount || 0 };
+  }
+
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(_){} }, 15000) : null;
+  try{
+    const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`;
+    const resp = await fetch(url, { method:"GET", signal: ctrl ? ctrl.signal : undefined });
+    const data = await resp.json().catch(()=>({}));
+    if(!resp.ok){
+      const errMsg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + resp.status);
+      throw new Error(errMsg);
+    }
+    const rawModels = Array.isArray(data.models) ? data.models : [];
+    const alive = [];
+    let removedCount = 0;
+
+    rawModels.forEach(m => {
+      const id = String(m.name || "").replace(/^models\//i, "").trim();
+      const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+      if(!methods.includes("generateContent")) return;
+      if(isGeminiModelDeprecatedOrNonText(id, m.description || "") || unsupported.has(id.toLowerCase())){
+        removedCount++;
+        return;
+      }
+      alive.push({
+        id,
+        label: String(m.displayName || id),
+        score: scoreGeminiModelForCoding(id)
+      });
+    });
+
+    alive.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    if(alive.length){
+      try{
+        localStorage.setItem(GEMINI_MODELS_CACHE_KEY, JSON.stringify({
+          updatedAt: Date.now(),
+          removedCount,
+          models: alive
+        }));
+      }catch(_){}
+    }
+    return { models: alive, fromCache: false, removedCount };
+  }finally{
+    if(timer) clearTimeout(timer);
+  }
+}
+
+function getOrderedGeminiCandidateIds(){
+  const unsupported = getUnsupportedGeminiModelsSet();
+  const cache = getGeminiModelsCache();
+  const pref = getSavedGeminiModelPref();
+  const seen = new Set();
+  const out = [];
+  const pushIfOk = id => {
+    const c = String(id || "").replace(/^models\//i, "").trim();
+    if(!c) return;
+    const low = c.toLowerCase();
+    if(seen.has(low) || unsupported.has(low)) return;
+    seen.add(low);
+    out.push(c);
+  };
+  if(pref && pref !== "auto") pushIfOk(pref);
+  if(cache && Array.isArray(cache.models)){
+    cache.models.forEach(m => pushIfOk(m.id));
+  }
+  GEMINI_DEFAULT_ACTIVE_MODELS.forEach(pushIfOk);
+  return out;
+}
+
+function isUnsupportedModelError(status, msg){
+  const s = String(msg || "").toLowerCase();
+  if(status === 404 || status === 410) return true;
+  return /(not\s+found|is\s+not\s+supported|deprecated|retired|no\s+longer\s+available|has\s+been\s+discontinued|unsupported\s+model)/i.test(s);
+}
+
+function isInvalidApiKeyError(status, msg){
+  const s = String(msg || "").toLowerCase();
+  return /(api_key_invalid|api\s+key\s+not\s+valid|invalid\s+api\s+key|permission\s+denied)/i.test(s) || status === 401 || status === 403;
+}
+
+async function callGeminiWithAutoFallback(apiKey, requestBody, opts={}){
+  const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : 40000;
+  // Tự đồng bộ danh sách model mới nhất từ Google nếu chưa có cache hoặc quá 24h
+  try{
+    await fetchSupportedGeminiModels(apiKey, false);
+  }catch(_){
+    // Nếu lỗi tạm thời vẫn tiếp tục dùng danh sách mặc định hiện hành
+  }
+
+  let candidates = getOrderedGeminiCandidateIds();
+  if(!candidates.length) candidates = GEMINI_DEFAULT_ACTIVE_MODELS.slice();
+  const maxTry = Math.min(candidates.length, 5);
+  let lastErr = "Không kết nối được Gemini AI";
+  const autoRemoved = [];
+
+  for(let i = 0; i < maxTry; i++){
+    const modelId = candidates[i];
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(()=>{ try{ ctrl.abort(); }catch(_){} }, timeoutMs) : null;
+    try{
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const data = await resp.json().catch(()=>({}));
+      if(resp.ok){
+        return { data, modelId, autoRemoved };
+      }
+      const errMsg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + resp.status);
+      lastErr = `${modelId}: ${errMsg}`;
+      if(isInvalidApiKeyError(resp.status, errMsg)){
+        throw new Error("API Key không hợp lệ hoặc chưa bật quyền (" + errMsg + ")");
+      }
+      if(isUnsupportedModelError(resp.status, errMsg)){
+        // Model này Google không còn hỗ trợ -> tự động loại bỏ khỏi danh sách và chuyển model mới kế tiếp!
+        markGeminiModelUnsupported(modelId);
+        autoRemoved.push(modelId);
+        continue;
+      }
+      // Quá tải tạm thời (429 / 503 / 500) -> thử model dự phòng kế tiếp
+      if(resp.status === 429 || resp.status === 503 || resp.status === 500){
+        continue;
+      }
+      throw new Error(lastErr);
+    }catch(e){
+      if(e && e.name === "AbortError"){
+        lastErr = `${modelId}: Quá thời gian chờ (${Math.round(timeoutMs/1000)}s)`;
+        continue;
+      }
+      if(i === maxTry - 1 || /API Key không hợp lệ/i.test(String(e && e.message || ""))){
+        throw e;
+      }
+      lastErr = e && e.message ? e.message : String(e);
+    }finally{
+      if(timer) clearTimeout(timer);
+    }
+  }
+  throw new Error(lastErr);
+}
+
+function renderGeminiModelOptionsHtml(){
+  const pref = getSavedGeminiModelPref();
+  const cands = getOrderedGeminiCandidateIds();
+  const topLabel = cands.length ? ` (đang ưu tiên: ${cands[0]})` : "";
+  const opts = [`<option value="auto" ${pref==='auto'?'selected':''}>🤖 Tự động chọn AI mới nhất${esc(topLabel)}</option>`];
+  cands.slice(0, 12).forEach(id => {
+    opts.push(`<option value="${esc(id)}" ${pref===id?'selected':''}>${esc(id)}</option>`);
+  });
+  return opts.join("");
+}
+
+const SMART_TAB_CATALOG = [
+  { key:"main",     name:"Màn hình chính",    icon:"home",     desc:"Tổng quan áp lực, sự cố, trạng thái chung" },
+  { key:"cap1",     name:"Bơm cấp 1",         icon:"droplet",  desc:"Bơm giếng khoan / bơm thô, biến tần & ampe cấp 1" },
+  { key:"cap2",     name:"Bơm cấp 2",         icon:"zap",      desc:"Bơm tăng áp / phân phối mạng lưới, biến tần cấp 2" },
+  { key:"tank",     name:"Bể chứa",           icon:"waves",    desc:"Mực nước bể, phao đầy/cạn, thể tích & ngưỡng bể" },
+  { key:"filter",   name:"Rửa lọc & Máy nén", icon:"fan",      desc:"Van rửa lọc, máy nén khí, dòng ampe máy nén & lưu lượng rửa lọc" },
+  { key:"stats",    name:"Biểu đồ & Thống kê",icon:"chart",    desc:"SuperChart lịch sử, trang phụ giờ chạy & lưu lượng" },
+  { key:"settings", name:"Cài đặt & Bảo mật", icon:"settings", desc:"Ngưỡng bảo vệ MIN/MAX, hẹn giờ, Terminal (ẩn Member)" }
+];
+
+const AI_LAYOUT_PRESETS = [
+  { id:"smart_tabs", name:"🗂 Chia Tab theo cụm (Khuyên dùng)", desc:"Tự chia: Màn hình chính, Bơm cấp 1, Bơm cấp 2, Bể chứa, Biểu đồ, Cài đặt" },
+  { id:"scada_one",  name:"📊 SCADA 1 màn hình",                desc:"Đồng hồ & bể ở trên, cụm bơm & biến tần ở giữa, biểu đồ & ngưỡng bên dưới" },
+  { id:"mobile_one", name:"📱 Vận hành 1 tay (Mobile)",         desc:"Nút bật/tắt bơm lớn dễ bấm ở trung tâm, thông số gọn trên đầu" },
+  { id:"two_tabs",   name:"⚡ 2 Tab Gọn (Vận hành + Cài đặt)",  desc:"Tab 1: Toàn bộ điều khiển & cảm biến • Tab 2: Cài đặt & bảo mật (ẩn Member)" }
+];
+
+const AI_WIDGET_CHOICES = [
+  { val:"switch",       label:"🔘 Công tắc / Bơm" },
+  { val:"push",         label:"⚡ Nút nhấn nhả" },
+  { val:"slider",       label:"🎚 Thanh trượt (Hz/%)" },
+  { val:"stepper_dual", label:"↕ Tăng/Giảm Kép (MIN/MAX)" },
+  { val:"stepper",      label:"± Tăng/Giảm đơn" },
+  { val:"gauge",        label:"⏱ Đồng hồ Kim/Cung" },
+  { val:"value",        label:"🔢 Hiển thị số LED" },
+  { val:"tank",         label:"🛢 Bể chứa nước" },
+  { val:"led",          label:"🚨 Đèn báo / Phao" },
+  { val:"chart",        label:"📈 Biểu đồ SuperChart" },
+  { val:"timer",        label:"⏰ Hẹn giờ chi tiết" },
+  { val:"subpage",      label:"📊 Trang phụ (Giờ/m³)" },
+  { val:"terminal",     label:"💻 Terminal lệnh" },
+  { val:"segmented",    label:"🎛 Chế độ (Tắt/Tay/Auto)" },
+  { val:"menu",         label:"📋 Menu chọn thiết bị" },
+  { val:"lcd",          label:"🖥 Màn hình LCD 2 dòng" },
+  { val:"clock",        label:"🕒 Đồng hồ thời gian" }
+];
+
+let aiUiCtx = null;
+
+function getSavedGeminiKey(){
+  try{ return localStorage.getItem(GEMINI_KEY_STORAGE) || ""; }catch(_){ return ""; }
+}
+window.saveGeminiKeyLocal = function(k){
+  try{
+    const clean = String(k || "").trim();
+    if(clean) localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+    else localStorage.removeItem(GEMINI_KEY_STORAGE);
+  }catch(_){}
+};
+function getSavedCustomScanRules(){
+  try{ return localStorage.getItem(CUSTOM_SCAN_RULES_KEY) || ""; }catch(_){ return ""; }
+}
+window.saveCustomScanRulesLocal = function(txt){
+  try{
+    const clean = String(txt || "").trim();
+    if(clean) localStorage.setItem(CUSTOM_SCAN_RULES_KEY, clean);
+    else localStorage.removeItem(CUSTOM_SCAN_RULES_KEY);
+  }catch(_){}
+};
+function parseCustomScanRulesList(rawTxt){
+  // Định dạng mỗi dòng: từ_khóa = loại_widget | mã_tab | đơn_vị (VD: clo = switch | filter | )
+  const out = [];
+  const validKinds = new Set(AI_WIDGET_CHOICES.map(c => c.val));
+  const validTabs = new Set(SMART_TAB_CATALOG.map(t => t.key));
+  String(rawTxt || "").split(/\r?\n/).forEach(line => {
+    const clean = line.trim();
+    if(!clean || clean.startsWith("#") || clean.startsWith("//")) return;
+    const eq = clean.indexOf("=");
+    if(eq < 1) return;
+    const kw = normSearchVi(clean.slice(0, eq).trim());
+    if(!kw) return;
+    const parts = clean.slice(eq + 1).split("|").map(s => s.trim());
+    const kind = validKinds.has(parts[0]) ? parts[0] : "";
+    const tab = validTabs.has(parts[1]) ? parts[1] : "";
+    const unit = parts[2] ? parts[2].slice(0, 12) : "";
+    if(kind || tab || unit) out.push({ kw, kind, tab, unit });
+  });
+  return out;
+}
+
+function normSearchVi(str){
+  return String(str || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+function classifyTabFromContext(ctxNorm, widgetKind, isProtected){
+  if(widgetKind === "chart" || widgetKind === "subpage"){
+    return { tab:"stats", reason:"Biểu đồ & bảng thống kê" };
+  }
+  if(/\b(rua\s*loc|rualoc|rl\d*|van\s*\d+|valve\d*|may\s*nen|mn\d+|comp\d*|compressor|khi\s*nen|clo|chlorine|cham\s*clo|hoa\s*chat|dosing)\b/.test(ctxNorm)){
+    return { tab:"filter", reason:"Nhận diện nhóm Rửa lọc / Máy nén / Châm Clo" };
+  }
+  if(widgetKind === "tank" || /\b(be\s*chua|be\s*nuoc|be\s*sach|be\s*lang|be\s*\d+|muc\s*nuoc|muc\s*be|phao|tank|lvl|level|the\s*tich|dung\s*tich|do\s*sau|depth|con\s*lai|sieu\s*am|ultrasonic|vol\d*|volume\d*)\b/.test(ctxNorm)){
+    return { tab:"tank", reason:"Nhận diện nhóm Bể chứa / Mực nước" };
+  }
+  if(/\b(cap\s*2|cap2|c2|tang\s*ap|phan\s*phoi|mang\s*luoi|bom\s*3|bom\s*4|b3|b4|p3|p4|vfd\s*2|bt\s*2|inv\s*2|bien\s*tan\s*2|bom\s*ra|dau\s*ra|ap\s*luc|press|p_out|p_mang|i2|i3|irms2|irms3)\b/.test(ctxNorm)){
+    return { tab:"cap2", reason:"Nhận diện nhóm Bơm cấp 2 / Tăng áp" };
+  }
+  if(/\b(cap\s*1|cap1|c1|gieng|g1|g2|g3|gk\d+|bom\s*tho|bom\s*1|bom\s*2|b1|b2|p1|p2|vfd\s*1|bt\s*1|inv\s*1|bien\s*tan\s*1|bom\s*vao|i0|i1|irms0|irms1)\b/.test(ctxNorm)){
+    return { tab:"cap1", reason:"Nhận diện nhóm Bơm cấp 1 / Giếng khoan" };
+  }
+  if(/\b(timerun|runtime|gio\s*chay|rt_|luu\s*luong|flow|ll\d*|m3)\b/.test(ctxNorm)){
+    return { tab:"stats", reason:"Thông số giờ chạy / lưu lượng" };
+  }
+  if(widgetKind === "timer" || widgetKind === "terminal" || widgetKind === "menu" || widgetKind === "stepper_dual" || widgetKind === "stepper" || isProtected){
+    return { tab:"settings", reason:"Thông số cài đặt & bảo vệ" };
+  }
+  return { tab:"main", reason:"Hiển thị tổng quan Màn hình chính" };
+}
+
+function buildSmartTitleFromContext(pin, ctxRaw, ctxNorm, kind){
+  const cmtMatches = Array.from(String(ctxRaw || "").matchAll(/\/\/\s*([^\n]{2,42})/g));
+  for(const m of cmtMatches){
+    let c = String(m[1] || "").trim().replace(/^[-:=*•\s]+|[-:=*•\s]+$/g, "");
+    c = c.replace(/^(pin|chan|doc|ghi|gui|nhan|bat\/tat|dieu khien)\s+/i, "").trim();
+    if(c.length >= 3 && c.length <= 34 && !/^(http|todo|note|if|else|return)/i.test(c)){
+      return c;
+    }
+  }
+  if(kind === "tank") return "Mực nước bể chứa";
+  if(kind === "terminal") return "Terminal lệnh ESP";
+  if(kind === "timer") return "Hẹn giờ chạy luân phiên";
+  if(kind === "subpage") return pin.includes("FLOW") ? "Thống kê lưu lượng" : "Giờ chạy máy bơm";
+  if(kind === "lcd") return "Trạng thái trạm (LCD)";
+  if(kind === "segmented") return "Chế độ Auto / Tay";
+  if(kind === "slider"){
+    if(/cap\s*2|tang\s*ap|vfd\s*2/.test(ctxNorm)) return "Biến tần Bơm cấp 2";
+    if(/cap\s*1|gieng|vfd\s*1/.test(ctxNorm)) return "Biến tần Bơm cấp 1";
+    return `Tần số biến tần (${pin})`;
+  }
+  if(kind === "stepper_dual"){
+    if(/muc|be|tank/.test(ctxNorm)) return "Ngưỡng mực bể MIN/MAX";
+    if(/ap|bar|press/.test(ctxNorm)) return "Ngưỡng áp lực MIN/MAX";
+    if(/amp|dong/.test(ctxNorm)) return "Ngưỡng bảo vệ Ampe";
+    return `Ngưỡng MIN/MAX (${pin})`;
+  }
+  if(kind === "stepper"){
+    if(/ap|bar/.test(ctxNorm)) return "Cài đặt áp lực";
+    if(/amp|dong/.test(ctxNorm)) return "Giới hạn dòng Ampe";
+    return `Cài đặt (${pin})`;
+  }
+  if(kind === "led"){
+    if(/phao.*day|full/.test(ctxNorm)) return "Phao báo đầy bể";
+    if(/phao.*can|low/.test(ctxNorm)) return "Phao báo cạn bể";
+    if(/qua\s*dong|loi|fault|alarm/.test(ctxNorm)) return "Báo lỗi / Quá dòng";
+    return `Đèn báo (${pin})`;
+  }
+  if(kind === "gauge" || kind === "value"){
+    if(/ap|bar|press/.test(ctxNorm)) return /cap\s*2|mang/.test(ctxNorm) ? "Áp lực mạng lưới" : "Áp lực đường ống";
+    if(/amp|dong|curr/.test(ctxNorm)) return /cap\s*2|b3|b4/.test(ctxNorm) ? "Dòng Ampe Cấp 2" : "Dòng Ampe Cấp 1";
+    if(/luu\s*luong|flow/.test(ctxNorm)) return "Lưu lượng nước";
+    if(/dien\s*ap|volt/.test(ctxNorm)) return "Điện áp lưới (V)";
+    return `Thông số (${pin})`;
+  }
+  if(kind === "switch"){
+    if(/cap\s*2|tang\s*ap|b3|b4/.test(ctxNorm)) return `Bơm cấp 2 (${pin})`;
+    if(/cap\s*1|gieng|g1|g2|b1|b2/.test(ctxNorm)) return `Bơm cấp 1 (${pin})`;
+    if(/clo|hoa\s*chat/.test(ctxNorm)) return `Bơm châm Clo (${pin})`;
+    return `Công tắc bơm (${pin})`;
+  }
+  return `Thiết bị ${pin}`;
+}
+
+function parseEspCodeOffline(rawCode){
+  const code = String(rawCode || "");
+  if(!code.trim()) return [];
+  const lines = code.split(/\r?\n/);
+  const pinMap = new Map();
+  const customRules = parseCustomScanRulesList(getSavedCustomScanRules());
+
+  // 0. Giải mã tên định danh macro/biến trỏ tới chân ảo:
+  //    VD: #define PIN_BOM_G1 V1  |  const int VPIN_AP = V14;  |  const char* KEY_B1 = "V2";
+  const pinAliases = {}; // ALIAS_NAME -> "V1"
+  const pinAliasNames = {}; // "V1" -> ["PIN_BOM_G1", ...]
+  for(const m of code.matchAll(/#define\s+([A-Za-z_][A-Za-z0-9_]*)\s+["']?\/?(V\d+)["']?/gi)){
+    const an = m[1], vp = m[2].toUpperCase();
+    pinAliases[an] = vp;
+    if(!pinAliasNames[vp]) pinAliasNames[vp] = [];
+    if(!pinAliasNames[vp].includes(an)) pinAliasNames[vp].push(an);
+  }
+  for(const m of code.matchAll(/(?:const\s+)?(?:int|uint8_t|byte|char\s*\*|String)\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*["']?\/?(V\d+)["']?\s*;/gi)){
+    const an = m[1], vp = m[2].toUpperCase();
+    pinAliases[an] = vp;
+    if(!pinAliasNames[vp]) pinAliasNames[vp] = [];
+    if(!pinAliasNames[vp].includes(an)) pinAliasNames[vp].push(an);
+  }
+  const ignoreFbKeys = new Set(["HEARTBEAT","UPTIME_S","ONLINE","FW_VER","RSSI","CMD","VERSION","URL","STATUS","KEEPPUMP","TARGETDEVICE","MIN","MAX","START","STOP","DAYS","EN","UPDATEDAT"]);
+
+  const addHit = (pin, lineIdx, flags={}) => {
+    const p = String(pin || "").trim().toUpperCase();
+    if(!p || p.length > 20) return;
+    if(!pinMap.has(p)){
+      pinMap.set(p, { pin: p, isCtrl: false, isSens: false, isSub: false, hasMinMax: false, lineIdxs: [], rawSnippets: [] });
+    }
+    const rec = pinMap.get(p);
+    if(flags.isCtrl) rec.isCtrl = true;
+    if(flags.isSens) rec.isSens = true;
+    if(flags.isSub) rec.isSub = true;
+    if(flags.hasMinMax) rec.hasMinMax = true;
+    if(flags.isHiddenProp) rec.isHiddenProp = true;
+    if(!rec.lineIdxs.includes(lineIdx)){
+      rec.lineIdxs.push(lineIdx);
+      const from = Math.max(0, lineIdx - 2);
+      const to = Math.min(lines.length - 1, lineIdx + 2);
+      rec.rawSnippets.push(lines.slice(from, to + 1).join("\n"));
+    }
+  };
+
+  lines.forEach((line, idx) => {
+    const prevLine = idx > 0 ? lines[idx - 1] : "";
+    const nextLine = idx + 1 < lines.length ? lines[idx + 1] : "";
+    const win = prevLine + "\n" + line + "\n" + nextLine;
+    const isCtrlLine = /controls|BLYNK_WRITE|streamCallback|pollControls|getInt|getFloat|getJSON/i.test(win);
+    const isSensLine = /sensors|virtualWrite|sens\.|updateNode|setFloat|setString|pushSensor/i.test(win);
+
+    for(const m of line.matchAll(/\/controls\/(V\d+)(?:\/(min|max))?/gi)){
+      addHit(m[1], idx, { isCtrl: true, hasMinMax: Boolean(m[2]) });
+    }
+    for(const m of line.matchAll(/\/sensors\/(V\d+)/gi)){
+      addHit(m[1], idx, { isSens: true });
+    }
+    for(const m of line.matchAll(/\/subpages\/([A-Z0-9_]+)/gi)){
+      addHit(m[1], idx, { isSub: true });
+    }
+    for(const m of line.matchAll(/(?:["']\/?(V\d+)(?:\/(min|max))?["']|BLYNK_WRITE\(\s*(V\d+)\s*\)|virtualWrite\(\s*(V\d+)\s*,)/gi)){
+      const pinFound = m[1] || m[3] || m[4];
+      const hasMM = Boolean(m[2]) || (/\bmin\b/i.test(win) && /\bmax\b/i.test(win) && /dMin|dMax|"min"|"max"/i.test(win));
+      addHit(pinFound, idx, {
+        isCtrl: isCtrlLine || Boolean(m[3]) || hasMM,
+        isSens: isSensLine || Boolean(m[4]),
+        hasMinMax: hasMM
+      });
+    }
+    for(const m of line.matchAll(/\b(SUB_[A-Z0-9_]+)\b/g)){
+      addHit(m[1], idx, { isSub: true });
+    }
+    // 6. Blynk HTTP batch/update query params (&V14=%.2f&V20=%.2f...)
+    for(const m of line.matchAll(/[?&](V\d+)=/gi)){
+      addHit(m[1], idx, { isSens: true });
+    }
+    // 7. Blynk WidgetTerminal(V10)
+    for(const m of line.matchAll(/WidgetTerminal\s+\w+\(\s*(V\d+)\s*\)/gi)){
+      addHit(m[1], idx, { isCtrl: true });
+    }
+    // 8. Blynk setProperty(Vxx, "isHidden", true) -> tự đánh dấu ẩn bảo mật
+    for(const m of line.matchAll(/setProperty\(\s*(V\d+)\s*,\s*["']isHidden["']\s*,\s*true/gi)){
+      addHit(m[1], idx, { isHiddenProp: true });
+    }
+    // 9. Giải mã alias (BLYNK_WRITE(PIN_BOM_1), virtualWrite(PIN_AP, ...))
+    for(const m of line.matchAll(/(?:BLYNK_WRITE|virtualWrite)\(\s*([A-Za-z_][A-Za-z0-9_]*)\b/g)){
+      const mapped = pinAliases[m[1]];
+      if(mapped){
+        addHit(mapped, idx, { isCtrl: /BLYNK_WRITE/.test(m[0]), isSens: /virtualWrite/.test(m[0]) });
+      }
+    }
+    // 10. Chân Firebase đặt tên chữ tùy biến (VD: /controls/PUMP_1, /sensors/PRESS_OUT, sens.set("FLOW_DAY", ...))
+    for(const m of line.matchAll(/\/controls\/([A-Za-z][A-Za-z0-9_]{1,22})(?:\/(min|max))?/g)){
+      const k = m[1].toUpperCase();
+      if(!ignoreFbKeys.has(k) && !/^V\d+$/.test(k)) addHit(k, idx, { isCtrl: true, hasMinMax: Boolean(m[2]) });
+    }
+    for(const m of line.matchAll(/\/sensors\/([A-Za-z][A-Za-z0-9_]{1,22})/g)){
+      const k = m[1].toUpperCase();
+      if(!ignoreFbKeys.has(k) && !/^V\d+$/.test(k)) addHit(k, idx, { isSens: true });
+    }
+    for(const m of line.matchAll(/(?:sens|ctrl|json|doc)\.set\(\s*["']([A-Za-z][A-Za-z0-9_]{1,22})["']\s*,/g)){
+      const k = m[1].toUpperCase();
+      if(!ignoreFbKeys.has(k) && !/^V\d+$/.test(k)){
+        addHit(k, idx, { isCtrl: /^ctrl/i.test(m[0]), isSens: !/^ctrl/i.test(m[0]) });
+      }
+    }
+  });
+
+  // Đọc bảng chú thích đầu file dạng: *V0 - Button C2 - 1
+  const headerLabels = {};
+  for(const m of code.matchAll(/^\s*[*/\s]*(V\d+)\s*[-:]\s*([^\n\r]{2,48})/gm)){
+    const hp = m[1].toUpperCase();
+    const hl = m[2].trim().replace(/\*+\/\s*$/, "").trim();
+    if(hl && !headerLabels[hp]) headerLabels[hp] = hl;
+  }
+  // Đọc kích thước bể chứa nếu có trong code (dai, rong, dosau)
+  const mDai = code.match(/\bdai\s*=\s*(\d+)/i);
+  const mRong = code.match(/\brong\s*=\s*(\d+)/i);
+  const mSau = code.match(/\bdosau\s*=\s*(\d+)/i);
+  const tankDepthCm = mSau ? Number(mSau[1]) : 330;
+  const tankCapM3 = (mDai && mRong && mSau) ? Math.round((Number(mDai[1]) * Number(mRong[1]) * Number(mSau[1])) / 1000000) : 186;
+
+  const items = [];
+  const sortedPins = Array.from(pinMap.values()).sort((a, b) => {
+    const na = /^V(\d+)$/.test(a.pin) ? Number(a.pin.slice(1)) : 999;
+    const nb = /^V(\d+)$/.test(b.pin) ? Number(b.pin.slice(1)) : 999;
+    return na - nb || a.pin.localeCompare(b.pin);
+  });
+
+  const hasVolPin = pinMap.has("V25") && /the\s*tich|volume/i.test(normSearchVi(headerLabels.V25 || ""));
+  const hasDepthPin = pinMap.has("V26") && /con\s*lai|do\s*sau|smoothdistance/i.test(normSearchVi(headerLabels.V26 || ""));
+  const hasRuntimeBatch = ["V40","V41","V42","V43","V44","V45","V46","V47"].every(p => pinMap.has(p));
+
+  sortedPins.forEach(rec => {
+    // Gom V40..V47 thành 1 Widget Trang phụ Giờ chạy máy bơm cho gọn đẹp
+    if(hasRuntimeBatch && /^V4[0-7]$/.test(rec.pin)) return;
+    // Nếu có cặp V25 (Thể tích) + V26 (Độ sâu cm) -> gộp vào 1 Widget Bể chứa đầy đủ
+    if(hasVolPin && hasDepthPin && rec.pin === "V25") return;
+
+    const hLbl = headerLabels[rec.pin] || "";
+    const aliasTxt = (pinAliasNames[rec.pin] && pinAliasNames[rec.pin].length) ? (`// ${pinAliasNames[rec.pin].join(" ").replace(/_/g, " ")}\n`) : "";
+    const pinNameHint = !/^V\d+$/.test(rec.pin) ? (`// ${rec.pin.replace(/_/g, " ")}\n`) : "";
+    const ctxRaw = (hLbl ? (`// ${hLbl}\n`) : "") + aliasTxt + pinNameHint + rec.rawSnippets.join("\n");
+    const ctxNorm = normSearchVi(ctxRaw);
+    let kind = "value";
+    let unit = "";
+    let min = 0, max = 100, step = 1;
+    let isProtected = false;
+
+    if(rec.isHiddenProp) isProtected = true;
+    if(rec.isSub || rec.pin.startsWith("SUB_")){
+      kind = "subpage";
+    } else if(/WidgetTerminal/i.test(ctxRaw) || (/\b(terminal|key)\b/.test(ctxNorm) && rec.isCtrl)){
+      kind = "terminal";
+      isProtected = true;
+    } else if(/\b(menu\s*motor|chon\s*thiet\s*bi|motor_choice)\b/.test(ctxNorm) && rec.isCtrl){
+      kind = "menu";
+      isProtected = true;
+    } else if(/\b(ngay\/gio|updatetimeblynk|timestring)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "clock";
+    } else if(/\b(time\s*input|timeinputparam)\b/.test(ctxNorm) && rec.isCtrl){
+      kind = "timer";
+      isProtected = true;
+    } else if(/\b(info)\b/.test(ctxNorm) && rec.isCtrl){
+      kind = "push";
+      kind = "terminal";
+      isProtected = true;
+    } else if(/\b(lcd|man\s*hinh|v21)\b/.test(ctxNorm) && (rec.pin === "V21" || /lcd/i.test(ctxNorm))){
+      kind = "lcd";
+    } else if(/\b(timer|hen\s*gio|schedule|lich\s*chay)\b/.test(ctxNorm)){
+      kind = "timer";
+      isProtected = true;
+    } else if(rec.hasMinMax || (/\b(nguong|threshold|bao\s*ve|min.*max|low.*high)\b/.test(ctxNorm) && rec.isCtrl)){
+      kind = rec.hasMinMax ? "stepper_dual" : "stepper";
+      isProtected = true;
+      if(/ap|bar|press/.test(ctxNorm)){ unit = "bar"; min = 0; max = 10; step = 0.1; }
+      else if(/amp|dong|curr/.test(ctxNorm)){ unit = "A"; min = 0; max = 50; step = 0.5; }
+      else if(/muc|be|tank|%/.test(ctxNorm)){ unit = "%"; min = 0; max = 100; step = 5; }
+      else { unit = ""; min = 0; max = 100; step = 1; }
+    } else if(/\b(hz|tan\s*so|bien\s*tan|vfd|speed|toc\s*do|pwm|dac)\b/.test(ctxNorm) && rec.isCtrl){
+      kind = "slider"; unit = "Hz"; min = 0; max = 50; step = 1;
+    } else if(/\b(auto|manual|che\s*do|mode|luan\s*phien)\b/.test(ctxNorm) && rec.isCtrl && !/\b(bom|pump|relay)\b/.test(ctxNorm)){
+      kind = "segmented";
+    } else if(/\b(reset|xung|pulse|kich)\b/.test(ctxNorm) && rec.isCtrl){
+      kind = "push";
+    } else if(/\b(muc\s*nuoc|muc\s*be|be\s*chua|be\s*sach|tank|level)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "tank"; unit = "%"; min = 0; max = 100;
+    } else if(/\b(den|led|loi|fault|alarm|canh\s*bao|qua\s*dong|phao|mat\s*pha)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "led";
+    } else if(/\b(ap\s*luc|pressure|bar)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "gauge"; unit = "bar"; min = 0; max = 6; step = 0.1;
+    } else if(/\b(ampe|amp|dong\s*dien|current)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "gauge"; unit = "A"; min = 0; max = 30; step = 0.5;
+    } else if(/\b(luu\s*luong|flow|m3)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "value"; unit = /\/h|tuc\s*thoi/.test(ctxNorm) ? "m³/h" : "m³";
+    } else if(/\b(dien\s*ap|volt)\b/.test(ctxNorm) && !rec.isCtrl){
+      kind = "value"; unit = "V"; min = 0; max = 450;
+    } else if(rec.isCtrl){
+      kind = "switch";
+    } else {
+      kind = "value";
+    }
+
+    const title = buildSmartTitleFromContext(rec.pin, ctxRaw, ctxNorm, kind);
+    const tabRes = classifyTabFromContext(ctxNorm + " " + normSearchVi(title), kind, isProtected);
+
+    // Áp dụng từ điển quy tắc riêng của người dùng (nếu khớp từ khóa trong tên chân/biến/chú thích)
+    let finalKind = kind, finalTab = tabRes.tab, finalUnit = unit, finalReason = tabRes.reason;
+    const matchTarget = normSearchVi(rec.pin + " " + title + " " + ctxNorm);
+    for(const r of customRules){
+      if(matchTarget.includes(r.kw)){
+        if(r.kind) finalKind = r.kind;
+        if(r.tab) finalTab = r.tab;
+        if(r.unit) finalUnit = r.unit;
+        finalReason = `Khớp quy tắc riêng "${r.kw}"`;
+        break;
+      }
+    }
+    const itemObj = {
+      enabled: true,
+      pin: rec.pin,
+      title: hLbl ? hLbl : title,
+      kind: finalKind,
+      tab: finalTab,
+      reason: finalReason,
+      unit: finalUnit,
+      min,
+      max,
+      step,
+      protected: isProtected
+    };
+    if(hasVolPin && hasDepthPin && rec.pin === "V26"){
+      itemObj.kind = "tank";
+      itemObj.title = "Bể chứa nước sạch";
+      itemObj.tab = "tank";
+      itemObj.tankMeta = { inputMode:"cm", depth: tankDepthCm, capacity: tankCapM3, volPin:"V25", remPin:"V26" };
+    }
+    if(kind === "menu" && /SetAmpe5/i.test(code)){
+      itemObj.menuOptions = ["-- Chọn thiết bị --", "Giếng 1 (Cấp 1)", "Giếng 2 (Cấp 1)", "Bơm 1 (Cấp 2)", "Bơm 2 (Cấp 2)", "Máy nén 1", "Máy nén 2"];
+    }
+    if(kind === "segmented" && /mode_cap2/i.test(ctxRaw)){
+      itemObj.segOptions = ["TẮT TRẠM", "CHẠY TAY (MAN)", "TỰ ĐỘNG (AUTO)"];
+    }
+    items.push(itemObj);
+  });
+
+  if(hasRuntimeBatch){
+    items.push({
+      enabled: true,
+      pin: "SUB_TIME",
+      title: "Thống kê Giờ chạy máy bơm (G1/G2/B1/B2)",
+      kind: "subpage",
+      tab: "stats",
+      reason: "Gom tự động 8 chân V40–V47 (Hôm nay / 24h)",
+      unit: "h",
+      min: 0, max: 24, step: 1,
+      protected: false,
+      customSubRows: [
+        { label:"Giếng 1 (Cấp 1)", pin1:"V40", pin2:"V41", fmt:"num2", unit:"h" },
+        { label:"Giếng 2 (Cấp 1)", pin1:"V42", pin2:"V43", fmt:"num2", unit:"h" },
+        { label:"Bơm 1 (Cấp 2)",   pin1:"V44", pin2:"V45", fmt:"num2", unit:"h" },
+        { label:"Bơm 2 (Cấp 2)",   pin1:"V46", pin2:"V47", fmt:"num2", unit:"h" }
+      ]
+    });
+  }
+
+  const chartCandidates = items.filter(it => it.kind === "gauge" || it.kind === "value" || it.kind === "tank");
+  if(chartCandidates.length >= 1 && !items.some(it => it.kind === "chart")){
+    const first = chartCandidates[0];
+    items.push({
+      enabled: true,
+      pin: first.pin,
+      title: "Biểu đồ Áp lực / Dòng / Mực bể",
+      kind: "chart",
+      tab: "stats",
+      reason: "Tự gom các cảm biến số vào biểu đồ",
+      unit: first.unit || "",
+      min: 0,
+      max: 100,
+      step: 1,
+      protected: false,
+      extraPins: chartCandidates.slice(0, 3).map(c => ({ pin: c.pin, label: c.title, unit: c.unit || "" }))
+    });
+  }
+
+  return items;
+}
+
+async function analyzeEspCodeWithGemini(code, apiKey){
+  const trimmed = String(code || "").slice(0, 36000);
+  const prompt = `Bạn là chuyên gia SCADA trạm cấp nước ESP8266 + Firebase (KWA IoT Studio).
+Hãy đọc kỹ đoạn mã C++/Arduino sau, nhận diện toàn bộ chân ảo (V1, V2, V8, V11, SUB_TIME, SUB_FLOW...) và phân bổ vào ĐÚNG Tab vận hành hợp lý.
+
+Quy tắc Tab (chỉ dùng đúng 1 trong 7 mã tab sau):
+- "filter": Rửa lọc & Máy nén (van rửa lọc, máy nén khí, dòng ampe máy nén)
+- "main": Màn hình chính (tổng quan áp lực chung, đèn lỗi tổng, LCD, chế độ Auto/Man chung, đồng hồ)
+- "cap1": Bơm cấp 1 (bơm giếng khoan / bơm thô / bơm 1-2, biến tần cấp 1, ampe cấp 1, ngưỡng bảo vệ bơm cấp 1)
+- "cap2": Bơm cấp 2 (bơm tăng áp / bơm phân phối / bơm 3-4, biến tần cấp 2, áp lực mạng lưới, ampe cấp 2)
+- "tank": Bể chứa (mực nước bể chứa / bể lắng / bể sạch, phao đầy/cạn, thể tích m³, ngưỡng mực bể MIN/MAX)
+- "stats": Biểu đồ & Thống kê (SuperChart, Subpage giờ chạy máy, lưu lượng)
+- "settings": Cài đặt & Bảo mật (ngưỡng bảo vệ chung, hẹn giờ, Terminal lệnh)
+
+Quy tắc loại Widget (chỉ dùng đúng 1 trong các giá trị):
+"switch", "push", "slider", "stepper_dual", "stepper", "gauge", "value", "tank", "led", "chart", "timer", "subpage", "terminal", "segmented", "menu", "lcd", "clock".
+Nếu 1 chân V đọc/ghi cặp JSON {"min":..., "max":...} (hoặc Vxx/min + Vxx/max) -> dùng "stepper_dual".
+
+Trả về DUY NHẤT JSON hợp lệ (không markdown, không giải thích ngoài JSON) theo mẫu:
+{
+  "summary": "Tóm tắt ngắn cấu trúc trạm nhận diện được",
+  "items": [
+    {
+      "pin": "V1",
+      "title": "Bơm cấp 1 (Giếng 1)",
+      "kind": "switch",
+      "tab": "cap1",
+      "reason": "Điều khiển bơm giếng khoan cấp 1",
+      "unit": "",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "protected": false
+    }
+  ]
+}
+
+MÃ NGUỒN ESP8266:
+${trimmed}`;
+
+  const callRes = await callGeminiWithAutoFallback(apiKey, {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0.15, responseMimeType: "application/json" }
+  }, { timeoutMs: 40000 });
+  const data = callRes.data;
+  const usedModelId = callRes.modelId;
+  const rawTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const cleanJson = rawTxt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+  const parsed = JSON.parse(cleanJson);
+  const validTabs = new Set(SMART_TAB_CATALOG.map(t => t.key));
+  const validKinds = new Set(AI_WIDGET_CHOICES.map(c => c.val));
+  const list = Array.isArray(parsed.items) ? parsed.items : [];
+  return {
+    modelId: usedModelId,
+    summary: String(parsed.summary || ""),
+    items: list.filter(it => it && it.pin).map(it => ({
+      enabled: true,
+      pin: String(it.pin).trim().toUpperCase(),
+      title: String(it.title || it.pin).trim().slice(0, 40),
+      kind: validKinds.has(it.kind) ? it.kind : "value",
+      tab: validTabs.has(it.tab) ? it.tab : "main",
+      reason: String(it.reason || "AI đề xuất").slice(0, 60),
+      unit: String(it.unit || "").slice(0, 12),
+      min: isNaN(Number(it.min)) ? 0 : Number(it.min),
+      max: isNaN(Number(it.max)) ? 100 : Number(it.max),
+      step: (Number(it.step) > 0) ? Number(it.step) : 1,
+      protected: Boolean(it.protected)
+    }))
+  };
+}
+
+function getDemoSampleEspCode(){
+  return `// === CODE MẪU TRẠM CẤP NƯỚC ĐẦY ĐỦ (BƠM CẤP 1 + BƠM CẤP 2 + BỂ CHỨA) ===
+#define DEVICE_ID "tram_3_bpt"
+
+void pollControls() {
+  // Chế độ Auto / Tay tổng trạm
+  int modeAuto = fbGetInt("/devices/tram_3_bpt/controls/V0"); // Chế độ Auto / Tay
+  // Bơm cấp 1 (Giếng khoan)
+  int bomCap1A = fbGetInt("/devices/tram_3_bpt/controls/V1"); // Bơm giếng 1 (Cấp 1)
+  int bomCap1B = fbGetInt("/devices/tram_3_bpt/controls/V2"); // Bơm giếng 2 (Cấp 1)
+  float hzCap1 = fbGetFloat("/devices/tram_3_bpt/controls/V14"); // Biến tần Cấp 1 (Hz)
+  // Bơm cấp 2 (Tăng áp mạng lưới)
+  int bomCap2A = fbGetInt("/devices/tram_3_bpt/controls/V3"); // Bơm tăng áp 1 (Cấp 2)
+  int bomCap2B = fbGetInt("/devices/tram_3_bpt/controls/V4"); // Bơm tăng áp 2 (Cấp 2)
+  float hzCap2 = fbGetFloat("/devices/tram_3_bpt/controls/V15"); // Biến tần Cấp 2 (Hz)
+  // Ngưỡng bảo vệ MIN/MAX (cùng 1 chân V)
+  // /devices/tram_3_bpt/controls/V11/min & /devices/tram_3_bpt/controls/V11/max // Ngưỡng Ampe Cấp 1
+  // /devices/tram_3_bpt/controls/V12/min & /devices/tram_3_bpt/controls/V12/max // Ngưỡng áp lực Cấp 2
+  // /devices/tram_3_bpt/controls/V13/min & /devices/tram_3_bpt/controls/V13/max // Ngưỡng mực bể chứa
+  // Hẹn giờ chạy luân phiên: /devices/tram_3_bpt/controls/V18
+}
+
+void pushSensors() {
+  sens.set("V8",  ampCap1);    // Dòng Ampe Bơm cấp 1
+  sens.set("V9",  ampCap2);    // Dòng Ampe Bơm cấp 2
+  sens.set("V10", pressOut);   // Áp lực mạng lưới Cấp 2 (bar)
+  sens.set("V16", tankLevel);  // Mực nước bể chứa (%)
+  sens.set("V5",  phaoDay);    // Phao báo đầy bể chứa
+  sens.set("V6",  phaoCan);    // Phao báo cạn bể chứa
+  sens.set("V7",  faultAll);   // Đèn báo lỗi quá dòng tổng
+  sens.set("V20", logLine);    // Terminal lệnh ESP
+  sens.set("V21", lcdMsg);     // Màn hình LCD trạng thái trạm
+  // Trang phụ thống kê: /subpages/SUB_TIME và /subpages/SUB_FLOW
+}`;
+}
+
+function makeWidgetObjFromAiItem(it, x, y, w, h, allItems, overrideStyle=""){
+  const typeActual = (it.kind === "stepper_dual") ? "stepper" : it.kind;
+  const meta = WIDGET_TYPES.find(t => t.type === typeActual) || WIDGET_TYPES[0];
+  let style = overrideStyle || meta.defStyle;
+  let iconName = meta.icon;
+  if(typeActual === "switch") iconName = (it.tab === "cap2") ? "zap" : "power";
+  if(typeActual === "gauge") iconName = "gauge";
+  if(typeActual === "tank") iconName = "waves";
+  if(typeActual === "led") iconName = "alert";
+  if(typeActual === "slider") iconName = "sliders";
+
+  const obj = {
+    id: uid("w"),
+    type: typeActual,
+    title: it.title || it.pin,
+    pin: it.pin || "V1",
+    x, y, w, h,
+    style,
+    unit: it.unit || "",
+    min: isNaN(Number(it.min)) ? 0 : Number(it.min),
+    max: isNaN(Number(it.max)) ? 100 : Number(it.max),
+    step: (Number(it.step) > 0) ? Number(it.step) : 1,
+    protected: Boolean(it.protected),
+    icon: { kind:"icon", name: iconName }
+  };
+
+  if(it.kind === "stepper_dual"){
+    obj.stepperMode = "dual_same";
+    obj.dualPinMode = "same";
+    obj.minLabel = "Thấp";
+    obj.maxLabel = "Cao";
+    obj.lockMinLtMax = true;
+    obj.style = "classic";
+  } else if(typeActual === "stepper"){
+    obj.stepperMode = "single";
+  } else if(typeActual === "segmented"){
+    obj.options = (Array.isArray(it.segOptions) && it.segOptions.length) ? it.segOptions : ["TẮT", "CHẠY TAY", "TỰ ĐỘNG"];
+  } else if(typeActual === "menu"){
+    obj.options = (Array.isArray(it.menuOptions) && it.menuOptions.length) ? it.menuOptions : ["-- Chọn thiết bị --", "Bơm 1", "Bơm 2"];
+  } else if(typeActual === "tank" && it.tankMeta){
+    obj.tankCfg = Object.assign({ showVol:true, showCap:true, showRem:true, showDepth:true, showPct:true }, it.tankMeta);
+  } else if(typeActual === "led"){
+    const n = normSearchVi(it.title);
+    obj.color = /day|full|chay|ok/.test(n) ? "emerald" : (/can|thap|warn/.test(n) ? "amber" : "red");
+  } else if(typeActual === "subpage"){
+    obj.subCfg = makeDefaultSubpageCfg(obj.pin);
+    if(Array.isArray(it.customSubRows) && it.customSubRows.length){
+      obj.subCfg.mode = "pins";
+      obj.subCfg.col2 = "Hôm nay";
+      obj.subCfg.col3 = "24h trước";
+      obj.subCfg.rows = it.customSubRows;
+    }
+  } else if(typeActual === "chart"){
+    const palette = ["#0284C7", "#10B981", "#F59E0B", "#EF4444"];
+    const srcPins = (Array.isArray(it.extraPins) && it.extraPins.length)
+      ? it.extraPins
+      : allItems.filter(x => x.enabled && (x.kind === "gauge" || x.kind === "value" || x.kind === "tank")).slice(0, 3)
+          .map(x => ({ pin: x.pin, label: x.title, unit: x.unit || "" }));
+    obj.chartRange = "1h";
+    obj.chartAutoScale = true;
+    obj.chartSeries = (srcPins.length ? srcPins : [{ pin: obj.pin, label: obj.title, unit: obj.unit || "" }]).map((s, idx) => ({
+      pin: s.pin,
+      label: s.label || s.pin,
+      unit: s.unit || "",
+      color: palette[idx % palette.length],
+      enabled: true
+    }));
+  }
+  return obj;
+}
+
+function packItemsIntoGrid12(items, layoutId, allItems){
+  const isMobile = (layoutId === "mobile_one");
+  const widgets = [];
+  const prio = kind => {
+    if(kind === "clock") return 1;
+    if(kind === "lcd") return 2;
+    if(kind === "tank") return isMobile ? 4 : 3;
+    if(kind === "gauge" || kind === "value") return isMobile ? 3 : 4;
+    if(kind === "segmented") return 5;
+    if(kind === "switch" || kind === "push") return isMobile ? 2 : 6;
+    if(kind === "slider") return isMobile ? 3 : 7;
+    if(kind === "led") return 8;
+    if(kind === "chart" || kind === "subpage") return 9;
+    if(kind === "stepper_dual" || kind === "stepper") return 10;
+    if(kind === "timer") return 11;
+    return 12;
+  };
+  const ordered = items.slice().sort((a, b) => prio(a.kind) - prio(b.kind));
+
+  const getSize = (it) => {
+    switch(it.kind){
+      case "clock":        return { w:12, h:1, style:"compact" };
+      case "lcd":          return { w:12, h:2, style:"green" };
+      case "tank":         return { w:12, h:4, style:"glass" };
+      case "gauge":        return { w:6,  h:3, style: isMobile ? "arc" : "needle" };
+      case "value":        return { w:6,  h:2, style:"led7" };
+      case "switch":       return { w:6,  h:3, style:"pump" };
+      case "push":         return { w:6,  h:2, style:"default" };
+      case "slider":       return { w:12, h:3, style:"bar" };
+      case "segmented":    return { w:12, h:2, style:"default" };
+      case "menu":         return { w:12, h:2, style:"default" };
+      case "led":          return { w:4,  h:2, style:"pill" };
+      case "chart":        return { w:12, h:5, style:"area" };
+      case "subpage":      return { w:6,  h:2, style:"default" };
+      case "stepper_dual": return { w:12, h:3, style:"classic" };
+      case "stepper":      return { w:12, h:2, style:"classic" };
+      case "timer":        return { w:12, h:4, style:"default" };
+      case "terminal":     return { w:12, h:4, style:"default" };
+      default:             return { w:6,  h:2, style:"" };
+    }
+  };
+
+  let curX = 0, curY = 0, rowMaxH = 0;
+  ordered.forEach(it => {
+    const sz = getSize(it);
+    if(curX + sz.w > 12){
+      curX = 0;
+      curY += rowMaxH;
+      rowMaxH = 0;
+    }
+    widgets.push(makeWidgetObjFromAiItem(it, curX, curY, sz.w, sz.h, allItems, sz.style));
+    curX += sz.w;
+    if(sz.h > rowMaxH) rowMaxH = sz.h;
+    if(curX >= 12){
+      curX = 0;
+      curY += rowMaxH;
+      rowMaxH = 0;
+    }
+  });
+  return widgets;
+}
+
+function buildTabsFromAiPlan(ctx){
+  const enabled = (ctx.items || []).filter(it => it.enabled);
+  if(!enabled.length) return [];
+
+  if(ctx.layoutId === "scada_one" || ctx.layoutId === "mobile_one"){
+    const tabName = ctx.layoutId === "mobile_one" ? "Vận hành 1 tay" : "SCADA Tổng quan";
+    const tabIcon = ctx.layoutId === "mobile_one" ? "power" : "gauge";
+    return [{
+      id: uid("tab"),
+      name: tabName,
+      icon: { kind:"icon", name: tabIcon },
+      widgets: packItemsIntoGrid12(enabled, ctx.layoutId, enabled)
+    }];
+  }
+
+  if(ctx.layoutId === "two_tabs"){
+    const opItems = enabled.filter(it => it.tab !== "settings" && !it.protected);
+    const setItems = enabled.filter(it => it.tab === "settings" || it.protected);
+    const out = [];
+    if(opItems.length){
+      out.push({ id: uid("tab"), name:"Vận hành chính", icon:{kind:"icon", name:"home"}, widgets: packItemsIntoGrid12(opItems, "two_tabs", enabled) });
+    }
+    if(setItems.length){
+      out.push({ id: uid("tab"), name:"Cài đặt & Bảo mật", icon:{kind:"icon", name:"settings"}, widgets: packItemsIntoGrid12(setItems, "two_tabs", enabled) });
+    }
+    return out;
+  }
+
+  const buckets = {};
+  SMART_TAB_CATALOG.forEach(t => { buckets[t.key] = []; });
+  enabled.forEach(it => {
+    const k = buckets[it.tab] ? it.tab : "main";
+    buckets[k].push(it);
+  });
+
+  if(ctx.includeMainOverview){
+    const mainPins = new Set(buckets.main.map(x => x.pin));
+    const hasClock = buckets.main.some(x => x.kind === "clock");
+    if(!hasClock){
+      buckets.main.unshift({ enabled:true, pin:"CLK", title:"Thời gian hệ thống", kind:"clock", tab:"main", unit:"", min:0, max:100, step:1, protected:false });
+    }
+    const overviewSources = enabled.filter(it =>
+      it.tab !== "main" && !it.protected && (it.kind === "tank" || it.kind === "gauge" || it.kind === "led")
+    ).slice(0, 4);
+    overviewSources.forEach(src => {
+      if(!mainPins.has(src.pin)){
+        mainPins.add(src.pin);
+        buckets.main.push(Object.assign({}, src, { tab:"main" }));
+      }
+    });
+  }
+
+  const tabsOut = [];
+  SMART_TAB_CATALOG.forEach(meta => {
+    const list = buckets[meta.key] || [];
+    if(!list.length) return;
+    tabsOut.push({
+      id: uid("tab"),
+      name: meta.name,
+      icon: { kind:"icon", name: meta.icon },
+      widgets: packItemsIntoGrid12(list, "smart_tabs", enabled)
+    });
+  });
+  return tabsOut;
+}
+
+function renderAiPreviewSectionHtml(){
+  if(!aiUiCtx) return "";
+  const items = aiUiCtx.items || [];
+  if(!items.length){
+    return `<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px 10px;border:1px dashed var(--border);border-radius:12px;">Chưa có chân Pin nào. Tải file <b>main.cpp / .ino</b>, dán code hoặc bấm <b>🧪 Nạp mẫu</b> rồi bấm <b>Quét</b>.</div>`;
+  }
+
+  const counts = {};
+  SMART_TAB_CATALOG.forEach(t => { counts[t.key] = 0; });
+  items.forEach(it => { if(it.enabled && counts[it.tab] !== undefined) counts[it.tab]++; });
+
+  const tabChipsHtml = SMART_TAB_CATALOG.filter(t => counts[t.key] > 0).map(t =>
+    `<span class="ai-tab-chip active">${renderIcon(t.icon, 12, 'currentColor')} ${esc(t.name)} (${counts[t.key]})</span>`
+  ).join("");
+
+  const rowsHtml = items.map((it, idx) => `
+    <div class="ai-pin-row ${it.enabled ? '' : 'disabled'}">
+      <div class="ai-pin-top">
+        <input type="checkbox" ${it.enabled?'checked':''} style="width:16px;height:16px;flex-shrink:0;" onchange="updateAiPlanItem(${idx},'enabled',this.checked)">
+        <input value="${esc(it.pin)}" style="width:74px;padding:4px 6px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;flex-shrink:0;" onchange="updateAiPlanItem(${idx},'pin',this.value)" title="Chân Pin">
+        <input value="${esc(it.title)}" style="flex:1;min-width:0;padding:4px 7px;font-size:12px;font-weight:700;" onchange="updateAiPlanItem(${idx},'title',this.value)" placeholder="Tên hiển thị">
+        <button type="button" class="btn btn-sm ${it.protected?'btn-amber':'btn-ghost'}" style="padding:4px 7px;font-size:11px;flex-shrink:0;" title="Ẩn khỏi tài khoản Member" onclick="toggleAiPlanItemProtected(${idx})">${it.protected?'🔒':'🔓'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:11px;color:#DC2626;flex-shrink:0;" onclick="removeAiPlanItem(${idx})">✕</button>
+      </div>
+      <div class="ai-pin-bot">
+        <select style="padding:5px 6px;font-size:11.5px;font-weight:700;" onchange="updateAiPlanItem(${idx},'kind',this.value)">
+          ${AI_WIDGET_CHOICES.map(c => `<option value="${c.val}" ${it.kind===c.val?'selected':''}>${c.label}</option>`).join("")}
+        </select>
+        <select style="padding:5px 6px;font-size:11.5px;font-weight:700;" onchange="updateAiPlanItem(${idx},'tab',this.value)">
+          ${SMART_TAB_CATALOG.map(t => `<option value="${t.key}" ${it.tab===t.key?'selected':''}>${esc(t.name)}</option>`).join("")}
+        </select>
+        <input value="${esc(it.unit||'')}" placeholder="Đơn vị" style="width:62px;padding:5px 6px;font-size:11px;" onchange="updateAiPlanItem(${idx},'unit',this.value)">
+      </div>
+      ${it.reason ? `<div style="font-size:10px;color:var(--muted);">💡 ${esc(it.reason)}</div>` : ""}
+    </div>`).join("");
+
+  return `
+    ${aiUiCtx.summary ? `<div style="font-size:11.5px;padding:8px 10px;border-radius:10px;background:var(--primary-soft);color:var(--primary-d);margin-bottom:8px;line-height:1.4;">🤖 <b>Phân tích:</b> ${esc(aiUiCtx.summary)}</div>` : ""}
+    <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:5px;">2. Chọn kiểu bố cục trình bày</div>
+    <div class="ai-layout-grid">
+      ${AI_LAYOUT_PRESETS.map(p => `
+        <button type="button" class="ai-layout-card ${aiUiCtx.layoutId===p.id?'active':''}" onclick="selectAiLayoutPreset('${p.id}')">
+          <b>${p.name}</b>
+          <span>${p.desc}</span>
+        </button>`).join("")}
+    </div>
+    ${aiUiCtx.layoutId === "smart_tabs" ? `
+      <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:8px;cursor:pointer;">
+        <input type="checkbox" ${aiUiCtx.includeMainOverview?'checked':''} style="width:auto;" onchange="toggleAiMainOverview(this.checked)">
+        Tự đưa thẻ xem nhanh (Đồng hồ, Áp lực, Bể chứa, Đèn lỗi) lên <b>Màn hình chính</b>
+      </label>
+      <div class="ai-tab-summary">${tabChipsHtml}</div>
+    ` : ""}
+    <div class="flex-between" style="margin-bottom:6px;">
+      <span style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;">3. Danh sách Chân Pin → Widget → Tab (${items.filter(x=>x.enabled).length}/${items.length})</span>
+      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="addManualAiPlanItem()">+ Thêm chân Pin</button>
+    </div>
+    <div class="ai-pin-list">${rowsHtml}</div>
+    <div style="margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <label style="font-size:11.5px;font-weight:700;color:var(--text);margin:0;">Cách áp dụng:</label>
+      <select id="aiApplyModeSel" style="flex:1;min-width:160px;padding:6px 8px;font-size:12px;font-weight:700;" onchange="setAiApplyMode(this.value)">
+        <option value="replace" ${aiUiCtx.applyMode==='replace'?'selected':''}>Thay thế toàn bộ bố cục trạm hiện tại</option>
+        <option value="append" ${aiUiCtx.applyMode==='append'?'selected':''}>Giữ các Tab cũ &amp; thêm Tab mới vào sau</option>
+      </select>
+    </div>`;
+}
+
+function refreshAiPreviewBox(){
+  const box = document.getElementById("aiPreviewBox");
+  if(!box) return;
+  box.innerHTML = renderAiPreviewSectionHtml();
+  const applyBtn = document.getElementById("btnApplyAiUi");
+  if(applyBtn && aiUiCtx){
+    const cnt = (aiUiCtx.items || []).filter(x => x.enabled).length;
+    applyBtn.disabled = cnt === 0;
+    applyBtn.style.opacity = cnt ? "1" : "0.5";
+  }
+}
+
+window.openAiCodeUiModal = function(stId=null){
+  if(!canEdit() || isMember()){
+    return showToast("Chỉ Admin hoặc Cộng tác viên mới có quyền tạo giao diện từ Code!");
+  }
+  const targetStId = stId || activeStationId;
+  const info = getStation(targetStId);
+  if(!info){
+    return showToast("Vui lòng mở một trạm bơm trước!");
+  }
+  const st = info.station;
+  aiUiCtx = {
+    stId: st.id,
+    code: "",
+    items: [],
+    summary: "",
+    layoutId: "smart_tabs",
+    includeMainOverview: true,
+    applyMode: "replace",
+    convertedCode: "",
+    convertedMeta: null,
+    convIncludeOta: true,
+    convKeepPcf: true
+  };
+  const savedKey = getSavedGeminiKey();
+
+  showModal(`✨ Tạo giao diện từ Code ESP — ${st.name}`, `
+    <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px;">
+      <div class="flex-between gap-6" style="margin-bottom:6px;flex-wrap:wrap;">
+        <span style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;">1. Nạp file main.cpp / .ino hoặc dán code</span>
+        <div class="flex gap-6">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;" onclick="pickEspCodeFileForAi()">📂 Chọn file</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="loadSampleEspCodeToAi()">🧪 Nạp mẫu</button>
+        </div>
+      </div>
+      <input type="file" id="aiCodeFileIn" accept=".cpp,.ino,.h,.txt,.c" class="hidden" onchange="onAiCodeFilePicked(this)">
+      <textarea id="aiCodeTextarea" rows="5" placeholder="Dán mã nguồn main.cpp / .ino của trạm vào đây (hoặc bấm Chọn file ở trên)..." style="font-family:monospace;font-size:11px;line-height:1.4;resize:vertical;"></textarea>
+      <details style="margin-top:7px;" ${savedKey ? "" : ""}>
+        <summary style="font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;">🔑 Gemini AI &amp; Tự động cập nhật model mới nhất (chỉ lưu trên máy này)</summary>
+        <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+          <input id="aiGeminiKeyIn" type="password" value="${esc(savedKey)}" placeholder="Dán Gemini API Key (AIza...)" style="flex:1;min-width:0;padding:6px 9px;font-size:12px;" onchange="saveGeminiKeyLocal(this.value)">
+          <button type="button" id="btnTestGeminiKey" class="btn btn-outline btn-sm" style="padding:6px 9px;font-size:11px;white-space:nowrap;" onclick="testAndRefreshGeminiModels()">🔄 Kiểm tra AI</button>
+        </div>
+        <div style="margin-top:6px;">
+          <select id="aiModelSelect" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="onGeminiModelPrefChange(this.value)">
+            ${renderGeminiModelOptionsHtml()}
+          </select>
+        </div>
+        <div id="aiModelStatusLine" style="font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.35;">
+          Tự động lấy danh sách AI mới nhất từ Google &amp; tự loại bỏ model ngừng hỗ trợ (như gemini-2.5-flash).
+        </div>
+      </details>
+      <details style="margin-top:6px;">
+        <summary style="font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;">📖 Từ điển nhận diện riêng cho trạm của bạn (Offline)</summary>
+        <div style="font-size:10.5px;color:var(--muted);margin:4px 0;line-height:1.35;">Mỗi dòng: <code>từ_khóa = loại_widget | mã_tab | đơn_vị</code> (VD: <code>clo = switch | filter | </code> hoặc <code>p_mang = gauge | cap2 | bar</code>)</div>
+        <textarea id="aiCustomRulesIn" rows="3" placeholder="clo = switch | filter | &#10;p_mang = gauge | cap2 | bar&#10;bt_c1 = slider | cap1 | Hz" style="font-family:monospace;font-size:11px;line-height:1.35;" onchange="saveCustomScanRulesLocal(this.value)">${esc(getSavedCustomScanRules())}</textarea>
+      </details>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="runAiCodeAnalysis('offline')">⚡ Quét nhanh Offline</button>
+        <button type="button" id="btnRunGeminiAi" class="btn btn-amber btn-sm" onclick="runAiCodeAnalysis('gemini')">🤖 Phân tích bằng AI</button>
+      </div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+          <span style="font-size:10.5px;font-weight:800;color:var(--emerald-d);">🔄 Chuyển mã Blynk → Firebase (tự điền ID trạm &amp; OTA)</span>
+          <span class="badge badge-slate" style="font-size:10px;font-family:monospace;">ID: ${esc(st.deviceId)}</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-size:11px;color:var(--text);">
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;">
+            <input type="checkbox" id="aiConvOtaChk" checked style="width:auto;" onchange="setAiConvOpt('ota',this.checked)"> Tích hợp OTA (/ota/cmd)
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;">
+            <input type="checkbox" id="aiConvPcfChk" checked style="width:auto;" onchange="setAiConvOpt('pcf',this.checked)"> Giữ bơm PCF8575 khi OTA
+          </label>
+        </div>
+        <button type="button" id="btnConvertBlynkToFb" class="btn btn-emerald btn-sm" style="width:100%;" onclick="runBlynkToFirebaseConvert()">🔄 Chuyển Code Blynk → Firebase (Gemini AI)</button>
+      </div>
+    </div>
+    <div id="aiConvertResultBox">${renderAiConvertResultHtml()}</div>
+    <div id="aiPreviewBox">${renderAiPreviewSectionHtml()}</div>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>
+    <button type="button" id="btnApplyAiUi" class="btn btn-emerald" disabled style="opacity:.5;" onclick="applyAiGeneratedLayout()">✨ Áp dụng giao diện</button>
+  `);
+};
+
+window.pickEspCodeFileForAi = function(){
+  const inp = document.getElementById("aiCodeFileIn");
+  if(inp) inp.click();
+};
+window.onAiCodeFilePicked = function(inp){
+  const f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const txt = String(ev.target.result || "");
+    const ta = document.getElementById("aiCodeTextarea");
+    if(ta) ta.value = txt;
+    showToast(`Đã nạp file ${f.name} (${Math.round(txt.length/1024) || 1} KB) — đang quét chân Pin...`);
+    runAiCodeAnalysis("offline");
+  };
+  reader.readAsText(f);
+};
+window.loadSampleEspCodeToAi = function(){
+  const ta = document.getElementById("aiCodeTextarea");
+  if(ta) ta.value = getDemoSampleEspCode();
+  runAiCodeAnalysis("offline");
+};
+window.runAiCodeAnalysis = async function(engine="offline"){
+  if(!aiUiCtx) return;
+  const code = document.getElementById("aiCodeTextarea")?.value || "";
+  if(!code.trim()){
+    return showToast("Vui lòng dán code ESP hoặc bấm Chọn file / Nạp mẫu trước!");
+  }
+  aiUiCtx.code = code;
+  const crEl = document.getElementById("aiCustomRulesIn");
+  if(crEl) window.saveCustomScanRulesLocal(crEl.value);
+
+  if(engine === "gemini"){
+    const keyEl = document.getElementById("aiGeminiKeyIn");
+    const apiKey = String(keyEl ? keyEl.value : getSavedGeminiKey()).trim();
+    if(!apiKey){
+      showToast("Chưa nhập Gemini API Key — tự chuyển sang Quét nhanh Offline!");
+      engine = "offline";
+    } else {
+      window.saveGeminiKeyLocal(apiKey);
+      const btn = document.getElementById("btnRunGeminiAi");
+      if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang đọc...'; }
+      try{
+        const res = await analyzeEspCodeWithGemini(code, apiKey);
+        if(res.items && res.items.length){
+          aiUiCtx.items = res.items;
+          const mTag = res.modelId ? ` (${res.modelId})` : "";
+          aiUiCtx.summary = (res.summary || `Gemini AI đã nhận diện ${res.items.length} chân Pin và phân bổ Tab hợp lý.`) + mTag;
+          const mSel = document.getElementById("aiModelSelect");
+          if(mSel) mSel.innerHTML = renderGeminiModelOptionsHtml();
+          refreshAiPreviewBox();
+          showToast(`🤖 Gemini AI${mTag} đã phân tích xong ${res.items.length} Widget!`);
+          return;
+        }
+        throw new Error("AI không tìm thấy chân Pin nào trong đoạn code.");
+      }catch(e){
+        showToast("Lỗi Gemini AI (" + (e.message || "") + ") — chuyển sang Quét Offline!");
+        engine = "offline";
+      }finally{
+        if(btn){ btn.disabled = false; btn.textContent = "🤖 Phân tích bằng AI"; }
+      }
+    }
+  }
+
+  const parsed = parseEspCodeOffline(code);
+  aiUiCtx.items = parsed;
+  const tabUsed = new Set(parsed.map(x => x.tab)).size;
+  aiUiCtx.summary = parsed.length
+    ? `Quét Offline nhận diện ${parsed.length} mục, tự đề xuất chia vào ${tabUsed} Tab vận hành.`
+    : "Không thấy chân V nào (VD: V1, V8, /controls/V1). Bạn vẫn có thể bấm + Thêm chân Pin thủ công.";
+  refreshAiPreviewBox();
+  showToast(parsed.length ? `⚡ Đã nhận diện ${parsed.length} chân Pin!` : "Chưa thấy chân V trong đoạn code.");
+};
+
+window.selectAiLayoutPreset = function(lid){
+  if(!aiUiCtx) return;
+  aiUiCtx.layoutId = lid;
+  refreshAiPreviewBox();
+};
+window.toggleAiMainOverview = function(checked){
+  if(!aiUiCtx) return;
+  aiUiCtx.includeMainOverview = !!checked;
+  refreshAiPreviewBox();
+};
+window.setAiApplyMode = function(m){
+  if(!aiUiCtx) return;
+  aiUiCtx.applyMode = (m === "append") ? "append" : "replace";
+};
+window.updateAiPlanItem = function(idx, field, val){
+  if(!aiUiCtx || !aiUiCtx.items[idx]) return;
+  const it = aiUiCtx.items[idx];
+  if(field === "enabled") it.enabled = !!val;
+  else if(field === "pin") it.pin = String(val || "V1").trim().toUpperCase();
+  else if(field === "title") it.title = String(val || "").trim();
+  else if(field === "kind") it.kind = String(val || "value");
+  else if(field === "tab") it.tab = String(val || "main");
+  else if(field === "unit") it.unit = String(val || "").trim();
+  refreshAiPreviewBox();
+};
+window.toggleAiPlanItemProtected = function(idx){
+  if(!aiUiCtx || !aiUiCtx.items[idx]) return;
+  aiUiCtx.items[idx].protected = !aiUiCtx.items[idx].protected;
+  refreshAiPreviewBox();
+};
+window.removeAiPlanItem = function(idx){
+  if(!aiUiCtx) return;
+  aiUiCtx.items.splice(idx, 1);
+  refreshAiPreviewBox();
+};
+window.addManualAiPlanItem = function(){
+  if(!aiUiCtx) return;
+  const nextNum = aiUiCtx.items.length + 1;
+  aiUiCtx.items.push({
+    enabled: true,
+    pin: "V" + nextNum,
+    title: "Thiết bị mới V" + nextNum,
+    kind: "switch",
+    tab: "cap1",
+    reason: "Thêm thủ công",
+    unit: "",
+    min: 0,
+    max: 100,
+    step: 1,
+    protected: false
+  });
+  refreshAiPreviewBox();
+};
+
+async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
+  const devId = st.deviceId || "tram_1";
+  const dbUrl = fbCleanUrl();
+  const nextVer = suggestNextFwVer(st.fwVer || "2.0");
+  const includeOta = opts.includeOta !== false;
+  const includePcfKeep = opts.includePcfKeep !== false;
+  const trimmedCode = String(code || "").slice(0, 120000);
+
+  const otaReq = includeOta
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.58:
+   - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
+   - Định nghĩa #define FW_VERSION "${nextVer}".
+   - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
+   - Kiểm tra targetDevice == DEVICE_ID (nếu có), kiểm tra version != FW_VERSION, kiểm tra ESP.getFreeHeap() >= 20000 và ESP.getFreeSketchSpace() >= 350000.
+   - Ghi cờ /ota_done.flag vào LittleFS để báo "ok:" + FW_VERSION lên /devices/${devId}/ota sau khi reboot.
+   - ${includePcfKeep ? "Nếu mạch có dùng PCF8575 và keepPump == true: lưu mặt nạ ngõ ra PCF8575 vào /ota_keep.flag trước khi tải, và trong setup() chỉ khôi phục giữ bơm khi reset reason là REASON_SOFT_RESTART (nếu mất điện thật REASON_DEFAULT_RST vẫn tắt bơm an toàn!)." : "Luôn tắt toàn bộ bơm an toàn trước khi tải file .bin."}
+   - Xóa cmd = 0 & ghi status = "downloading:" + targetVer, gọi fbdo.clear(), WiFi.setSleepMode(WIFI_NONE_SLEEP), dùng BearSSL::WiFiClientSecure với setInsecure() + setBufferSizes(1024, 512) cho https:// (hoặc WiFiClient cho http://).`
+    : `4. Không cần thêm hàm OTA, chỉ gửi fw_ver = "${nextVer}" trong /status.`;
+
+  const prompt = `Bạn là kỹ sư lập trình nhúng ESP8266 (C++ / PlatformIO / Arduino) chuyên hệ thống trạm cấp nước SCADA.
+Hãy chuyển đổi TOÀN BỘ file mã nguồn C++ đang chạy Blynk dưới đây sang chạy trực tiếp trên nền tảng Firebase Realtime Database của ứng dụng KWA IoT Studio.
+
+THÔNG SỐ TỰ ĐỘNG ĐIỀN SẴN:
+- #define DEVICE_ID       "${devId}"
+- #define DATABASE_URL    "${dbUrl}"
+- #define DATABASE_SECRET "DAN_DATABASE_SECRET_CUA_BAN"
+- #define FW_VERSION      "${nextVer}"
+
+YÊU CẦU KỸ THUẬT BẮT BUỘC:
+1. GIỮ NGUYÊN 100% PHẦN CỨNG & LOGIC AN TOÀN CỐT LÕI:
+   - Giữ nguyên toàn bộ địa chỉ I2C, chân PCF8575, mức kích LOW/HIGH (thường đóng NC / thường mở NO), EmonLib đo dòng, EEPROM 24C32, RTC DS3231, bộ lọc Median + Kalman, nội suy hiệu chuẩn đa điểm, logic bảo vệ quá dòng/mất áp, chu kỳ xả biến tần 10 giây, đảo bơm theo ca, rửa lọc, watchdog (ESP.wdtFeed).
+   - Nếu trong code gốc có lỗi hiển nhiên ở nút phản hồi hoặc bảo vệ (ví dụ cờ lỗi trip bơm nhưng chưa ngắt relay khi chạy tay, hoặc đảo ngược trạng thái nút trả về), hãy sửa luôn và ghi chú ngắn trong comment.
+2. GỠ BỎ HOÀN TOÀN THƯ VIỆN BLYNK:
+   - Xóa BlynkSimpleEsp8266.h, WidgetRTC.h, WidgetTerminal, BlynkTimer, BLYNK_AUTH_TOKEN, sgp1.blynk.cloud.
+   - Thay bằng #include <Firebase_ESP_Client.h> (dùng config.database_url = DATABASE_URL; config.signer.tokens.legacy_token = DATABASE_SECRET; Firebase.begin(&config, &auth); Firebase.reconnectWiFi(true);).
+   - Thay BlynkTimer / timeout bằng bộ đếm millis() không chặn (non-blocking).
+3. CẤU TRÚC NHÁNH FIREBASE KHỚP 100% VỚI KWA IoT STUDIO:
+   - Đọc lệnh điều khiển (/devices/${devId}/controls): hàm pollControls() chạy mỗi 1500ms, đọc JSON /controls, so sánh giá trị mới với giá trị cũ, thực thi đúng toàn bộ logic các chân BLYNK_WRITE(Vxx) gốc.
+     + Với Terminal (ví dụ V10): đọc chuỗi lệnh từ /controls/V10 (nếu khác rỗng thì xử lý lệnh rồi xóa /controls/V10 = "" và ghi phản hồi vào /sensors/V10).
+     + Với Hẹn giờ (ví dụ V18): hỗ trợ nhận JSON {start:"HH:MM", stop:"HH:MM", days:[...], en:true/false} từ App KWA IoT Studio.
+   - Đẩy dữ liệu cảm biến (/devices/${devId}/sensors): gom toàn bộ cảm biến (áp lực, ampe, thể tích, độ sâu, giờ chạy máy, lưu lượng...) gửi bằng 1 lệnh Firebase.RTDB.updateNode(&fbdo, "/devices/${devId}/sensors", &sensJson) mỗi 3000ms.
+   - Đẩy nhịp tim & trạng thái (/devices/${devId}/status): mỗi 3000ms gửi heartbeat (tăng dần), uptime_s (millis()/1000), online: true, fw_ver: FW_VERSION, rssi: (int)WiFi.RSSI().
+${otaReq}
+5. ĐẦU RA:
+   - Trả về DUY NHẤT mã nguồn C++ hoàn chỉnh, biên dịch được trên VS Code / PlatformIO (framework Arduino ESP8266), bắt đầu bằng phần comment ngắn ở đầu file liệt kê: (a) các thư viện cần khai báo trong platformio.ini, (b) danh sách chân V trên /controls và /sensors, (c) các điểm đã sửa/tối ưu.
+   - KHÔNG bọc trong markdown \`\`\`cpp, KHÔNG giải thích thừa ngoài comment C++.
+
+MÃ NGUỒN BLYNK GỐC CẦN CHUYỂN ĐỔI:
+${trimmedCode}`;
+
+  const callRes = await callGeminiWithAutoFallback(apiKey, {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.12,
+      maxOutputTokens: 65536
+    }
+  }, { timeoutMs: 95000 });
+  const data = callRes.data;
+  const usedModelId = callRes.modelId;
+  const cand = data?.candidates?.[0];
+  const rawTxt = (cand?.content?.parts || []).map(p => p.text || "").join("");
+  const cleanCode = rawTxt
+    .replace(/^```(?:cpp|c\+\+|arduino|ino)?\s*\r?\n?/i, "")
+    .replace(/\r?\n?```\s*$/i, "")
+    .trim();
+  if(!cleanCode || cleanCode.length < 80){
+    throw new Error("Gemini AI trả về mã nguồn rỗng hoặc không hợp lệ.");
+  }
+  const truncated = (cand && cand.finishReason === "MAX_TOKENS");
+  return {
+    code: cleanCode,
+    lines: cleanCode.split(/\r?\n/).length,
+    devId,
+    dbUrl,
+    fwVer: nextVer,
+    modelId: usedModelId,
+    truncated
+  };
+}
+
+function renderAiConvertResultHtml(){
+  if(!aiUiCtx || !aiUiCtx.convertedCode) return "";
+  const m = aiUiCtx.convertedMeta || {};
+  return `
+    <div style="background:var(--card-soft);border:1.5px solid var(--emerald);border-radius:12px;padding:10px;margin-bottom:10px;">
+      <div class="flex-between gap-6" style="margin-bottom:6px;flex-wrap:wrap;">
+        <div style="font-size:12px;font-weight:800;color:var(--emerald-d);">✅ Đã chuyển sang Firebase — <code>main_firebase.cpp</code></div>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px;" onclick="clearConvertedFirebaseCode()">✕ Ẩn</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">
+        <span class="badge badge-sky">ID: ${esc(m.devId || "")}</span>
+        <span class="badge badge-emerald">FW v${esc(m.fwVer || "2.1")}</span>
+        <span class="badge badge-slate">${m.lines || 0} dòng C++</span>
+        ${m.modelId ? `<span class="badge badge-amber">🤖 ${esc(m.modelId)}</span>` : ""}
+        ${m.truncated ? `<span class="badge badge-red">⚠ Mã dài, kiểm tra cuối file</span>` : ""}
+      </div>
+      <div style="font-size:10.5px;color:var(--muted);margin-bottom:7px;line-height:1.4;">
+        Sau khi tải về, mở bằng <b>VS Code / PlatformIO</b>, điền <code>DATABASE_SECRET</code> &amp; WiFi của trạm rồi bấm <b>Build</b> kiểm tra trước khi nạp dây lần đầu.
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="btn btn-emerald btn-sm" style="font-size:11.5px;" onclick="downloadConvertedFirebaseCode()">⬇ Tải main_firebase.cpp</button>
+        <button type="button" class="btn btn-primary btn-sm" style="font-size:11.5px;" onclick="copyConvertedFirebaseCode()">📋 Copy code</button>
+        <button type="button" class="btn btn-outline btn-sm" style="font-size:11px;" onclick="loadConvertedCodeBackToUi()">⚡ Quét tạo UI từ code mới</button>
+      </div>
+      <pre class="code-pre" id="aiConvertedCodePre" style="max-height:240px;">${esc(aiUiCtx.convertedCode)}</pre>
+    </div>`;
+}
+
+function refreshAiConvertResultBox(){
+  const box = document.getElementById("aiConvertResultBox");
+  if(!box) return;
+  box.innerHTML = renderAiConvertResultHtml();
+}
+
+window.setAiConvOpt = function(which, checked){
+  if(!aiUiCtx) return;
+  if(which === "ota") aiUiCtx.convIncludeOta = !!checked;
+  else if(which === "pcf") aiUiCtx.convKeepPcf = !!checked;
+};
+
+window.runBlynkToFirebaseConvert = async function(){
+  if(!aiUiCtx) return;
+  const info = getStation(aiUiCtx.stId);
+  if(!info) return;
+  const code = document.getElementById("aiCodeTextarea")?.value || "";
+  if(!code.trim()){
+    return showToast("Vui lòng chọn file main.cpp (hoặc dán code Blynk) vào ô trên trước!");
+  }
+  const keyEl = document.getElementById("aiGeminiKeyIn");
+  const apiKey = String(keyEl ? keyEl.value : getSavedGeminiKey()).trim();
+  if(!apiKey){
+    showToast("Cần nhập Gemini API Key (mục 🔑 phía trên) để AI chuyển đổi mã nguồn C++!");
+    const det = keyEl ? keyEl.closest("details") : null;
+    if(det) det.open = true;
+    if(keyEl) keyEl.focus();
+    return;
+  }
+  window.saveGeminiKeyLocal(apiKey);
+  aiUiCtx.code = code;
+
+  const btn = document.getElementById("btnConvertBlynkToFb");
+  if(btn){
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Gemini AI đang chuyển đổi C++ (15–40 giây)...';
+  }
+  try{
+    const res = await convertBlynkCodeToFirebaseWithGemini(code, apiKey, info.station, {
+      includeOta: aiUiCtx.convIncludeOta !== false,
+      includePcfKeep: aiUiCtx.convKeepPcf !== false
+    });
+    aiUiCtx.convertedCode = res.code;
+    aiUiCtx.convertedMeta = res;
+    const mSel = document.getElementById("aiModelSelect");
+    if(mSel) mSel.innerHTML = renderGeminiModelOptionsHtml();
+    refreshAiConvertResultBox();
+    addAudit("Chuyển Code Blynk → Firebase (AI)", `${info.station.deviceId} (${res.lines} dòng, ${res.modelId || "AI"}, FW v${res.fwVer})`, info.station, info.branch, true);
+    showToast(`✅ Đã chuyển xong main_firebase.cpp (${res.lines} dòng)! Bấm Tải về để Build trên VS Code.`);
+  }catch(e){
+    showToast("Lỗi chuyển đổi Gemini AI: " + (e.message || "Kiểm tra API Key / kết nối mạng"));
+  }finally{
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = "🔄 Chuyển Code Blynk → Firebase (Gemini AI)";
+    }
+  }
+};
+
+window.downloadConvertedFirebaseCode = function(){
+  if(!aiUiCtx || !aiUiCtx.convertedCode){
+    return showToast("Chưa có mã nguồn Firebase để tải về!");
+  }
+  const blob = new Blob([aiUiCtx.convertedCode], { type: "text/plain;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "main_firebase.cpp";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
+  showToast("⬇ Đã tải file main_firebase.cpp về máy!");
+};
+
+window.copyConvertedFirebaseCode = function(){
+  if(!aiUiCtx || !aiUiCtx.convertedCode) return;
+  navigator.clipboard?.writeText(aiUiCtx.convertedCode)
+    .then(()=>showToast("📋 Đã copy toàn bộ mã nguồn main_firebase.cpp!"))
+    .catch(()=>showToast("Hãy bôi đen đoạn code trong khung và copy thủ công"));
+};
+
+window.loadConvertedCodeBackToUi = function(){
+  if(!aiUiCtx || !aiUiCtx.convertedCode) return;
+  const ta = document.getElementById("aiCodeTextarea");
+  if(ta) ta.value = aiUiCtx.convertedCode;
+  runAiCodeAnalysis("offline");
+};
+
+
+window.onGeminiModelPrefChange = function(val){
+  saveGeminiModelPref(val || "auto");
+  showToast(val === "auto" ? "Đã bật chế độ tự động chọn AI mới nhất!" : ("Đã chọn ưu tiên model: " + val));
+};
+
+window.testAndRefreshGeminiModels = async function(){
+  const keyEl = document.getElementById("aiGeminiKeyIn");
+  const statusEl = document.getElementById("aiModelStatusLine");
+  const btn = document.getElementById("btnTestGeminiKey");
+  const apiKey = String(keyEl ? keyEl.value : getSavedGeminiKey()).trim();
+  if(!apiKey){
+    if(statusEl){ statusEl.style.color = "#DC2626"; statusEl.textContent = "❌ Vui lòng dán Gemini API Key (AIza...) trước khi kiểm tra."; }
+    return showToast("Chưa nhập Gemini API Key!");
+  }
+  window.saveGeminiKeyLocal(apiKey);
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang quét...'; }
+  if(statusEl){ statusEl.style.color = "var(--primary-d)"; statusEl.textContent = "⏳ Đang tải danh sách AI mới nhất từ Google & kiểm tra kết nối..."; }
+
+  try{
+    const listRes = await fetchSupportedGeminiModels(apiKey, true);
+    const sel = document.getElementById("aiModelSelect");
+    if(sel) sel.innerHTML = renderGeminiModelOptionsHtml();
+
+    // Ping thử 1 câu ngắn để xác thực model đứng đầu thực sự phản hồi tốt
+    const pingRes = await callGeminiWithAutoFallback(apiKey, {
+      contents: [{ parts: [{ text: "OK" }] }],
+      generationConfig: { maxOutputTokens: 8, temperature: 0 }
+    }, { timeoutMs: 20000 });
+
+    if(sel) sel.innerHTML = renderGeminiModelOptionsHtml();
+    const totalAlive = (listRes && Array.isArray(listRes.models)) ? listRes.models.length : getOrderedGeminiCandidateIds().length;
+    const removedTotal = (listRes ? (listRes.removedCount || 0) : 0) + (pingRes.autoRemoved ? pingRes.autoRemoved.length : 0);
+    const msg = `✅ Kết nối thành công: ${pingRes.modelId} (${totalAlive} AI khả dụng, đã tự lọc bỏ ${removedTotal} model cũ/không hỗ trợ).`;
+    if(statusEl){ statusEl.style.color = "#059669"; statusEl.textContent = msg; }
+    showToast(`✅ Đang dùng AI mới nhất: ${pingRes.modelId}`);
+  }catch(e){
+    const errTxt = (e && e.message) ? e.message : "Không kết nối được Google AI";
+    if(statusEl){ statusEl.style.color = "#DC2626"; statusEl.textContent = "❌ " + errTxt; }
+    showToast("Lỗi kiểm tra AI: " + errTxt);
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = "🔄 Kiểm tra AI"; }
+  }
+};
+
+window.clearConvertedFirebaseCode = function(){
+  if(!aiUiCtx) return;
+  aiUiCtx.convertedCode = "";
+  aiUiCtx.convertedMeta = null;
+  refreshAiConvertResultBox();
+};
+
+window.applyAiGeneratedLayout = function(){
+  if(!aiUiCtx) return;
+  const info = getStation(aiUiCtx.stId);
+  if(!info) return;
+  const st = info.station;
+  const newTabs = buildTabsFromAiPlan(aiUiCtx);
+  if(!newTabs.length){
+    return showToast("Hãy chọn ít nhất 1 chân Pin để tạo giao diện!");
+  }
+
+  if(aiUiCtx.applyMode === "append" && Array.isArray(st.tabs) && st.tabs.length){
+    st.tabs = st.tabs.concat(newTabs);
+    st.useTabs = st.tabs.length > 1;
+  } else {
+    st.tabs = newTabs;
+    st.useTabs = newTabs.length > 1;
+  }
+
+  const totalWidgets = newTabs.reduce((sum, t) => sum + t.widgets.length, 0);
+  activeStationId = st.id;
+  activeBranchId = info.branch.id;
+  activeTabId = newTabs[0].id;
+  saveState(true);
+  addAudit("Tạo giao diện từ Code ESP", `${st.name}: ${newTabs.length} Tab, ${totalWidgets} Widget (${aiUiCtx.layoutId})`, st, info.branch, true);
+  closeModal();
+  renderApp();
+  showToast(`✨ Đã dựng xong ${newTabs.length} Tab với ${totalWidgets} Widget! Bạn có thể kéo thả sửa tự do.`);
 };
 
 /* ---- 11. SUBPAGE MODAL (LIVE PINS + DYNAMIC FIREBASE JSON + CSV + RESET + ESP CODE) ---- */
@@ -13388,7 +15464,7 @@ async function silentRefreshFirebaseAuth(sess){
       const stillActive = await checkCurrentUserAccountStatus(true);
       if(!stillActive) return;
     }
-    await fbPullConfig(true);
+    await fbPullConfig(true, Boolean(cloudConfigNeedsPull), { skipRuntimeMerge: Boolean(cloudConfigNeedsPull) });
     if(activeStationId){
       const stInfo = getStation(activeStationId);
       if(stInfo){
@@ -13424,22 +15500,8 @@ async function bootApp(){
   } else if(!state.config.lang || !LANG_META[state.config.lang]){
     state.config.lang = "vi";
   }
-  // Restore state from IndexedDB if localStorage was wiped by Android WebView
-  let localRaw = null;
-  try{ localRaw = localStorage.getItem(STORAGE_KEY); }catch(e){}
-  if(!localRaw){
-    const idbRaw = await idbGet(STORAGE_KEY);
-    if(idbRaw){
-      try{
-        const parsed = JSON.parse(idbRaw);
-        if(parsed && parsed.branches && parsed.users){
-          ensureAllStationsAlerts(parsed);
-          state = parsed;
-          try{ localStorage.setItem(STORAGE_KEY, idbRaw); }catch(e){}
-        }
-      }catch(e){}
-    }
-  }
+  // Restore state from IndexedDB for the active isolated mode (Demo vs Firebase)
+  await restoreStateFromIdbForMode(state.config.mode || "demo");
 
   purgeLegacyPhoneHistory();
   await restoreLocalAlertsFromIdb();
@@ -13458,7 +15520,8 @@ async function bootApp(){
         state.config.mode = sess.mode || state.config.mode || "demo";
         if(sess.fbUrl) state.config.fbUrl = sess.fbUrl;
         if(sess.fbApiKey) state.config.fbApiKey = sess.fbApiKey;
-        fbRefreshToken = sess.refreshToken || null;
+        fbRefreshToken = (state.config.mode === "firebase") ? (sess.refreshToken || null) : null;
+        cloudConfigNeedsPull = Boolean(state.config.mode === "firebase" && state._needsCloudPull);
         currentUser = sess.user;
         if(currentUser && Array.isArray(currentUser.allowedBranches)){
           currentUser.allowedBranches = currentUser.allowedBranches.filter(x => x && x !== "__NONE__");

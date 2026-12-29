@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=565">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=565">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=565">
+<link rel="manifest" href="manifest.json?v=566">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=566">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=566">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -268,7 +268,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .st-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;color:#64748B;background:#F8FAFC;border:1px solid transparent;white-space:nowrap;flex-shrink:0;touch-action:pan-x pan-y;transition:background-color .15s,color .15s,border-color .15s;}
 .st-tab.active{background:#0284C7;color:#fff;}
 .st-tab img{width:16px;height:16px;border-radius:4px;object-fit:cover;}
-.edit-toolbar{background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#92400E;}
+.edit-toolbar{background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:7px 10px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#92400E;width:100%;max-width:100%;overflow:hidden;}
+.edit-toolbar-hint{font-size:11px;line-height:1.35;color:#92400E;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.edit-toolbar-row{display:flex;align-items:center;gap:6px;width:100%;min-width:0;}
+.edit-toolbar-scroll{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding:1px 2px 2px 0;}
+.edit-toolbar-scroll::-webkit-scrollbar{display:none;}
+.edit-toolbar-scroll .btn{flex-shrink:0;touch-action:pan-x pan-y;}
+.edit-toolbar-save{flex-shrink:0;padding:6px 12px;box-shadow:0 2px 8px rgba(5,150,105,.25);}
+html.theme-dark .edit-toolbar{background:#422006;border-bottom-color:#854D0E;color:#FEF3C7;}
+html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 
 /* ===== SQUARE GRID (LƯỚI Ô VUÔNG) & FRAMELESS WIDGETS ===== */
 .grid-board-wrap{position:relative;padding:8px 6px 90px;max-width:640px;margin:0 auto;}
@@ -700,7 +708,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.65) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.66) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -866,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.65) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.66) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -956,7 +964,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.65 APK</span>
+          <span class="badge badge-sky">v5.66 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1021,7 +1029,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.65</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.66</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2658,26 +2666,34 @@ document.addEventListener("click", function(ev){
   }
 }, true);
 
-// Chặn vuốt kéo tải lại trang (pull-to-refresh) khi người vận hành chạm vào nút bấm hoặc hộp thoại xác nhận ở đầu trang
+// Chặn vuốt kéo tải lại trang (pull-to-refresh) khi chạm nút bấm ở đầu trang — KHÔNG cản vuốt ngang các thanh công cụ/Tab
 document.addEventListener("touchstart", function(ev){
   if(!ev.touches || ev.touches.length !== 1) return;
   const t = ev.target;
+  if(t && t.closest && t.closest(".edit-toolbar-scroll, .st-tabs-bar, .branch-bar, .chart-range-bar")){
+    window._kwaBtnTouchStartY = null;
+    window._kwaBtnTouchStartX = null;
+    return;
+  }
   if(t && t.closest && t.closest("button, .btn, .confirm-box, .modal, .sw-icon-wrap, .sw-card-btn, .sw-round, .sw-rocker, .push-btn, .step-btn, .seg-item, input[type=range]")){
     window._kwaBtnTouchStartY = ev.touches[0].clientY;
+    window._kwaBtnTouchStartX = ev.touches[0].clientX;
   } else {
     window._kwaBtnTouchStartY = null;
+    window._kwaBtnTouchStartX = null;
   }
 }, { passive: true });
 document.addEventListener("touchmove", function(ev){
   if(window._kwaBtnTouchStartY != null && ev.touches && ev.touches.length === 1){
     const dy = ev.touches[0].clientY - window._kwaBtnTouchStartY;
-    if(dy > 12 && (window.scrollY || document.documentElement.scrollTop || 0) <= 0 && ev.cancelable){
+    const dx = Math.abs(ev.touches[0].clientX - (window._kwaBtnTouchStartX || 0));
+    if(dy > 12 && dy > dx * 1.4 && (window.scrollY || document.documentElement.scrollTop || 0) <= 0 && ev.cancelable){
       ev.preventDefault();
     }
   }
 }, { passive: false });
-document.addEventListener("touchend", function(){ window._kwaBtnTouchStartY = null; }, { passive: true });
-document.addEventListener("touchcancel", function(){ window._kwaBtnTouchStartY = null; }, { passive: true });
+document.addEventListener("touchend", function(){ window._kwaBtnTouchStartY = null; window._kwaBtnTouchStartX = null; }, { passive: true });
+document.addEventListener("touchcancel", function(){ window._kwaBtnTouchStartY = null; window._kwaBtnTouchStartX = null; }, { passive: true });
 
 window.onBackdropPointerDown = function(kind, ev){
   _backdropDownKind = (ev && ev.target === ev.currentTarget) ? kind : "";
@@ -2981,7 +2997,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.65": ["Version v5.65", "版本 v5.65", "Version v5.65"],
+  "Phiên bản v5.66": ["Version v5.66", "版本 v5.66", "Version v5.66"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -6219,13 +6235,15 @@ function renderStationView(){
   if(editMode && canEdit()){
     tb.classList.remove("hidden");
     tb.innerHTML = `
-      <div class="flex gap-6"><b>LƯỚI Ô VUÔNG (12×N)</b><span>Chạm nút <b>⋮⋮</b> góc trái để di chuyển • Vuốt bình thường để cuộn trang • Kéo góc <b>↘</b> đổi cỡ</span></div>
-      <div class="flex gap-6">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openAddWidgetModal()">+ Thêm Widget</button>
-        <button type="button" class="btn btn-amber btn-sm" onclick="openAiCodeUiModal()">✨ AI Tạo từ Code</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openTabModal()">+ Tab</button>
-        ${st.useTabs && st.tabs.length>1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="mergeAllTabs()">Bỏ Tab (1 màn hình)</button>`:""}
-        <button type="button" class="btn btn-emerald btn-sm" onclick="toggleEditMode()">Xong</button>
+      <div class="edit-toolbar-hint"><b>LƯỚI Ô VUÔNG (12×N)</b><span>• Kéo <b>⋮⋮</b> di chuyển • Kéo <b>↘</b> đổi cỡ • Lướt ngang chọn nút</span></div>
+      <div class="edit-toolbar-row">
+        <div class="edit-toolbar-scroll">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddWidgetModal()">+ Thêm Widget</button>
+          <button type="button" class="btn btn-amber btn-sm" onclick="openAiCodeUiModal()">✨ AI Tạo từ Code</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openTabModal()">+ Tab</button>
+          ${st.useTabs && st.tabs.length>1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="mergeAllTabs()">Bỏ Tab (1 màn hình)</button>`:""}
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm edit-toolbar-save" onclick="toggleEditMode()">✓ Lưu &amp; Xong</button>
       </div>`;
   } else {
     tb.classList.add("hidden");
@@ -6286,6 +6304,7 @@ window.toggleEditMode = function(){
   syncEditModeBodyClass();
   if(!editMode){
     saveState(true);
+    showToast("✅ Đã lưu bố cục!");
     if(state.config.mode === "firebase" && activeStationId){
       fbPollActiveStation();
     }
@@ -12703,7 +12722,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.65 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.66 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12893,7 +12912,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.65 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.66 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13487,7 +13506,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.65) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.66) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -15278,7 +15297,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.65:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.66:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

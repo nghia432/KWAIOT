@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=558">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=558">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=558">
+<link rel="manifest" href="manifest.json?v=560">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=560">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=560">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -29,10 +29,11 @@
   --notch-pad:0px; --safe-top:max(env(safe-area-inset-top, 0px), var(--notch-pad, 0px));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{margin:0;padding:0;overflow-x:clip;}
-body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip;-webkit-overflow-scrolling:touch;}
+html{margin:0;padding:0;overflow-x:clip;overscroll-behavior:none;overscroll-behavior-y:none;}
+body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip;overscroll-behavior:none;overscroll-behavior-y:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;}
 html.edit-mode-active,body.edit-mode-active{overscroll-behavior-y:none!important;}
-html.modal-open,body.modal-open{overscroll-behavior:none!important;}
+html.modal-open,body.modal-open{overscroll-behavior:none!important;overflow:hidden!important;}
+html.modal-open .fx-item,html.modal-open .wave-1,html.modal-open .wave-2,html.modal-open .wave-3,html.modal-open .tank-wave{animation-play-state:paused!important;}
 html.is-dragging-widget,body.is-dragging-widget{overscroll-behavior:none!important;touch-action:none!important;user-select:none;-webkit-user-select:none;}
 button,input,select,textarea{font-family:inherit;font-size:14px;}
 button{cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
@@ -647,13 +648,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .toast-act-btn:active{background:#7DD3FC;}
 
 /* ===== MODALS ===== */
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--safe-top)) 10px 10px;backdrop-filter:blur(2px);overscroll-behavior:contain;}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:80;display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--safe-top)) 10px 10px;overscroll-behavior:none;touch-action:manipulation;}
 .modal{background:#fff;border-radius:18px;width:100%;max-width:580px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);}
 .modal-head{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F8FAFC;}
 .modal-head h3{margin:0;font-size:15px;font-weight:800;color:#0F172A;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .modal-body{padding:13px 15px;overflow-y:auto;overflow-x:hidden;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
 .modal-foot{padding:11px 15px calc(11px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FAFC;}
-.confirm-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2px);overscroll-behavior:contain;}
+.confirm-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.66);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:none;touch-action:manipulation;}
 .confirm-box{background:#fff;border-radius:16px;width:100%;max-width:380px;overflow:hidden;box-shadow:0 22px 54px rgba(15,23,42,.35);border:1px solid var(--border);}
 .confirm-body{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;}
 .confirm-title{font-size:15px;font-weight:900;color:#0F172A;display:flex;align-items:center;gap:8px;}
@@ -699,7 +700,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.58) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.60) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -740,7 +741,7 @@ html.wstyle-card .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
 html.wstyle-card .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
 html.wstyle-card .grid-board:not(.editing) .w-card.w-inline-title .w-body,
 html.wstyle-card .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
-html.wstyle-glass .grid-board:not(.editing) .w-card{background:var(--w-card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
+html.wstyle-glass .grid-board:not(.editing) .w-card{background:var(--w-card-bg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
 html.wstyle-glass .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
 html.wstyle-glass .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
 html.wstyle-glass .grid-board:not(.editing) .w-card.w-inline-title .w-body,
@@ -865,7 +866,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.58) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.60) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -955,7 +956,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.58 APK</span>
+          <span class="badge badge-sky">v5.60 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1020,7 +1021,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.58</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.60</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1498,6 +1499,8 @@ function resolveActiveThemeTokens(overrideSt=null){
 
 let lastAppliedThemePaintSig = "";
 let lastThemeDateKey = "";
+let cachedThemePaintTag = "0:#0284C7";
+let cachedThemeTokens = null;
 
 function renderTopbarSeasonFx(fxList, enabled){
   const box = document.getElementById("topbarSeasonFx");
@@ -1578,6 +1581,8 @@ function applyAppTheme(){
   }
 
   // Nếu chế độ Sáng/Tối hoặc màu chủ đạo vừa thay đổi -> tự vẽ lại biểu đồ, đồng hồ SVG & thẻ trạm ngay lập tức
+  cachedThemeTokens = tk;
+  cachedThemePaintTag = `${isDark?1:0}:${tk.primary}`;
   const paintSig = `${isDark?1:0}|${tk.primary}`;
   if(lastAppliedThemePaintSig && lastAppliedThemePaintSig !== paintSig){
     lastAppliedThemePaintSig = paintSig;
@@ -2008,6 +2013,8 @@ function createInitialState(){
 }
 
 /* ==================== APP RUNTIME STATE ==================== */
+const SESSION_KEY = "kwa_iot_auto_session_v3";
+const VIEW_STATE_KEY = "kwa_iot_view_state_v1";
 let state = loadState();
 migrateLegacyLocalAlertsOnce(state);
 let currentUser = null;
@@ -2025,9 +2032,6 @@ let lastPumpPinSnap = {};
 let pumpSwapGraceUntil = {};
 let manualStopGraceUntil = {};
 let pollTimer = null;
-
-const SESSION_KEY = "kwa_iot_auto_session_v3";
-const VIEW_STATE_KEY = "kwa_iot_view_state_v1";
 
 function saveActiveViewState(){
   try{
@@ -2628,9 +2632,74 @@ function getLangBadge(){
   return (LANG_META[getAppLang()] || LANG_META.vi).badge;
 }
 let _confirmCallbacks = [];
+let _confirmRunning = false;
+let _modalShieldUntil = 0;
+let _backdropDownKind = "";
+
+function isAnyModalOpen(){
+  const mr = document.getElementById("modalRoot");
+  const cr = document.getElementById("confirmRoot");
+  return Boolean((mr && mr.innerHTML.trim()) || (cr && cr.innerHTML.trim()));
+}
+
+function activateModalClickShield(ms=300){
+  _modalShieldUntil = Math.max(_modalShieldUntil, Date.now() + ms);
+}
+
+// Chặn cú chạm lọt (ghost click / double-tap pass-through) ngay sau khi đóng hộp thoại xác nhận hoặc Modal
+document.addEventListener("click", function(ev){
+  if(_modalShieldUntil && Date.now() < _modalShieldUntil){
+    const inModal = ev.target && ev.target.closest && ev.target.closest("#modalRoot, #confirmRoot");
+    if(!inModal){
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.stopImmediatePropagation();
+    }
+  }
+}, true);
+
+// Chặn vuốt kéo tải lại trang (pull-to-refresh) khi người vận hành chạm vào nút bấm hoặc hộp thoại xác nhận ở đầu trang
+document.addEventListener("touchstart", function(ev){
+  if(!ev.touches || ev.touches.length !== 1) return;
+  const t = ev.target;
+  if(t && t.closest && t.closest("button, .btn, .confirm-box, .sw-icon-wrap, .sw-card-btn, .sw-round, .sw-rocker, .push-btn, .step-btn, .seg-item")){
+    window._kwaBtnTouchStartY = ev.touches[0].clientY;
+  } else {
+    window._kwaBtnTouchStartY = null;
+  }
+}, { passive: true });
+document.addEventListener("touchmove", function(ev){
+  if(window._kwaBtnTouchStartY != null && ev.touches && ev.touches.length === 1){
+    const dy = ev.touches[0].clientY - window._kwaBtnTouchStartY;
+    if(dy > 0 && (window.scrollY || document.documentElement.scrollTop || 0) <= 0 && ev.cancelable){
+      ev.preventDefault();
+    }
+  }
+}, { passive: false });
+document.addEventListener("touchend", function(){ window._kwaBtnTouchStartY = null; }, { passive: true });
+document.addEventListener("touchcancel", function(){ window._kwaBtnTouchStartY = null; }, { passive: true });
+
+window.onBackdropPointerDown = function(kind, ev){
+  _backdropDownKind = (ev && ev.target === ev.currentTarget) ? kind : "";
+};
+window.onBackdropClick = function(kind, ev){
+  if(ev && ev.target === ev.currentTarget && _backdropDownKind === kind){
+    _backdropDownKind = "";
+    ev.preventDefault();
+    ev.stopPropagation();
+    if(kind === "confirm") window.closeConfirmModal();
+    else window.closeModal();
+  } else {
+    _backdropDownKind = "";
+  }
+};
+
 function openConfirmModal(opts){
   const root = document.getElementById("confirmRoot");
   if(!root) return;
+  try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(_){}
+  _confirmRunning = false;
+  _backdropDownKind = "";
   const title = (opts && opts.title) ? opts.title : "Xác nhận thao tác";
   const msg = (opts && opts.msg) ? opts.msg : "";
   const icon = (opts && opts.icon) ? opts.icon : "⚠️";
@@ -2643,21 +2712,26 @@ function openConfirmModal(opts){
   _confirmCallbacks = buttons.map(b => (typeof b.onClick === "function" ? b.onClick : null));
   document.documentElement.classList.add("modal-open");
   document.body.classList.add("modal-open");
+  const bdHandlers = (opts && opts.noBackdropClose)
+    ? ""
+    : 'onpointerdown="onBackdropPointerDown('confirm',event)" onclick="onBackdropClick('confirm',event)"';
   root.innerHTML = `
-    <div class="confirm-backdrop" ${opts && opts.noBackdropClose ? '' : 'onclick="if(event.target===this)closeConfirmModal()"'}>
-      <div class="confirm-box">
+    <div class="confirm-backdrop" ${bdHandlers}>
+      <div class="confirm-box" onclick="event.stopPropagation()">
         <div class="confirm-body">
           <div class="confirm-title"><span>${icon}</span><span>${esc(trStr(title))}</span></div>
           <div class="confirm-msg">${esc(trStr(msg))}</div>
         </div>
         <div class="confirm-foot">
-          ${buttons.map((b, i)=>`<button type="button" class="btn btn-sm ${b.cls || 'btn-ghost'}" onclick="runConfirmModalAction(${i})">${esc(trStr(b.label || 'OK'))}</button>`).join("")}
+          ${buttons.map((b, i)=>`<button type="button" class="btn btn-sm ${b.cls || 'btn-ghost'}" onclick="runConfirmModalAction(${i},event)">${esc(trStr(b.label || 'OK'))}</button>`).join("")}
         </div>
       </div>
     </div>`;
 }
 window.closeConfirmModal = function(){
   _confirmCallbacks = [];
+  _backdropDownKind = "";
+  activateModalClickShield(300);
   const root = document.getElementById("confirmRoot");
   if(root) root.innerHTML = "";
   const mr = document.getElementById("modalRoot");
@@ -2666,12 +2740,19 @@ window.closeConfirmModal = function(){
     document.body.classList.remove("modal-open");
   }
 };
-window.runConfirmModalAction = function(idx){
+window.runConfirmModalAction = function(idx, ev){
+  if(ev){
+    if(ev.preventDefault) ev.preventDefault();
+    if(ev.stopPropagation) ev.stopPropagation();
+  }
+  if(_confirmRunning) return;
+  _confirmRunning = true;
   const cb = _confirmCallbacks[idx];
   window.closeConfirmModal();
   if(typeof cb === "function"){
     try{ cb(); }catch(e){ console.error(e); }
   }
+  setTimeout(()=>{ _confirmRunning = false; }, 160);
 };
 function askConfirm(msg, onConfirm, opts={}){
   openConfirmModal(Object.assign({ msg, onConfirm, danger: true }, opts));
@@ -2900,7 +2981,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.58": ["Version v5.58", "版本 v5.58", "Version v5.58"],
+  "Phiên bản v5.60": ["Version v5.60", "版本 v5.60", "Version v5.60"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -3359,7 +3440,14 @@ function saveStateLocalSoon(){
   localSaveSoonTimer = setTimeout(()=>{
     localSaveSoonTimer = null;
     saveState(false);
-  }, 350);
+  }, 1200);
+}
+function flushLocalStateSoon(){
+  if(localSaveSoonTimer){
+    clearTimeout(localSaveSoonTimer);
+    localSaveSoonTimer = null;
+    try{ saveState(false); }catch(_){}
+  }
 }
 
 function getStationTerminalPins(st){
@@ -4027,8 +4115,12 @@ async function fbPullConfig(silent=false, force=false, opts={}){
         delete state._needsCloudPull;
         state._updatedAt = cfg.updatedAt || Date.now();
         saveState(false);
+        const _prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
         applyAppTheme();
         renderApp();
+        if(_prevScrollY > 0){
+          requestAnimationFrame(()=>{ try{ window.scrollTo(0, _prevScrollY); }catch(_){} });
+        }
         if(!silent) showToast("Đã tải cấu hình mới nhất từ Firebase!");
       } else {
         cloudConfigNeedsPull = false;
@@ -4628,6 +4720,15 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
+window.confirmReloadAppPage = function(){
+  openConfirmModal({
+    title: "↻ Làm mới ứng dụng",
+    msg: "Tải lại trang giao diện để nhận bản cập nhật mới nhất? (Phiên đăng nhập và trạm đang mở vẫn được giữ nguyên.)",
+    icon: "↻",
+    okLabel: "Làm mới ngay",
+    onConfirm: () => window.reloadAppPage()
+  });
+};
 window.reloadAppPage = async function(){
   try{ saveActiveViewState(); }catch(_){}
   try{ saveChartCacheNow(); }catch(_){}
@@ -4862,7 +4963,7 @@ async function checkCurrentUserAccountStatus(forceFull=false, quickControlCheck=
 
     let matchedProfile = primary || secondary;
     const now = Date.now();
-    const needFullScan = forceFull || (!lockRec && !matchedProfile) || (now - lastFullAccountCheckAt > 10000);
+    const needFullScan = forceFull || (!lockRec && !matchedProfile) || (now - lastFullAccountCheckAt > 60000);
     if(needFullScan){
       lastFullAccountCheckAt = now;
       let allUsers = null;
@@ -5771,7 +5872,7 @@ window.openHeaderSettingsMenu = function(){
       </span>
       <span style="color:#94A3B8;font-weight:800;">›</span>
     </button>
-    <button type="button" class="hub-item" onclick="closeModal();reloadAppPage();">
+    <button type="button" class="hub-item" onclick="closeModal();confirmReloadAppPage();">
       <span class="hub-item-left">
         <span class="hub-ico" style="background:#E0F2FE;color:#0284C7;font-size:16px;">↻</span>
         <span>
@@ -5890,7 +5991,7 @@ function renderStationPinDisplay(pInfo){
       </div>`;
   }
   if(pInfo.style === "arc"){
-    const tk = resolveActiveThemeTokens();
+    const tk = cachedThemeTokens || resolveActiveThemeTokens();
     const isDk = !!tk.dark;
     const arcColor = pTone === "high" ? "#DC2626" : (pTone === "low" ? "#D97706" : (tk.primary || "#0284C7"));
     const trackCol = isDk ? "#334155" : "#E2E8F0";
@@ -6231,13 +6332,70 @@ function getWidgetRenderSig(st, w){
       return `${valStr}|${String(pins[sc.pinMax] ?? "")}`;
     }
   }
-  const tk = resolveActiveThemeTokens();
-  const thTag = `${tk.dark?1:0}:${tk.primary}`;
-  return `${valStr}||${thTag}`;
+  return `${valStr}||${cachedThemePaintTag}`;
+}
+
+function getChartRenderSig(st, w){
+  const rng = w.chartRange || "1m";
+  const pan = getChartPan(w.id);
+  const series = getChartSeries(w);
+  let tail = "";
+  for(let i = 0; i < series.length; i++){
+    const s = series[i];
+    if(s.enabled === false) continue;
+    const arr = (st.history && Array.isArray(st.history[s.pin])) ? st.history[s.pin] : null;
+    const n = arr ? arr.length : 0;
+    const last = n ? arr[n - 1] : null;
+    const lt = Array.isArray(last) ? last[0] : (last && last.t ? last.t : 0);
+    const lv = Array.isArray(last) ? last[1] : (last && last.v != null ? last.v : (st.pins ? st.pins[s.pin] : ""));
+    tail += `|${s.pin}:${n}:${lt}:${lv}`;
+  }
+  return `${rng}|${pan.endTs || 0}|${cachedThemePaintTag}${tail}`;
+}
+
+function tryPatchWidgetInPlace(card, st, w){
+  // Cập nhật tại chỗ giá trị Stepper (đơn & kép) để KHÔNG phá hủy nút +/- đang nằm dưới ngón tay người vận hành!
+  if(w.type === "stepper"){
+    const cfg = getStepperCfg(w);
+    const dec = Number.isInteger(cfg.step) ? 0 : (Math.round(cfg.step * 10) === cfg.step * 10 ? 1 : 2);
+    if(cfg.isDual){
+      const minEl = card.querySelector(".min-row .step-val-num");
+      const maxEl = card.querySelector(".max-row .step-val-num");
+      if(minEl && maxEl){
+        const { vMin, vMax } = readDualStepperValues(st, cfg);
+        const sMin = vMin.toFixed(dec), sMax = vMax.toFixed(dec);
+        if(minEl.textContent !== sMin) minEl.textContent = sMin;
+        if(maxEl.textContent !== sMax) maxEl.textContent = sMax;
+        return true;
+      }
+    } else {
+      const bEl = card.querySelector(".step-val-btn b");
+      if(bEl){
+        const sVal = safeNum(st.pins[w.pin], cfg.min).toFixed(dec);
+        if(bEl.textContent !== sVal) bEl.textContent = sVal;
+        return true;
+      }
+    }
+  }
+  if(w.type === "slider" && w.style !== "step"){
+    const rng = card.querySelector("input.w-range-slider");
+    const lbl = document.getElementById("slVal_" + w.id);
+    if(rng && lbl){
+      const min = safeNum(w.min, 0), max = Math.max(min + 1, safeNum(w.max, 50));
+      const num = Math.max(min, Math.min(max, safeNum(st.pins[w.pin], min)));
+      const unit = w.unit || "Hz";
+      if(document.activeElement !== rng && Number(rng.value) !== num) rng.value = num;
+      const txt = unit ? `${num} ${unit}` : String(num);
+      if(lbl.textContent !== txt) lbl.textContent = txt;
+      return true;
+    }
+  }
+  return false;
 }
 
 function refreshGridValues(forceActiveCards=false){
   if(document.hidden) return;
+  if(!forceActiveCards && isAnyModalOpen()) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -6302,7 +6460,11 @@ function refreshGridValues(forceActiveCards=false){
             card.dataset.lsig = legHtml;
             leg.innerHTML = legHtml;
           }
-          drawChartCanvas(st, w);
+          const cSig = getChartRenderSig(st, w);
+          if(card.dataset.csig !== cSig){
+            card.dataset.csig = cSig;
+            drawChartCanvas(st, w);
+          }
         } else {
           body.innerHTML = renderWidgetInner(st, w);
           drawChartCanvas(st, w);
@@ -6319,6 +6481,7 @@ function refreshGridValues(forceActiveCards=false){
     if(card.dataset.rsig === nextSig) return;
     card.dataset.rsig = nextSig;
 
+    if(tryPatchWidgetInPlace(card, st, w)) return;
     const body = card.querySelector(".w-body");
     if(body){
       body.innerHTML = renderWidgetInner(st, w);
@@ -6821,7 +6984,7 @@ function renderWidgetInner(st, w){
     const span = (max > min) ? (max - min) : 1;
     const pct = hasNum ? Math.max(0, Math.min(1, (num - min) / span)) : 0;
     const unit = w.unit || "";
-    const tk = resolveActiveThemeTokens();
+    const tk = cachedThemeTokens || resolveActiveThemeTokens();
     const isDk = !!tk.dark;
     const hasCustomTxt = /^#[0-9a-fA-F]{6}$/.test(w.textColor || "");
     const gTxtCol = hasCustomTxt ? w.textColor : (isDk ? "#F1F5F9" : "#0F172A");
@@ -7271,9 +7434,9 @@ function renderWidgetInner(st, w){
             <line x1="90" y1="50" x2="84" y2="50" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
             <line x1="50" y1="90" x2="50" y2="84" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
             <line x1="10" y1="50" x2="16" y2="50" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-            <g transform="rotate(${hAng} 50 50)"><line x1="50" y1="50" x2="50" y2="27" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/></g>
-            <g transform="rotate(${mAng} 50 50)"><line x1="50" y1="50" x2="50" y2="19" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/></g>
-            ${showSec ? `<g transform="rotate(${sAng} 50 50)"><line x1="50" y1="54" x2="50" y2="16" stroke="#EF4444" stroke-width="1.6" stroke-linecap="round"/></g>` : ""}
+            <g class="clk-h-hand" transform="rotate(${hAng} 50 50)"><line x1="50" y1="50" x2="50" y2="27" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/></g>
+            <g class="clk-m-hand" transform="rotate(${mAng} 50 50)"><line x1="50" y1="50" x2="50" y2="19" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/></g>
+            ${showSec ? `<g class="clk-s-hand" transform="rotate(${sAng} 50 50)"><line x1="50" y1="54" x2="50" y2="16" stroke="#EF4444" stroke-width="1.6" stroke-linecap="round"/></g>` : ""}
             <circle cx="50" cy="50" r="3.5" fill="#0F172A"/>
           </svg>
           ${showDate ? `<div class="clk-date">${esc(subStr)}</div>` : ""}
@@ -7508,7 +7671,7 @@ async function restoreChartCache(){
   }catch(e){}
 }
 
-window.addEventListener("pagehide", saveChartCacheNow);
+window.addEventListener("pagehide", ()=>{ flushLocalStateSoon(); saveChartCacheNow(); });
 window.addEventListener("beforeunload", saveChartCacheNow);
 
 function getMonthKeysForRange(rngMs, endTs=null){
@@ -8320,9 +8483,14 @@ function drawChartCanvas(st, w){
 }
 
 /* ==================== PIN INTERACTIONS ==================== */
+const _pinTapBounceAt = {};
 window.togglePin = function(pin, title){
   const info = getStation(activeStationId);
   if(!info) return;
+  const bKey = `sw|${info.station.id}|${pin}`;
+  const nowTap = Date.now();
+  if(_pinTapBounceAt[bKey] && (nowTap - _pinTapBounceAt[bKey]) < 220) return;
+  _pinTapBounceAt[bKey] = nowTap;
   const st = info.station;
   const oldOn = isTruthyPin(st.pins[pin]);
   const next = oldOn ? 0 : 1;
@@ -8358,6 +8526,10 @@ window.togglePin = function(pin, title){
 window.pulsePin = function(pin, title){
   const info = getStation(activeStationId);
   if(!info) return;
+  const bKey = `ps|${info.station.id}|${pin}`;
+  const nowTap = Date.now();
+  if(_pinTapBounceAt[bKey] && (nowTap - _pinTapBounceAt[bKey]) < 280) return;
+  _pinTapBounceAt[bKey] = nowTap;
   const st = info.station;
   if(!canSendControlToStation(st, true)) return;
   addAudit(`Nhấn kích ${title || pin}`, `${pin} = 1`, st, info.branch, true);
@@ -8394,7 +8566,7 @@ window.setPinVal = function(pin, val, title){
   saveStateLocalSoon();
   fbSendControl(st, pin, val, ()=>{
     st.pins[pin] = old;
-    renderGridBoard();
+    refreshGridValues(true);
   });
   checkStationAlerts(st, info.branch);
   refreshGridValues(true);
@@ -8934,8 +9106,8 @@ function startBackgroundLoop(){
       }
       return;
     }
-    // Kiểm tra trạng thái khóa tài khoản thời gian thực mỗi ~3 giây (kể cả khi đang ở màn hình trạm)
-    if(!isDraggingWidgetNow && state.config.mode==="firebase" && (bgAlertTick % 2 === 0)){
+    // Kiểm tra trạng thái khóa tài khoản định kỳ mỗi ~12 giây (vẫn kiểm tra tức thì khi gửi lệnh điều khiển)
+    if(!isDraggingWidgetNow && state.config.mode==="firebase" && (bgAlertTick % 8 === 0)){
       checkCurrentUserAccountStatus(false);
     }
     if(isDraggingWidgetNow || (activeStationId && editMode)) return;
@@ -8991,7 +9163,7 @@ function tickClockWidgets(){
   if(lastThemeDateKey && lastThemeDateKey !== _dKey){
     applyAppTheme();
   }
-  if(document.hidden || !currentUser || !activeStationId || editMode) return;
+  if(document.hidden || !currentUser || !activeStationId || editMode || isAnyModalOpen()) return;
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -9014,6 +9186,22 @@ function tickClockWidgets(){
     const style = w.style || "digital";
     const timeStr = (w.showSec !== false) ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
     if(style === "analog"){
+      const hEl = card.querySelector(".clk-h-hand");
+      const mEl = card.querySelector(".clk-m-hand");
+      const sEl = card.querySelector(".clk-s-hand");
+      if(hEl && mEl){
+        const hAng = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+        const mAng = (now.getMinutes() + now.getSeconds() / 60) * 6;
+        const sAng = now.getSeconds() * 6;
+        hEl.setAttribute("transform", `rotate(${hAng} 50 50)`);
+        mEl.setAttribute("transform", `rotate(${mAng} 50 50)`);
+        if(sEl) sEl.setAttribute("transform", `rotate(${sAng} 50 50)`);
+        if(w.showDate !== false){
+          const dEl = card.querySelector(".clk-date");
+          if(dEl && dEl.textContent !== dateStr) dEl.textContent = dateStr;
+        }
+        return;
+      }
       const body = card.querySelector(".w-body");
       if(body) body.innerHTML = renderWidgetInner(st, w);
       return;
@@ -9065,12 +9253,13 @@ function stopBackgroundLoop(){
 /* ==================== MODAL SYSTEM ==================== */
 function showModal(title, bodyHtml, footHtml=""){
   stopOtaModalLivePoll();
+  _backdropDownKind = "";
   const root = document.getElementById("modalRoot");
   document.documentElement.classList.add("modal-open");
   document.body.classList.add("modal-open");
   root.innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
+    <div class="modal-backdrop" onpointerdown="onBackdropPointerDown('modal',event)" onclick="onBackdropClick('modal',event)">
+      <div class="modal" onclick="event.stopPropagation()">
         <div class="modal-head"><h3>${trStr(title)}</h3><button type="button" class="btn-icon dark" onclick="closeModal()">✕</button></div>
         <div class="modal-body">${bodyHtml}</div>
         ${footHtml?`<div class="modal-foot">${footHtml}</div>`:""}
@@ -9081,9 +9270,18 @@ function showModal(title, bodyHtml, footHtml=""){
 window.closeModal = function(){
   openSubpageCtx = null;
   stopOtaModalLivePoll();
-  document.documentElement.classList.remove("modal-open");
-  document.body.classList.remove("modal-open");
-  document.getElementById("modalRoot").innerHTML = "";
+  _backdropDownKind = "";
+  activateModalClickShield(260);
+  const mr = document.getElementById("modalRoot");
+  if(mr) mr.innerHTML = "";
+  const cr = document.getElementById("confirmRoot");
+  if(!cr || !cr.innerHTML.trim()){
+    document.documentElement.classList.remove("modal-open");
+    document.body.classList.remove("modal-open");
+  }
+  if(activeStationId && !editMode){
+    setTimeout(()=>{ refreshGridValues(); }, 60);
+  }
 };
 
 /* Icon Picker helper HTML */
@@ -12041,12 +12239,8 @@ async function performForcedFirebasePullAfterSwitch(){
   }
   const errTxt = (pullRes && pullRes.error) ? pullRes.error : "Không kết nối được Firebase";
   const authHint = (pullRes && pullRes.isAuth)
-    ? "
-
-Do phiên hiện tại không có token Firebase hợp lệ (thường gặp khi đăng nhập Demo hoặc vừa xóa token cũ), nút Đẩy cấu hình đang bị khóa cứng để bảo vệ dữ liệu thật."
-    : "
-
-Nút Đẩy cấu hình đang tạm khóa cho tới khi tải được cấu hình thật từ Firebase.";
+    ? "\n\nDo phiên hiện tại không có token Firebase hợp lệ (thường gặp khi đăng nhập Demo hoặc vừa xóa token cũ), nút Đẩy cấu hình đang bị khóa cứng để bảo vệ dữ liệu thật."
+    : "\n\nNút Đẩy cấu hình đang tạm khóa cho tới khi tải được cấu hình thật từ Firebase.";
   openConfirmModal({
     title: "⚠ Chưa tải được cấu hình thật",
     msg: `Không thể ép tải cấu hình từ Firebase (${errTxt}).${authHint}`,
@@ -12508,7 +12702,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.58 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.60 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12698,7 +12892,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.58 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.60 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13292,7 +13486,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.58) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.60) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v1";
@@ -14629,7 +14823,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.58:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.60:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -15414,6 +15608,7 @@ window.exportSubpageCsv = function(){
   a.href = URL.createObjectURL(blob);
   a.download = `KWA_${safeName}.csv`;
   a.click();
+  setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(_){} }, 1500);
   showToast(`Đã xuất file KWA_${safeName}.csv!`);
 };
 
@@ -15517,7 +15712,14 @@ async function bootApp(){
     try{
       const sess = JSON.parse(sessRaw);
       if(sess && sess.user){
-        state.config.mode = sess.mode || state.config.mode || "demo";
+        const sessMode = (sess.mode === "firebase") ? "firebase" : "demo";
+        if(state.config.mode !== sessMode){
+          const keepLang = state.config.lang || "vi";
+          state = loadStateForMode(sessMode);
+          await restoreStateFromIdbForMode(sessMode);
+          state.config.lang = keepLang;
+        }
+        state.config.mode = sessMode;
         if(sess.fbUrl) state.config.fbUrl = sess.fbUrl;
         if(sess.fbApiKey) state.config.fbApiKey = sess.fbApiKey;
         fbRefreshToken = (state.config.mode === "firebase") ? (sess.refreshToken || null) : null;

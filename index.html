@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=560">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=560">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=560">
+<link rel="manifest" href="manifest.json?v=561">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=561">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=561">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -700,7 +700,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.60) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.61) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -866,7 +866,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.60) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.61) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -956,7 +956,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.60 APK</span>
+          <span class="badge badge-sky">v5.61 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1021,7 +1021,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.60</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.61</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1081,6 +1081,7 @@ const LOCAL_ALERTS_KEY = "kwa_iot_local_alerts_v1";
 let localAlertsStore = null;
 const THEME_KEY = "kwa_iot_theme_v1";
 let appThemeState = null;
+let _idbPromise = null;
 
 /* ==================== MODERN THEME & VIETNAMESE SEASONAL / FESTIVAL ENGINE ==================== */
 // Bảng lịch Âm Việt Nam chuẩn (Mùng 1 Tết, Giỗ Tổ Hùng Vương 10/3 ÂL, Trung Thu 15/8 ÂL) giai đoạn 2025-2035
@@ -2408,7 +2409,6 @@ let autoPushTimer = null;
 let fbRefreshToken = null;
 
 /* Dual persistent storage (localStorage + IndexedDB) for Android WebView reliability */
-let _idbPromise = null;
 function idbOpen(){
   if(_idbPromise) return _idbPromise;
   _idbPromise = new Promise((resolve, reject)=>{
@@ -2671,7 +2671,7 @@ document.addEventListener("touchstart", function(ev){
 document.addEventListener("touchmove", function(ev){
   if(window._kwaBtnTouchStartY != null && ev.touches && ev.touches.length === 1){
     const dy = ev.touches[0].clientY - window._kwaBtnTouchStartY;
-    if(dy > 0 && (window.scrollY || document.documentElement.scrollTop || 0) <= 0 && ev.cancelable){
+    if(dy > 12 && (window.scrollY || document.documentElement.scrollTop || 0) <= 0 && ev.cancelable){
       ev.preventDefault();
     }
   }
@@ -2714,7 +2714,7 @@ function openConfirmModal(opts){
   document.body.classList.add("modal-open");
   const bdHandlers = (opts && opts.noBackdropClose)
     ? ""
-    : 'onpointerdown="onBackdropPointerDown('confirm',event)" onclick="onBackdropClick('confirm',event)"';
+    : `onpointerdown="onBackdropPointerDown('confirm',event)" onclick="onBackdropClick('confirm',event)"`;
   root.innerHTML = `
     <div class="confirm-backdrop" ${bdHandlers}>
       <div class="confirm-box" onclick="event.stopPropagation()">
@@ -2981,7 +2981,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.60": ["Version v5.60", "版本 v5.60", "Version v5.60"],
+  "Phiên bản v5.61": ["Version v5.61", "版本 v5.61", "Version v5.61"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -12702,7 +12702,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.60 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.61 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12892,7 +12892,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.60 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.61 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13486,7 +13486,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.60) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.61) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v1";
@@ -14823,7 +14823,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.60:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.61:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

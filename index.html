@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=567">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=567">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=567">
+<link rel="manifest" href="manifest.json?v=569">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=569">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=569">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.67) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.69) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.67) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.69) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -892,6 +892,34 @@ html.theme-dark .tank-chk-item{color:#E2E8F0;}
 .ai-tab-chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-d);}
 html.theme-dark .ai-layout-card,html.theme-dark .ai-pin-row{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-color:#38BDF8;}
+.ai-pin-section{display:flex;flex-direction:column;}
+.ai-pin-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.ai-pin-head-btns{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.ai-pin-fs-tools{display:none;flex-direction:column;gap:6px;margin-bottom:8px;flex-shrink:0;}
+.ai-pin-fs-tabs{display:flex;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding:1px 0 2px;}
+.ai-pin-fs-tabs::-webkit-scrollbar{display:none;}
+.ai-pin-fs-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0;background:var(--card);border:1px solid var(--border);color:var(--muted);touch-action:pan-x pan-y;}
+.ai-pin-fs-chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.ai-pin-fs-foot{display:none;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;margin-top:8px;border-top:1px solid var(--border);flex-shrink:0;}
+.ai-pin-section.ai-pin-fullscreen{position:fixed;inset:0;z-index:92;background:var(--bg);padding:calc(10px + var(--safe-top)) 11px calc(10px + env(safe-area-inset-bottom, 0px));overscroll-behavior:none;}
+.ai-pin-section.ai-pin-fullscreen .ai-pin-head{padding-bottom:7px;border-bottom:1px solid var(--border);margin-bottom:8px;flex-shrink:0;}
+.ai-pin-section.ai-pin-fullscreen .ai-pin-fs-tools{display:flex;}
+.ai-pin-section.ai-pin-fullscreen .ai-pin-list{flex:1;min-height:0;max-height:none;padding:2px 1px 10px;}
+.ai-pin-section.ai-pin-fullscreen .ai-pin-fs-foot{display:flex;}
+html.theme-dark .ai-pin-section.ai-pin-fullscreen{background:#0B1322;}
+html.theme-dark .ai-pin-fs-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
+.ai-tab-picker{display:flex;align-items:center;gap:4px;min-width:0;width:100%;}
+.ai-tab-picker select{flex:1;min-width:0;}
+.ai-tab-add-btn{width:28px;height:28px;padding:0!important;flex-shrink:0;font-size:16px!important;font-weight:900;line-height:1;color:var(--primary-d)!important;border:1.5px solid var(--primary-soft-border)!important;background:var(--primary-soft)!important;border-radius:8px!important;}
+.ai-tab-chip-add{cursor:pointer;border:1.5px dashed var(--primary)!important;background:transparent!important;color:var(--primary-d)!important;}
+.ai-tab-chip-del{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:2px;border-radius:999px;font-size:10px;line-height:1;background:rgba(239,68,68,.14);color:#DC2626;cursor:pointer;}
+.ai-pin-fs-chip.add-chip{border:1.5px dashed var(--primary);color:var(--primary-d);background:var(--primary-soft);}
+.ai-ctab-icon-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px;}
+.ai-ctab-ico-btn{height:34px;border-radius:9px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.ai-ctab-ico-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);}
+html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-color:#38BDF8!important;color:#7DD3FC!important;}
+html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
+html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 </style>
 </head>
 <body>
@@ -964,7 +992,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.67 APK</span>
+          <span class="badge badge-sky">v5.69 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1029,7 +1057,7 @@ html.theme-dark .ai-layout-card.active{background:rgba(14,165,233,.2);border-col
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.67</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.69</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2687,7 +2715,7 @@ document.addEventListener("click", function(ev){
 document.addEventListener("touchstart", function(ev){
   if(!ev.touches || ev.touches.length !== 1) return;
   const t = ev.target;
-  if(t && t.closest && t.closest(".edit-toolbar-scroll, .st-tabs-bar, .branch-bar, .chart-range-bar")){
+  if(t && t.closest && t.closest(".edit-toolbar-scroll, .st-tabs-bar, .branch-bar, .chart-range-bar, .ai-pin-fs-tabs")){
     window._kwaBtnTouchStartY = null;
     window._kwaBtnTouchStartX = null;
     return;
@@ -3016,7 +3044,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.67": ["Version v5.67", "版本 v5.67", "Version v5.67"],
+  "Phiên bản v5.69": ["Version v5.69", "版本 v5.69", "Version v5.69"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -9310,6 +9338,7 @@ window.closeModal = function(){
   openSubpageCtx = null;
   stopOtaModalLivePoll();
   if(_aiConvertAbortCtrl){ try{ _aiConvertAbortCtrl.abort(); }catch(_){} _aiConvertAbortCtrl = null; }
+  if(aiUiCtx) aiUiCtx.pinListFullscreen = false;
   _backdropDownKind = "";
   activateModalClickShield(260);
   const mr = document.getElementById("modalRoot");
@@ -12747,7 +12776,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.67 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.69 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -12937,7 +12966,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.67 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.69 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -13531,7 +13560,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.67) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.69) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -14263,6 +14292,70 @@ const SMART_TAB_CATALOG = [
   { key:"settings", name:"Cài đặt & Bảo mật", icon:"settings", desc:"Ngưỡng bảo vệ MIN/MAX, hẹn giờ, Terminal (ẩn Member)" }
 ];
 
+const AI_CUSTOM_TABS_KEY = "kwa_iot_ai_custom_tabs_v1";
+const AI_CUSTOM_TAB_ICONS = ["layers","droplet","zap","waves","fan","gauge","settings","chart","shield","cpu","power","clock"];
+
+function getSavedAiCustomTabs(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(AI_CUSTOM_TABS_KEY) || "[]");
+    if(!Array.isArray(arr)) return [];
+    const baseKeys = new Set(SMART_TAB_CATALOG.map(t => t.key));
+    const seen = new Set();
+    const out = [];
+    arr.forEach(t => {
+      if(!t || typeof t !== "object") return;
+      const key = String(t.key || "").trim();
+      const name = String(t.name || "").trim();
+      if(!key || !name || baseKeys.has(key) || seen.has(key)) return;
+      seen.add(key);
+      out.push({
+        key,
+        name: name.slice(0, 40),
+        icon: ICON_PATHS[t.icon] ? t.icon : "layers",
+        desc: "Tab tùy chỉnh",
+        isCustom: true
+      });
+    });
+    return out;
+  }catch(_){
+    return [];
+  }
+}
+
+function saveAiCustomTabsLocal(list){
+  try{
+    localStorage.setItem(AI_CUSTOM_TABS_KEY, JSON.stringify((list || []).slice(0, 30)));
+  }catch(_){}
+}
+
+function getAiTabCatalog(){
+  return SMART_TAB_CATALOG.concat(getSavedAiCustomTabs());
+}
+
+function renderAiTabSelectOptionsHtml(selectedKey){
+  const catalog = getAiTabCatalog();
+  const opts = catalog.map(t =>
+    `<option value="${esc(t.key)}" ${selectedKey===t.key?'selected':''}>${esc(t.name)}</option>`
+  );
+  opts.push(`<option value="__add_new__">➕ + Thêm Tab mới...</option>`);
+  return opts.join("");
+}
+
+function renderAiSummaryChipsHtml(items){
+  const catalog = getAiTabCatalog();
+  const counts = {};
+  catalog.forEach(t => { counts[t.key] = 0; });
+  (items || []).forEach(it => { if(it.enabled && counts[it.tab] !== undefined) counts[it.tab]++; });
+  let h = catalog.filter(t => counts[t.key] > 0 || t.isCustom).map(t => {
+    const delBtn = t.isCustom
+      ? `<span class="ai-tab-chip-del" title="Xóa Tab tùy chỉnh" onclick="deleteAiCustomTab('${escJs(t.key)}',event)">✕</span>`
+      : "";
+    return `<span class="ai-tab-chip ${counts[t.key]>0?'active':''}">${renderIcon(t.icon, 12, 'currentColor')} ${esc(t.name)} (${counts[t.key]})${delBtn}</span>`;
+  }).join("");
+  h += `<button type="button" class="ai-tab-chip ai-tab-chip-add" onclick="openAddAiCustomTabDialog(-1)">+ Thêm Tab</button>`;
+  return h;
+}
+
 const AI_LAYOUT_PRESETS = [
   { id:"smart_tabs", name:"🗂 Chia Tab theo cụm (Khuyên dùng)", desc:"Tự chia: Màn hình chính, Bơm cấp 1, Bơm cấp 2, Bể chứa, Biểu đồ, Cài đặt" },
   { id:"scada_one",  name:"📊 SCADA 1 màn hình",                desc:"Đồng hồ & bể ở trên, cụm bơm & biến tần ở giữa, biểu đồ & ngưỡng bên dưới" },
@@ -14316,7 +14409,7 @@ function parseCustomScanRulesList(rawTxt){
   // Định dạng mỗi dòng: từ_khóa = loại_widget | mã_tab | đơn_vị (VD: clo = switch | filter | )
   const out = [];
   const validKinds = new Set(AI_WIDGET_CHOICES.map(c => c.val));
-  const validTabs = new Set(SMART_TAB_CATALOG.map(t => t.key));
+  const validTabs = new Set(getAiTabCatalog().map(t => t.key));
   String(rawTxt || "").split(/\r?\n/).forEach(line => {
     const clean = line.trim();
     if(!clean || clean.startsWith("#") || clean.startsWith("//")) return;
@@ -14571,7 +14664,7 @@ function parseEspCodeOffline(rawCode){
     if(rec.isHiddenProp) isProtected = true;
     if(rec.isSub || rec.pin.startsWith("SUB_")){
       kind = "subpage";
-    } else if(/WidgetTerminal/i.test(ctxRaw) || (/\b(terminal|key)\b/.test(ctxNorm) && rec.isCtrl)){
+    } else if(/WidgetTerminal/i.test(ctxRaw) || (/\b(terminal|terminal\s+key)\b/.test(ctxNorm) && rec.isCtrl)){
       kind = "terminal";
       isProtected = true;
     } else if(/\b(menu\s*motor|chon\s*thiet\s*bi|motor_choice)\b/.test(ctxNorm) && rec.isCtrl){
@@ -14584,8 +14677,6 @@ function parseEspCodeOffline(rawCode){
       isProtected = true;
     } else if(/\b(info)\b/.test(ctxNorm) && rec.isCtrl){
       kind = "push";
-      kind = "terminal";
-      isProtected = true;
     } else if(/\b(lcd|man\s*hinh|v21)\b/.test(ctxNorm) && (rec.pin === "V21" || /lcd/i.test(ctxNorm))){
       kind = "lcd";
     } else if(/\b(timer|hen\s*gio|schedule|lich\s*chay)\b/.test(ctxNorm)){
@@ -14756,7 +14847,7 @@ ${trimmed}`;
   const rawTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
   const cleanJson = rawTxt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
   const parsed = JSON.parse(cleanJson);
-  const validTabs = new Set(SMART_TAB_CATALOG.map(t => t.key));
+  const validTabs = new Set(getAiTabCatalog().map(t => t.key));
   const validKinds = new Set(AI_WIDGET_CHOICES.map(c => c.val));
   const list = Array.isArray(parsed.items) ? parsed.items : [];
   return {
@@ -14976,7 +15067,7 @@ function buildTabsFromAiPlan(ctx){
   }
 
   const buckets = {};
-  SMART_TAB_CATALOG.forEach(t => { buckets[t.key] = []; });
+  getAiTabCatalog().forEach(t => { buckets[t.key] = []; });
   enabled.forEach(it => {
     const k = buckets[it.tab] ? it.tab : "main";
     buckets[k].push(it);
@@ -15000,7 +15091,7 @@ function buildTabsFromAiPlan(ctx){
   }
 
   const tabsOut = [];
-  SMART_TAB_CATALOG.forEach(meta => {
+  getAiTabCatalog().forEach(meta => {
     const list = buckets[meta.key] || [];
     if(!list.length) return;
     tabsOut.push({
@@ -15020,13 +15111,7 @@ function renderAiPreviewSectionHtml(){
     return `<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px 10px;border:1px dashed var(--border);border-radius:12px;">Chưa có chân Pin nào. Tải file <b>main.cpp / .ino</b>, dán code hoặc bấm <b>🧪 Nạp mẫu</b> rồi bấm <b>Quét</b>.</div>`;
   }
 
-  const counts = {};
-  SMART_TAB_CATALOG.forEach(t => { counts[t.key] = 0; });
-  items.forEach(it => { if(it.enabled && counts[it.tab] !== undefined) counts[it.tab]++; });
-
-  const tabChipsHtml = SMART_TAB_CATALOG.filter(t => counts[t.key] > 0).map(t =>
-    `<span class="ai-tab-chip active">${renderIcon(t.icon, 12, 'currentColor')} ${esc(t.name)} (${counts[t.key]})</span>`
-  ).join("");
+  const tabChipsHtml = renderAiSummaryChipsHtml(items);
 
   const rowsHtml = items.map((it, idx) => `
     <div class="ai-pin-row ${it.enabled ? '' : 'disabled'}" data-ai-idx="${idx}">
@@ -15041,9 +15126,12 @@ function renderAiPreviewSectionHtml(){
         <select style="padding:5px 6px;font-size:11.5px;font-weight:700;" onchange="updateAiPlanItem(${idx},'kind',this.value)">
           ${AI_WIDGET_CHOICES.map(c => `<option value="${c.val}" ${it.kind===c.val?'selected':''}>${c.label}</option>`).join("")}
         </select>
-        <select style="padding:5px 6px;font-size:11.5px;font-weight:700;" onchange="updateAiPlanItem(${idx},'tab',this.value)">
-          ${SMART_TAB_CATALOG.map(t => `<option value="${t.key}" ${it.tab===t.key?'selected':''}>${esc(t.name)}</option>`).join("")}
-        </select>
+        <div class="ai-tab-picker">
+          <select class="ai-tab-sel" data-ai-idx="${idx}" style="padding:5px 6px;font-size:11.5px;font-weight:700;" onchange="onAiPinTabSelectChange(${idx},this)">
+            ${renderAiTabSelectOptionsHtml(it.tab)}
+          </select>
+          <button type="button" class="btn btn-outline btn-sm ai-tab-add-btn" title="Thêm Tab mới" onclick="openAddAiCustomTabDialog(${idx})">+</button>
+        </div>
         <input value="${esc(it.unit||'')}" placeholder="Đơn vị" style="width:62px;padding:5px 6px;font-size:11px;" onchange="updateAiPlanItem(${idx},'unit',this.value)">
       </div>
       ${it.reason ? `<div style="font-size:10px;color:var(--muted);">💡 ${esc(it.reason)}</div>` : ""}
@@ -15066,11 +15154,24 @@ function renderAiPreviewSectionHtml(){
       </label>
       <div id="aiTabSummaryBox" class="ai-tab-summary">${tabChipsHtml}</div>
     ` : ""}
-    <div class="flex-between" style="margin-bottom:6px;">
-      <span id="aiPinCountTitle" style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;">3. Danh sách Chân Pin → Widget → Tab (${items.filter(x=>x.enabled).length}/${items.length})</span>
-      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="addManualAiPlanItem()">+ Thêm chân Pin</button>
+    <div id="aiPinSectionWrap" class="ai-pin-section ${aiUiCtx.pinListFullscreen ? 'ai-pin-fullscreen' : ''}">
+      <div class="ai-pin-head">
+        <span id="aiPinCountTitle" style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;">3. Danh sách Chân Pin → Widget → Tab (${items.filter(x=>x.enabled).length}/${items.length})</span>
+        <div class="ai-pin-head-btns">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;" onclick="addManualAiPlanItem()">+ Thêm</button>
+          <button type="button" id="btnToggleAiPinFs" class="btn ${aiUiCtx.pinListFullscreen ? 'btn-danger' : 'btn-primary'} btn-sm" style="padding:4px 9px;font-size:11px;" onclick="toggleAiPinListFullscreen()">${aiUiCtx.pinListFullscreen ? '✕ Thu gọn' : '⛶ Phóng to'}</button>
+        </div>
+      </div>
+      <div class="ai-pin-fs-tools">
+        <input id="aiPinSearchIn" type="text" value="${esc(aiUiCtx.pinSearch || '')}" placeholder="🔍 Tìm nhanh chân Pin (V0, V18...) hoặc tên thiết bị..." style="padding:7px 10px;font-size:12px;" oninput="onAiPinSearchInput(this.value)">
+        <div id="aiPinFsTabBar" class="ai-pin-fs-tabs">${renderAiPinFsFilterTabsHtml()}</div>
+      </div>
+      <div id="aiPinListBox" class="ai-pin-list">${rowsHtml}</div>
+      <div class="ai-pin-fs-foot">
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:8px 13px;" onclick="toggleAiPinListFullscreen()">← Thu gọn</button>
+        <button type="button" id="btnApplyAiUiFs" class="btn btn-emerald btn-sm" style="padding:8px 15px;${items.some(x=>x.enabled)?'':'opacity:.5;'}" ${items.some(x=>x.enabled)?'':'disabled'} onclick="applyAiGeneratedLayout()">✨ Áp dụng giao diện</button>
+      </div>
     </div>
-    <div id="aiPinListBox" class="ai-pin-list">${rowsHtml}</div>
     <div style="margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <label style="font-size:11.5px;font-weight:700;color:var(--text);margin:0;">Cách áp dụng:</label>
       <select id="aiApplyModeSel" style="flex:1;min-width:160px;padding:6px 8px;font-size:12px;font-weight:700;" onchange="setAiApplyMode(this.value)">
@@ -15080,28 +15181,251 @@ function renderAiPreviewSectionHtml(){
     </div>`;
 }
 
+function renderAiPinFsFilterTabsHtml(){
+  if(!aiUiCtx) return "";
+  const items = aiUiCtx.items || [];
+  const curTab = aiUiCtx.pinFilterTab || "all";
+  const catalog = getAiTabCatalog();
+  const counts = {};
+  catalog.forEach(t => { counts[t.key] = 0; });
+  items.forEach(it => { if(counts[it.tab] !== undefined) counts[it.tab]++; });
+  let h = `<button type="button" class="ai-pin-fs-chip ${curTab==='all'?'active':''}" onclick="setAiPinFilterTab('all')">Tất cả (${items.length})</button>`;
+  catalog.forEach(t => {
+    if(counts[t.key] > 0 || curTab === t.key || t.isCustom){
+      const delBtn = t.isCustom
+        ? `<span class="ai-tab-chip-del" title="Xóa Tab tùy chỉnh" onclick="deleteAiCustomTab('${escJs(t.key)}',event)">✕</span>`
+        : "";
+      h += `<button type="button" class="ai-pin-fs-chip ${curTab===t.key?'active':''}" onclick="setAiPinFilterTab('${escJs(t.key)}')">${esc(t.name)} (${counts[t.key]})${delBtn}</button>`;
+    }
+  });
+  h += `<button type="button" class="ai-pin-fs-chip add-chip" onclick="openAddAiCustomTabDialog(-1)">+ Thêm Tab</button>`;
+  return h;
+}
+
+function applyAiPinListFiltersDom(){
+  if(!aiUiCtx) return;
+  const listEl = document.getElementById("aiPinListBox");
+  if(!listEl) return;
+  const isFs = !!aiUiCtx.pinListFullscreen;
+  const tabF = isFs ? (aiUiCtx.pinFilterTab || "all") : "all";
+  const qNorm = isFs ? normSearchVi(aiUiCtx.pinSearch || "") : "";
+  const items = aiUiCtx.items || [];
+  listEl.querySelectorAll(".ai-pin-row[data-ai-idx]").forEach(row => {
+    const idx = Number(row.getAttribute("data-ai-idx"));
+    const it = items[idx];
+    if(!it){ row.classList.add("hidden"); return; }
+    let show = true;
+    if(tabF !== "all" && it.tab !== tabF) show = false;
+    if(show && qNorm){
+      const hay = normSearchVi(`${it.pin || ""} ${it.title || ""} ${it.unit || ""} ${it.reason || ""}`);
+      if(!hay.includes(qNorm)) show = false;
+    }
+    row.classList.toggle("hidden", !show);
+  });
+}
+
+window.toggleAiPinListFullscreen = function(){
+  if(!aiUiCtx) return;
+  const listEl = document.getElementById("aiPinListBox");
+  const prevTop = listEl ? listEl.scrollTop : 0;
+  aiUiCtx.pinListFullscreen = !aiUiCtx.pinListFullscreen;
+  const wrap = document.getElementById("aiPinSectionWrap");
+  const btn = document.getElementById("btnToggleAiPinFs");
+  if(wrap){
+    wrap.classList.toggle("ai-pin-fullscreen", aiUiCtx.pinListFullscreen);
+    if(btn){
+      btn.classList.toggle("btn-danger", aiUiCtx.pinListFullscreen);
+      btn.classList.toggle("btn-primary", !aiUiCtx.pinListFullscreen);
+      btn.textContent = aiUiCtx.pinListFullscreen ? "✕ Thu gọn" : "⛶ Phóng to";
+    }
+    const fsBar = document.getElementById("aiPinFsTabBar");
+    if(fsBar) fsBar.innerHTML = renderAiPinFsFilterTabsHtml();
+    applyAiPinListFiltersDom();
+    if(listEl){
+      listEl.scrollTop = prevTop;
+      requestAnimationFrame(()=>{ listEl.scrollTop = prevTop; });
+    }
+  } else {
+    refreshAiPreviewBox();
+  }
+};
+
+window.setAiPinFilterTab = function(tabKey){
+  if(!aiUiCtx) return;
+  aiUiCtx.pinFilterTab = tabKey || "all";
+  const fsBar = document.getElementById("aiPinFsTabBar");
+  if(fsBar) fsBar.innerHTML = renderAiPinFsFilterTabsHtml();
+  applyAiPinListFiltersDom();
+  const listEl = document.getElementById("aiPinListBox");
+  if(listEl) listEl.scrollTop = 0;
+};
+
+window.onAiPinSearchInput = function(val){
+  if(!aiUiCtx) return;
+  aiUiCtx.pinSearch = String(val || "");
+  applyAiPinListFiltersDom();
+};
+
+let _aiNewTabAssignIdx = -1;
+let _aiNewTabIcon = "layers";
+
+function refreshAiTabSelectsInPlace(){
+  if(!aiUiCtx) return;
+  const items = aiUiCtx.items || [];
+  document.querySelectorAll("#aiPinListBox select.ai-tab-sel[data-ai-idx]").forEach(sel => {
+    const idx = Number(sel.getAttribute("data-ai-idx"));
+    const curTab = (items[idx] && items[idx].tab) ? items[idx].tab : "main";
+    sel.innerHTML = renderAiTabSelectOptionsHtml(curTab);
+    sel.value = curTab;
+  });
+  syncAiPreviewSummaryOnly();
+  applyAiPinListFiltersDom();
+}
+
+window.onAiPinTabSelectChange = function(idx, selEl){
+  if(!aiUiCtx || !aiUiCtx.items[idx] || !selEl) return;
+  const val = String(selEl.value || "");
+  if(val === "__add_new__"){
+    selEl.value = aiUiCtx.items[idx].tab || "main";
+    window.openAddAiCustomTabDialog(idx);
+    return;
+  }
+  window.updateAiPlanItem(idx, "tab", val);
+};
+
+window.selectAiNewTabIcon = function(icoName){
+  _aiNewTabIcon = ICON_PATHS[icoName] ? icoName : "layers";
+  document.querySelectorAll("#aiNewTabIconGrid .ai-ctab-ico-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-ico") === _aiNewTabIcon);
+  });
+};
+
+window.openAddAiCustomTabDialog = function(assignPinIdx=-1){
+  if(!aiUiCtx) return;
+  const root = document.getElementById("confirmRoot");
+  if(!root) return;
+  _aiNewTabAssignIdx = (typeof assignPinIdx === "number" && assignPinIdx >= 0 && aiUiCtx.items[assignPinIdx]) ? assignPinIdx : -1;
+  _aiNewTabIcon = "layers";
+  _backdropDownKind = "";
+  const targetPin = _aiNewTabAssignIdx >= 0 ? aiUiCtx.items[_aiNewTabAssignIdx] : null;
+  const pinHint = targetPin
+    ? `<div style="font-size:11px;color:var(--primary-d);background:var(--primary-soft);padding:6px 8px;border-radius:8px;margin-top:2px;">Sẽ tự động gán chân <b>${esc(targetPin.pin)}</b> (${esc(targetPin.title || targetPin.pin)}) vào Tab mới này.</div>`
+    : "";
+
+  capturePageScrollBeforeModal();
+  document.documentElement.classList.add("modal-open");
+  document.body.classList.add("modal-open");
+  root.innerHTML = `
+    <div class="confirm-backdrop" onpointerdown="onBackdropPointerDown('confirm',event)" onclick="onBackdropClick('confirm',event)">
+      <div class="confirm-box" onclick="event.stopPropagation()">
+        <div class="confirm-body">
+          <div class="confirm-title"><span>➕</span><span>Thêm Tab mới</span></div>
+          <div class="input-group" style="margin-bottom:4px;">
+            <label>Tên Tab muốn thêm</label>
+            <input id="aiNewTabNameIn" type="text" maxlength="40" placeholder="VD: Châm Clo, Bơm tăng áp, Máy phát..." onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddAiCustomTab();}">
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);">Chọn biểu tượng Tab</div>
+            <div id="aiNewTabIconGrid" class="ai-ctab-icon-grid">
+              ${AI_CUSTOM_TAB_ICONS.map(ic => `<button type="button" class="ai-ctab-ico-btn ${ic===_aiNewTabIcon?'active':''}" data-ico="${ic}" onclick="selectAiNewTabIcon('${ic}')">${renderIcon(ic,16,'currentColor')}</button>`).join("")}
+            </div>
+          </div>
+          ${pinHint}
+        </div>
+        <div class="confirm-foot">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="closeConfirmModal()">Hủy</button>
+          <button type="button" class="btn btn-sm btn-emerald" onclick="confirmAddAiCustomTab()">+ Thêm Tab</button>
+        </div>
+      </div>
+    </div>`;
+  setTimeout(()=>{
+    const inp = document.getElementById("aiNewTabNameIn");
+    if(inp) inp.focus();
+  }, 40);
+};
+
+window.confirmAddAiCustomTab = function(){
+  if(!aiUiCtx) return;
+  const inp = document.getElementById("aiNewTabNameIn");
+  const rawName = String(inp ? inp.value : "").trim();
+  if(!rawName){
+    showToast("Vui lòng nhập tên Tab mới!");
+    if(inp) inp.focus();
+    return;
+  }
+  const normNew = normSearchVi(rawName);
+  const existing = getAiTabCatalog().find(t => normSearchVi(t.name) === normNew);
+  let targetKey = "";
+  let targetName = rawName;
+  if(existing){
+    targetKey = existing.key;
+    targetName = existing.name;
+  } else {
+    const slug = normNew.replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 18) || "tab";
+    targetKey = "ctab_" + slug + "_" + Math.random().toString(36).slice(2, 6);
+    const list = getSavedAiCustomTabs();
+    list.push({
+      key: targetKey,
+      name: rawName.slice(0, 40),
+      icon: _aiNewTabIcon || "layers",
+      desc: "Tab tùy chỉnh",
+      isCustom: true
+    });
+    saveAiCustomTabsLocal(list);
+  }
+
+  const assignIdx = _aiNewTabAssignIdx;
+  _aiNewTabAssignIdx = -1;
+  window.closeConfirmModal();
+
+  if(assignIdx >= 0 && aiUiCtx.items[assignIdx]){
+    aiUiCtx.items[assignIdx].tab = targetKey;
+  }
+  refreshAiTabSelectsInPlace();
+  showToast(existing ? `Đã chọn Tab sẵn có "${targetName}"!` : `✅ Đã thêm Tab "${targetName}"!`);
+};
+
+window.deleteAiCustomTab = function(tabKey, ev){
+  if(ev){
+    if(ev.stopPropagation) ev.stopPropagation();
+    if(ev.preventDefault) ev.preventDefault();
+  }
+  const list = getSavedAiCustomTabs();
+  const target = list.find(t => t.key === tabKey);
+  if(!target) return;
+  const nextList = list.filter(t => t.key !== tabKey);
+  saveAiCustomTabsLocal(nextList);
+  if(aiUiCtx){
+    (aiUiCtx.items || []).forEach(it => {
+      if(it.tab === tabKey) it.tab = "main";
+    });
+    if(aiUiCtx.pinFilterTab === tabKey) aiUiCtx.pinFilterTab = "all";
+    refreshAiTabSelectsInPlace();
+  }
+  showToast(`Đã xóa Tab "${target.name}" (các chân Pin đã chuyển về Màn hình chính).`);
+};
+
 function syncAiPreviewSummaryOnly(){
   if(!aiUiCtx) return;
   const items = aiUiCtx.items || [];
   const enabledCount = items.filter(x => x.enabled).length;
-  const applyBtn = document.getElementById("btnApplyAiUi");
-  if(applyBtn){
-    applyBtn.disabled = enabledCount === 0;
-    applyBtn.style.opacity = enabledCount ? "1" : "0.5";
-  }
+  ["btnApplyAiUi", "btnApplyAiUiFs"].forEach(bid => {
+    const ab = document.getElementById(bid);
+    if(ab){
+      ab.disabled = enabledCount === 0;
+      ab.style.opacity = enabledCount ? "1" : "0.5";
+    }
+  });
   const titleEl = document.getElementById("aiPinCountTitle");
   if(titleEl){
     titleEl.textContent = `3. Danh sách Chân Pin → Widget → Tab (${enabledCount}/${items.length})`;
   }
   const sumEl = document.getElementById("aiTabSummaryBox");
   if(sumEl){
-    const counts = {};
-    SMART_TAB_CATALOG.forEach(t => { counts[t.key] = 0; });
-    items.forEach(it => { if(it.enabled && counts[it.tab] !== undefined) counts[it.tab]++; });
-    sumEl.innerHTML = SMART_TAB_CATALOG.filter(t => counts[t.key] > 0).map(t =>
-      `<span class="ai-tab-chip active">${renderIcon(t.icon, 12, 'currentColor')} ${esc(t.name)} (${counts[t.key]})</span>`
-    ).join("");
+    sumEl.innerHTML = renderAiSummaryChipsHtml(items);
   }
+  const fsBar = document.getElementById("aiPinFsTabBar");
+  if(fsBar) fsBar.innerHTML = renderAiPinFsFilterTabsHtml();
 }
 
 function refreshAiPreviewBox(opts={}){
@@ -15114,6 +15438,7 @@ function refreshAiPreviewBox(opts={}){
 
   box.innerHTML = renderAiPreviewSectionHtml();
   syncAiPreviewSummaryOnly();
+  applyAiPinListFiltersDom();
 
   const restoreScroll = ()=>{
     const newList = document.getElementById("aiPinListBox");
@@ -15156,7 +15481,10 @@ window.openAiCodeUiModal = function(stId=null){
     convertedMeta: null,
     convIncludeOta: true,
     convKeepPcf: true,
-    convPreferCodeAi: true
+    convPreferCodeAi: true,
+    pinListFullscreen: false,
+    pinFilterTab: "all",
+    pinSearch: ""
   };
   const savedKey = getSavedGeminiKey();
 
@@ -15370,6 +15698,10 @@ window.addManualAiPlanItem = function(){
     step: 1,
     protected: false
   });
+  if(aiUiCtx.pinListFullscreen && aiUiCtx.pinFilterTab && aiUiCtx.pinFilterTab !== "all"){
+    aiUiCtx.items[aiUiCtx.items.length - 1].tab = aiUiCtx.pinFilterTab;
+  }
+  if(aiUiCtx.pinSearch) aiUiCtx.pinSearch = "";
   refreshAiPreviewBox({ scrollToEnd: true });
 };
 
@@ -15382,7 +15714,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.67:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.69:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

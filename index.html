@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=575">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=575">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=575">
+<link rel="manifest" href="manifest.json?v=576">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=576">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=576">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.75) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.76) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.75) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.76) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -921,7 +921,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.75) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.76) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1144,7 +1144,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v5.75) */
+/* Corner-Docking Card Layout Modes (v5.76) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1189,7 +1189,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.75) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.76) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1210,11 +1210,25 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
+/* Widget Tab Changer inside Edit Widget Modal (v5.76) */
+.ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
+.ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
+.ew-tab-row{display:flex;align-items:center;gap:6px;}
+.ew-tab-row select{flex:1;min-width:0;padding:6px 8px;font-size:12px;font-weight:700;}
+.ew-tab-add-btn{width:34px;height:34px;padding:0!important;flex-shrink:0;font-size:18px!important;font-weight:900;line-height:1;color:var(--primary-d)!important;border:1.5px solid var(--primary-soft-border)!important;background:var(--primary-soft)!important;border-radius:9px!important;}
+.ew-tab-move-opts{margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:5px;}
+.ew-tab-move-opts label{display:flex;align-items:center;gap:7px;margin:0;font-size:11.5px;font-weight:700;color:var(--text);cursor:pointer;}
+.ew-tab-move-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#DCFCE7;color:#15803D;white-space:nowrap;}
+html.theme-dark .ew-tab-box{background:rgba(15,23,42,.82);border-color:#2A3D5C;}
+html.theme-dark .ew-tab-title{color:#7DD3FC;}
+html.theme-dark .ew-tab-add-btn{background:rgba(14,165,233,.2)!important;border-color:#38BDF8!important;color:#7DD3FC!important;}
+html.theme-dark .ew-tab-move-badge{background:rgba(16,185,129,.2);color:#6EE7B7;}
 html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.75) */
+/* Dark Mode Polish (v5.76) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1301,7 +1315,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.75 APK</span>
+          <span class="badge badge-sky">v5.76 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1366,7 +1380,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.75</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.76</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -3353,7 +3367,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.75": ["Version v5.75", "版本 v5.75", "Version v5.75"],
+  "Phiên bản v5.76": ["Version v5.76", "版本 v5.76", "Version v5.76"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -11594,6 +11608,7 @@ window.openEditWidgetModal = function(wid){
   const curStepperCfg = isStepperWidget ? getStepperCfg(w) : null;
 
   window._ewWidgetType = w.type;
+  window._ewSourceTabId = tab.id;
   window._ewTitleManual = !isDefaultWidgetTitleName(w.title);
   window._ewAutoUnitSet = false;
   window._ewLastAutoPin = String(w.pin || "").trim().toUpperCase();
@@ -11622,6 +11637,28 @@ window.openEditWidgetModal = function(wid){
           <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 9px;font-size:11px;" onclick="toggleEwPinCodePasteBox(false)">Đóng</button>
           <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:11px;" onclick="scanPastedCodeForPinCatalog()">⚡ Đọc tên chân V</button>
         </div>
+      </div>
+    </div>
+    <div class="ew-tab-box">
+      <div class="ew-tab-head">
+        <span class="ew-tab-title">🗂 Tab hiển thị (Chuyển / Sao chép sang Tab khác)</span>
+        <span id="ewTabMoveBadge" class="ew-tab-move-badge hidden">Sẽ chuyển Tab</span>
+      </div>
+      <div class="ew-tab-row">
+        <select id="ewTargetTab" onchange="onEwTargetTabChange(this)">
+          ${renderEwTargetTabOptionsHtml(info.station, tab.id, tab.id)}
+        </select>
+        <button type="button" class="btn btn-outline btn-sm ew-tab-add-btn" title="Tạo nhanh Tab mới để chuyển Widget vào" onclick="openQuickTabForWidgetMove()">+</button>
+      </div>
+      <div id="ewTabMoveOpts" class="ew-tab-move-opts hidden">
+        <label>
+          <input type="checkbox" id="ewTabJumpAfter" checked style="width:auto;">
+          <span>Mở ngay Tab đích sau khi bấm Lưu</span>
+        </label>
+        <label>
+          <input type="checkbox" id="ewTabKeepCopy" style="width:auto;">
+          <span>Giữ nguyên bản gốc ở Tab hiện tại (sao chép thay vì di chuyển)</span>
+        </label>
       </div>
     </div>
     ${(w.type==="gauge"||w.type==="slider"||w.type==="stepper")?`
@@ -12089,6 +12126,126 @@ window.scanPastedCodeForPinCatalog = function(){
   if(n > 0) window.toggleEwPinCodePasteBox(false);
 };
 
+let _ewNewTabIcon = "layers";
+
+function renderEwTargetTabOptionsHtml(st, currentTabId, selectedTabId){
+  const tabs = Array.isArray(st && st.tabs) ? st.tabs : [];
+  const opts = tabs.map(t => {
+    const cnt = Array.isArray(t.widgets) ? t.widgets.length : 0;
+    const curTag = (t.id === currentTabId) ? " — đang ở đây" : "";
+    return `<option value="${esc(t.id)}" ${t.id===selectedTabId?'selected':''}>${esc(t.name)} (${cnt} Widget)${curTag}</option>`;
+  });
+  opts.push(`<option value="__add_new__">➕ + Thêm Tab mới...</option>`);
+  return opts.join("");
+}
+
+window.onEwTargetTabChange = function(selEl){
+  const sel = selEl || document.getElementById("ewTargetTab");
+  if(!sel) return;
+  const val = String(sel.value || "");
+  if(val === "__add_new__"){
+    sel.value = window._ewSourceTabId || activeTabId || "";
+    window.openQuickTabForWidgetMove();
+    return;
+  }
+  const isMoved = Boolean(val && window._ewSourceTabId && val !== window._ewSourceTabId);
+  const optsBox = document.getElementById("ewTabMoveOpts");
+  const badge = document.getElementById("ewTabMoveBadge");
+  if(optsBox) optsBox.classList.toggle("hidden", !isMoved);
+  if(badge){
+    badge.classList.toggle("hidden", !isMoved);
+    if(isMoved){
+      const info = getStation(activeStationId);
+      const tObj = info && info.station && Array.isArray(info.station.tabs)
+        ? info.station.tabs.find(t => t.id === val)
+        : null;
+      badge.textContent = tObj ? `→ ${tObj.name}` : "Sẽ chuyển Tab";
+    }
+  }
+};
+
+window.selectEwNewTabIcon = function(icoName){
+  _ewNewTabIcon = ICON_PATHS[icoName] ? icoName : "layers";
+  document.querySelectorAll("#ewNewTabIconGrid .ai-ctab-ico-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-ico") === _ewNewTabIcon);
+  });
+};
+
+window.openQuickTabForWidgetMove = function(){
+  const info = getStation(activeStationId);
+  const root = document.getElementById("confirmRoot");
+  if(!info || !root) return;
+  _ewNewTabIcon = "layers";
+  _backdropDownKind = "";
+  capturePageScrollBeforeModal();
+  document.documentElement.classList.add("modal-open");
+  document.body.classList.add("modal-open");
+  root.innerHTML = `
+    <div class="confirm-backdrop" onpointerdown="onBackdropPointerDown('confirm',event)" onclick="onBackdropClick('confirm',event)">
+      <div class="confirm-box" onclick="event.stopPropagation()">
+        <div class="confirm-body">
+          <div class="confirm-title"><span>🗂</span><span>Thêm Tab mới cho trạm</span></div>
+          <div class="input-group" style="margin-bottom:4px;">
+            <label>Tên Tab muốn tạo</label>
+            <input id="ewNewTabNameIn" type="text" maxlength="40" placeholder="VD: Bơm cấp 2, Bể chứa, Châm Clo..." onkeydown="if(event.key==='Enter'){event.preventDefault();confirmQuickTabForWidgetMove();}">
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);">Chọn biểu tượng Tab</div>
+            <div id="ewNewTabIconGrid" class="ai-ctab-icon-grid">
+              ${AI_CUSTOM_TAB_ICONS.map(ic => `<button type="button" class="ai-ctab-ico-btn ${ic===_ewNewTabIcon?'active':''}" data-ico="${ic}" onclick="selectEwNewTabIcon('${ic}')">${renderIcon(ic,16,'currentColor')}</button>`).join("")}
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--primary-d);background:var(--primary-soft);padding:6px 8px;border-radius:8px;margin-top:2px;">Tab mới sẽ được chọn sẵn ở mục <b>Tab hiển thị</b> — bấm <b>Lưu cấu hình</b> để chuyển Widget sang ngay.</div>
+        </div>
+        <div class="confirm-foot">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="closeConfirmModal()">Hủy</button>
+          <button type="button" class="btn btn-sm btn-emerald" onclick="confirmQuickTabForWidgetMove()">+ Tạo Tab</button>
+        </div>
+      </div>
+    </div>`;
+  setTimeout(()=>{
+    const inp = document.getElementById("ewNewTabNameIn");
+    if(inp) inp.focus();
+  }, 40);
+};
+
+window.confirmQuickTabForWidgetMove = function(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const inp = document.getElementById("ewNewTabNameIn");
+  const rawName = String(inp ? inp.value : "").trim();
+  if(!rawName){
+    showToast("Vui lòng nhập tên Tab mới!");
+    if(inp) inp.focus();
+    return;
+  }
+  const normNew = normSearchVi(rawName);
+  let targetTab = (st.tabs || []).find(t => normSearchVi(t.name) === normNew);
+  let created = false;
+  if(!targetTab){
+    targetTab = {
+      id: uid("tab"),
+      name: rawName.slice(0, 40),
+      icon: { kind:"icon", name: _ewNewTabIcon || "layers" },
+      widgets: []
+    };
+    st.tabs.push(targetTab);
+    st.useTabs = st.tabs.length > 1;
+    created = true;
+    saveState(true);
+    renderStationView();
+  }
+  window.closeConfirmModal();
+  const sel = document.getElementById("ewTargetTab");
+  if(sel){
+    sel.innerHTML = renderEwTargetTabOptionsHtml(st, window._ewSourceTabId || activeTabId, targetTab.id);
+    sel.value = targetTab.id;
+    window.onEwTargetTabChange(sel);
+  }
+  showToast(created ? `✅ Đã tạo Tab "${targetTab.name}"! Bấm Lưu cấu hình để chuyển Widget.` : `Đã chọn Tab sẵn có "${targetTab.name}".`);
+};
+
 function renderEditSubRowsList(){
   const box = document.getElementById("ewSubRowsList");
   if(!box || !Array.isArray(window._editSubRows)) return;
@@ -12381,7 +12538,9 @@ window.selectWStyle = function(sid, btn){
 window.saveEditWidget = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
+  const st = info.station;
+  const tab = (window._ewSourceTabId ? st.tabs.find(t=>t.id===window._ewSourceTabId) : null) || getActiveTab(st);
+  if(!tab) return;
   const w = tab.widgets.find(x=>x.id===wid);
   if(!w) return;
   w.title = document.getElementById("ewTitle").value.trim();
@@ -12542,10 +12701,54 @@ window.saveEditWidget = function(wid){
     };
     w.unit = "";
   }
+  const targetTabId = String(document.getElementById("ewTargetTab")?.value || "").trim();
+  const targetTab = (targetTabId && targetTabId !== tab.id)
+    ? st.tabs.find(t => t.id === targetTabId)
+    : null;
+  let movedToastMsg = "Đã lưu cấu hình Widget!";
+  let switchedTab = false;
+
+  if(targetTab){
+    const keepCopy = !!document.getElementById("ewTabKeepCopy")?.checked;
+    const jumpAfter = (document.getElementById("ewTabJumpAfter") ? !!document.getElementById("ewTabJumpAfter").checked : true);
+    if(!Array.isArray(targetTab.widgets)) targetTab.widgets = [];
+    const slot = findFreeTabSlot(targetTab.widgets, w.w, w.h);
+    const wLbl = w.title || w.pin || w.type;
+    if(keepCopy){
+      const cloned = JSON.parse(JSON.stringify(w));
+      cloned.id = uid("w");
+      cloned.x = slot.x;
+      cloned.y = slot.y;
+      cloned.w = slot.w;
+      cloned.h = slot.h;
+      targetTab.widgets.push(cloned);
+      movedToastMsg = `📋 Đã sao chép "${wLbl}" sang Tab "${targetTab.name}"!`;
+    } else {
+      const srcIdx = tab.widgets.findIndex(x => x.id === w.id);
+      if(srcIdx >= 0) tab.widgets.splice(srcIdx, 1);
+      w.x = slot.x;
+      w.y = slot.y;
+      w.w = slot.w;
+      w.h = slot.h;
+      targetTab.widgets.push(w);
+      movedToastMsg = `🗂 Đã chuyển "${wLbl}" sang Tab "${targetTab.name}"!`;
+    }
+    st.useTabs = st.tabs.length > 1;
+    if(jumpAfter){
+      activeTabId = targetTab.id;
+      saveActiveViewState();
+      saveSession();
+      switchedTab = true;
+    }
+  }
+
   const _keepY = (_savedModalPageScrollY != null) ? _savedModalPageScrollY : (window.scrollY || document.documentElement.scrollTop || 0);
   saveState(true); closeModal(); renderStationView();
-  if(_keepY > 0){ try{ window.scrollTo(0, _keepY); }catch(_){} requestAnimationFrame(()=>{ try{ window.scrollTo(0, _keepY); }catch(_){} }); }
-  showToast("Đã lưu cấu hình Widget!");
+  if(!switchedTab && _keepY > 0){
+    try{ window.scrollTo(0, _keepY); }catch(_){}
+    requestAnimationFrame(()=>{ try{ window.scrollTo(0, _keepY); }catch(_){} });
+  }
+  showToast(movedToastMsg);
 };
 window.duplicateWidget = function(wid){
   const info = getStation(activeStationId);
@@ -14198,7 +14401,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.75 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.76 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -14388,7 +14591,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.75 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.76 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -14982,7 +15185,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.75) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.76) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -17382,7 +17585,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.75:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.76:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=612">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=612">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=612">
+<link rel="manifest" href="manifest.json?v=616">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=616">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=616">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -448,7 +448,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.12) */
+/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.16) */
 .sw-card-btn{width:100%;height:100%;min-width:0;min-height:0;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid var(--border);background:var(--w-card-bg);color:var(--text);box-shadow:0 2px 6px rgba(15,23,42,.05);transition:transform .12s,background-color .15s,border-color .15s,color .15s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -502,7 +502,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .sw-rk-pill-thumb{width:calc(var(--sw-pill-h,36px) - 8px);height:calc(var(--sw-pill-h,36px) - 8px);border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;flex-shrink:0;}
 .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(calc(var(--sw-pill-w,72px) - var(--sw-pill-h,36px)));}
 
-/* Title Position Modes: Top / Inside / Bottom (v6.12) */
+/* Title Position Modes: Top / Inside / Bottom (v6.16) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:2px 5px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 5px 2px;}
@@ -736,7 +736,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
-/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.12 — 100% passive, zero scroll jank) */
+/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.16 — 100% passive, zero scroll jank) */
 .kwa-ptr-pill{position:fixed;top:calc(52px + var(--safe-top));left:50%;z-index:115;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:196px;max-width:calc(100vw - 28px);padding:7px 14px 6px;border-radius:999px;background:rgba(15,23,42,.92);color:#F8FAFC;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;transform:translate3d(-50%,-22px,0) scale(.92);transition:opacity .15s ease,transform .18s cubic-bezier(.22,.8,.36,1),background-color .16s,border-color .16s;}
 .kwa-ptr-pill.pulling{transition:none;will-change:transform,opacity;}
 .kwa-ptr-pill.show{opacity:1;}
@@ -803,7 +803,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.12) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.16) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -837,7 +837,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.12) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.16) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim,html.app-paused .hmi-flow-anim-rev,html.app-paused .hmi-impeller-spin,html.app-paused .hmi-wave-anim,html.app-paused .hmi-bubble-anim,html.app-paused .hmi-waterfall-anim,html.app-paused .hmi-halo-pulse{animation-play-state:paused!important;}
@@ -848,7 +848,32 @@ html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .
 @keyframes hmiBubbleUp{0%{transform:translateY(0px);opacity:.78;}80%{opacity:.55;}100%{transform:translateY(-18px);opacity:0;}}
 @keyframes hmiHaloBreath{0%,100%{opacity:.16;}50%{opacity:.34;}}
 .hmi-wrap{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:0;overflow:hidden;}
-.hmi-top-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 4px;font-size:calc(10.5px * var(--hmi-fs, 1));font-weight:900;line-height:1.2;flex-shrink:0;letter-spacing:.1px;}
+.hmi-top-meta{display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:1px 4px 2px;font-size:calc(10.5px * var(--hmi-fs, 1));font-weight:900;line-height:1.15;flex-shrink:0;letter-spacing:.2px;}
+.hmi-mode-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.30);color:#047857;font-size:calc(10px * var(--hmi-fs, 1));font-weight:900;line-height:1.15;white-space:nowrap;}
+.hmi-mode-badge.is-off{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35);color:#64748B;}
+.hmi-mode-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 2px rgba(16,185,129,.22);flex-shrink:0;}
+.hmi-mode-badge.is-off .hmi-mode-dot{background:#94A3B8;box-shadow:none;}
+html.theme-dark .hmi-mode-badge{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.40);color:#6EE7B7;}
+html.theme-dark .hmi-mode-badge.is-off{background:rgba(30,41,59,.85);border-color:#334155;color:#94A3B8;}
+button.hmi-kpi-chip{font:inherit;width:100%;cursor:pointer;text-align:center;transition:transform .12s,box-shadow .14s,border-color .14s;position:relative;}
+button.hmi-kpi-chip:active{transform:scale(.965);}
+button.hmi-kpi-chip.hmi-kpi-btn:hover{border-color:var(--primary);}
+.hmi-kpi-tap-ico{font-size:10px;opacity:.7;margin-left:2px;font-weight:900;}
+.hmi-amp-sec{font-size:10.5px;font-weight:900;color:var(--primary-d);text-transform:uppercase;letter-spacing:.35px;margin:10px 0 5px;display:flex;align-items:center;justify-content:space-between;}
+.hmi-amp-list{display:flex;flex-direction:column;gap:6px;}
+.hmi-amp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:var(--card-soft);border:1px solid var(--border);}
+.hmi-amp-row.is-on{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.40);}
+.hmi-amp-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.hmi-amp-dot{width:9px;height:9px;border-radius:50%;background:#94A3B8;flex-shrink:0;}
+.hmi-amp-row.is-on .hmi-amp-dot{background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.22);}
+.hmi-amp-name{font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hmi-amp-meta{font-size:10.5px;font-weight:700;color:var(--muted);font-family:monospace;}
+.hmi-amp-val{font-size:16px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;}
+.hmi-amp-row.is-on .hmi-amp-val{color:#059669;}
+.hmi-amp-sum-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:11px;background:var(--primary-soft);border:1px solid var(--primary-soft-border);margin-bottom:6px;}
+html.theme-dark .hmi-amp-row{background:#142238;border-color:#263B5C;}
+html.theme-dark .hmi-amp-row.is-on{background:rgba(6,78,59,.36);border-color:rgba(52,211,153,.48);}
+html.theme-dark .hmi-amp-row.is-on .hmi-amp-val{color:#6EE7B7;}
 .hmi-kpi-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:2px 2px 1px;flex-shrink:0;}
 .hmi-kpi-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 5px;border-radius:8px;background:var(--card-soft);border:1px solid var(--border);min-width:0;line-height:1.15;}
 .hmi-kpi-chip.is-on{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.09);}
@@ -1111,7 +1136,7 @@ html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:
 /* Theme-aware Subpage button & Compact Stepper */
 .subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
-/* Inline Subpage Display (Table & KPI Cards — v6.12) */
+/* Inline Subpage Display (Table & KPI Cards — v6.16) */
 .sub-inline-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;}
 .sub-inline-scroll{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;}
 .sub-inline-expand{position:absolute;top:1px;right:1px;z-index:4;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary-d);border:1px solid var(--primary-soft-border);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;opacity:.86;transition:opacity .14s,transform .12s;}
@@ -1174,7 +1199,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.12) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.16) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1221,7 +1246,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.12) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.16) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1444,7 +1469,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v6.12) */
+/* Corner-Docking Card Layout Modes (v6.16) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1489,7 +1514,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.12) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.16) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1510,7 +1535,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v6.12) */
+/* Widget Tab Changer inside Edit Widget Modal (v6.16) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1528,11 +1553,38 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v6.12) */
-.st-home-hmi-box{width:100%;margin-top:2px;border-radius:10px;padding:4px 3px 2px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;}
-.st-home-hmi-box .hmi-wrap{width:100%;height:auto;gap:2px;}
-.st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 4px;}
-.st-home-hmi-box .hmi-svg{width:100%;height:auto;max-height:360px;display:block;}
+/* Dark Mode Polish (v6.16) */
+.st-home-hmi-box{width:100%;height:100%;margin-top:0;border-radius:12px;padding:4px 4px 3px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
+.st-home-hmi-box .hmi-wrap{width:100%;height:100%;flex:1;min-height:0;gap:2px;}
+.st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 3px 2px;justify-content:space-between;}
+.st-home-hmi-box .hmi-svg{width:100%;flex:1;min-height:0;height:100%;max-height:none;display:block;}
+.station-card.st-hmi-card{padding:5px!important;gap:0!important;}
+.station-card.st-hmi-card .st-pin-slot{width:100%;height:100%;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:0;}
+.hmi-home-hd-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1;}
+.hmi-home-st-name{font-size:14.5px;font-weight:900;color:var(--text);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.15px;}
+.hmi-home-hd-right{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.hmi-home-gear-btn{width:24px;height:24px;border-radius:7px;border:none;background:rgba(148,163,184,.14);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .14s,color .14s,transform .12s;}
+.hmi-home-gear-btn:active{transform:scale(.92);background:var(--primary-soft);color:var(--primary-d);}
+html.theme-dark .hmi-home-gear-btn{background:rgba(30,41,59,.85);color:#94A3B8;}
+/* Home Free-Grid Drag & Resize Mode (giống Widget) */
+.station-grid.home-free-grid{display:block!important;position:relative;width:100%;min-height:220px;}
+.station-grid.home-free-grid .station-card{position:absolute!important;grid-column:auto!important;width:auto;min-height:0!important;margin:0!important;transition:left .14s,top .14s,width .14s,height .14s,box-shadow .16s;}
+.station-grid.home-editing{touch-action:pan-y;border-radius:14px;background-image:radial-gradient(rgba(2,132,199,.22) 1.2px, transparent 1.2px);background-position:0 0;}
+.station-grid.home-editing .station-card{border:1.5px solid #0284C7!important;box-shadow:0 4px 14px rgba(2,132,199,.14);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:default;}
+.station-grid.home-editing .station-card:active{transform:none!important;}
+.station-grid.home-editing .station-card.dragging{z-index:35;box-shadow:0 14px 32px rgba(2,132,199,.32)!important;opacity:.96;transition:none!important;will-change:transform;touch-action:none!important;}
+.station-grid.home-editing .station-card .st-pin-slot{pointer-events:none;}
+.st-home-drag-grip{display:none;position:absolute;top:5px;left:5px;z-index:18;min-width:26px;height:24px;padding:0 6px;border-radius:7px;background:#0284C7;color:#fff;font-size:12px;font-weight:900;letter-spacing:-.5px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 6px rgba(2,132,199,.35);cursor:grab;touch-action:none!important;}
+.st-home-drag-grip:active{background:#0369A1;transform:scale(.94);cursor:grabbing;}
+.st-home-resize{display:none;position:absolute;right:0;bottom:0;width:24px;height:24px;background:linear-gradient(135deg,transparent 46%,#0284C7 46%);color:#fff;cursor:nwse-resize;z-index:18;touch-action:none!important;border-bottom-right-radius:16px;}
+.st-home-resize::after{content:"↘";position:absolute;right:2px;bottom:1px;font-size:10px;line-height:1;font-weight:900;}
+.station-grid.home-editing .st-home-drag-grip{display:inline-flex;}
+.station-grid.home-editing .st-home-resize{display:block;}
+.station-grid.home-editing .st-hmi-card .hmi-home-hd-left{padding-left:30px;}
+.station-grid.home-editing .station-card:not(.st-hmi-card) .st-top-row{padding-left:30px;}
+.home-edit-btn{flex-shrink:0;padding:6px 10px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;transition:all .14s;}
+.home-edit-btn.active{border-color:#059669;background:linear-gradient(135deg,#10B981,#059669);color:#fff;box-shadow:0 2px 8px rgba(16,185,129,.32);}
+html.theme-dark .home-edit-btn:not(.active){background:#131F33;border-color:#263B5C;color:#E2E8F0;}
 .st-home-hmi-box .hmi-kpi-val{font-size:calc(14px * var(--hmi-fs, 1));}
 .hmi-disp-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 9px;margin-bottom:8px;display:flex;flex-direction:column;gap:7px;}
 .hmi-disp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
@@ -1584,7 +1636,7 @@ html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4
 html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
 html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 
-/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.12) ===== */
+/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.16) ===== */
 body.kwa-splash-lock{overflow:hidden!important;}
 .kwa-splash{
   position:fixed;inset:0;z-index:9999;
@@ -1900,7 +1952,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.12 APK</span>
+          <span class="badge badge-sky">v6.16 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -1954,7 +2006,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.12</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.16</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1980,6 +2032,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
   <div id="homeScreen">
     <div class="branch-bar-wrap">
       <div class="branch-bar" id="branchBar"></div>
+      <button type="button" id="btnHomeEditLayout" class="home-edit-btn hidden" onclick="toggleHomeEditMode()" title="Kéo di chuyển &amp; thu phóng thẻ trạm">✎ Bố cục</button>
       <button type="button" id="btnHomeSort" class="branch-sort-btn hidden" onclick="openStationSortModal()" title="Sắp xếp các trạm">⇅</button>
     </div>
     <div class="main-content">
@@ -2724,7 +2777,7 @@ const DISPLAY_STYLES = {
   ]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.12) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.16) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -2751,10 +2804,6 @@ const BLYNK_STANDARD_PIN_CATALOG = {
   V26: { title:"Mực nước bể",          unit:"cm",  kind:"tank" },
   V29: { title:"Lưu lượng G1",         unit:"m³",  kind:"value" },
   V32: { title:"Lưu lượng rửa lọc",    unit:"m³",  kind:"value" },
-  V33: { title:"Giờ BẮT ĐẦU nghỉ",     unit:"h",   kind:"stepper" },
-  V34: { title:"Phút BẮT ĐẦU nghỉ",    unit:"m",   kind:"stepper" },
-  V35: { title:"Giờ CHẠY LẠI",         unit:"h",   kind:"stepper" },
-  V36: { title:"Phút CHẠY LẠI",        unit:"m",   kind:"stepper" },
   V37: { title:"Ampe Máy nén 1",       unit:"A",   kind:"gauge" },
   V38: { title:"Ampe Máy nén 2",       unit:"A",   kind:"gauge" },
   V39: { title:"Máy nén khí 1",        unit:"",    kind:"switch" },
@@ -2868,7 +2917,6 @@ function defaultPins(p=2.3, a=11.4, on=1){
     V18:{start:"22:00",stop:"05:00",days:[1,2,3,4,5,6,0],en:true},
     V20:on?a:0, V21:on?a:0, V22:on?a:0, V23:on?a:0,
     V25:140, V26:250, V29:0, V32:0,
-    V33:22, V34:0, V35:5, V36:0,
     V37:0, V38:0, V39:0,
     V40:0, V41:0, V42:0, V43:0, V44:0, V45:0, V46:0, V47:0, V48:0
   };
@@ -4128,7 +4176,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.12": ["Version v6.12", "版本 v6.12", "Version v6.12"],
+  "Phiên bản v6.16": ["Version v6.16", "版本 v6.16", "Version v6.16"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5675,6 +5723,7 @@ async function fbPollActiveStation(force=false){
     if(!editMode) refreshGridValues();
     if(openSubpageCtx && openSubpageCtx.stId === st.id) refreshOpenSubpageModal();
     if(openOtaCtx && openOtaCtx.stId === st.id) refreshOtaModalLiveStatus();
+    if(openHmiAmpeCtx && openHmiAmpeCtx.stId === st.id) refreshOpenHmiAmpeModal();
   }catch(e){
     const tr = espHeartbeatTrack[st.id];
     if(Date.now() >= appResumeGraceUntil && (!tr || !tr.verified || (Date.now() - tr.lastSeenAt) > ESP_OFFLINE_TIMEOUT_MS)){
@@ -5906,7 +5955,8 @@ window.handleLogin = async function(){
 
     // Security: Always reset hidden unlock & edit mode on fresh login!
     hiddenUnlocked = false;
-    editMode = false;
+    homeEditMode = false;
+  editMode = false;
     activeStationId = null;
     activeTabId = null;
     clearActiveViewState();
@@ -5956,7 +6006,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.12";
+const APP_VERSION = "6.16";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -8010,7 +8060,17 @@ function renderStationCardMetricsHtml(st, overrideStyle=null, previewOpts=null){
       }
     }
     const uidKey = (previewOpts && previewOpts.isPreview ? "hprev_" : "hm_") + String((st && st.id) || "st").replace(/[^a-zA-Z0-9_]/g, "");
-    return `<div class="st-home-hmi-box ${hStyle==='compact_live'?'is-compact':''}">${renderHmiWidgetContent(hc, usePins, hStyle, tk, uidKey, "")}</div>`;
+    const isPrev = !!(previewOpts && previewOpts.isPreview);
+    const stMode = getStationStatusMode(st);
+    const hmiMetaCtx = isPrev ? null : {
+      stId: (st && st.id) || "",
+      wid: "",
+      isHome: true,
+      stName: (st && st.name) || "",
+      stOnline: !!(st && st.online),
+      showDot: (stMode === "dot")
+    };
+    return `<div class="st-home-hmi-box ${hStyle==='compact_live'?'is-compact':''}">${renderHmiWidgetContent(hc, usePins, hStyle, tk, uidKey, "", hmiMetaCtx)}</div>`;
   }
 
   if(metrics.length <= 1){
@@ -8142,6 +8202,216 @@ function patchHomeStationCard(st){
   return true;
 }
 
+let homeEditMode = false;
+let isDraggingHomeCardNow = false;
+const HOME_GRID_COLS = 12;
+const HOME_GRID_GAP = 8;
+
+function getHomeCellSize(grid){
+  const w = (grid && grid.clientWidth) ? grid.clientWidth : Math.max(300, (window.innerWidth || 360) - 24);
+  return w / HOME_GRID_COLS;
+}
+
+function getDefaultHomeLayoutForStation(st, idx, list){
+  const isHmi = String((st && st.pressureStyle) || "") === "hmi";
+  const metrics = getStationCardMetrics(st);
+  const szCfg = getStationCardSizeCfg(st, metrics.length);
+  let w = isHmi ? 12 : (szCfg.spanKey === "full" ? 12 : (szCfg.spanKey === "third" ? 4 : 6));
+  let h = isHmi ? 9 : 5;
+  return { x: 0, y: idx * h, w, h };
+}
+
+function ensureBranchHomeLayouts(br){
+  if(!br || !Array.isArray(br.stations)) return;
+  const placed = [];
+  const overlapsHome = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+  br.stations.forEach((st, idx) => {
+    if(st.homeLayout && typeof st.homeLayout === "object" && Number(st.homeLayout.w) >= 2 && Number(st.homeLayout.h) >= 2){
+      const lw = Math.max(3, Math.min(HOME_GRID_COLS, Math.round(Number(st.homeLayout.w) || 6)));
+      const lh = Math.max(3, Math.min(20, Math.round(Number(st.homeLayout.h) || 5)));
+      const lx = Math.max(0, Math.min(HOME_GRID_COLS - lw, Math.round(Number(st.homeLayout.x) || 0)));
+      const ly = Math.max(0, Math.round(Number(st.homeLayout.y) || 0));
+      st.homeLayout = { x: lx, y: ly, w: lw, h: lh };
+      placed.push(st.homeLayout);
+      return;
+    }
+    const def = getDefaultHomeLayoutForStation(st, idx, br.stations);
+    let foundPos = null;
+    for(let y = 0; y < 80 && !foundPos; y++){
+      for(let x = 0; x <= HOME_GRID_COLS - def.w; x++){
+        const cand = { x, y, w: def.w, h: def.h };
+        if(!placed.some(p => overlapsHome(cand, p))){
+          foundPos = cand;
+          break;
+        }
+      }
+    }
+    st.homeLayout = foundPos || def;
+    placed.push(st.homeLayout);
+  });
+}
+
+function resolveHomeCollisions(stations, movedSt){
+  if(!Array.isArray(stations) || !movedSt || !movedSt.homeLayout) return;
+  const overlapsHome = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+  let changed = true, guard = 0;
+  while(changed && guard < 40){
+    changed = false; guard++;
+    const sorted = stations.slice().sort((a, b) => ((a.homeLayout?.y || 0) - (b.homeLayout?.y || 0)) || ((a.homeLayout?.x || 0) - (b.homeLayout?.x || 0)));
+    for(const other of sorted){
+      if(!other || other.id === movedSt.id || !other.homeLayout) continue;
+      if(overlapsHome(movedSt.homeLayout, other.homeLayout)){
+        other.homeLayout.y = movedSt.homeLayout.y + movedSt.homeLayout.h;
+        changed = true;
+      }
+    }
+    for(let i = 0; i < sorted.length; i++){
+      for(let j = i + 1; j < sorted.length; j++){
+        const a = sorted[i], b = sorted[j];
+        if(!a.homeLayout || !b.homeLayout) continue;
+        if(overlapsHome(a.homeLayout, b.homeLayout)){
+          const pushTarget = (b.id === movedSt.id) ? a : b;
+          const anchor = (pushTarget === a) ? b : a;
+          pushTarget.homeLayout.y = anchor.homeLayout.y + anchor.homeLayout.h;
+          changed = true;
+        }
+      }
+    }
+  }
+}
+
+window.toggleHomeEditMode = function(){
+  if(!canEdit() || isMember()){
+    homeEditMode = false;
+    return;
+  }
+  const br = getBranch(activeBranchId);
+  if(!br || !br.stations.length) return;
+  homeEditMode = !homeEditMode;
+  if(homeEditMode){
+    ensureBranchHomeLayouts(br);
+    showToast("✎ Kéo nút ⋮⋮ để di chuyển hoặc góc ↘ để chỉnh to/nhỏ thẻ trạm!");
+  } else {
+    saveState(true);
+    showToast("✓ Đã lưu bố cục thẻ trạm!");
+  }
+  renderHomeView(false);
+};
+
+function startHomeCardInteraction(e, stId, mode){
+  if(isDraggingHomeCardNow) return;
+  if(e.cancelable) e.preventDefault();
+  const br = getBranch(activeBranchId);
+  if(!br) return;
+  const st = br.stations.find(s => s.id === stId);
+  if(!st || !st.homeLayout) return;
+
+  const grid = document.getElementById("stationGrid");
+  const card = grid ? grid.querySelector(`.station-card[data-stid="${stId}"]`) : null;
+  if(!grid || !card) return;
+  const cell = getHomeCellSize(grid);
+
+  const activePointerId = e.pointerId;
+  const startX = e.clientX, startY = e.clientY;
+  let lastClientX = startX, lastClientY = startY;
+  let active = true;
+  let applyRafId = 0;
+  let baseGridH = parseInt(grid.style.height, 10) || grid.offsetHeight || 420;
+
+  const orig = { x: st.homeLayout.x, y: st.homeLayout.y, w: st.homeLayout.w, h: st.homeLayout.h };
+  const cur = { ...orig };
+
+  const captureEl = (e.currentTarget && e.currentTarget.setPointerCapture) ? e.currentTarget : card;
+  try{ captureEl.setPointerCapture(activePointerId); }catch(_){}
+  isDraggingHomeCardNow = true;
+
+  const ph = document.createElement("div");
+  ph.className = "drop-placeholder";
+  const phTag = document.createElement("span");
+  phTag.className = "drop-size-tag";
+  ph.appendChild(phTag);
+  grid.appendChild(ph);
+
+  const syncPh = () => {
+    const px = Math.round(cur.x * cell + HOME_GRID_GAP / 2);
+    const py = Math.round(cur.y * cell + HOME_GRID_GAP / 2);
+    const pw = Math.max(48, Math.round(cur.w * cell - HOME_GRID_GAP));
+    const phH = Math.max(48, Math.round(cur.h * cell - HOME_GRID_GAP));
+    ph.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+    ph.style.width = pw + "px";
+    ph.style.height = phH + "px";
+    phTag.textContent = `${cur.w}×${cur.h} ô`;
+    const needH = Math.round((cur.y + cur.h + 3) * cell);
+    if(needH > baseGridH){
+      baseGridH = needH;
+      grid.style.height = needH + "px";
+    }
+  };
+  syncPh();
+  card.classList.add("dragging");
+
+  const applyMoveFrame = () => {
+    applyRafId = 0;
+    if(!active) return;
+    const dx = lastClientX - startX;
+    const dy = lastClientY - startY;
+    if(mode === "drag"){
+      cur.x = Math.max(0, Math.min(HOME_GRID_COLS - orig.w, orig.x + Math.round(dx / cell)));
+      cur.y = Math.max(0, orig.y + Math.round(dy / cell));
+      card.style.transform = `translate3d(${Math.round(dx)}px, ${Math.round(dy)}px, 0)`;
+    } else {
+      cur.w = Math.max(3, Math.min(HOME_GRID_COLS - orig.x, orig.w + Math.round(dx / cell)));
+      cur.h = Math.max(3, Math.min(20, orig.h + Math.round(dy / cell)));
+      card.style.width = Math.max(48, Math.round(cur.w * cell - HOME_GRID_GAP)) + "px";
+      card.style.height = Math.max(48, Math.round(cur.h * cell - HOME_GRID_GAP)) + "px";
+    }
+    syncPh();
+  };
+
+  function onMove(ev){
+    if(!active) return;
+    if(ev.pointerId !== undefined && activePointerId !== undefined && ev.pointerId !== activePointerId) return;
+    if(ev.cancelable) ev.preventDefault();
+    lastClientX = ev.clientX;
+    lastClientY = ev.clientY;
+    if(!applyRafId) applyRafId = requestAnimationFrame(applyMoveFrame);
+  }
+  function onTouchBlock(ev){ if(active && ev.cancelable) ev.preventDefault(); }
+  function onUp(ev){
+    if(!active) return;
+    if(ev && ev.pointerId !== undefined && activePointerId !== undefined && ev.pointerId !== activePointerId) return;
+    active = false;
+    isDraggingHomeCardNow = false;
+    if(applyRafId){ cancelAnimationFrame(applyRafId); applyRafId = 0; }
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("touchmove", onTouchBlock);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    window.removeEventListener("blur", onUp);
+    try{ if(captureEl.hasPointerCapture && captureEl.hasPointerCapture(activePointerId)) captureEl.releasePointerCapture(activePointerId); }catch(_){}
+    ph.remove();
+    card.style.transform = "";
+    card.classList.remove("dragging");
+
+    const cancelled = (ev && (ev.type === "pointercancel" || ev.type === "blur"));
+    const changed = !cancelled && (cur.x !== orig.x || cur.y !== orig.y || cur.w !== orig.w || cur.h !== orig.h);
+    if(changed){
+      st.homeLayout = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
+      resolveHomeCollisions(br.stations, st);
+      renderHomeView(false);
+      setTimeout(() => { saveState(true); }, 60);
+    } else {
+      card.style.width = Math.max(48, Math.round(orig.w * cell - HOME_GRID_GAP)) + "px";
+      card.style.height = Math.max(48, Math.round(orig.h * cell - HOME_GRID_GAP)) + "px";
+    }
+  }
+  window.addEventListener("pointermove", onMove, { passive: false });
+  window.addEventListener("touchmove", onTouchBlock, { passive: false });
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  window.addEventListener("blur", onUp);
+}
+
 function renderHomeView(scrollActiveBranch=false){
   const branches = visibleBranches();
   if(!activeBranchId || !branches.some(b=>b.id===activeBranchId)){
@@ -8152,16 +8422,31 @@ function renderHomeView(scrollActiveBranch=false){
   const br = getBranch(activeBranchId);
   const grid = document.getElementById("stationGrid");
   const sortBtn = document.getElementById("btnHomeSort");
+  const editLayoutBtn = document.getElementById("btnHomeEditLayout");
+  const isHomeEditing = Boolean(homeEditMode && canEdit() && !isMember() && br && br.stations.length);
+  if(!isHomeEditing) homeEditMode = false;
+
+  if(editLayoutBtn){
+    if(br && br.stations.length > 0 && canEdit() && !isMember()){
+      editLayoutBtn.classList.remove("hidden");
+      editLayoutBtn.classList.toggle("active", isHomeEditing);
+      editLayoutBtn.textContent = isHomeEditing ? "✓ Xong" : "✎ Bố cục";
+    } else {
+      editLayoutBtn.classList.add("hidden");
+    }
+  }
 
   if(!br){
-    grid.classList.remove("single-station");
+    grid.classList.remove("single-station", "home-free-grid", "home-editing");
+    grid.style.height = "";
+    grid.style.backgroundSize = "";
     if(sortBtn) sortBtn.classList.add("hidden");
     grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);"><b>Chưa có chi nhánh được cấp phép</b><div style="font-size:12px;margin-top:6px;">Liên hệ Admin để được cấp quyền truy cập chi nhánh.</div></div>`;
     return;
   }
 
   if(sortBtn){
-    if(br.stations.length > 0){
+    if(br.stations.length > 0 && !isHomeEditing){
       const sp = getBranchSortPref(br.id);
       sortBtn.classList.remove("hidden");
       sortBtn.classList.toggle("active", sp.mode !== "default");
@@ -8172,13 +8457,35 @@ function renderHomeView(scrollActiveBranch=false){
   }
 
   if(!br.stations.length){
-    grid.classList.remove("single-station");
+    grid.classList.remove("single-station", "home-free-grid", "home-editing");
+    grid.style.height = "";
+    grid.style.backgroundSize = "";
     grid.innerHTML = `<div style="grid-column:1/-1;background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);">Chưa có trạm bơm nào trong chi nhánh này.${canEdit()?`<div style="font-size:12px;margin-top:8px;color:var(--primary-d);">Mở <b>⚙ Cài đặt → Quản lý Chi nhánh &amp; Trạm</b> để thêm hoặc copy trạm.</div>`:''}</div>`;
     return;
   }
 
   const orderedStations = getOrderedStations(br);
-  grid.classList.toggle("single-station", orderedStations.length === 1);
+  const useFreeGrid = isHomeEditing || orderedStations.some(st => st.homeLayout && typeof st.homeLayout === "object");
+  if(useFreeGrid) ensureBranchHomeLayouts(br);
+
+  grid.classList.toggle("home-free-grid", useFreeGrid);
+  grid.classList.toggle("home-editing", isHomeEditing);
+  grid.classList.toggle("single-station", !useFreeGrid && orderedStations.length === 1);
+
+  const cell = useFreeGrid ? getHomeCellSize(grid) : 0;
+  if(useFreeGrid){
+    let maxRow = 10;
+    orderedStations.forEach(st => {
+      const hl = st.homeLayout;
+      if(hl && (hl.y + hl.h > maxRow)) maxRow = hl.y + hl.h;
+    });
+    grid.style.height = Math.round((maxRow + (isHomeEditing ? 3 : 1)) * cell) + "px";
+    grid.style.backgroundSize = isHomeEditing ? `${cell}px ${cell}px` : "";
+  } else {
+    grid.style.height = "";
+    grid.style.backgroundSize = "";
+  }
+
   grid.innerHTML = orderedStations.map(st=>{
     const metrics = getStationCardMetrics(st);
     const szCfg = getStationCardSizeCfg(st, metrics.length);
@@ -8190,15 +8497,26 @@ function renderHomeView(scrollActiveBranch=false){
     const nameLen = String(st.name || "").trim().length;
     const nameSizeCls = nameLen > 20 ? "long-name" : "";
     const stMode = getStationStatusMode(st);
+    const isHmiCard = String(st.pressureStyle || "") === "hmi";
     const pinHtml = renderStationCardMetricsHtml(st);
     const dotHtml = (stMode === "dot")
       ? `<span class="st-dot ${isOn?'online':'offline'}" title="${statusLabel}"></span>`
       : "";
-    const chipHtml = (stMode === "topbar_pill")
+    const chipHtml = (!isHmiCard && stMode === "topbar_pill")
       ? `<div class="st-status-chip ${isOn?'online':'offline'}">${statusLabel}</div>`
       : "";
-    return `
-      <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${spanCls} ${cornerCls} ${String(st.pressureStyle||'')==='hmi'?'st-hmi-card':''}" data-stid="${st.id}" data-cscale="${szCfg.scaleFactor.toFixed(3)}" data-cauto="${szCfg.autoScale?1:0}" data-cminh="${szCfg.effMinH}" style="${getStationCardSizeInlineStyle(szCfg)}" onclick="openStation('${st.id}')">
+
+    let cardStyle = getStationCardSizeInlineStyle(szCfg);
+    if(useFreeGrid && st.homeLayout){
+      const hl = st.homeLayout;
+      const left = Math.round(hl.x * cell + HOME_GRID_GAP / 2);
+      const top = Math.round(hl.y * cell + HOME_GRID_GAP / 2);
+      const width = Math.max(48, Math.round(hl.w * cell - HOME_GRID_GAP));
+      const height = Math.max(48, Math.round(hl.h * cell - HOME_GRID_GAP));
+      cardStyle += `left:${left}px;top:${top}px;width:${width}px;height:${height}px;`;
+    }
+
+    const topRowHtml = isHmiCard ? "" : `
         <div class="st-top-row">
           <div class="st-title-group">
             ${showIco ? `<span class="st-icon-inline">${renderIcon(st.icon,16,'currentColor')}</span>` : ""}
@@ -8208,11 +8526,33 @@ function renderHomeView(scrollActiveBranch=false){
             ${dotHtml}
             <button type="button" class="st-mini-btn" title="Cài đặt trạm" onclick="event.stopPropagation();openStationMenuModal('${st.id}')">${renderIcon('settings',14,'currentColor')}</button>
           </div>
-        </div>
+        </div>`;
+
+    const editHandlesHtml = isHomeEditing ? `
+        <button type="button" class="st-home-drag-grip" data-home-drag-stid="${st.id}" title="Giữ và kéo để di chuyển thẻ trạm" onclick="event.stopPropagation()">⋮⋮</button>
+        <div class="st-home-resize" data-home-resize-stid="${st.id}" title="Kéo để chỉnh to/nhỏ thẻ trạm" onclick="event.stopPropagation()"></div>` : "";
+
+    return `
+      <div class="station-card ind-${stMode} ${isOn?'is-online':'is-offline'} ${spanCls} ${cornerCls} ${isHmiCard?'st-hmi-card':''}" data-stid="${st.id}" data-cscale="${szCfg.scaleFactor.toFixed(3)}" data-cauto="${szCfg.autoScale?1:0}" data-cminh="${szCfg.effMinH}" style="${cardStyle}" onclick="${isHomeEditing ? '' : `openStation('${st.id}')`}">
+        ${editHandlesHtml}
+        ${topRowHtml}
         ${chipHtml}
         <div class="st-pin-slot">${pinHtml}</div>
       </div>`;
   }).join("");
+
+  if(isHomeEditing){
+    const guardTouch = ev => { ev.stopPropagation(); if(ev.cancelable) ev.preventDefault(); };
+    grid.querySelectorAll("[data-home-drag-stid]").forEach(el => {
+      el.onpointerdown = e => { e.stopPropagation(); startHomeCardInteraction(e, el.dataset.homeDragStid, "drag"); };
+      el.addEventListener("touchmove", guardTouch, { passive: false });
+    });
+    grid.querySelectorAll("[data-home-resize-stid]").forEach(el => {
+      el.onpointerdown = e => { e.stopPropagation(); startHomeCardInteraction(e, el.dataset.homeResizeStid, "resize"); };
+      el.addEventListener("touchmove", guardTouch, { passive: false });
+    });
+  }
+
   applyI18nToDom(document.getElementById("homeScreen"));
   scheduleFitAllStationCards(grid);
 }
@@ -8480,7 +8820,7 @@ window.stepStationTabBy = function(delta){
   return true;
 };
 
-/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.12) ==================== */
+/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.16) ==================== */
 (function initStationTabSwipeGesture(){
   const wrap = document.getElementById("gridBoardWrap");
   if(!wrap || wrap.dataset.tabSwipeBound === "1") return;
@@ -8669,7 +9009,7 @@ window.stepStationTabBy = function(delta){
     }
   });
 })();
-/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.12) ==================== */
+/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.16) ==================== */
 (function initSmartPullToRefresh(){
   const appEl = document.getElementById("appView");
   if(!appEl || appEl.dataset.ptrBound === "1") return;
@@ -10694,7 +11034,7 @@ function hmiSvgPumpGridInCard(pumps, x, y, w, h, isDk, uidKey, accent, fScale=1)
   return out;
 }
 
-function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtml=""){
+function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtml="", metaCtx=null){
   const hc = normalizeHmiCfgObject(hcRaw);
   const style = normalizeHmiStyle(styleRaw);
   const isDk = Boolean((tk && tk.dark) || (typeof document !== "undefined" && document.documentElement && document.documentElement.classList.contains("theme-dark")));
@@ -10734,10 +11074,10 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
     const rawVol = t.volPin ? pins[t.volPin] : null;
     const volTxt = isValidNumPin(rawVol) ? `${Math.round(Number(rawVol))} m³` : "";
     const depTxt = hasTank ? (t.mode === "cm" ? `${Math.round(tankNum)} cm` : "") : "";
-    const footTxt = [volTxt, depTxt].filter(Boolean).join(" • ") || (t.pin || t.name);
-    const shortFootTxt = volTxt || depTxt || (t.pin || "");
+    const footTxt = [volTxt, depTxt].filter(Boolean).join(" • ") || t.name;
+    const shortFootTxt = volTxt || depTxt || "";
     const baseName = t.name || (hc.tanks.length > 1 ? `BỂ ${i+1}` : "BỂ");
-    const topLbl = t.pin ? `${baseName} • ${t.pin}` : baseName;
+    const topLbl = baseName;
     const shortTopLbl = hc.tanks.length >= 3 ? `B${i+1}` : baseName;
     return { name: baseName, pin: t.pin, pct, pctTxt, volTxt, depTxt, footTxt, shortFootTxt, topLbl, shortTopLbl };
   });
@@ -10789,7 +11129,7 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
           out += hmiSvgPipe(cx + 18 * sc, py, outManifoldX, py, pThick, p.on, c1, c2, isDk, 1);
         }
       }
-      const tag = useInline ? p.name : `${p.name}${p.pin ? ' • ' + p.pin : ''}`;
+      const tag = p.name;
       const sub = p.ampTxt || (p.on ? "CHẠY" : "TẮT");
       out += hmiSvgPump3D(cx, py, sc, p.on, isDk, `${uidKey}_${pfx}${idx}`, accent, tag, sub, false, useInline, fScale);
     });
@@ -10818,29 +11158,45 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
     return `
       <div class="hmi-kpi-strip">
         <div class="hmi-kpi-chip is-press">
-          <span class="hmi-kpi-lbl">Áp lực (${esc(hc.pressPin || "V14")})</span>
+          <span class="hmi-kpi-lbl">Áp lực</span>
           <span class="hmi-kpi-val">${esc(pressNumTxt)} ${esc(hc.pressUnit)}</span>
           <span class="hmi-kpi-sub">Chế độ: ${esc(modeTxt)}</span>
         </div>
         <div class="hmi-kpi-chip is-tank">
-          <span class="hmi-kpi-lbl">${tanksData.length > 1 ? `Mực ${tanksData.length} bể` : `Bể nước (${esc((tk0 && tk0.pin) || "--")})`}</span>
+          <span class="hmi-kpi-lbl">${tanksData.length > 1 ? `Mực ${tanksData.length} bể` : "Bể nước"}</span>
           <span class="hmi-kpi-val">${esc(tankVal)}</span>
           <span class="hmi-kpi-sub">${esc(tankSub)}</span>
         </div>
+        ${(metaCtx && metaCtx.stId) ? `
+        <button type="button" class="hmi-kpi-chip hmi-kpi-btn ${(wellRunning || netRunning) ? 'is-on' : ''}" title="Chạm để xem nhanh Ampe tất cả các bơm" onclick="event.stopPropagation();openHmiPumpsAmpeModal('${escJs(metaCtx.stId)}','${escJs(metaCtx.wid || '')}')">
+          <span class="hmi-kpi-lbl">Máy bơm <span class="hmi-kpi-tap-ico">›</span></span>
+          <span class="hmi-kpi-val">${esc(pumpsVal)}</span>
+          <span class="hmi-kpi-sub">${esc(pumpsSub)}</span>
+        </button>` : `
         <div class="hmi-kpi-chip ${(wellRunning || netRunning) ? 'is-on' : ''}">
           <span class="hmi-kpi-lbl">Máy bơm</span>
           <span class="hmi-kpi-val">${esc(pumpsVal)}</span>
           <span class="hmi-kpi-sub">${esc(pumpsSub)}</span>
-        </div>
+        </div>`}
       </div>`;
   };
 
   let svgHtml = "";
+  const isModeOff = (modeTxt === "OFF");
+  const modeBadgeHtml = `<span class="hmi-mode-badge ${isModeOff?'is-off':''}"><span class="hmi-mode-dot"></span><span>${esc(modeTxt)}</span></span>`;
   let topBar = "";
+  if(metaCtx && metaCtx.isHome){
+    const homeDot = metaCtx.showDot ? `<span class="st-dot ${metaCtx.stOnline?'online':'offline'}" title="${metaCtx.stOnline?'Online':'Offline'}"></span>` : "";
+    const homeGear = metaCtx.stId
+      ? `<button type="button" class="hmi-home-gear-btn" title="Cài đặt trạm" onclick="event.stopPropagation();openStationMenuModal('${escJs(metaCtx.stId)}')">${renderIcon('settings',13,'currentColor')}</button>`
+      : "";
+    topBar = `<div class="hmi-top-meta"><div class="hmi-home-hd-left">${homeDot}<span class="hmi-home-st-name">${esc(metaCtx.stName || "")}</span></div><div class="hmi-home-hd-right">${modeBadgeHtml}${homeGear}</div></div>`;
+  } else {
+    topBar = (style === "compact_live") ? "" : `<div class="hmi-top-meta">${modeBadgeHtml}</div>`;
+  }
   const showKpiStrip = (style !== "compact_live") && (hc.showKpiStrip !== false);
 
   if(style === "dual_station"){
-    topBar = `<div class="hmi-top-meta"><span style="color:${isDk?'#34D399':'#047857'};">${esc(wellSummary)} • ${esc(tankSummary)} • ${esc(c2Summary)}</span><span style="color:${(wellRunning||netRunning)?'#10B981':subCol};">● ${modeTxt}</span></div>`;
     const hasW = wells.length > 0, hasC2 = c2s.length > 0;
     const tkX = hasW ? 112 : 12;
     const tkW = (hasW ? 0 : 94) + (hasC2 ? 116 : 196);
@@ -10865,12 +11221,11 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
       <rect x="328" y="${pBoxY.toFixed(1)}" width="68" height="${pBoxH.toFixed(1)}" rx="10" fill="${isDk?'#0C2D48':'#EFF6FF'}" stroke="${pri}" stroke-width="2"/>
       <text x="362" y="${(pBoxY+13.5).toFixed(1)}" text-anchor="middle" font-size="${Math.min(11, 8.4 * fScale).toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">ÁP LỰC</text>
       <text x="362" y="${(pBoxY+17+pNumFs).toFixed(1)}" text-anchor="middle" font-size="${pNumFs.toFixed(1)}" font-weight="900" fill="${txtCol}">${esc(pressNumTxt)}</text>
-      <text x="362" y="${(pBoxY+pBoxH-6).toFixed(1)}" text-anchor="middle" font-size="${pSubFs.toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">${esc(hc.pressUnit)} • ${esc(hc.pressPin||'V14')}</text>
+      <text x="362" y="${(pBoxY+pBoxH-6).toFixed(1)}" text-anchor="middle" font-size="${pSubFs.toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">${esc(hc.pressUnit)}</text>
     </svg>`;
   } else if(style === "neon_glass"){
     const cardBg = isDk ? "rgba(15,29,51,.80)" : "var(--card)";
     const Hn = Math.max(170, maxPumps >= 5 ? 222 : (maxPumps >= 3 ? 198 : 170));
-    topBar = `<div class="hmi-top-meta"><span style="color:${isDk?'#67E8F9':'#0369A1'};">GLASS NEON • ${esc(wellSummary)} • ${esc(c2Summary)}</span><span style="color:${(wellRunning||netRunning)?'#10B981':subCol};">✦ ${modeTxt}</span></div>`;
     const cH = Hn - 18;
     const midY = 9 + cH / 2;
     const pFs = Math.min(18, 13.5 * fScale);
@@ -10892,7 +11247,6 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
     const groundBg = isDk ? "rgba(30,41,59,.58)" : "rgba(203,213,225,.42)";
     const Hh = Math.max(170, H);
     const groundY = Hh - 24;
-    topBar = `<div class="hmi-top-meta"><span style="color:${isDk?'#38BDF8':'#0284C7'};">ĐỊA HÌNH THỦY LỰC • ${esc(wellSummary)} • ${esc(tankSummary)}</span><span style="color:${netRunning?'#10B981':subCol};">${esc(pressNumTxt)} ${esc(hc.pressUnit)} • ${modeTxt}</span></div>`;
     const c1Bank = renderManifoldSide(wells, 46, 94, true, "#06B6D4", "#06B6D4", "#38BDF8", "hg", 26, 42);
     const c2Bank = renderManifoldSide(c2s, 274, 240, false, "#10B981", "#10B981", "#34D399", "hb", 26, 42, 314);
     svgHtml = `<svg class="hmi-svg" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">
@@ -10909,7 +11263,7 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
       ${c1Bank.html}
       ${hmiSvgTanksGroup(tanksData, 110, 10, 118, groundY - 14, isDk, wellRunning, uidKey, "glass", false, fScale)}
       ${c2Bank.html}
-      ${hmiSvgPressDial(362, Math.max(40, Hh * 0.34), 23, pressNumTxt, `${hc.pressUnit} • ${hc.pressPin||'V14'}`, pressPct, isDk, fScale)}
+      ${hmiSvgPressDial(362, Math.max(40, Hh * 0.34), 23, pressNumTxt, hc.pressUnit, pressPct, isDk, fScale)}
       <text x="196" y="${groundY+14.5}" text-anchor="middle" font-size="${Math.min(10.5, 8.2 * fScale).toFixed(1)}" font-weight="800" fill="${subCol}">MẶT BẰNG TRẠM • TUYẾN ỐNG RA MẠNG →</text>
     </svg>`;
   } else if(style === "bento_live"){
@@ -10919,7 +11273,6 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
     const midY = 8 + cH / 2;
     const pFs = Math.min(18.5, 14 * fScale);
     const pBarH = Math.max(26, pFs + 12);
-    topBar = `<div class="hmi-top-meta"><span style="color:${isDk?'#60A5FA':'#1D4ED8'};">BENTO LIVE • ${esc(wellSummary)} • ${esc(tankSummary)}</span><span style="color:${(wellRunning||netRunning)?'#10B981':subCol};">● ${esc(pressNumTxt)} ${esc(hc.pressUnit)} • ${modeTxt}</span></div>`;
     svgHtml = `<svg class="hmi-svg" viewBox="0 0 ${W} ${Hb}" preserveAspectRatio="xMidYMid meet">
       ${hmiSvgPipe(118, midY, 138, midY, 10, wellRunning, "#06B6D4", "#38BDF8", isDk, 1)}
       ${hmiSvgPipe(262, midY, 282, midY, 10, netRunning, "#10B981", "#34D399", isDk, 1)}
@@ -10966,7 +11319,7 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
       <rect x="326" y="6" width="70" height="${Hc-12}" rx="10" fill="${isDk?'#0C2D48':'#EFF6FF'}" stroke="${pri}" stroke-width="2"/>
       <text x="361" y="${(Hc*0.28).toFixed(1)}" text-anchor="middle" font-size="${Math.min(10.8, 8.4 * fScale).toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">ÁP LỰC</text>
       <text x="361" y="${(Hc*0.59).toFixed(1)}" text-anchor="middle" font-size="${pFs.toFixed(1)}" font-weight="900" fill="${txtCol}">${esc(pressNumTxt)}</text>
-      <text x="361" y="${(Hc*0.84).toFixed(1)}" text-anchor="middle" font-size="${Math.min(11, 8.8 * fScale).toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">${esc(hc.pressUnit)} • ${esc(hc.pressPin||'V14')}</text>
+      <text x="361" y="${(Hc*0.84).toFixed(1)}" text-anchor="middle" font-size="${Math.min(11, 8.8 * fScale).toFixed(1)}" font-weight="900" fill="${isDk?'#7DD3FC':'#0369A1'}">${esc(hc.pressUnit)}</text>
     </svg>`;
   } else {
     // cutaway_3d (Mẫu 1 mặc định — Tự co giãn đầy đủ + cỡ chữ số liệu tùy chỉnh!)
@@ -10974,7 +11327,6 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
     const tkX = hasW ? 112 : 12;
     const tkW = (hasW ? 0 : 94) + (hasC2 ? 114 : 196);
     const tkY = 12, tkH = H - 28;
-    topBar = `<div class="hmi-top-meta"><span style="color:${isDk?'#38BDF8':'#0369A1'};">${esc(wellSummary)} → ${esc(tankSummary)} → ${esc(c2Summary)}</span><span style="color:${(wellRunning||netRunning)?'#10B981':subCol};">● ${modeTxt} • ${(wellRunning||netRunning)?'ĐANG CHẠY':'CHỜ'}</span></div>`;
     const c1Bank = renderManifoldSide(wells, 48, 94, true, "#06B6D4", "#06B6D4", "#38BDF8", "cg", 26, 42);
     const c2Bank = renderManifoldSide(c2s, 274, 242, false, "#10B981", "#10B981", "#34D399", "cb", 26, 42, 316);
     const inPipe = hasW ? (
@@ -10998,13 +11350,199 @@ function renderHmiWidgetContent(hcRaw, pins, styleRaw, tk, uidKey, innerTitleHtm
       ${hmiSvgTanksGroup(tanksData, tkX, tkY, tkW, tkH, isDk, wellRunning, uidKey, "glass", false, fScale)}
       ${c2Bank.html}
       <line x1="360" y1="28" x2="360" y2="${(dialY-23).toFixed(1)}" stroke="#38BDF8" stroke-width="2.6"/>
-      ${hmiSvgPressDial(360, dialY, 23, pressNumTxt, `${hc.pressUnit} • ${hc.pressPin||'V14'}`, pressPct, isDk, fScale)}
+      ${hmiSvgPressDial(360, dialY, 23, pressNumTxt, hc.pressUnit, pressPct, isDk, fScale)}
       <text x="360" y="19" text-anchor="middle" font-size="${Math.min(10.5, 8.2 * fScale).toFixed(1)}" font-weight="900" fill="#38BDF8">MẠNG LƯỚI →</text>
     </svg>`;
   }
 
   return `${innerTitleHtml}<div class="hmi-wrap" style="--hmi-fs:${fScale.toFixed(3)};">${topBar}${svgHtml}${showKpiStrip ? buildKpiStripHtml() : ""}</div>`;
 }
+
+let openHmiAmpeCtx = null;
+
+function collectStationExtraAmpeItems(st, usedAmpPins){
+  const extras = [];
+  if(!st || !Array.isArray(st.tabs)) return extras;
+  const seen = new Set(usedAmpPins || []);
+  const normTxt = s => normSearchVi(String(s || ""));
+  const pins = (st && st.pins) ? st.pins : {};
+
+  // Quét thêm các Widget đo Ampe khác (VD: Máy nén 1 V37, Máy nén 2 V38, hoặc các bơm ngoài danh sách HMI)
+  st.tabs.forEach(t => {
+    (t && t.widgets ? t.widgets : []).forEach(w => {
+      if(!w || !w.pin) return;
+      if(w.type !== "gauge" && w.type !== "value") return;
+      const p = String(w.pin).trim().toUpperCase();
+      if(!p || seen.has(p)) return;
+      const unitUp = String(w.unit || "").trim().toUpperCase();
+      const tNorm = normTxt(w.title || "");
+      if(unitUp === "A" || (/dong|ampe/.test(tNorm) && !/ap\s*luc|pressure/.test(tNorm))){
+        seen.add(p);
+        let ctrlPin = "";
+        if(p === "V37") ctrlPin = "V39";
+        else if(p === "V38") ctrlPin = "V48";
+        const hasVal = isValidNumPin(pins[p]);
+        const ampNum = hasVal ? Number(pins[p]) : null;
+        const on = ctrlPin ? isTruthyPin(pins[ctrlPin]) : (ampNum !== null && ampNum > 0.2);
+        extras.push({
+          name: String(w.title || p).trim() || p,
+          pin: ctrlPin,
+          ampPin: p,
+          on,
+          ampNum,
+          ampTxt: ampNum !== null ? `${ampNum.toFixed(1)} A` : "-- A"
+        });
+      }
+    });
+  });
+
+  // Dự phòng đọc trực tiếp chân V37 / V38 (Máy nén 1 / 2 chuẩn KWA) nếu đã có số liệu từ ESP
+  [{ name:"Máy nén 1", pin:"V39", ampPin:"V37" }, { name:"Máy nén 2", pin:"V48", ampPin:"V38" }].forEach(d => {
+    if(seen.has(d.ampPin)) return;
+    if(isValidNumPin(pins[d.ampPin]) || pins[d.pin] !== undefined){
+      seen.add(d.ampPin);
+      const hasVal = isValidNumPin(pins[d.ampPin]);
+      const ampNum = hasVal ? Number(pins[d.ampPin]) : null;
+      const on = isTruthyPin(pins[d.pin]) || (ampNum !== null && ampNum > 0.2);
+      extras.push({
+        name: d.name,
+        pin: d.pin,
+        ampPin: d.ampPin,
+        on,
+        ampNum,
+        ampTxt: ampNum !== null ? `${ampNum.toFixed(1)} A` : "-- A"
+      });
+    }
+  });
+  return extras;
+}
+
+function renderHmiPumpsAmpeBodyHtml(st, wid=""){
+  const pins = (st && st.pins) ? st.pins : {};
+  let hc = null;
+  if(wid && Array.isArray(st.tabs)){
+    for(const t of st.tabs){
+      const w = (t && t.widgets) ? t.widgets.find(x => x && x.id === wid) : null;
+      if(w && w.type === "hmi"){ hc = getHmiCfg(w, st); break; }
+    }
+  }
+  if(!hc) hc = getStationHomeHmiCfg(st);
+
+  const usedAmpPins = new Set();
+  const mapGroup = (arr, defPfx) => (arr || []).map((item, i) => {
+    const pPin = String((item && item.pin) || "").trim().toUpperCase();
+    const aPin = String((item && item.ampPin) || "").trim().toUpperCase();
+    if(aPin) usedAmpPins.add(aPin);
+    const hasVal = aPin && isValidNumPin(pins[aPin]);
+    const ampNum = hasVal ? Number(pins[aPin]) : null;
+    const on = pPin ? isTruthyPin(pins[pPin]) : (ampNum !== null && ampNum > 0.2);
+    return {
+      name: String((item && item.name) || `${defPfx}${i+1}`).trim(),
+      pin: pPin,
+      ampPin: aPin,
+      on,
+      ampNum,
+      ampTxt: ampNum !== null ? `${ampNum.toFixed(1)} A` : (aPin ? "-- A" : (on ? "ĐANG CHẠY" : "TẮT"))
+    };
+  });
+
+  const c1List = mapGroup(hc.wellPumps, "G");
+  const c2List = mapGroup(hc.c2Pumps, "B");
+  const extraList = collectStationExtraAmpeItems(st, usedAmpPins);
+  const allItems = [...c1List, ...c2List, ...extraList];
+
+  const runningCnt = allItems.filter(x => x.on).length;
+  const totalAmp = allItems.reduce((sum, x) => sum + (x.ampNum !== null && x.ampNum > 0 ? x.ampNum : 0), 0);
+  const rawMode = hc.modePin ? pins[hc.modePin] : null;
+  const modeTxt = rawMode === 2 || rawMode === "2" ? "AUTO" : (rawMode === 1 || rawMode === "1" ? "MAN" : (rawMode === 0 || rawMode === "0" ? "OFF" : "LIVE"));
+  const isOn = isStationEffectivelyOnline(st);
+
+  const renderGroupRows = (title, list) => {
+    if(!list.length) return "";
+    const onCount = list.filter(x => x.on).length;
+    return `
+      <div class="hmi-amp-sec">
+        <span>${esc(title)}</span>
+        <span style="color:${onCount?'#059669':'var(--muted)'};">${onCount}/${list.length} đang chạy</span>
+      </div>
+      <div class="hmi-amp-list">
+        ${list.map(it => `
+            <div class="hmi-amp-row ${it.on?'is-on':''}">
+              <div class="hmi-amp-left">
+                <span class="hmi-amp-dot"></span>
+                <div class="hmi-amp-name">${esc(it.name)}</div>
+              </div>
+              <div class="hmi-amp-val">${esc(it.ampTxt)}</div>
+            </div>`).join("")}
+      </div>`;
+  };
+
+  return `
+    <div class="hmi-amp-sum-bar">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="badge ${isOn?'badge-emerald':'badge-red'}">${isOn?'● Online':'○ Offline'}</span>
+        <span class="badge badge-sky">${esc(modeTxt)}</span>
+        <span class="badge ${runningCnt?'badge-emerald':'badge-slate'}">${runningCnt}/${allItems.length} bơm chạy</span>
+      </div>
+      <div style="font-size:13.5px;font-weight:900;color:var(--primary-d);font-variant-numeric:tabular-nums;">Tổng: ${totalAmp.toFixed(1)} A</div>
+    </div>
+    ${renderGroupRows("Bơm Giếng (Cấp 1)", c1List)}
+    ${renderGroupRows("Bơm Cấp 2 (C2)", c2List)}
+    ${renderGroupRows("Máy nén & Thiết bị khác", extraList)}
+    ${!allItems.length ? `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;">Chưa có chân Ampe bơm nào được cấu hình cho trạm này.</div>` : ""}`;
+}
+
+function refreshOpenHmiAmpeModal(){
+  if(!openHmiAmpeCtx) return;
+  const bodyEl = document.getElementById("hmiAmpeModalBody");
+  if(!bodyEl){ openHmiAmpeCtx = null; return; }
+  const info = getStation(openHmiAmpeCtx.stId);
+  if(!info) return;
+  bodyEl.innerHTML = renderHmiPumpsAmpeBodyHtml(info.station, openHmiAmpeCtx.wid);
+}
+
+window.refreshHmiAmpeModalNow = async function(){
+  if(!openHmiAmpeCtx) return;
+  const stId = openHmiAmpeCtx.stId;
+  const info = getStation(stId);
+  if(!info) return;
+  if(state.config.mode === "firebase" && !isPhoneOffline()){
+    try{
+      if(activeStationId === stId){
+        await fbPollActiveStation(true);
+      } else {
+        const data = await fbRequest(`/devices/${info.station.deviceId}`, "GET", null, "", 4500);
+        if(data){
+          updateStationOnlineFromData(info.station, data, ESP_OFFLINE_TIMEOUT_MS);
+          if(data.sensors && typeof data.sensors === "object"){
+            Object.keys(data.sensors).forEach(k => { info.station.pins[k] = data.sensors[k]; });
+          }
+          if(data.controls && typeof data.controls === "object"){
+            Object.keys(data.controls).forEach(k => {
+              if(!isControlPinLocked(stId, k, data.controls[k])) info.station.pins[k] = data.controls[k];
+            });
+          }
+        }
+      }
+    }catch(_){}
+  }
+  refreshOpenHmiAmpeModal();
+  showToast("Đã cập nhật dòng Ampe mới nhất!");
+};
+
+window.openHmiPumpsAmpeModal = function(stId, wid=""){
+  if(editMode && activeStationId === stId) return;
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  openHmiAmpeCtx = { stId: st.id, wid: wid || "" };
+  showModal(`⚡ Ampe tất cả bơm — ${st.name}`, `
+    <div id="hmiAmpeModalBody">${renderHmiPumpsAmpeBodyHtml(st, wid)}</div>
+  `, `
+    <button type="button" class="btn btn-outline btn-sm" onclick="refreshHmiAmpeModalNow()">🔄 Làm mới</button>
+    <button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>
+  `);
+};
 
 function renderWidgetInner(st, w){
   const val = st.pins[w.pin];
@@ -11578,7 +12116,7 @@ function renderWidgetInner(st, w){
   if(w.type==="hmi"){
     const hc = getHmiCfg(w, st);
     const tk = cachedThemeTokens || resolveActiveThemeTokens();
-    return renderHmiWidgetContent(hc, (st && st.pins) ? st.pins : {}, style, tk, "w_" + String(w.id || "hmi").replace(/[^a-zA-Z0-9_]/g, ""), innerTitleHtml);
+    return renderHmiWidgetContent(hc, (st && st.pins) ? st.pins : {}, style, tk, "w_" + String(w.id || "hmi").replace(/[^a-zA-Z0-9_]/g, ""), innerTitleHtml, { stId: (st && st.id) || "", wid: w.id || "" });
   }
 
   if(w.type==="subpage"){
@@ -13349,6 +13887,7 @@ async function fbPollNextBackgroundStation(){
     if(data.ota && typeof data.ota === "object"){
       applyIncomingOtaState(st, data.ota, bgPollStartedAt);
     }
+    if(openHmiAmpeCtx && openHmiAmpeCtx.stId === st.id) refreshOpenHmiAmpeModal();
     if(statusRes.online){
       checkStationAlerts(st, item.branch);
     }
@@ -13556,6 +14095,7 @@ function showModal(title, bodyHtml, footHtml=""){
 }
 window.closeModal = function(){
   openSubpageCtx = null;
+  openHmiAmpeCtx = null;
   stopOtaModalLivePoll();
   if(_aiConvertAbortCtrl){ try{ _aiConvertAbortCtrl.abort(); }catch(_){} _aiConvertAbortCtrl = null; }
   if(aiUiCtx) aiUiCtx.pinListFullscreen = false;
@@ -14552,7 +15092,7 @@ window.openSyncBlynkPinsModal = function(stId){
       <button type="button" class="btn btn-primary" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applySyncBlynkPinsToStation('${st.id}','catalog_and_card')">
         <span>
           <div style="font-size:12.5px;font-weight:800;">1. Giữ bố cục hiện tại — Đồng bộ danh bạ chân V &amp; thẻ trạm</div>
-          <div style="font-size:10.5px;font-weight:500;opacity:.9;margin-top:2px;">Nạp đủ 41 chân V chuẩn KWA vào gợi ý tên nút &amp; chuyển chân Áp lực trên thẻ (${esc(curP.pin)}) sang V14.</div>
+          <div style="font-size:10.5px;font-weight:500;opacity:.9;margin-top:2px;">Nạp đủ 37 chân V chuẩn KWA vào gợi ý tên nút &amp; chuyển chân Áp lực trên thẻ (${esc(curP.pin)}) sang V14.</div>
         </span>
       </button>
       <button type="button" class="btn btn-emerald" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applySyncBlynkPinsToStation('${st.id}','full_4tab')">
@@ -14598,7 +15138,7 @@ window.applySyncBlynkPinsToStation = function(stId, mode){
 
   addAudit("Đồng bộ danh bạ chân V chuẩn KWA", st.name, st, info.branch, true);
   saveState(true); closeModal(); renderApp();
-  showToast(`✅ Đã đồng bộ 41 chân V chuẩn KWA & Áp lực V14 cho ${st.name}!`);
+  showToast(`✅ Đã đồng bộ 37 chân V chuẩn KWA & Áp lực V14 cho ${st.name}!`);
 };
 
 // --- TRÌNH CHỈNH SỬA HMI ĐA BƠM & ĐA BỂ DÙNG CHUNG (THẺ TRẠM + WIDGET HMI) ---
@@ -18557,7 +19097,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.12 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.16 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -18764,7 +19304,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.12 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.16 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -19353,7 +19893,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.12) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.16) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -21761,7 +22301,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.12:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.16:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -22671,7 +23211,7 @@ window.addEventListener("resize", ()=>{
     clearTimeout(resizeRenderTimer);
     resizeRenderTimer = setTimeout(()=>{
       if(activeStationId && !editMode && !isInteractingWithBoard()) renderGridBoard();
-      else if(!activeStationId) fitAllStationCards();
+      else if(!activeStationId){ const sg = document.getElementById('stationGrid'); if(sg && sg.classList.contains('home-free-grid') && !isDraggingHomeCardNow) renderHomeView(false); else fitAllStationCards(); }
       if(document.getElementById("edStCardPreview")) window.refreshEdStCardPreview();
     }, 150);
   }

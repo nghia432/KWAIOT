@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=579">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=579">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=579">
+<link rel="manifest" href="manifest.json?v=583">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=583">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=583">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -279,7 +279,7 @@ html.theme-dark .edit-toolbar{background:#422006;border-bottom-color:#854D0E;col
 html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 
 /* ===== SQUARE GRID (LƯỚI Ô VUÔNG) & FRAMELESS WIDGETS ===== */
-.grid-board-wrap{position:relative;padding:8px 6px 90px;max-width:640px;margin:0 auto;}
+.grid-board-wrap{position:relative;padding:6px 5px 86px;max-width:640px;margin:0 auto;}
 .grid-board{position:relative;width:100%;min-height:460px;}
 .grid-board.editing{
   background-color:#F8FAFC;
@@ -348,7 +348,8 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 
 .w-head{display:flex;align-items:center;justify-content:space-between;padding:5px 7px 2px;gap:3px;flex-shrink:0;}
 .w-title-wrap{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;flex:1;text-align:center;}
-.w-title{font-size:10px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+.w-title{font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.15px;line-height:1.18;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.grid-board.editing .w-title{display:block;white-space:nowrap;text-overflow:ellipsis;}
 .w-icon{width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;color:#0284C7;flex-shrink:0;}
 .w-icon img{width:15px;height:15px;border-radius:4px;object-fit:cover;}
 .w-pin{font-size:9px;font-weight:700;color:#64748B;background:#E2E8F0;padding:1px 4px;border-radius:4px;flex-shrink:0;}
@@ -423,26 +424,89 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump */
-.sw-card-btn{width:100%;height:100%;border-radius:10px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid #E2E8F0;background:#F8FAFC;color:#334155;transition:all .18s;overflow:hidden;}
-.sw-card-btn.on{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.35);}
-.sw-card-title{font-size:12px;font-weight:900;line-height:1.18;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
-.sw-card-state{font-size:9px;font-weight:800;letter-spacing:.3px;opacity:.82;text-transform:uppercase;white-space:nowrap;}
-.push-btn{width:100%;height:100%;border-radius:10px;padding:4px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:13px;line-height:1.18;color:#fff;background:linear-gradient(135deg,#0284C7,#0369A1);box-shadow:0 3px 10px rgba(2,132,199,.28);transition:transform .08s,filter .12s;overflow:hidden;}
+/* Switch / Pump & Tactile Rocker Styles (v5.83) */
+.sw-card-btn{width:100%;height:100%;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid #DDE6F0;background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);color:#1E293B;box-shadow:0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9);transition:all .16s;overflow:hidden;position:relative;}
+.sw-card-btn:active{transform:scale(.975);}
+.sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
+.sw-card-led{width:28px;height:4px;border-radius:999px;background:#CBD5E1;flex-shrink:0;transition:all .18s;}
+.sw-card-btn.on .sw-card-led{background:#A7F3D0;box-shadow:0 0 8px rgba(167,243,208,.95);}
+.sw-card-title{font-size:12.5px;font-weight:900;line-height:1.18;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.sw-card-state{font-size:9.5px;font-weight:800;letter-spacing:.35px;opacity:.85;text-transform:uppercase;white-space:nowrap;}
+.push-btn{width:100%;height:100%;border-radius:11px;padding:5px 8px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:900;font-size:13px;line-height:1.18;color:#fff;background:linear-gradient(135deg,#0284C7,#0369A1);box-shadow:0 3px 10px rgba(2,132,199,.28);transition:transform .08s,filter .12s;overflow:hidden;}
 .push-btn:active{transform:scale(.96);filter:brightness(.92);}
 .push-btn-label{width:100%;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
-.sw-round{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#F1F5F9;border:3px solid #CBD5E1;color:#64748B;transition:all .18s;box-shadow:inset 0 2px 5px rgba(0,0,0,.06);}
-.sw-round.on{background:#10B981;border-color:#A7F3D0;color:#fff;box-shadow:0 0 18px rgba(16,185,129,.55);}
-.sw-icon-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;overflow:hidden;}
-.sw-pump-svg{width:100%;max-width:52px;max-height:56%;height:auto;flex-shrink:1;min-height:22px;}
-.sw-icon-title{font-size:11px;font-weight:900;color:#1E293B;text-transform:uppercase;letter-spacing:.2px;line-height:1.15;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.sw-round{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(180deg,#F8FAFC,#E2E8F0);border:3px solid #CBD5E1;color:#64748B;transition:all .18s;box-shadow:0 2px 6px rgba(15,23,42,.08),inset 0 2px 4px rgba(255,255,255,.7);}
+.sw-round.on{background:linear-gradient(145deg,#10B981,#059669);border-color:#A7F3D0;color:#fff;box-shadow:0 0 18px rgba(16,185,129,.52);}
+.sw-icon-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px;overflow:hidden;}
+.sw-pump-svg{width:100%;max-width:56px;max-height:58%;height:auto;flex-shrink:1;min-height:24px;}
+.sw-icon-title{font-size:11.5px;font-weight:900;color:#1E293B;text-transform:uppercase;letter-spacing:.15px;line-height:1.15;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 .sw-icon-state{font-size:9.5px;font-weight:800;line-height:1.1;color:#64748B;white-space:nowrap;}
 .sw-icon-state.on{color:#059669;}
-.sw-icon-badge{font-size:9px;padding:1px 6px;line-height:1.25;flex-shrink:0;}
-.sw-rocker{display:flex;width:100%;max-width:120px;height:46px;border-radius:10px;overflow:hidden;border:2px solid #CBD5E1;background:#E2E8F0;font-weight:900;}
-.sw-rocker span{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;}
-.sw-rocker .rk-o{background:#EF4444;color:#fff;} .sw-rocker.on .rk-o{background:#F1F5F9;color:#94A3B8;}
-.sw-rocker .rk-i{background:#F1F5F9;color:#94A3B8;} .sw-rocker.on .rk-i{background:#10B981;color:#fff;}
+.sw-icon-badge{font-size:9.5px;padding:2px 8px;line-height:1.25;flex-shrink:0;}
+
+/* Unified clickable wrapper for all Rocker switch styles (supports title inside/top/bottom) */
+.sw-rk-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 4px;background:transparent;border:none;overflow:hidden;cursor:pointer;}
+.sw-rk-wrap.has-inside-title{border-radius:11px;padding:5px 6px;background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border:1px solid #E2E8F0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);}
+.sw-rk-wrap.has-inside-title.on{background:linear-gradient(180deg,#ECFDF5 0%,#F0FDF4 100%);border-color:#A7F3D0;}
+.sw-rk-title{font-size:11px;font-weight:900;color:#1E293B;text-transform:uppercase;letter-spacing:.15px;line-height:1.15;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.sw-rk-state{font-size:10px;font-weight:800;letter-spacing:.25px;color:#64748B;line-height:1.1;white-space:nowrap;}
+.sw-rk-state.on{color:#059669;}
+
+/* 1) Horizontal Rocker O/I (upgraded 3D bevel) */
+.sw-rocker{display:flex;width:100%;max-width:132px;height:44px;border-radius:10px;padding:3px;gap:2px;border:1.5px solid #CBD5E1;background:linear-gradient(180deg,#CBD5E1,#E2E8F0);box-shadow:inset 0 2px 4px rgba(15,23,42,.15);font-weight:900;flex-shrink:0;}
+.sw-rocker span{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;border-radius:7px;transition:all .16s;}
+.sw-rocker .rk-o{background:linear-gradient(180deg,#EF4444,#DC2626);color:#fff;box-shadow:0 2px 5px rgba(239,68,68,.35),inset 0 1px 0 rgba(255,255,255,.3);}
+.sw-rocker.on .rk-o{background:#F8FAFC;color:#94A3B8;box-shadow:inset 0 1px 2px rgba(15,23,42,.08);}
+.sw-rocker .rk-i{background:#F8FAFC;color:#94A3B8;box-shadow:inset 0 1px 2px rgba(15,23,42,.08);}
+.sw-rocker.on .rk-i{background:linear-gradient(180deg,#10B981,#059669);color:#fff;box-shadow:0 2px 6px rgba(16,185,129,.4),inset 0 1px 0 rgba(255,255,255,.3);}
+
+/* 2) Vertical Industrial Rocker O/I (Bập bênh dọc tủ điện) */
+.sw-rocker-v{display:flex;flex-direction:column;width:58px;max-width:100%;height:74px;max-height:76%;min-height:46px;border-radius:12px;padding:4px;gap:2px;border:2px solid #64748B;background:linear-gradient(180deg,#334155,#1E293B);box-shadow:0 4px 10px rgba(15,23,42,.22),inset 0 2px 4px rgba(0,0,0,.45);flex-shrink:0;}
+.sw-rocker-v span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;border-radius:7px;transition:all .16s;}
+.sw-rocker-v .rkv-i{background:linear-gradient(180deg,#475569,#334155);color:#94A3B8;box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);}
+.sw-rocker-v .rkv-o{background:linear-gradient(180deg,#EF4444,#B91C1C);color:#fff;box-shadow:0 2px 6px rgba(239,68,68,.45),inset 0 1px 1px rgba(255,255,255,.35);}
+.sw-rocker-v.on .rkv-i{background:linear-gradient(180deg,#10B981,#059669);color:#fff;box-shadow:0 -1px 8px rgba(16,185,129,.55),inset 0 1px 1px rgba(255,255,255,.4);}
+.sw-rocker-v.on .rkv-o{background:linear-gradient(180deg,#334155,#1E293B);color:#64748B;box-shadow:inset 0 2px 4px rgba(0,0,0,.4);}
+
+/* 3) 3D Illuminated Panel Rocker (Bập bênh nổi 3D có đèn LED) */
+.sw-rocker-3d{width:100%;max-width:136px;height:52px;min-height:38px;border-radius:12px;padding:4px;background:linear-gradient(180deg,#94A3B8,#475569);box-shadow:0 4px 10px rgba(15,23,42,.2),inset 0 1px 1px rgba(255,255,255,.45);display:flex;align-items:stretch;flex-shrink:0;}
+.sw-rocker-3d-face{flex:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 6px;background:linear-gradient(180deg,#E2E8F0 0%,#F8FAFC 45%,#CBD5E1 100%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 -4px 6px rgba(15,23,42,.18),inset 0 2px 2px rgba(255,255,255,.8);transition:all .16s;}
+.sw-rocker-3d.on .sw-rocker-3d-face{background:linear-gradient(180deg,#059669 0%,#10B981 55%,#34D399 100%);border-color:rgba(167,243,208,.75);box-shadow:inset 0 4px 6px rgba(6,78,59,.35),inset 0 -2px 3px rgba(255,255,255,.35);}
+.sw-rk3d-led{width:28px;height:4px;border-radius:999px;background:#EF4444;box-shadow:0 0 6px rgba(239,68,68,.75);transition:all .18s;}
+.sw-rocker-3d.on .sw-rk3d-led{background:#ECFDF5;box-shadow:0 0 10px 2px rgba(236,253,245,.95);}
+.sw-rk3d-txt{font-size:11px;font-weight:900;letter-spacing:.4px;color:#334155;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.sw-rocker-3d.on .sw-rk3d-txt{color:#fff;text-shadow:0 1px 2px rgba(6,78,59,.4);}
+
+/* 4) Sliding Toggle Pill Rocker (Bập bênh trượt gạt SCADA) */
+.sw-rocker-pill{position:relative;width:78px;max-width:100%;height:38px;border-radius:999px;background:linear-gradient(180deg,#CBD5E1,#E2E8F0);border:1.5px solid #94A3B8;box-shadow:inset 0 2px 5px rgba(15,23,42,.18);display:flex;align-items:center;padding:3px;transition:all .2s;flex-shrink:0;}
+.sw-rocker-pill.on{background:linear-gradient(135deg,#10B981,#059669);border-color:#059669;box-shadow:inset 0 2px 5px rgba(6,78,59,.25),0 3px 10px rgba(16,185,129,.35);}
+.sw-rk-pill-thumb{width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#EF4444;}
+.sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(39px);color:#059669;}
+.sw-rk-pill-lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:0 11px;font-size:10px;font-weight:900;letter-spacing:.4px;color:#475569;pointer-events:none;}
+.sw-rocker-pill.on .sw-rk-pill-lbl{justify-content:flex-start;color:#ECFDF5;}
+
+/* Title Position Modes: Top / Inside / Bottom (v5.83) */
+.grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
+.grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:1px 6px 5px;}
+.grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 6px 2px;}
+.w-inner-title{font-size:10px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:.15px;line-height:1.15;text-align:center;width:100%;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;flex-shrink:0;}
+.val-led7-inner-lbl{font-family:inherit;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#94A3B8;line-height:1.15;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ew-tpos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px;}
+.ew-tpos-btn{padding:6px 4px;border-radius:9px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:11px;font-weight:800;text-align:center;transition:all .14s;}
+.ew-tpos-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
+
+/* Compact responsive sizes for new rocker styles */
+.w-sm .sw-rocker-v{width:48px;height:62px;}
+.w-xs .sw-rocker-v{width:40px;height:48px;padding:3px;}
+.w-xs .sw-rocker-v span{font-size:11px;}
+.w-xs .sw-rocker-3d{height:38px;}
+.w-xs .sw-rk3d-txt{font-size:9.5px;}
+.w-xs .sw-rocker-pill{width:62px;height:30px;}
+.w-xs .sw-rk-pill-thumb{width:22px;height:22px;font-size:9px;}
+.w-xs .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(31px);}
+.w-xs .sw-rk-title{font-size:9.5px;-webkit-line-clamp:1;}
+.w-xs .sw-rk-state{font-size:8.5px;}
+.w-tiny .sw-rk-state,.w-tiny .sw-card-led{display:none;}
 @keyframes spinImpeller{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 .impeller-spin{transform-origin:50px 50px;animation:spinImpeller 0.75s linear infinite;will-change:transform;}
 
@@ -708,7 +772,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.79) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.83) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -742,18 +806,70 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern Widget Surface Styles (card / glass / flat) */
-.w-card{border-radius:var(--w-radius);}
-html.wstyle-card .grid-board:not(.editing) .w-card{background:var(--w-card-bg);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
-html.wstyle-card .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
-html.wstyle-card .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v5.83) */
+.w-card{border-radius:var(--w-radius);contain:layout paint style;}
+.station-card{contain:layout paint style;}
+html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim{animation-play-state:paused!important;}
+@keyframes hmiFlowDash{from{stroke-dashoffset:24;}to{stroke-dashoffset:0;}}
+.hmi-wrap{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:0;overflow:hidden;}
+.hmi-top-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px;font-size:9.5px;font-weight:800;line-height:1.15;flex-shrink:0;}
+.hmi-svg{width:100%;flex:1;min-height:0;height:100%;display:block;}
+.hmi-flow-anim{stroke-dasharray:8 6;animation:hmiFlowDash .75s linear infinite;}
+.grid-board.editing .hmi-flow-anim{animation:none!important;}
+
+html.wstyle-card .grid-board:not(.editing) .w-card,
+html.wstyle-scada .grid-board:not(.editing) .w-card,
+html.wstyle-glass .grid-board:not(.editing) .w-card,
+html.wstyle-bento .grid-board:not(.editing) .w-card,
+html.wstyle-neumorph .grid-board:not(.editing) .w-card{
+  background:var(--w-card-bg);
+  border:1px solid var(--w-card-border);
+  box-shadow:var(--w-card-shadow);
+}
+html.wstyle-card .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-scada .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-glass .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-bento .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
+html.wstyle-card .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-scada .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-glass .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-bento .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
 html.wstyle-card .grid-board:not(.editing) .w-card.w-inline-title .w-body,
-html.wstyle-card .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
-html.wstyle-glass .grid-board:not(.editing) .w-card{background:var(--w-card-bg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--w-card-border);box-shadow:var(--w-card-shadow);}
-html.wstyle-glass .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
-html.wstyle-glass .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
+html.wstyle-card .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-scada .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-scada .grid-board:not(.editing) .w-card.w-no-title .w-body,
 html.wstyle-glass .grid-board:not(.editing) .w-card.w-inline-title .w-body,
-html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-bento .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-bento .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-neumorph .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-neumorph .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+
+/* SCADA HMI Technical Surface */
+html.wstyle-scada .grid-board:not(.editing) .w-card{
+  border-top:2.5px solid var(--primary);
+}
+html.wstyle-scada .grid-board:not(.editing) .w-card .w-title{letter-spacing:.35px;}
+
+/* Liquid Glass Surface (GPU-safe specular sheen without heavy per-card WebView blur) */
+html.wstyle-glass .grid-board:not(.editing) .w-card{
+  border:1.5px solid var(--w-card-border);
+}
+
+/* Bento Minimal Surface */
+html.wstyle-bento .grid-board:not(.editing) .w-card{
+  border-width:1px;
+}
+
+/* Neumorphism Soft 3D Surface */
+html.wstyle-neumorph .grid-board:not(.editing) .w-card{
+  border:1px solid rgba(255,255,255,.72);
+}
+html.theme-dark.wstyle-neumorph .grid-board:not(.editing) .w-card{
+  border:1px solid rgba(255,255,255,.07);
+}
 
 /* Per-Widget Custom Color Overrides */
 .grid-board:not(.editing) .w-card.w-has-bg{background:var(--w-custom-bg)!important;box-shadow:var(--w-card-shadow);}
@@ -761,11 +877,11 @@ html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4
 .grid-board:not(.editing) .w-card.w-has-accent{border:1.5px solid var(--w-custom-accent)!important;}
 .w-card.w-has-accent .w-icon{color:var(--w-custom-accent)!important;}
 .w-card.w-has-accent .push-btn{background:var(--w-custom-accent)!important;box-shadow:0 4px 14px rgba(15,23,42,.22);}
-.w-card.w-has-accent .sw-card-btn.on,.w-card.w-has-accent .sw-round.on,.w-card.w-has-accent .sw-rocker.on .rk-i{background:var(--w-custom-accent)!important;border-color:var(--w-custom-accent)!important;}
+.w-card.w-has-accent .sw-card-btn.on,.w-card.w-has-accent .sw-round.on,.w-card.w-has-accent .sw-rocker.on .rk-i,.w-card.w-has-accent .sw-rocker-v.on .rkv-i,.w-card.w-has-accent .sw-rocker-3d.on .sw-rocker-3d-face,.w-card.w-has-accent .sw-rocker-pill.on{background:var(--w-custom-accent)!important;border-color:var(--w-custom-accent)!important;}
 .w-card.w-has-accent .seg-item.active,.w-card.w-has-accent .day-chip.on,.w-card.w-has-accent .chart-rng-btn.active{background:var(--w-custom-accent)!important;border-color:var(--w-custom-accent)!important;color:#fff!important;}
 .w-card.w-has-accent .step-btn{background:var(--w-custom-accent)!important;color:#fff!important;}
 .w-card.w-has-accent .w-range-slider{accent-color:var(--w-custom-accent)!important;}
-.w-card.w-has-text .w-title,.w-card.w-has-text .val-big,.w-card.w-has-text .val-unit,.w-card.w-has-text .clk-time,.w-card.w-has-text .sw-icon-title,.w-card.w-has-text .stepper-row b{color:var(--w-custom-text)!important;}
+.w-card.w-has-text .w-title,.w-card.w-has-text .w-inner-title,.w-card.w-has-text .sw-rk-title,.w-card.w-has-text .val-big,.w-card.w-has-text .val-unit,.w-card.w-has-text .clk-time,.w-card.w-has-text .sw-icon-title,.w-card.w-has-text .stepper-row b{color:var(--w-custom-text)!important;}
 
 /* Dark Mode Full Surface Polish */
 html.theme-dark body{color:var(--text);}
@@ -783,9 +899,17 @@ html.theme-dark .st-pin-bar{background:rgba(30,41,59,.85);border-color:var(--bor
 html.theme-dark .st-pin-bar-track{background:#334155;}
 html.theme-dark .sw-card-btn:not(.on){background:#1E293B;border-color:#334155;color:#E2E8F0;}
 html.theme-dark .sw-round:not(.on){background:#1E293B;border-color:#475569;color:#94A3B8;}
-html.theme-dark .sw-rocker{background:#1E293B;border-color:#475569;}
+html.theme-dark .sw-rocker{background:#0F172A;border-color:#475569;}
 html.theme-dark .sw-rocker .rk-i{background:#1E293B;color:#94A3B8;}
 html.theme-dark .sw-rocker.on .rk-o{background:#1E293B;color:#64748B;}
+html.theme-dark .sw-rk-wrap.has-inside-title{background:#17253B;border-color:#2A3D5C;}
+html.theme-dark .sw-rk-wrap.has-inside-title.on{background:rgba(6,78,59,.45);border-color:#059669;}
+html.theme-dark .sw-rk-title,html.theme-dark .w-inner-title{color:#F1F5F9;}
+html.theme-dark .sw-rocker-3d:not(.on) .sw-rocker-3d-face{background:linear-gradient(180deg,#1E293B,#334155);border-color:#475569;}
+html.theme-dark .sw-rocker-3d:not(.on) .sw-rk3d-txt{color:#E2E8F0;}
+html.theme-dark .sw-rocker-pill:not(.on){background:#1E293B;border-color:#475569;}
+html.theme-dark .sw-rocker-pill:not(.on) .sw-rk-pill-lbl{color:#94A3B8;}
+html.theme-dark .ew-tpos-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
 html.theme-dark .seg-row,html.theme-dark .mode-tabs{background:#1E293B;}
 html.theme-dark .seg-item,html.theme-dark .day-chip:not(.on),html.theme-dark .chart-rng-btn:not(.active){color:#94A3B8;background:#1E293B;border-color:#334155;}
 html.theme-dark .chart-nav-bar,html.theme-dark .chart-pill,html.theme-dark .w-slider-pill-wrap,html.theme-dark .clk-compact{background:#1E293B;border-color:#334155;color:#E2E8F0;}
@@ -821,6 +945,22 @@ html.theme-dark .badge-slate{background:#1E293B;color:#CBD5E1;}
 .theme-card.active{border-color:var(--primary);box-shadow:0 0 0 3px rgba(2,132,199,.18);}
 .theme-swatch{height:34px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#fff;font-size:15px;}
 .theme-swatch-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.78);box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.theme-card-tag{font-size:9px;font-weight:900;letter-spacing:.3px;padding:2px 6px;border-radius:999px;background:rgba(15,23,42,.38);color:#fff;border:1px solid rgba(255,255,255,.32);text-transform:uppercase;}
+.theme-live-preview-shell{border-radius:16px;padding:9px;border:1.5px solid var(--border);margin-bottom:11px;transition:background .2s ease;}
+.theme-live-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;flex-wrap:wrap;}
+.theme-live-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;}
+.tpv-phone{border-radius:16px;overflow:hidden;border:2px solid rgba(100,116,139,.35);box-shadow:0 8px 20px rgba(15,23,42,.18);}
+.tpv-topbar{padding:8px 10px;display:flex;align-items:center;justify-content:space-between;color:#fff;}
+.tpv-tabs{display:flex;gap:5px;padding:6px 8px;overflow:hidden;}
+.tpv-tab{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+.tpv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;}
+.tpv-w{padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-height:66px;transition:all .18s;}
+.tpv-w-lbl{font-size:8.5px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;line-height:1.15;}
+.tpv-w-val{font-size:17px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;}
+.tpv-w-pill{font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;}
+.tpv-rk{display:flex;width:62px;height:22px;border-radius:6px;padding:2px;gap:2px;background:#CBD5E1;border:1px solid #94A3B8;}
+.tpv-rk span{flex:1;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;border-radius:4px;}
+.theme-mode-tabs.cols-3x2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;}
 .theme-card-meta{padding:7px 9px;}
 .theme-card-name{font-size:12px;font-weight:800;color:var(--text);line-height:1.2;}
 .theme-card-sub{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.2;}
@@ -874,7 +1014,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.79) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.83) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -921,7 +1061,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.79) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.83) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1144,7 +1284,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v5.79) */
+/* Corner-Docking Card Layout Modes (v5.83) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1189,7 +1329,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.79) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.83) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1210,7 +1350,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v5.79) */
+/* Widget Tab Changer inside Edit Widget Modal (v5.83) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1228,7 +1368,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.79) */
+/* Dark Mode Polish (v5.83) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1315,7 +1455,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.79 APK</span>
+          <span class="badge badge-sky">v5.83 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1380,7 +1520,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.79</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.83</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1458,15 +1598,71 @@ const VN_LUNAR_EVENTS = {
   2035: { tet:"2035-02-08", gioto:"2035-04-17", trungthu:"2035-09-16" }
 };
 
+const FEATURED_10_THEME_IDS = [
+  "scada_hmi",
+  "scada_isa101",
+  "oled_carbon",
+  "liquid_glass",
+  "bento_minimal",
+  "soft_neumorph",
+  "modern_kwa",
+  "dark_scada",
+  "eco_emerald",
+  "cyber_neon"
+];
+
 const THEME_PRESETS = {
+  scada_hmi: {
+    id:"scada_hmi", cat:"modern", tag:"SCADA", icon:"🖥️", name:"01. SCADA HMI Công Nghiệp", sub:"Chuẩn PLC/WinCC • Xanh thép tối sắc nét",
+    dark:true, primary:"#06B6D4", primaryD:"#0891B2", primarySoft:"rgba(6,182,212,.22)", primarySoftBorder:"rgba(34,211,238,.52)",
+    bg:"#0B1219", bgGrad:"radial-gradient(circle at 12% 0%,rgba(6,182,212,.14),transparent 44%)",
+    topbarBg:"linear-gradient(135deg,#081018 0%,#0F1C2A 65%,#0E3A4D 100%)", metaColor:"#0F1C2A",
+    defWidgetStyle:"scada", defRadius:10, fx:[]
+  },
+  scada_isa101: {
+    id:"scada_isa101", cat:"modern", tag:"ISA-101", icon:"🎛️", name:"02. SCADA ISA-101 (Sáng)", sub:"Xám kỹ thuật chống chói khi đi trạm ngoài nắng",
+    dark:false, primary:"#0284C7", primaryD:"#0369A1", primarySoft:"#E0F2FE", primarySoftBorder:"#7DD3FC",
+    bg:"#E5EBF0", bgGrad:"none",
+    topbarBg:"linear-gradient(135deg,#0F172A 0%,#1E293B 68%,#0369A1 100%)", metaColor:"#1E293B",
+    defWidgetStyle:"scada", defRadius:10, fx:[]
+  },
+  oled_carbon: {
+    id:"oled_carbon", cat:"modern", tag:"AMOLED", icon:"🖤", name:"03. OLED Carbon Luxury", sub:"Đen tuyền tiết kiệm pin • Vàng đồng sang trọng",
+    dark:true, primary:"#F59E0B", primaryD:"#D97706", primarySoft:"rgba(245,158,11,.20)", primarySoftBorder:"rgba(251,191,36,.48)",
+    bg:"#05070B", bgGrad:"radial-gradient(circle at 85% 0%,rgba(245,158,11,.13),transparent 42%)",
+    topbarBg:"linear-gradient(135deg,#05070B 0%,#111827 65%,#451A03 100%)", metaColor:"#05070B",
+    defWidgetStyle:"card", defRadius:16, fx:[]
+  },
+  liquid_glass: {
+    id:"liquid_glass", cat:"modern", tag:"2026", icon:"💧", name:"04. Liquid Glass 2026", sub:"Kính lỏng trong suốt tông xanh nước mượt 60FPS",
+    dark:false, primary:"#0284C7", primaryD:"#0369A1", primarySoft:"rgba(255,255,255,.72)", primarySoftBorder:"rgba(255,255,255,.95)",
+    bg:"#DCEFFB", bgGrad:"linear-gradient(165deg,#B8E2FA 0%,#DDF1FE 45%,#EFF8FF 100%)",
+    topbarBg:"linear-gradient(135deg,#072B4F 0%,#0369A1 55%,#38BDF8 100%)", metaColor:"#0369A1",
+    defWidgetStyle:"glass", defRadius:22, fx:[]
+  },
+  bento_minimal: {
+    id:"bento_minimal", cat:"modern", tag:"BENTO", icon:"🧩", name:"05. Bento Minimal Pro", sub:"Tối giản Apple/Linear • Tương phản gọn gàng",
+    dark:false, primary:"#2563EB", primaryD:"#1D4ED8", primarySoft:"#EFF6FF", primarySoftBorder:"#93C5FD",
+    bg:"#F3F5F8", bgGrad:"none",
+    topbarBg:"linear-gradient(135deg,#111827 0%,#1F2937 62%,#2563EB 100%)", metaColor:"#111827",
+    defWidgetStyle:"bento", defRadius:22, fx:[]
+  },
+  soft_neumorph: {
+    id:"soft_neumorph", cat:"modern", tag:"SOFT 3D", icon:"🫧", name:"06. Neumorphism Soft 3D", sub:"Nút nổi khối 3D mềm xúc giác • Cực dịu mắt",
+    dark:false, primary:"#4F46E5", primaryD:"#4338CA", primarySoft:"#E0E7FF", primarySoftBorder:"#A5B4FC",
+    bg:"#E6ECF4", bgGrad:"none",
+    topbarBg:"linear-gradient(135deg,#312E81 0%,#4338CA 58%,#6366F1 100%)", metaColor:"#3730A3",
+    defWidgetStyle:"neumorph", defRadius:22, fx:[]
+  },
   modern_kwa: {
-    id:"modern_kwa", cat:"modern", icon:"🌊", name:"KWA Hiện đại", sub:"Xanh nước sáng, thẻ nổi sạch",
+    id:"modern_kwa", cat:"modern", tag:"CHUẨN", icon:"🌊", name:"07. KWA Hiện đại", sub:"Xanh nước sáng, thẻ nổi sạch đặc trưng",
     dark:false, primary:"#0284C7", primaryD:"#0369A1", primarySoft:"#E0F2FE", primarySoftBorder:"#7DD3FC",
     bg:"#EEF4FA", bgGrad:"radial-gradient(circle at 10% 0%,rgba(56,189,248,.16),transparent 42%),radial-gradient(circle at 90% 10%,rgba(99,102,241,.09),transparent 38%)",
-    topbarBg:"linear-gradient(135deg,#071A33 0%,#0D3B66 55%,#0284C7 100%)", metaColor:"#0D3B66", fx:[]
+    topbarBg:"linear-gradient(135deg,#071A33 0%,#0D3B66 55%,#0284C7 100%)", metaColor:"#0D3B66",
+    defWidgetStyle:"card", defRadius:16, fx:[]
   },
   dark_scada: {
-    id:"dark_scada", cat:"modern", icon:"🌙", name:"Dark SCADA Pro", sub:"Nền tối dịu mắt cho trực ca đêm",
+    id:"dark_scada", cat:"modern", tag:"CA ĐÊM", icon:"🌙", name:"08. Dark SCADA Pro", defWidgetStyle:"card", defRadius:16, sub:"Nền tối dịu mắt cho trực ca đêm",
     dark:true, primary:"#38BDF8", primaryD:"#0284C7", primarySoft:"rgba(56,189,248,.22)", primarySoftBorder:"rgba(56,189,248,.48)",
     bg:"#0A1120", bgGrad:"radial-gradient(circle at 15% 0%,rgba(14,165,233,.16),transparent 45%),radial-gradient(circle at 85% 20%,rgba(99,102,241,.12),transparent 40%)",
     topbarBg:"linear-gradient(135deg,#020617 0%,#0F172A 60%,#0C4A6E 100%)", metaColor:"#0F172A", fx:[]
@@ -1478,7 +1674,7 @@ const THEME_PRESETS = {
     topbarBg:"linear-gradient(135deg,#1E1B4B 0%,#3730A3 55%,#2563EB 100%)", metaColor:"#312E81", fx:[]
   },
   eco_emerald: {
-    id:"eco_emerald", cat:"modern", icon:"🌿", name:"Xanh Ngọc Eco", sub:"Mát mắt, sạch & bền vững",
+    id:"eco_emerald", cat:"modern", tag:"ECO", icon:"🌿", name:"09. Xanh Ngọc Eco", defWidgetStyle:"card", defRadius:16, sub:"Mát mắt, sạch & bền vững",
     dark:false, primary:"#059669", primaryD:"#047857", primarySoft:"#D1FAE5", primarySoftBorder:"#6EE7B7",
     bg:"#ECFDF5", bgGrad:"radial-gradient(circle at 15% 0%,rgba(16,185,129,.15),transparent 44%),radial-gradient(circle at 88% 14%,rgba(6,182,212,.10),transparent 38%)",
     topbarBg:"linear-gradient(135deg,#064E3B 0%,#047857 58%,#0D9488 100%)", metaColor:"#065F46", fx:[]
@@ -1490,7 +1686,7 @@ const THEME_PRESETS = {
     topbarBg:"linear-gradient(135deg,#431407 0%,#9A3412 52%,#EA580C 100%)", metaColor:"#9A3412", fx:[]
   },
   cyber_neon: {
-    id:"cyber_neon", cat:"modern", icon:"⚡", name:"Cyber Neon", sub:"Đen sâu + Cyan công nghiệp",
+    id:"cyber_neon", cat:"modern", tag:"NEON", icon:"⚡", name:"10. Cyber Neon", defWidgetStyle:"scada", defRadius:10, sub:"Đen sâu + Cyan công nghiệp",
     dark:true, primary:"#06B6D4", primaryD:"#0891B2", primarySoft:"rgba(6,182,212,.22)", primarySoftBorder:"rgba(34,211,238,.5)",
     bg:"#050914", bgGrad:"radial-gradient(circle at 18% 0%,rgba(6,182,212,.18),transparent 42%),radial-gradient(circle at 86% 18%,rgba(168,85,247,.14),transparent 42%)",
     topbarBg:"linear-gradient(135deg,#030712 0%,#164E63 60%,#0E7490 100%)", metaColor:"#083344", fx:["✦","⚡","✧"]
@@ -1633,7 +1829,7 @@ function createDefaultThemeState(){
     radius: 16,              // 10 | 16 | 22
     notchPad: 0,             // 0 (Tự động) | 24 | 34 | 44 (Đệm vùng camera khi bật Tràn viền APK)
     fxEnabled: true,
-    followAdminTheme: true,  // Thành viên tự động nhận giao diện lễ hội khi Admin bật đồng bộ
+    followAdminTheme: true,  // Thành viên tự động nhận toàn bộ giao diện khi Admin bật đồng bộ
     custom: {
       dark: false,
       primary: "#0284C7",
@@ -1649,7 +1845,7 @@ function sanitizeThemeState(raw){
   if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
   if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
   if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
-  if(["card","glass","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if(["card","scada","glass","bento","neumorph","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
   if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
   if([0,24,34,44].includes(Number(raw.notchPad))) base.notchPad = Number(raw.notchPad);
   if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
@@ -1666,9 +1862,10 @@ function sanitizeThemeState(raw){
 function createDefaultSharedTheme(){
   return {
     enabled: false,
-    syncSource: "auto_vn_only", // "auto_vn_only" (Tự động mùa lễ hội VN) | "mirror_admin" (Đồng bộ đúng giao diện Admin chọn)
-    mode: "auto_vn",
-    presetId: "vn_tet",
+    syncSource: "mirror_admin", // Luôn đồng bộ tất cả (mẫu SCADA/2026/Lễ hội/Tự phối, khung Widget, bo góc, hiệu ứng)
+    mode: "preset",
+    presetId: "modern_kwa",
+    autoPreviewId: "",
     widgetStyle: "card",
     radius: 16,
     fxEnabled: true,
@@ -1682,10 +1879,12 @@ function sanitizeSharedTheme(raw){
   const base = createDefaultSharedTheme();
   if(!raw || typeof raw !== "object") return base;
   base.enabled = Boolean(raw.enabled);
-  if(["auto_vn_only","mirror_admin"].includes(raw.syncSource)) base.syncSource = raw.syncSource;
+  // Nâng cấp tự động mọi cấu hình cũ về đồng bộ đầy đủ tất cả thiết lập giao diện của Admin
+  base.syncSource = "mirror_admin";
   if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
   if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
-  if(["card","glass","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
+  if(["card","scada","glass","bento","neumorph","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
   if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
   if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
   if(raw.custom && typeof raw.custom === "object"){
@@ -1724,23 +1923,11 @@ function getEffectiveThemeState(){
   const local = getAppThemeState();
   if(!isUsingAdminSyncedTheme()) return local;
   const shared = getSharedThemeConfig();
-  if(shared.syncSource === "auto_vn_only"){
-    return {
-      mode: "auto_vn",
-      presetId: shared.presetId,
-      autoPreviewId: "",
-      widgetStyle: local.widgetStyle,
-      radius: local.radius,
-      fxEnabled: shared.fxEnabled,
-      followAdminTheme: true,
-      custom: local.custom,
-      _fromAdmin: true
-    };
-  }
+  // Đồng bộ toàn bộ giao diện từ Admin xuống máy thành viên (trừ notchPad giữ riêng theo từng điện thoại)
   return {
     mode: shared.mode,
     presetId: shared.presetId,
-    autoPreviewId: "",
+    autoPreviewId: shared.autoPreviewId || "",
     widgetStyle: shared.widgetStyle,
     radius: shared.radius,
     fxEnabled: shared.fxEnabled,
@@ -1755,17 +1942,14 @@ function syncAdminThemeSnapshotToCloud(pushImmediately=false){
   const shared = getSharedThemeConfig();
   if(!shared.enabled) return;
   const local = getAppThemeState();
-  if(shared.syncSource === "auto_vn_only"){
-    shared.mode = "auto_vn";
-    shared.fxEnabled = local.fxEnabled !== false;
-  } else {
-    shared.mode = local.mode;
-    shared.presetId = local.presetId;
-    shared.widgetStyle = local.widgetStyle;
-    shared.radius = local.radius;
-    shared.fxEnabled = local.fxEnabled !== false;
-    shared.custom = Object.assign({}, local.custom);
-  }
+  shared.syncSource = "mirror_admin";
+  shared.mode = local.mode;
+  shared.presetId = local.presetId;
+  shared.autoPreviewId = local.autoPreviewId || "";
+  shared.widgetStyle = local.widgetStyle;
+  shared.radius = local.radius;
+  shared.fxEnabled = local.fxEnabled !== false;
+  shared.custom = Object.assign({}, local.custom);
   shared.updatedAt = Date.now();
   shared.updatedBy = (currentUser && (currentUser.name || currentUser.username)) || "Admin";
   saveState(true);
@@ -1891,7 +2075,7 @@ function applyAppTheme(){
   lastThemeDateKey = `${nowD.getFullYear()}-${nowD.getMonth()+1}-${nowD.getDate()}`;
 
   root.classList.toggle("theme-dark", !!tk.dark);
-  root.classList.remove("wstyle-card", "wstyle-glass", "wstyle-flat");
+  root.classList.remove("wstyle-card", "wstyle-scada", "wstyle-glass", "wstyle-bento", "wstyle-neumorph", "wstyle-flat");
   root.classList.add("wstyle-" + (st.widgetStyle || "card"));
 
   const isDark = !!tk.dark;
@@ -1915,13 +2099,25 @@ function applyAppTheme(){
   root.style.setProperty("--shadow", isDark ? "0 8px 24px rgba(0,0,0,.35)" : "0 6px 20px rgba(15,23,42,.07)");
 
   if(st.widgetStyle === "glass"){
-    root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.66)" : "rgba(255,255,255,.72)");
-    root.style.setProperty("--w-card-border", isDark ? "rgba(148,163,184,.22)" : "rgba(255,255,255,.78)");
-    root.style.setProperty("--w-card-shadow", isDark ? "0 6px 22px rgba(0,0,0,.32)" : "0 6px 20px rgba(15,23,42,.08)");
+    root.style.setProperty("--w-card-bg", isDark ? "linear-gradient(155deg,rgba(24,40,66,.86),rgba(15,23,42,.78))" : "linear-gradient(155deg,rgba(255,255,255,.86),rgba(240,249,255,.70))");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(148,163,184,.28)" : "rgba(255,255,255,.92)");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 6px 18px rgba(0,0,0,.30)" : "0 6px 18px rgba(3,105,161,.10)");
+  } else if(st.widgetStyle === "scada"){
+    root.style.setProperty("--w-card-bg", isDark ? "#111D2B" : "#F8FAFC");
+    root.style.setProperty("--w-card-border", isDark ? "#1F354D" : "#CBD5E1");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 3px 10px rgba(0,0,0,.35)" : "0 2px 6px rgba(15,23,42,.06)");
+  } else if(st.widgetStyle === "bento"){
+    root.style.setProperty("--w-card-bg", isDark ? "#111827" : "#FFFFFF");
+    root.style.setProperty("--w-card-border", isDark ? "#1F2937" : "#E5E7EB");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 4px 12px rgba(0,0,0,.28)" : "0 2px 8px rgba(15,23,42,.04)");
+  } else if(st.widgetStyle === "neumorph"){
+    root.style.setProperty("--w-card-bg", isDark ? "#162032" : "#E6ECF4");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.82)");
+    root.style.setProperty("--w-card-shadow", isDark ? "5px 5px 12px rgba(0,0,0,.48),-4px -4px 10px rgba(51,65,85,.22)" : "5px 5px 11px #C3CFE0,-5px -5px 10px #FFFFFF");
   } else {
-    root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.94)" : "rgba(255,255,255,.95)");
+    root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.94)" : "rgba(255,255,255,.96)");
     root.style.setProperty("--w-card-border", isDark ? "rgba(51,65,85,.72)" : "rgba(203,213,225,.55)");
-    root.style.setProperty("--w-card-shadow", isDark ? "0 6px 18px rgba(0,0,0,.28)" : "0 4px 16px rgba(15,23,42,.06)");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 4px 14px rgba(0,0,0,.26)" : "0 3px 12px rgba(15,23,42,.05)");
   }
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -2024,11 +2220,20 @@ const WIDGET_TYPES = [
   {type:"lcd", cat:"mon", name:"Màn hình LCD 2 dòng", defW:12, defH:3, defStyle:"green", icon:"monitor"},
   {type:"image", cat:"mon", name:"Thẻ Ảnh / Sơ đồ", defW:6, defH:4, defStyle:"default", icon:"image"},
   {type:"clock", cat:"mon", name:"Thời gian / Đồng hồ", defW:6, defH:3, defStyle:"digital", icon:"clock"},
+  {type:"hmi", cat:"mon", name:"Sơ đồ công nghệ HMI", defW:12, defH:3, defStyle:"classic", icon:"layers"},
   {type:"subpage", cat:"mon", name:"Trang phụ (Giờ/Lưu lượng)", defW:6, defH:2, defStyle:"default", icon:"file"}
 ];
 
 const DISPLAY_STYLES = {
-  switch: [{id:"pump",label:"Bơm ly tâm quay"},{id:"card",label:"Thẻ màu"},{id:"rocker",label:"Bập bênh O/I"},{id:"round",label:"Nút tròn nguồn"}],
+  switch: [
+    {id:"pump",label:"Bơm ly tâm quay"},
+    {id:"card",label:"Thẻ màu"},
+    {id:"rocker",label:"Bập bênh ngang O/I"},
+    {id:"rocker_v",label:"Bập bênh dọc O/I"},
+    {id:"rocker_3d",label:"Bập bênh nổi 3D"},
+    {id:"rocker_pill",label:"Bập bênh trượt gạt"},
+    {id:"round",label:"Nút tròn nguồn"}
+  ],
   gauge:  [{id:"needle",label:"Kim 270°"},{id:"arc",label:"Cung 180°"},{id:"vu",label:"Thanh LED VU"},{id:"ring",label:"Vòng tròn"}],
   tank:   [{id:"flat",label:"Bể phẳng (Mực xanh)"},{id:"glass",label:"Kính sóng & bọt"},{id:"inox",label:"Bồn Inox 3D"},{id:"tower",label:"Đài nước cao"},{id:"underground",label:"Bể ngầm & Phao"},{id:"sphere",label:"Quả cầu nước"}],
   chart:  [{id:"area",label:"Vùng sóng"},{id:"line",label:"Đường mảnh"},{id:"bar",label:"Biểu đồ Cột"},{id:"step",label:"Bậc thang"},{id:"combo",label:"Cột + Đường"},{id:"spark",label:"Sparkline"}],
@@ -2037,10 +2242,11 @@ const DISPLAY_STYLES = {
   slider: [{id:"bar",label:"Thanh ngang"},{id:"step",label:"Nút bậc nhanh"},{id:"pill",label:"Biến tần tròn"}],
   stepper:[{id:"classic",label:"Cổ điển (-/+)"},{id:"compact",label:"Gọn nhẹ"},{id:"dial",label:"Khung công nghiệp"}],
   lcd:    [{id:"green",label:"LCD Xanh lá"},{id:"blue",label:"LCD Xanh dương"},{id:"oled",label:"OLED Đen-Cyan"}],
-  clock:  [{id:"digital",label:"Đồng hồ số SCADA"},{id:"led7",label:"LED 7 thanh"},{id:"analog",label:"Đồng hồ kim tròn"},{id:"compact",label:"Gọn nhẹ 1 dòng"}]
+  clock:  [{id:"digital",label:"Đồng hồ số SCADA"},{id:"led7",label:"LED 7 thanh"},{id:"analog",label:"Đồng hồ kim tròn"},{id:"compact",label:"Gọn nhẹ 1 dòng"}],
+  hmi:    [{id:"classic",label:"SCADA Chuẩn (3 cụm)"},{id:"compact",label:"Gọn nhẹ (1 hàng)"}]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v5.79) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v5.83) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -2974,6 +3180,7 @@ async function restoreStateFromIdbForMode(mode){
   return false;
 }
 
+const _lastSavedStateStrByKey = {};
 function saveState(syncCloud=false){
   const isFb = Boolean(state && state.config && state.config.mode === "firebase");
   if(syncCloud && isFb){
@@ -2986,8 +3193,12 @@ function saveState(syncCloud=false){
     if(!isFb && k === "auditLogs") return [];
     return v;
   });
-  try{ localStorage.setItem(key, str); }catch(e){}
-  idbSet(key, str);
+  // Bỏ qua ghi localStorage/IDB nếu dữ liệu không đổi -> tránh khựng luồng chính khi bấm nút liên tục
+  if(_lastSavedStateStrByKey[key] !== str){
+    _lastSavedStateStrByKey[key] = str;
+    try{ localStorage.setItem(key, str); }catch(e){}
+    idbSet(key, str);
+  }
   if(syncCloud && isFb && canEdit() && !isMember()){
     scheduleAutoPush();
   }
@@ -3439,7 +3650,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.79": ["Version v5.79", "版本 v5.79", "Version v5.79"],
+  "Phiên bản v5.83": ["Version v5.83", "版本 v5.83", "Version v5.83"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5466,7 +5677,7 @@ async function checkCurrentUserAccountStatus(forceFull=false, quickControlCheck=
   }
 
   // Giảm tải khi bấm nút liên tục < 1.5s
-  if(quickControlCheck && (Date.now() - lastQuickLockCheckAt) < 1500){
+  if(quickControlCheck && (Date.now() - lastQuickLockCheckAt) < 8000){
     return true;
   }
 
@@ -6346,7 +6557,7 @@ window.openHeaderSettingsMenu = function(){
       <span class="hub-item-left">
         <span class="hub-ico" style="background:linear-gradient(135deg,var(--primary),var(--indigo));color:#fff;font-size:15px;">🎨</span>
         <span>
-          <span>Giao diện &amp; Mùa lễ hội</span>
+          <span>Chọn 10 mẫu Giao diện (SCADA &amp; 2026)</span>
           <span class="hub-sub">${esc(curThemeTk.label)}${(isAdmin() && sharedTh.enabled) ? ' • Đang đồng bộ xuống thành viên' : (curThemeEff._fromAdmin ? ' • Đang đồng bộ từ Admin' : ' • Màu sắc, Tối/Sáng &amp; Lễ hội VN')}</span>
         </span>
       </span>
@@ -7267,6 +7478,7 @@ function renderStationView(){
       <div class="edit-toolbar-row">
         <div class="edit-toolbar-scroll">
           <button type="button" class="btn btn-primary btn-sm" onclick="openAddWidgetModal()">+ Thêm Widget</button>
+          <button type="button" class="btn btn-outline btn-sm" style="color:#0369A1;border-color:#7DD3FC;background:#F0F9FF;" onclick="openAutoCompactLayoutModal()">🧲 Thu gọn bố cục</button>
           <button type="button" class="btn btn-amber btn-sm" onclick="openAiCodeUiModal()">✨ AI Tạo từ Code</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="openTabModal()">+ Tab</button>
           ${st.useTabs && st.tabs.length>1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="mergeAllTabs()">Bỏ Tab (1 màn hình)</button>`:""}
@@ -7367,6 +7579,15 @@ function getWidgetRenderSig(st, w){
     const cfg = getTankCfg(w);
     return `${valStr}|${pins[cfg.volPin]??""}|${pins[cfg.capPin]??""}|${pins[cfg.remPin]??""}|${pins[cfg.depthPin]??""}`;
   }
+  if(w.type === "hmi"){
+    const hc = getHmiCfg(w);
+    return [
+      pins[hc.well1Pin]??"", pins[hc.well2Pin]??"",
+      pins[hc.tankPin]??"", pins[hc.volPin]??"",
+      pins[hc.pressPin]??"", pins[hc.c2Pump1Pin]??"", pins[hc.c2Pump2Pin]??"",
+      cachedThemePaintTag
+    ].join("|");
+  }
   if(w.type === "clock"){
     const mode = w.timeMode || "realtime";
     if(mode === "realtime") return "rt";
@@ -7437,10 +7658,128 @@ function tryPatchWidgetInPlace(card, st, w){
       return true;
     }
   }
+  // Cập nhật tại chỗ Gauge (needle / arc / ring) — không hủy & tạo lại SVG mỗi chu kỳ polling
+  if(w.type === "gauge" && w.style !== "vu"){
+    const arcEl = card.querySelector(".g-arc-el");
+    const numEl = card.querySelector(".g-num-el");
+    if(arcEl && numEl && card.dataset.gtheme === cachedThemePaintTag){
+      const val = st.pins[w.pin];
+      const hasNum = (val === undefined || val === null || val === "") ? true : isValidNumPin(val);
+      const num = hasNum ? safeNum(val, 0) : 0;
+      const numTxt = hasNum ? num.toFixed(1) : "--";
+      const min = safeNum(w.min, 0), max = safeNum(w.max, 100);
+      const span = (max > min) ? (max - min) : 1;
+      const pct = hasNum ? Math.max(0, Math.min(1, (num - min) / span)) : 0;
+      const tk = cachedThemeTokens || resolveActiveThemeTokens();
+      const baseGaugeCol = (/^#[0-9a-fA-F]{6}$/.test(w.accentColor || "")) ? w.accentColor : tk.primary;
+      const color = !hasNum ? "#94A3B8" : (pct > 0.8 ? "#EF4444" : (pct > 0.55 ? "#F59E0B" : (baseGaugeCol || "#0284C7")));
+      if(numEl.textContent !== numTxt) numEl.textContent = numTxt;
+      arcEl.setAttribute("stroke", color);
+      if(w.style === "ring"){
+        const circ = 2 * Math.PI * 34;
+        arcEl.setAttribute("stroke-dashoffset", String(circ * (1 - pct)));
+      } else if(w.style === "needle"){
+        arcEl.setAttribute("stroke-dasharray", `${Math.round(pct * 208)} 220`);
+        const ptr = card.querySelector(".g-ptr-el");
+        if(ptr) ptr.setAttribute("transform", `rotate(${-135 + pct * 270} 60 52)`);
+      } else {
+        arcEl.setAttribute("stroke-dasharray", `${Math.round(pct * 145)} 155`);
+      }
+      return true;
+    }
+    card.dataset.gtheme = cachedThemePaintTag;
+  }
+  // Cập nhật tại chỗ Value (clean) — không xóa DOM
+  if(w.type === "value" && (!w.style || w.style === "clean" || w.style === "default")){
+    const vEl = card.querySelector(".val-big");
+    if(vEl){
+      const val = st.pins[w.pin];
+      const num = (val !== undefined && val !== null && val !== "")
+        ? (isValidNumPin(val) ? Number(val).toFixed(1) : String(typeof val === "object" ? JSON.stringify(val) : val))
+        : "0.0";
+      if(vEl.textContent !== num) vEl.textContent = num;
+      return true;
+    }
+  }
+  // Cập nhật tại chỗ Segmented — chỉ đổi class .active mượt mà
+  if(w.type === "segmented"){
+    const segBtns = card.querySelectorAll(".seg-row .seg-item");
+    if(segBtns.length){
+      const cur = Number(st.pins[w.pin] || 0);
+      segBtns.forEach((b, idx) => b.classList.toggle("active", idx === cur));
+      return true;
+    }
+  }
+  // Cập nhật tại chỗ các công tắc Switch (card / round / 4 kiểu rocker) — chạm bật/tắt không chớp giật!
+  if(w.type === "switch" && w.style !== "pump"){
+    const on = isTruthyPin(st.pins[w.pin]);
+    const stName = w.style || "default";
+    if(stName === "card" || stName === "default"){
+      const btn = card.querySelector(".sw-card-btn");
+      const stEl = card.querySelector(".sw-card-state");
+      if(btn && stEl){
+        btn.classList.toggle("on", on);
+        stEl.textContent = on ? trStr("ĐANG BẬT") : trStr("ĐÃ TẮT");
+        return true;
+      }
+    } else if(stName === "round"){
+      const btn = card.querySelector(".sw-round");
+      const stEl = card.querySelector(".sw-icon-state");
+      if(btn && stEl){
+        btn.classList.toggle("on", on);
+        stEl.classList.toggle("on", on);
+        stEl.textContent = on ? trStr("ĐANG BẬT") : trStr("TẮT");
+        return true;
+      }
+    } else if(stName === "rocker" || stName === "rocker_v" || stName === "rocker_3d" || stName === "rocker_pill"){
+      const wrap = card.querySelector(".sw-rk-wrap");
+      const stEl = card.querySelector(".sw-rk-state");
+      const rk = card.querySelector(".sw-rocker, .sw-rocker-v, .sw-rocker-3d, .sw-rocker-pill");
+      if(wrap && stEl && rk){
+        wrap.classList.toggle("on", on);
+        rk.classList.toggle("on", on);
+        stEl.classList.toggle("on", on);
+        if(stName === "rocker_pill"){
+          const th = card.querySelector(".sw-rk-pill-thumb");
+          const lb = card.querySelector(".sw-rk-pill-lbl");
+          if(th) th.textContent = on ? "I" : "O";
+          if(lb) lb.textContent = on ? "ON" : "OFF";
+          stEl.textContent = on ? trStr("ĐANG BẬT") : trStr("ĐÃ TẮT");
+        } else if(stName === "rocker_3d"){
+          const ft = card.querySelector(".sw-rk3d-txt");
+          const hasInside = Boolean(String(w.title || "").trim() && getWidgetTitlePos(w) === "inside");
+          if(ft && !hasInside) ft.textContent = on ? trStr("ĐANG BẬT") : trStr("ĐÃ TẮT");
+          stEl.textContent = on ? "ON • I" : "OFF • O";
+        } else {
+          stEl.textContent = on ? trStr("BẬT (ON)") : trStr("TẮT (OFF)");
+        }
+        return true;
+      }
+    }
+  }
   return false;
 }
 
+let _gridRefreshRaf = 0;
 function refreshGridValues(forceActiveCards=false){
+  if(document.hidden) return;
+  if(!forceActiveCards && isAnyModalOpen()) return;
+  if(!forceActiveCards && typeof requestAnimationFrame === "function"){
+    if(_gridRefreshRaf) return;
+    _gridRefreshRaf = requestAnimationFrame(()=>{
+      _gridRefreshRaf = 0;
+      _runRefreshGridValuesNow(false);
+    });
+    return;
+  }
+  if(_gridRefreshRaf){
+    cancelAnimationFrame(_gridRefreshRaf);
+    _gridRefreshRaf = 0;
+  }
+  _runRefreshGridValuesNow(forceActiveCards);
+}
+
+function _runRefreshGridValuesNow(forceActiveCards=false){
   if(document.hidden) return;
   if(!forceActiveCards && isAnyModalOpen()) return;
   const info = getStation(activeStationId);
@@ -7461,6 +7800,12 @@ function refreshGridValues(forceActiveCards=false){
     if(!isInteractingWithBoard()) renderGridBoard();
     return;
   }
+  // Tra cứu O(1) thay vì querySelector lặp lại trên mỗi Widget
+  const cardById = new Map();
+  for(let ci = 0; ci < cards.length; ci++){
+    const cEl = cards[ci];
+    if(cEl.dataset && cEl.dataset.wid) cardById.set(cEl.dataset.wid, cEl);
+  }
 
   const ae = document.activeElement;
   const shouldSkipFocusedCard = (cardEl)=>{
@@ -7478,7 +7823,7 @@ function refreshGridValues(forceActiveCards=false){
   };
 
   widgets.forEach(w=>{
-    const card = board.querySelector(`[data-wid="${w.id}"]`);
+    const card = cardById.get(w.id);
     if(!card) return;
     if(w.type === "terminal"){
       // Chỉ cập nhật phần .term-log khi nội dung đổi — giữ nguyên ô nhập & bàn phím Android
@@ -7537,6 +7882,127 @@ function refreshGridValues(forceActiveCards=false){
   });
 }
 
+function getWidgetTitlePos(w){
+  if(!w) return "top";
+  const p = String(w.titlePos || "").trim();
+  if(p === "top" || p === "inside" || p === "bottom") return p;
+  if(w.type === "push") return "inside";
+  if(w.type === "switch"){
+    const st = w.style || "default";
+    if(st === "card" || st === "pump" || st === "round" || st === "default") return "inside";
+    return "top";
+  }
+  return "top";
+}
+
+window.openAutoCompactLayoutModal = function(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  if(!tab || !Array.isArray(tab.widgets) || !tab.widgets.length){
+    return showToast("Tab này chưa có Widget nào để thu gọn!");
+  }
+  showModal(`🧲 Thu gọn bố cục — ${tab.name}`, `
+    <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+      Xóa các khoảng trống thừa giúp màn hình <b>${esc(tab.name)}</b> gọn gàng, cân đối và bớt thưa thớt hơn:
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-emerald" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applyAutoCompactLayout('balanced')">
+        <span>
+          <div style="font-size:12.5px;font-weight:800;">📐 Dàn đều 2 cột khít màn hình (Khuyên dùng)</div>
+          <div style="font-size:10.5px;font-weight:500;opacity:.92;margin-top:2px;">Tự giãn đều các thẻ nhỏ bị hở lề thành cặp 6+6 (hoặc 4+4+4) cân xứng và dồn sát lên trên.</div>
+        </span>
+      </button>
+      <button type="button" class="btn btn-primary" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applyAutoCompactLayout('pack_up')">
+        <span>
+          <div style="font-size:12.5px;font-weight:800;">🧲 Chỉ dồn sát lên trên (Giữ nguyên cỡ &amp; cột cũ)</div>
+          <div style="font-size:10.5px;font-weight:500;opacity:.92;margin-top:2px;">Giữ nguyên kích thước từng nút, chỉ xóa các hàng trống thừa theo chiều dọc.</div>
+        </span>
+      </button>
+    </div>
+  `, `<button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>`);
+};
+
+window.applyAutoCompactLayout = function(mode="balanced"){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const tab = getActiveTab(info.station);
+  if(!tab || !Array.isArray(tab.widgets) || !tab.widgets.length) return;
+
+  const list = tab.widgets.slice().sort((a, b) => (a.y - b.y) || (a.x - b.x));
+  if(mode === "pack_up"){
+    const placed = [];
+    list.forEach(w => {
+      w.x = Math.max(0, Math.min(GRID_COLS - w.w, Math.round(w.x || 0)));
+      let y = 0;
+      while(placed.some(o => overlaps({ x:w.x, y, w:w.w, h:w.h }, o))) y++;
+      w.y = y;
+      placed.push(w);
+    });
+  } else {
+    // Gom các widget theo hàng trực quan rồi dàn đều 12 cột không còn khoảng trống 2 bên
+    const rows = [];
+    list.forEach(w => {
+      const yMid = (w.y || 0) + (w.h || 2) * 0.45;
+      let grp = rows.find(r => Math.abs(r.refY - yMid) <= 1.25);
+      if(!grp){
+        grp = { refY: yMid, items: [] };
+        rows.push(grp);
+      }
+      grp.items.push(w);
+    });
+    let curY = 0;
+    rows.forEach(grp => {
+      grp.items.sort((a, b) => (a.x - b.x));
+      const fullTypes = new Set(["chart","terminal","timer","segmented","hmi"]);
+      const rowItems = grp.items;
+      // Tách item full-width nếu bị lẫn vào hàng
+      const chunks = [];
+      let buf = [];
+      rowItems.forEach(w => {
+        if(w.w >= 9 || fullTypes.has(w.type)){
+          if(buf.length){ chunks.push(buf); buf = []; }
+          chunks.push([w]);
+        } else {
+          buf.push(w);
+          if(buf.length === 3){ chunks.push(buf); buf = []; }
+        }
+      });
+      if(buf.length) chunks.push(buf);
+
+      chunks.forEach(ch => {
+        const n = ch.length;
+        let rowH = 2;
+        if(n === 1){
+          const w = ch[0];
+          w.x = 0;
+          w.w = (w.w >= 7 || fullTypes.has(w.type) || w.type === "tank" || w.type === "slider") ? 12 : 6;
+          w.h = Math.max(2, Math.min(5, w.h || 3));
+          w.y = curY;
+          rowH = w.h;
+        } else if(n === 2){
+          const hTarget = Math.max(2, Math.min(4, Math.max(ch[0].h || 2, ch[1].h || 2)));
+          ch[0].x = 0; ch[0].w = 6; ch[0].h = hTarget; ch[0].y = curY;
+          ch[1].x = 6; ch[1].w = 6; ch[1].h = hTarget; ch[1].y = curY;
+          rowH = hTarget;
+        } else {
+          const hTarget = Math.max(2, Math.min(4, Math.max(ch[0].h || 2, ch[1].h || 2, ch[2].h || 2)));
+          ch[0].x = 0; ch[0].w = 4; ch[0].h = hTarget; ch[0].y = curY;
+          ch[1].x = 4; ch[1].w = 4; ch[1].h = hTarget; ch[1].y = curY;
+          ch[2].x = 8; ch[2].w = 4; ch[2].h = hTarget; ch[2].y = curY;
+          rowH = hTarget;
+        }
+        curY += rowH;
+      });
+    });
+  }
+
+  saveState(true);
+  closeModal();
+  renderGridBoard();
+  showToast(mode === "balanced" ? "📐 Đã dàn đều 2 cột khít màn hình!" : "🧲 Đã dồn gọn khoảng trống bố cục!");
+};
+
 function renderGridBoard(){
   const info = getStation(activeStationId);
   if(!info) return;
@@ -7580,15 +8046,17 @@ function renderGridBoard(){
     const szCls = (w.w <= 1 && w.h <= 1) ? "w-xs w-tiny" : ((w.w <= 2 || w.h <= 2) ? "w-xs" : ((w.w <= 4 || w.h <= 3) ? "w-sm" : ""));
     const row1Cls = (w.h <= 1 ? "w-h1" : "") + (w.w <= 3 ? " w-narrow" : "");
     const hasTitle = Boolean(String(w.title || "").trim());
+    const titlePos = getWidgetTitlePos(w);
     const noTitleCls = hasTitle ? "" : "w-no-title";
-    const inlineTitleCls = (w.type==="push" || (w.type==="switch" && (w.style==="card" || w.style==="pump" || w.style==="round" || !w.style || w.style==="default"))) ? "w-inline-title" : "";
+    const inlineTitleCls = (hasTitle && titlePos === "inside") ? "w-inline-title" : "";
+    const bottomTitleCls = (hasTitle && titlePos === "bottom") ? "w-title-bottom" : "";
     const wBgCol = /^#[0-9a-fA-F]{6}$/.test(w.bgColor || "") ? w.bgColor : "";
     const wAccCol = /^#[0-9a-fA-F]{6}$/.test(w.accentColor || "") ? w.accentColor : "";
     const wTxtCol = /^#[0-9a-fA-F]{6}$/.test(w.textColor || "") ? w.textColor : "";
     const wColorCls = (wBgCol ? " w-has-bg" : "") + (wAccCol ? " w-has-accent" : "") + (wTxtCol ? " w-has-text" : "");
     const wColorVars = (wBgCol ? `--w-custom-bg:${wBgCol};` : "") + (wAccCol ? `--w-custom-accent:${wAccCol};` : "") + (wTxtCol ? `--w-custom-text:${wTxtCol};` : "");
     return `
-      <div class="w-card ${protCls} ${szCls} ${row1Cls} ${inlineTitleCls} ${noTitleCls}${wColorCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;${wColorVars}">
+      <div class="w-card ${protCls} ${szCls} ${row1Cls} ${inlineTitleCls} ${bottomTitleCls} ${noTitleCls}${wColorCls}" data-wid="${w.id}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;${wColorVars}">
         ${hasTitle ? `
         <div class="w-head">
           <button type="button" class="w-drag-grip" data-drag-wid="${w.id}" title="Giữ và kéo để di chuyển Widget" aria-label="Di chuyển Widget">⋮⋮</button>
@@ -7629,6 +8097,7 @@ function renderGridBoard(){
       if(leg) card.dataset.lsig = leg.innerHTML;
     } else {
       card.dataset.rsig = getWidgetRenderSig(st, w);
+      if(w.type === "gauge") card.dataset.gtheme = cachedThemePaintTag;
     }
   });
 
@@ -7968,12 +8437,86 @@ function readDualStepperValues(st, cfg){
   };
 }
 
+function getHmiCfg(w){
+  const c = (w && w.hmiCfg && typeof w.hmiCfg === "object") ? w.hmiCfg : {};
+  const normP = (v, defP) => {
+    if(v === undefined || v === null) return defP;
+    return String(v).trim().toUpperCase();
+  };
+  const dep = Number(c.tankDepth);
+  return {
+    well1Pin:   normP(c.well1Pin, "V2"),
+    well2Pin:   normP(c.well2Pin, "V3"),
+    tankPin:    normP(c.tankPin, "V26"),
+    volPin:     normP(c.volPin, "V25"),
+    tankMode:   c.tankMode === "pct" ? "pct" : "cm",
+    tankDepth:  (!isNaN(dep) && dep > 0) ? dep : 330,
+    pressPin:   normP(c.pressPin, (w && w.pin) ? String(w.pin).trim().toUpperCase() : "V14"),
+    pressUnit:  String(c.pressUnit || "bar").trim() || "bar",
+    c2Pump1Pin: normP(c.c2Pump1Pin, "V0"),
+    c2Pump2Pin: normP(c.c2Pump2Pin, "V1")
+  };
+}
+
+function autoDetectHmiCfgForStation(st){
+  const cfg = {
+    well1Pin: "V2",
+    well2Pin: "V3",
+    tankPin: "V26",
+    volPin: "V25",
+    tankMode: "cm",
+    tankDepth: 330,
+    pressPin: "V14",
+    pressUnit: "bar",
+    c2Pump1Pin: "V0",
+    c2Pump2Pin: "V1"
+  };
+  if(!st) return cfg;
+  const allW = [];
+  (st.tabs || []).forEach(t => (t.widgets || []).forEach(w => { if(w) allW.push(w); }));
+  const normTxt = s => normSearchVi(String(s || ""));
+
+  // 1. Tự tìm chân Giếng (Bơm Cấp 1)
+  const wellSwitches = allW.filter(w => w.type === "switch" && w.pin && /gieng|cap\s*1|c1/.test(normTxt(w.title)));
+  if(wellSwitches[0]) cfg.well1Pin = String(wellSwitches[0].pin).trim().toUpperCase();
+  if(wellSwitches[1]) cfg.well2Pin = String(wellSwitches[1].pin).trim().toUpperCase();
+
+  // 2. Tự tìm chân Bơm Cấp 2
+  const c2Switches = allW.filter(w => w.type === "switch" && w.pin && /cap\s*2|c2|bom\s*2/.test(normTxt(w.title)));
+  if(c2Switches[0]) cfg.c2Pump1Pin = String(c2Switches[0].pin).trim().toUpperCase();
+  if(c2Switches[1]) cfg.c2Pump2Pin = String(c2Switches[1].pin).trim().toUpperCase();
+
+  // 3. Tự tìm chân Bể chứa & Thể tích
+  const tankW = allW.find(w => w.type === "tank" && w.pin);
+  if(tankW){
+    const tc = getTankCfg(tankW);
+    cfg.tankPin = String(tankW.pin).trim().toUpperCase();
+    cfg.tankMode = tc.inputMode === "pct" ? "pct" : "cm";
+    cfg.tankDepth = tc.depth || 330;
+    if(tc.volPin) cfg.volPin = String(tc.volPin).trim().toUpperCase();
+  }
+
+  // 4. Tự tìm chân Áp lực
+  const pW = allW.find(w => (w.type === "gauge" || w.type === "value") && w.pin && (/ap\s*luc|pressure/.test(normTxt(w.title)) || /bar|kg|psi|kpa/i.test(String(w.unit || ""))));
+  if(pW){
+    cfg.pressPin = String(pW.pin).trim().toUpperCase();
+    if(pW.unit) cfg.pressUnit = String(pW.unit).trim();
+  } else if(st.pressurePin){
+    cfg.pressPin = String(st.pressurePin).trim().toUpperCase();
+    if(st.pressureUnit) cfg.pressUnit = String(st.pressureUnit).trim();
+  }
+  return cfg;
+}
+
 function renderWidgetInner(st, w){
   const val = st.pins[w.pin];
   const style = w.style || "default";
 
   const wTitleTrim = String(w.title || "").trim();
   const wTitleSafe = wTitleTrim || w.pin || w.type;
+  const titlePos = getWidgetTitlePos(w);
+  const showInsideTitle = Boolean(wTitleTrim && titlePos === "inside");
+  const innerTitleHtml = showInsideTitle ? `<div class="w-inner-title">${esc(wTitleTrim)}</div>` : "";
 
   if(w.type==="switch"){
     const on = isTruthyPin(val);
@@ -7990,36 +8533,71 @@ function renderWidgetInner(st, w){
             </g>
             <circle cx="50" cy="50" r="10" fill="#fff" stroke="${on?'#059669':'#64748B'}" stroke-width="4"/>
           </svg>
-          ${wTitleTrim ? `<span class="sw-icon-title">${esc(wTitleTrim)}</span>` : ""}
+          ${showInsideTitle ? `<span class="sw-icon-title">${esc(wTitleTrim)}</span>` : ""}
           <span class="badge sw-icon-badge ${on?'badge-emerald':'badge-slate'}">${on?'ĐANG CHẠY':'ĐÃ DỪNG'}</span>
         </button>`;
     }
     if(style==="rocker"){
       return `
-        <button type="button" class="sw-rocker ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
-          <span class="rk-o">O</span><span class="rk-i">I</span>
-        </button>
-        <div style="font-size:11px;font-weight:700;margin-top:6px;color:${on?'#059669':'#64748B'};">${on?'BẬT (ON)':'TẮT (OFF)'}</div>`;
+        <button type="button" class="sw-rk-wrap ${showInsideTitle?'has-inside-title':''} ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
+          ${showInsideTitle ? `<span class="sw-rk-title">${esc(wTitleTrim)}</span>` : ""}
+          <span class="sw-rocker ${on?'on':''}"><span class="rk-o">O</span><span class="rk-i">I</span></span>
+          <span class="sw-rk-state ${on?'on':''}">${on?'BẬT (ON)':'TẮT (OFF)'}</span>
+        </button>`;
+    }
+    if(style==="rocker_v"){
+      return `
+        <button type="button" class="sw-rk-wrap ${showInsideTitle?'has-inside-title':''} ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
+          ${showInsideTitle ? `<span class="sw-rk-title">${esc(wTitleTrim)}</span>` : ""}
+          <span class="sw-rocker-v ${on?'on':''}"><span class="rkv-i">I</span><span class="rkv-o">O</span></span>
+          <span class="sw-rk-state ${on?'on':''}">${on?'BẬT (ON)':'TẮT (OFF)'}</span>
+        </button>`;
+    }
+    if(style==="rocker_3d"){
+      const faceTxt = showInsideTitle ? esc(wTitleTrim) : (on ? "ĐANG BẬT" : "ĐÃ TẮT");
+      return `
+        <button type="button" class="sw-rk-wrap ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
+          <span class="sw-rocker-3d ${on?'on':''}">
+            <span class="sw-rocker-3d-face">
+              <span class="sw-rk3d-led"></span>
+              <span class="sw-rk3d-txt">${faceTxt}</span>
+            </span>
+          </span>
+          <span class="sw-rk-state ${on?'on':''}">${on?'ON • I':'OFF • O'}</span>
+        </button>`;
+    }
+    if(style==="rocker_pill"){
+      return `
+        <button type="button" class="sw-rk-wrap ${showInsideTitle?'has-inside-title':''} ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
+          ${showInsideTitle ? `<span class="sw-rk-title">${esc(wTitleTrim)}</span>` : ""}
+          <span class="sw-rocker-pill ${on?'on':''}">
+            <span class="sw-rk-pill-thumb">${on?'I':'O'}</span>
+            <span class="sw-rk-pill-lbl">${on?'ON':'OFF'}</span>
+          </span>
+          <span class="sw-rk-state ${on?'on':''}">${on?'ĐANG BẬT':'ĐÃ TẮT'}</span>
+        </button>`;
     }
     if(style==="round"){
       return `
         <div class="sw-icon-wrap">
           <button type="button" class="sw-round ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">${renderIcon('power',26,'currentColor')}</button>
-          ${wTitleTrim ? `<div class="sw-icon-title">${esc(wTitleTrim)}</div>` : ""}
+          ${showInsideTitle ? `<div class="sw-icon-title">${esc(wTitleTrim)}</div>` : ""}
           <div class="sw-icon-state ${on?'on':''}">${on?'ĐANG BẬT':'TẮT'}</div>
         </div>`;
     }
     return `
       <button type="button" class="sw-card-btn ${on?'on':''}" onclick="togglePin('${w.pin}','${escJs(wTitleSafe)}')">
-        ${wTitleTrim ? `<span class="sw-card-title">${esc(wTitleTrim)}</span>` : ""}
+        <span class="sw-card-led"></span>
+        ${showInsideTitle ? `<span class="sw-card-title">${esc(wTitleTrim)}</span>` : ""}
         <span class="sw-card-state">${on?'ĐANG BẬT':'ĐÃ TẮT'}</span>
       </button>`;
   }
 
   if(w.type==="push"){
-    const pushContent = wTitleTrim
-      ? `<span class="push-btn-label">${esc(wTitleTrim)}</span>`
-      : ((w.icon && w.icon.kind !== "none") ? renderIcon(w.icon, 20, "#fff") : `<span class="push-btn-label"></span>`);
+    const hasCustomIco = Boolean(w.icon && w.icon.kind !== "none");
+    const pushContent = showInsideTitle
+      ? `${hasCustomIco ? renderIcon(w.icon, 16, "#fff") : ""}<span class="push-btn-label">${esc(wTitleTrim)}</span>`
+      : (hasCustomIco ? renderIcon(w.icon, 20, "#fff") : `<span class="push-btn-label">NHẤN</span>`);
     return `<button type="button" class="push-btn" onclick="pulsePin('${w.pin}','${escJs(wTitleSafe)}')">${pushContent}</button>`;
   }
 
@@ -8047,39 +8625,42 @@ function renderWidgetInner(st, w){
         const c = i>=10 ? "#EF4444" : (i>=7 ? "#F59E0B" : "#10B981");
         bars += `<div style="flex:1;height:22px;border-radius:3px;background:${i<lit?c:gTrkCol};"></div>`;
       }
-      return `<div style="width:100%;"><div style="display:flex;gap:3px;width:100%;margin-bottom:6px;">${bars}</div><div style="text-align:center;"><span class="val-big" style="font-size:22px;">${numTxt}</span><span class="val-unit">${esc(unit)}</span></div></div>`;
+      return `${innerTitleHtml}<div style="width:100%;"><div style="display:flex;gap:3px;width:100%;margin-bottom:5px;">${bars}</div><div style="text-align:center;"><span class="val-big" style="font-size:22px;">${numTxt}</span><span class="val-unit">${esc(unit)}</span></div></div>`;
     }
     if(style==="ring"){
       const r = 34, circ = 2*Math.PI*r, off = circ*(1-pct);
       return `
-        <div style="position:relative;width:100%;height:100%;max-width:86px;max-height:86px;display:flex;align-items:center;justify-content:center;">
-          <svg viewBox="0 0 82 82" style="width:100%;height:100%;transform:rotate(-90deg);">
+        ${innerTitleHtml}
+        <div class="g-ring-box" style="position:relative;width:100%;flex:1;min-height:0;max-width:118px;max-height:118px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 82 82" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;transform:rotate(-90deg);">
             <circle cx="41" cy="41" r="${r}" fill="none" stroke="${gTrkCol}" stroke-width="8"/>
-            <circle cx="41" cy="41" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
+            <circle class="g-arc-el" cx="41" cy="41" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
           </svg>
-          <div style="position:absolute;text-align:center;"><b style="font-size:15px;color:${gTxtCol};">${numTxt}</b><div style="font-size:10px;color:${gSubCol};">${esc(unit)}</div></div>
+          <div style="position:absolute;text-align:center;"><b class="g-num-el" style="font-size:17px;color:${gTxtCol};">${numTxt}</b><div style="font-size:10.5px;color:${gSubCol};">${esc(unit)}</div></div>
         </div>`;
     }
     if(style==="needle"){
       const angle = -135 + pct * 270;
       return `
-        <svg viewBox="0 0 120 96" style="width:100%;max-width:130px;height:100%;">
-          <path d="M 22 76 A 42 42 0 1 1 98 76" fill="none" stroke="${gTrkCol}" stroke-width="9" stroke-linecap="round"/>
-          <path d="M 22 76 A 42 42 0 1 1 98 76" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Math.round(pct*198)} 210"/>
-          <g transform="rotate(${angle} 60 54)">
-            <line x1="60" y1="54" x2="60" y2="20" stroke="${gTxtCol}" stroke-width="3" stroke-linecap="round"/>
+        ${innerTitleHtml}
+        <svg class="g-needle-svg" viewBox="0 0 120 92" preserveAspectRatio="xMidYMid meet" style="width:100%;flex:1;min-height:0;height:100%;max-width:176px;">
+          <path d="M 20 74 A 44 44 0 1 1 100 74" fill="none" stroke="${gTrkCol}" stroke-width="9.5" stroke-linecap="round"/>
+          <path class="g-arc-el" d="M 20 74 A 44 44 0 1 1 100 74" fill="none" stroke="${color}" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="${Math.round(pct*208)} 220"/>
+          <g class="g-ptr-el" transform="rotate(${angle} 60 52)">
+            <line x1="60" y1="52" x2="60" y2="17" stroke="${gTxtCol}" stroke-width="3.2" stroke-linecap="round"/>
           </g>
-          <circle cx="60" cy="54" r="5" fill="${gTxtCol}"/>
-          <text x="60" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="${gTxtCol}">${numTxt} <tspan font-size="10" fill="${gSubCol}">${esc(unit)}</tspan></text>
+          <circle cx="60" cy="52" r="5.5" fill="${gTxtCol}"/>
+          <text x="60" y="84" text-anchor="middle" font-size="17" font-weight="900" fill="${gTxtCol}"><tspan class="g-num-el">${numTxt}</tspan> <tspan font-size="11" font-weight="700" fill="${gSubCol}">${esc(unit)}</tspan></text>
         </svg>`;
     }
     // arc 180
     return `
-      <svg viewBox="0 0 120 76" style="width:100%;max-width:135px;height:100%;">
-        <path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="${gTrkCol}" stroke-width="11" stroke-linecap="round"/>
-        <path d="M 15 62 A 45 45 0 0 1 105 62" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.round(pct*142)} 150"/>
-        <text x="60" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="${gTxtCol}">${numTxt}</text>
-        <text x="60" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="${gSubCol}">${esc(unit)}</text>
+      ${innerTitleHtml}
+      <svg class="g-arc-svg" viewBox="0 0 120 74" preserveAspectRatio="xMidYMid meet" style="width:100%;flex:1;min-height:0;height:100%;max-width:180px;">
+        <path d="M 14 60 A 46 46 0 0 1 106 60" fill="none" stroke="${gTrkCol}" stroke-width="11" stroke-linecap="round"/>
+        <path class="g-arc-el" d="M 14 60 A 46 46 0 0 1 106 60" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.round(pct*145)} 155"/>
+        <text class="g-num-el" x="60" y="56" text-anchor="middle" font-size="19" font-weight="900" fill="${gTxtCol}">${numTxt}</text>
+        <text x="60" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="${gSubCol}">${esc(unit)}</text>
       </svg>`;
   }
 
@@ -8233,8 +8814,8 @@ function renderWidgetInner(st, w){
       ? (isValidNumPin(val) ? Number(val).toFixed(1) : esc(typeof val === "object" ? JSON.stringify(val) : val))
       : "0.0";
     const unit = w.unit || "";
-    if(style==="led7") return `<div class="val-led7">${num}<span style="font-size:13px;margin-left:4px;color:#86EFAC;">${esc(unit)}</span></div>`;
-    if(style==="badge") return `<span class="badge badge-sky" style="font-size:18px;padding:8px 14px;">${num} ${esc(unit)}</span>`;
+    if(style==="led7") return `<div class="val-led7">${showInsideTitle ? `<div class="val-led7-inner-lbl">${esc(wTitleTrim)}</div>` : ""}${num}<span style="font-size:13px;margin-left:4px;color:#86EFAC;">${esc(unit)}</span></div>`;
+    if(style==="badge") return `<span class="badge badge-sky" style="font-size:16px;padding:7px 12px;flex-direction:column;gap:2px;">${showInsideTitle ? `<span style="font-size:9.5px;opacity:.85;text-transform:uppercase;">${esc(wTitleTrim)}</span>` : ""}<span>${num} ${esc(unit)}</span></span>`;
     if(style==="trend"){
       let trCls = "badge-emerald", trTxt = "● Ổn định";
       const hPts = (st.history && Array.isArray(st.history[w.pin])) ? normalizeHistPoints(st.history[w.pin]) : [];
@@ -8243,11 +8824,28 @@ function renderWidgetInner(st, w){
         if(diff > 0.15){ trCls = "badge-amber"; trTxt = `▲ +${diff.toFixed(1)}`; }
         else if(diff < -0.15){ trCls = "badge-sky"; trTxt = `▼ ${diff.toFixed(1)}`; }
       }
-      return `<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span> <span class="badge ${trCls}">${trTxt}</span></div>`;
+      return `${innerTitleHtml}<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span> <span class="badge ${trCls}">${trTxt}</span></div>`;
     }
-    return `<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span></div>`;
+    return `${innerTitleHtml}<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span></div>`;
   }
 
+  if(w.type==="hmi"){
+    const depN = Number(document.getElementById("ewHmiTankDepth")?.value);
+    const pPin = String(document.getElementById("ewHmiPressPin")?.value || w.pin || "V14").trim().toUpperCase();
+    w.hmiCfg = {
+      well1Pin:   String(document.getElementById("ewHmiWell1")?.value || "").trim().toUpperCase(),
+      well2Pin:   String(document.getElementById("ewHmiWell2")?.value || "").trim().toUpperCase(),
+      tankPin:    String(document.getElementById("ewHmiTankPin")?.value || "").trim().toUpperCase(),
+      volPin:     String(document.getElementById("ewHmiVolPin")?.value || "").trim().toUpperCase(),
+      tankMode:   document.getElementById("ewHmiTankMode")?.value === "pct" ? "pct" : "cm",
+      tankDepth:  (!isNaN(depN) && depN > 0) ? depN : 330,
+      pressPin:   pPin,
+      pressUnit:  String(document.getElementById("ewHmiPressUnit")?.value || "bar").trim() || "bar",
+      c2Pump1Pin: String(document.getElementById("ewHmiC2P1")?.value || "").trim().toUpperCase(),
+      c2Pump2Pin: String(document.getElementById("ewHmiC2P2")?.value || "").trim().toUpperCase()
+    };
+    if(pPin) w.pin = pPin;
+  }
   if(w.type==="led"){
     const on = isTruthyPin(val);
     const col = ["red","emerald","amber"].includes(w.color) ? w.color : "red";
@@ -8256,17 +8854,18 @@ function renderWidgetInner(st, w){
     if(style==="pill"){
       const bCls = on ? (col==="red" ? "badge-red" : (col==="amber" ? "badge-amber" : "badge-emerald")) : "badge-slate";
       const lblOn = col === "emerald" ? "● ĐANG HOẠT ĐỘNG" : "● CẢNH BÁO / BẬT";
-      return `<span class="badge ${bCls}" style="font-size:12px;padding:6px 12px;">${on ? lblOn : "○ BÌNH THƯỜNG"}</span>`;
+      return `<span class="badge ${bCls}" style="font-size:12px;padding:6px 12px;flex-direction:column;gap:2px;">${showInsideTitle ? `<span style="font-size:9.5px;opacity:.9;text-transform:uppercase;">${esc(wTitleTrim)}</span>` : ""}<span>${on ? lblOn : "○ BÌNH THƯỜNG"}</span></span>`;
     }
     if(style==="beacon"){
       return `
-        <svg viewBox="0 0 40 40" class="${on?'beacon-on':''}" style="width:100%;max-width:42px;max-height:70%;height:auto;">
+        ${innerTitleHtml}
+        <svg viewBox="0 0 40 40" class="${on?'beacon-on':''}" style="width:100%;max-width:42px;max-height:66%;height:auto;">
           <rect x="8" y="30" width="24" height="6" rx="2" fill="#334155"/>
           <path d="M12 30 V16 A8 8 0 0 1 28 16 V30 Z" fill="${on?hexOn:'#CBD5E1'}" stroke="#64748B" stroke-width="2"/>
         </svg>
         <div style="font-size:10px;font-weight:800;color:${on?txtOn:'#64748B'};">${on?(col==='emerald'?'ĐANG BẬT':'BÁO ĐỘNG'):'AN TOÀN'}</div>`;
     }
-    return `<div class="led-orb ${on?'on-'+col:''}"></div><div style="font-size:10px;font-weight:700;margin-top:4px;color:${on?'var(--text)':'var(--muted)'};">${on?'BẬT':'TẮT'}</div>`;
+    return `${innerTitleHtml}<div class="led-orb ${on?'on-'+col:''}"></div><div style="font-size:10px;font-weight:700;margin-top:4px;color:${on?'var(--text)':'var(--muted)'};">${on?'BẬT':'TẮT'}</div>`;
   }
 
   if(w.type==="slider"){
@@ -8495,6 +9094,107 @@ function renderWidgetInner(st, w){
         <div class="clk-time">${esc(timeStr)}</div>
         ${showDate && isInlineRow ? `<span class="clk-sep">•</span>` : ""}
         ${showDate ? `<div class="clk-date">${esc(subStr)}</div>` : ""}
+      </div>`;
+  }
+
+  if(w.type==="hmi"){
+    const hc = getHmiCfg(w);
+    const pins = (st && st.pins) ? st.pins : {};
+    const tk = cachedThemeTokens || resolveActiveThemeTokens();
+    const isDk = !!tk.dark;
+
+    const w1On = hc.well1Pin ? isTruthyPin(pins[hc.well1Pin]) : false;
+    const w2On = hc.well2Pin ? isTruthyPin(pins[hc.well2Pin]) : false;
+    const wellRunning = w1On || w2On;
+    const wellCnt = (w1On ? 1 : 0) + (w2On ? 1 : 0);
+
+    const rawTank = hc.tankPin ? pins[hc.tankPin] : null;
+    const hasTank = isValidNumPin(rawTank);
+    const tankNum = hasTank ? Number(rawTank) : 0;
+    const tankPct = hasTank
+      ? Math.max(0, Math.min(100, hc.tankMode === "pct" ? tankNum : (hc.tankDepth > 0 ? (tankNum / hc.tankDepth) * 100 : 0)))
+      : 0;
+    const tankPctTxt = hasTank ? (Math.round(tankPct) + "%") : "--%";
+    const rawVol = hc.volPin ? pins[hc.volPin] : null;
+    const tankSubTxt = isValidNumPin(rawVol)
+      ? `${Math.round(Number(rawVol))} m³`
+      : (hasTank ? (hc.tankMode === "cm" ? `${Math.round(tankNum)} cm` : `${Math.round(tankPct)}%`) : (hc.tankPin || "BỂ"));
+
+    const rawPress = hc.pressPin ? pins[hc.pressPin] : null;
+    const hasPress = isValidNumPin(rawPress);
+    const pressNum = hasPress ? Number(rawPress) : 0;
+    const pressTxt = hasPress ? `${pressNum.toFixed(2)} ${esc(hc.pressUnit)}` : `-- ${esc(hc.pressUnit)}`;
+
+    const c2p1On = hc.c2Pump1Pin ? isTruthyPin(pins[hc.c2Pump1Pin]) : false;
+    const c2p2On = hc.c2Pump2Pin ? isTruthyPin(pins[hc.c2Pump2Pin]) : false;
+    const hasC2Pins = Boolean(hc.c2Pump1Pin || hc.c2Pump2Pin);
+    const netRunning = hasC2Pins ? (c2p1On || c2p2On) : (hasPress && pressNum > 0.3);
+    const c2Cnt = (c2p1On ? 1 : 0) + (c2p2On ? 1 : 0);
+
+    const nodeBg = isDk ? "#132238" : "#FFFFFF";
+    const nodeIdleBd = isDk ? "#334155" : "#CBD5E1";
+    const pipeBg = isDk ? "#1E293B" : "#CBD5E1";
+    const txtCol = isDk ? "#F1F5F9" : "#0F172A";
+    const subCol = isDk ? "#94A3B8" : "#64748B";
+    const cFlow1 = "#06B6D4";
+    const cFlow2 = "#10B981";
+    const waterFillH = Math.max(0, Math.min(34, Math.round((tankPct / 100) * 34)));
+    const waterY = 50 - waterFillH;
+    const wellLabel = wellRunning ? (wellCnt === 2 ? "2 BƠM CHẠY" : (w1On ? "G1 CHẠY" : "G2 CHẠY")) : "ĐÃ DỪNG";
+    const netSub = hasC2Pins
+      ? (netRunning ? (c2Cnt === 2 ? "C2: 2 BƠM" : (c2p1On ? "C2: BƠM 1" : "C2: BƠM 2")) : "C2: DỪNG")
+      : (hc.pressPin || "ÁP LỰC");
+
+    const topMeta = style === "compact" ? "" : `
+      <div class="hmi-top-meta">
+        <span style="color:${isDk?'#7DD3FC':'#0369A1'};">${esc(hc.well1Pin||'--')}${hc.well2Pin?'/'+esc(hc.well2Pin):''} → ${esc(hc.tankPin||'--')} → ${esc(hc.pressPin||'--')}</span>
+        <span style="color:${(wellRunning||netRunning)?'#10B981':subCol};">● ${(wellRunning||netRunning)?'ĐANG CẤP NƯỚC':'CHỜ LỆNH'}</span>
+      </div>`;
+
+    return `
+      ${innerTitleHtml}
+      <div class="hmi-wrap">
+        ${topMeta}
+        <svg class="hmi-svg" viewBox="0 0 340 62" preserveAspectRatio="xMidYMid meet">
+          <!-- Ống 1: Giếng -> Bể chứa -->
+          <rect x="80" y="27" width="46" height="8" rx="3" fill="${pipeBg}"/>
+          ${wellRunning ? `
+            <line x1="82" y1="31" x2="124" y2="31" stroke="${cFlow1}" stroke-width="4" stroke-linecap="round" class="hmi-flow-anim"/>
+            <polygon points="101,25 110,31 101,37" fill="#38BDF8"/>
+          ` : `
+            <polygon points="101,26 108,31 101,36" fill="${isDk?'#475569':'#94A3B8'}"/>
+          `}
+
+          <!-- Ống 2: Bể chứa -> Mạng lưới / Áp lực -->
+          <rect x="210" y="27" width="46" height="8" rx="3" fill="${pipeBg}"/>
+          ${netRunning ? `
+            <line x1="212" y1="31" x2="254" y2="31" stroke="${cFlow2}" stroke-width="4" stroke-linecap="round" class="hmi-flow-anim"/>
+            <polygon points="231,25 240,31 231,37" fill="#34D399"/>
+          ` : `
+            <polygon points="231,26 238,31 231,36" fill="${isDk?'#475569':'#94A3B8'}"/>
+          `}
+
+          <!-- Cụm 1: GIẾNG (V2/V3) -->
+          <rect x="2" y="6" width="80" height="50" rx="8" fill="${nodeBg}" stroke="${wellRunning?'#10B981':nodeIdleBd}" stroke-width="${wellRunning?'2':'1.4'}"/>
+          <circle cx="14" cy="17" r="4" fill="${w1On?'#10B981':(isDk?'#334155':'#CBD5E1')}"/>
+          <circle cx="25" cy="17" r="4" fill="${w2On?'#10B981':(isDk?'#334155':'#CBD5E1')}"/>
+          <text x="53" y="20" text-anchor="middle" font-size="8.5" font-weight="800" fill="${txtCol}">GIẾNG</text>
+          <text x="42" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="${wellRunning?'#10B981':subCol}">${wellLabel}</text>
+          <text x="42" y="49" text-anchor="middle" font-size="7.5" font-weight="700" fill="${subCol}">${esc(hc.well1Pin||'--')}${hc.well2Pin?' • '+esc(hc.well2Pin):''}</text>
+
+          <!-- Cụm 2: BỂ CHỨA (V26/V25) -->
+          <rect x="124" y="6" width="88" height="50" rx="8" fill="${nodeBg}" stroke="${tk.primary}" stroke-width="1.8"/>
+          ${waterFillH > 0 ? `<rect x="126" y="${waterY}" width="84" height="${waterFillH}" rx="5" fill="${isDk?'rgba(6,182,212,.38)':'rgba(56,189,248,.32)'}"/>` : ""}
+          <text x="168" y="19" text-anchor="middle" font-size="8" font-weight="800" fill="${txtCol}">BỂ CHỨA</text>
+          <text x="168" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="${isDk?'#E0F2FE':'#0369A1'}">${tankPctTxt}</text>
+          <text x="168" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="${subCol}">${esc(tankSubTxt)}</text>
+
+          <!-- Cụm 3: ÁP LỰC / MẠNG LƯỚI (V14) -->
+          <rect x="254" y="6" width="84" height="50" rx="8" fill="${nodeBg}" stroke="${netRunning?cFlow2:nodeIdleBd}" stroke-width="${netRunning?'2':'1.4'}"/>
+          <text x="296" y="19" text-anchor="middle" font-size="8" font-weight="800" fill="${txtCol}">ÁP LỰC</text>
+          <text x="296" y="36" text-anchor="middle" font-size="12.5" font-weight="900" fill="${isDk?'#38BDF8':'#0284C7'}">${pressTxt}</text>
+          <text x="296" y="50" text-anchor="middle" font-size="7.5" font-weight="700" fill="${netRunning?'#10B981':subCol}">${esc(netSub)}</text>
+        </svg>
       </div>`;
   }
 
@@ -10353,6 +11053,7 @@ function handleAppForegroundResume(reason="resume"){
 }
 
 document.addEventListener("visibilitychange", ()=>{
+  document.documentElement.classList.toggle("app-paused", !!document.hidden);
   if(!document.hidden && currentUser){
     handleAppForegroundResume("visibility");
   }
@@ -11878,12 +12579,12 @@ window.mergeAllTabs = function(){
 window.openAddWidgetModal = function(){
   const ctrl = WIDGET_TYPES.filter(w=>w.cat==="ctrl");
   const mon = WIDGET_TYPES.filter(w=>w.cat==="mon");
-  showModal("Kho 17 Widget chuẩn Blynk", `
+  showModal("Kho 18 Widget chuẩn SCADA & Blynk", `
     <div style="font-size:12px;font-weight:800;color:#0369A1;margin-bottom:6px;">ĐIỀU KHIỂN (8)</div>
     <div class="style-grid" style="margin-bottom:14px;">
       ${ctrl.map(w=>`<button type="button" class="style-opt" onclick="addWidgetType('${w.type}')">${renderIcon(w.icon,18,'#0284C7')}<div style="margin-top:4px;">${w.name}</div></button>`).join("")}
     </div>
-    <div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:6px;">GIÁM SÁT &amp; HIỂN THỊ (9)</div>
+    <div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:6px;">GIÁM SÁT &amp; HIỂN THỊ (10)</div>
     <div class="style-grid">
       ${mon.map(w=>`<button type="button" class="style-opt" onclick="addWidgetType('${w.type}')">${renderIcon(w.icon,18,'#10B981')}<div style="margin-top:4px;">${w.name}</div></button>`).join("")}
     </div>
@@ -11897,7 +12598,7 @@ window.addWidgetType = function(type){
   let maxY = 0; tab.widgets.forEach(w=>{ if(w.y+w.h>maxY) maxY=w.y+w.h; });
   const nw = {
     id: uid("w"), type, title: spec.name.toUpperCase(),
-    pin: type==="stepper"?"V6":(type==="subpage"?"SUB_TIME":(type==="chart"?"V14":(type==="timer"?"V18":(type==="clock"?"V9":(type==="tank"?"V26":(type==="gauge"?"V14":(type==="value"?"V20":(type==="push"?"V8":(type==="menu"?"V5":(type==="segmented"?"V4":(type==="terminal"?"V10":"V0"))))))))))),
+    pin: type==="hmi"?"V14":(type==="stepper"?"V6":(type==="subpage"?"SUB_TIME":(type==="chart"?"V14":(type==="timer"?"V18":(type==="clock"?"V9":(type==="tank"?"V26":(type==="gauge"?"V14":(type==="value"?"V20":(type==="push"?"V8":(type==="menu"?"V5":(type==="segmented"?"V4":(type==="terminal"?"V10":"V0")))))))))))),
     x:0, y:maxY, w:spec.defW, h:spec.defH,
     style: spec.defStyle, min:0, max:type==="gauge"?6:(type==="slider"?50:(type==="stepper"?40:100)), step:type==="stepper"?1:1,
     unit: type==="chart"?"bar":(type==="gauge"?"bar":(type==="value"?"A":(type==="tank"?"cm":(type==="stepper"?"A":(type==="slider"?"Hz":""))))),
@@ -11906,6 +12607,7 @@ window.addWidgetType = function(type){
     showSec: type==="clock" ? true : undefined,
     showDate: type==="clock" ? true : undefined,
     tankCfg: type==="tank" ? {showVol:true, showCap:true, showRem:true, showDepth:true, showPct:true, inputMode:"cm", capacity:186, depth:330, volPin:"V25", capPin:"", remPin:"", depthPin:"V26"} : undefined,
+    hmiCfg: type==="hmi" ? autoDetectHmiCfgForStation(info.station) : undefined,
     chartSeries: type==="chart" ? [{label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true}] : undefined,
     chartAutoScale: type==="chart" ? true : undefined,
     chartRange: type==="chart" ? "1m" : undefined,
@@ -11945,13 +12647,25 @@ window.openEditWidgetModal = function(wid){
 
   window._ewWidgetType = w.type;
   window._ewSourceTabId = tab.id;
+  window._ewTitlePos = getWidgetTitlePos(w);
   window._ewTitleManual = !isDefaultWidgetTitleName(w.title);
   window._ewAutoUnitSet = false;
   window._ewLastAutoPin = String(w.pin || "").trim().toUpperCase();
   const _ewCatCount = Object.keys(getStationPinCatalog(info.station)).length;
 
   showModal(`Cấu hình Widget — ${w.title || w.pin || w.type}`, `
-    <div class="input-group"><label>Tiêu đề Widget / Tên nút <span style="font-weight:500;color:#64748B;">(tự nhận từ code, sửa tự do • trống = ẩn)</span></label><input id="ewTitle" value="${esc(w.title||'')}" placeholder="Nhập tên nút hoặc chọn chân V bên dưới..." oninput="onEditWidgetTitleManualInput()"></div>
+    <div class="input-group">
+      <label>Tiêu đề Widget / Tên nút <span style="font-weight:500;color:#64748B;">(tự nhận từ code, sửa tự do • trống = ẩn)</span></label>
+      <input id="ewTitle" value="${esc(w.title||'')}" placeholder="Nhập tên nút hoặc chọn chân V bên dưới..." oninput="onEditWidgetTitleManualInput()">
+      <div style="margin-top:7px;">
+        <div style="font-size:10.5px;font-weight:700;color:#64748B;">Vị trí tiêu đề</div>
+        <div class="ew-tpos-grid" id="ewTitlePosGrid">
+          <button type="button" class="ew-tpos-btn ${window._ewTitlePos==='top'?'active':''}" data-tpos="top" onclick="selectEwTitlePos('top')">⬆ Bên trên</button>
+          <button type="button" class="ew-tpos-btn ${window._ewTitlePos==='inside'?'active':''}" data-tpos="inside" onclick="selectEwTitlePos('inside')">▣ Bên trong nút</button>
+          <button type="button" class="ew-tpos-btn ${window._ewTitlePos==='bottom'?'active':''}" data-tpos="bottom" onclick="selectEwTitlePos('bottom')">⬇ Bên dưới</button>
+        </div>
+      </div>
+    </div>
     <div class="flex gap-8">
       <div class="input-group" style="flex:1;"><label id="ewPinLbl">${isSubpageWidget?'Mã Trang phụ / Nhánh JSON (VD: SUB_TIME, SUB_FLOW)':(isStepperWidget && curStepperCfg.mode==='dual_same'?'Chân Pin chung MIN &amp; MAX (VD: V11)':(isStepperWidget && curStepperCfg.mode==='dual_split'?'Chân Pin Mức thấp — MIN (VD: V11)':'Chân Pin (VD: V0, V1, V14)'))}</label><input id="ewPin" value="${esc(w.pin||'')}" style="text-transform:uppercase;font-weight:800;font-family:monospace;" oninput="onEditWidgetPinInput()"></div>
       <div class="input-group" style="flex:1;"><label>${isSubpageWidget?'Nhãn nút bấm (để trống = Mở chi tiết)':'Đơn vị (A, bar, %, Hz)'}</label><input id="ewUnit" value="${esc(isSubpageWidget?(curSubCfg.btnText||''):(w.unit||''))}" placeholder="${isSubpageWidget?'VD: 📊 Xem giờ chạy →':''}" oninput="onEditWidgetUnitManualInput()"></div>
@@ -12070,6 +12784,45 @@ window.openEditWidgetModal = function(wid){
           <button type="button" class="btn btn-emerald btn-sm" onclick="addEditChartSeries()">+ Thêm</button>
         </div>
       </div>`:""}
+    ${w.type==="hmi" ? (()=>{ const hc = getHmiCfg(w); return `
+      <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;padding:10px;border-radius:12px;">
+        <div class="flex-between gap-6" style="margin-bottom:8px;flex-wrap:wrap;">
+          <label style="margin:0;color:#0369A1;">🔌 Gán chân V cho Sơ đồ HMI mini</label>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:10.5px;background:#fff;" onclick="autoFillEditHmiPins()">⚡ Tự nhận diện chân V</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:#0F172A;margin-bottom:4px;">1. Cụm Giếng (Bơm Cấp 1 — kích hoạt mũi tên vào bể)</div>
+        <div class="flex gap-8" style="margin-bottom:8px;">
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Giếng 1</label><input id="ewHmiWell1" value="${esc(hc.well1Pin)}" placeholder="V2" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Giếng 2 (tùy chọn)</label><input id="ewHmiWell2" value="${esc(hc.well2Pin)}" placeholder="V3" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:#0F172A;margin-bottom:4px;">2. Cụm Bể chứa nước</div>
+        <div class="flex gap-8" style="margin-bottom:6px;">
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Mực nước</label><input id="ewHmiTankPin" value="${esc(hc.tankPin)}" placeholder="V26" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Thể tích (m³)</label><input id="ewHmiVolPin" value="${esc(hc.volPin)}" placeholder="V25" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+        </div>
+        <div class="flex gap-8" style="margin-bottom:8px;">
+          <div class="input-group" style="flex:1;margin-bottom:0;">
+            <label style="font-size:10.5px;">Đơn vị tín hiệu bể</label>
+            <select id="ewHmiTankMode" style="padding:6px 8px;font-size:12px;font-weight:700;">
+              <option value="cm" ${hc.tankMode!=='pct'?'selected':''}>Chiều cao (cm)</option>
+              <option value="pct" ${hc.tankMode==='pct'?'selected':''}>Phần trăm (%)</option>
+            </select>
+          </div>
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Độ sâu bể (cm)</label><input id="ewHmiTankDepth" type="number" step="1" value="${hc.tankDepth}" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:#0F172A;margin-bottom:4px;">3. Cụm Áp lực &amp; Bơm Cấp 2 (kích hoạt mũi tên ra mạng lưới)</div>
+        <div class="flex gap-8" style="margin-bottom:6px;">
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Áp lực</label><input id="ewHmiPressPin" value="${esc(hc.pressPin)}" placeholder="V14" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Đơn vị áp lực</label><input id="ewHmiPressUnit" value="${esc(hc.pressUnit)}" placeholder="bar" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
+        </div>
+        <div class="flex gap-8">
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Bơm C2 - 1</label><input id="ewHmiC2P1" value="${esc(hc.c2Pump1Pin)}" placeholder="V0" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+          <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:10.5px;">Pin Bơm C2 - 2</label><input id="ewHmiC2P2" value="${esc(hc.c2Pump2Pin)}" placeholder="V1" style="padding:6px 8px;font-size:12px;font-weight:800;font-family:monospace;text-transform:uppercase;"></div>
+        </div>
+        <div style="font-size:10px;color:#475569;margin-top:6px;line-height:1.35;">
+          💡 Nếu để trống 2 chân Bơm C2, mũi tên ra mạng lưới sẽ tự chạy khi Áp lực &gt; 0.3. Bạn có thể sửa bất kỳ chân V nào nếu mạch dùng chân khác.
+        </div>
+      </div>`; })() : ""}
     ${w.type==="tank" ? (()=>{ const tc = getTankCfg(w); return `
       <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;padding:10px;border-radius:12px;">
         <label style="color:#0369A1;margin-bottom:8px;">Mục hiển thị quanh Bể chứa (Tick để bật)</label>
@@ -12867,6 +13620,30 @@ window.loadStepperDualPreset = function(kind){
   if(chk) chk.checked = true;
   updateStepperPathHint();
 };
+window.autoFillEditHmiPins = function(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const det = autoDetectHmiCfgForStation(info.station);
+  const setV = (id, v) => { const el = document.getElementById(id); if(el) el.value = v; };
+  setV("ewHmiWell1", det.well1Pin);
+  setV("ewHmiWell2", det.well2Pin);
+  setV("ewHmiTankPin", det.tankPin);
+  setV("ewHmiVolPin", det.volPin);
+  setV("ewHmiTankMode", det.tankMode);
+  setV("ewHmiTankDepth", det.tankDepth);
+  setV("ewHmiPressPin", det.pressPin);
+  setV("ewHmiPressUnit", det.pressUnit);
+  setV("ewHmiC2P1", det.c2Pump1Pin);
+  setV("ewHmiC2P2", det.c2Pump2Pin);
+  setV("ewPin", det.pressPin);
+  showToast(`⚡ Đã tự nhận diện: Giếng ${det.well1Pin}/${det.well2Pin} • Bể ${det.tankPin} • Áp lực ${det.pressPin}`);
+};
+window.selectEwTitlePos = function(pos){
+  window._ewTitlePos = ["top","inside","bottom"].includes(pos) ? pos : "top";
+  document.querySelectorAll("#ewTitlePosGrid .ew-tpos-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-tpos") === window._ewTitlePos);
+  });
+};
 window.selectWStyle = function(sid, btn){
   window._editStyle = sid;
   document.querySelectorAll("#ewStyleGrid .style-opt").forEach(b=>b.classList.remove("active"));
@@ -12881,6 +13658,7 @@ window.saveEditWidget = function(wid){
   const w = tab.widgets.find(x=>x.id===wid);
   if(!w) return;
   w.title = document.getElementById("ewTitle").value.trim();
+  w.titlePos = ["top","inside","bottom"].includes(window._ewTitlePos) ? window._ewTitlePos : getWidgetTitlePos(w);
   w.pin = document.getElementById("ewPin").value.trim().toUpperCase() || w.pin;
   w.unit = document.getElementById("ewUnit").value.trim();
   if(w.pin && w.title && !isDefaultWidgetTitleName(w.title)){
@@ -14394,59 +15172,257 @@ window.clearWidgetColorField = function(pickId, hidId, defPick){
   if(p) p.value = defPick;
 };
 
-window.openThemeModal = function(){
+let _themeDraft = null;
+
+function initThemeDraftFromCurrent(){
+  const cur = getAppThemeState();
+  _themeDraft = {
+    mode: cur.mode || "preset",
+    presetId: cur.presetId || "modern_kwa",
+    autoPreviewId: cur.autoPreviewId || "",
+    widgetStyle: cur.widgetStyle || "card",
+    radius: Number(cur.radius || 16),
+    fxEnabled: cur.fxEnabled !== false,
+    custom: Object.assign({ dark:false, primary:"#0284C7", header:"#0D3B66", bg:"#EEF4FA" }, cur.custom || {})
+  };
+  return _themeDraft;
+}
+
+function getThemeSurfacePreviewStyles(tk, wStyle, rad){
+  const isDark = !!tk.dark;
+  const wRad = Math.max(8, Number(rad || 16) - 4);
+  if(wStyle === "scada"){
+    return {
+      cardBg: isDark ? "#111D2B" : "#F8FAFC",
+      cardBd: isDark ? "1px solid #1F354D" : "1px solid #CBD5E1",
+      cardTop: `2.5px solid ${tk.primary}`,
+      cardShadow: isDark ? "0 2px 8px rgba(0,0,0,.35)" : "0 2px 5px rgba(15,23,42,.06)",
+      wRad
+    };
+  }
+  if(wStyle === "glass"){
+    return {
+      cardBg: isDark ? "linear-gradient(155deg,rgba(24,40,66,.86),rgba(15,23,42,.76))" : "linear-gradient(155deg,rgba(255,255,255,.88),rgba(240,249,255,.72))",
+      cardBd: isDark ? "1.5px solid rgba(148,163,184,.28)" : "1.5px solid rgba(255,255,255,.95)",
+      cardTop: "",
+      cardShadow: isDark ? "0 5px 14px rgba(0,0,0,.3)" : "0 5px 14px rgba(3,105,161,.12)",
+      wRad
+    };
+  }
+  if(wStyle === "bento"){
+    return {
+      cardBg: isDark ? "#111827" : "#FFFFFF",
+      cardBd: isDark ? "1px solid #1F2937" : "1px solid #E5E7EB",
+      cardTop: "",
+      cardShadow: isDark ? "0 3px 10px rgba(0,0,0,.28)" : "0 2px 6px rgba(15,23,42,.04)",
+      wRad
+    };
+  }
+  if(wStyle === "neumorph"){
+    return {
+      cardBg: isDark ? "#162032" : "#E6ECF4",
+      cardBd: isDark ? "1px solid rgba(255,255,255,.08)" : "1px solid rgba(255,255,255,.85)",
+      cardTop: "",
+      cardShadow: isDark ? "4px 4px 10px rgba(0,0,0,.48),-3px -3px 8px rgba(51,65,85,.22)" : "4px 4px 9px #C3CFE0,-4px -4px 8px #FFFFFF",
+      wRad
+    };
+  }
+  if(wStyle === "flat"){
+    return {
+      cardBg: "transparent",
+      cardBd: "1px dashed rgba(148,163,184,.28)",
+      cardTop: "",
+      cardShadow: "none",
+      wRad
+    };
+  }
+  return {
+    cardBg: isDark ? "rgba(19,31,51,.95)" : "#FFFFFF",
+    cardBd: isDark ? "1px solid rgba(51,65,85,.72)" : "1px solid rgba(203,213,225,.6)",
+    cardTop: "",
+    cardShadow: isDark ? "0 4px 12px rgba(0,0,0,.28)" : "0 3px 10px rgba(15,23,42,.06)",
+    wRad
+  };
+}
+
+function renderThemeLivePreviewHtml(draft){
+  const tk = resolveActiveThemeTokens(draft);
+  const isDark = !!tk.dark;
+  const wStyle = draft.widgetStyle || "card";
+  const surf = getThemeSurfacePreviewStyles(tk, wStyle, draft.radius);
+  const txtCol = isDark ? "#F1F5F9" : "#0F172A";
+  const subCol = isDark ? "#94A3B8" : "#64748B";
+  const trkCol = isDark ? "#1E293B" : "#E2E8F0";
+  const tabBg = isDark ? "#0F172A" : "#FFFFFF";
+  const tabIdleBg = isDark ? "#1E293B" : "#F1F5F9";
+  const tabIdleCol = isDark ? "#94A3B8" : "#475569";
+  const cardInline = `background:${surf.cardBg};border:${surf.cardBd};${surf.cardTop ? ("border-top:" + surf.cardTop + ";") : ""}box-shadow:${surf.cardShadow};border-radius:${surf.wRad}px;`;
+  const wStyleLabels = { card:"Thẻ nổi", scada:"SCADA HMI", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", flat:"Không khung" };
+
+  return `
+    <div class="theme-live-head">
+      <span style="font-size:11px;font-weight:900;color:var(--primary-d);text-transform:uppercase;">👁 Xem trước trực tiếp + Widget</span>
+      <span class="theme-live-badge" style="background:${tk.primarySoft};color:${isDark ? '#E0F2FE' : tk.primaryD};border:1px solid ${tk.primarySoftBorder};">${esc(tk.label)} • ${wStyleLabels[wStyle] || "Thẻ nổi"}</span>
+    </div>
+    <div class="tpv-phone" style="background:${tk.bg};background-image:${tk.bgGrad || 'none'};">
+      <div class="tpv-topbar" style="background:${tk.topbarBg};">
+        <div>
+          <div style="font-size:12px;font-weight:900;line-height:1.15;">Trạm 3 — BPT</div>
+          <div style="font-size:9px;color:#A7F3D0;font-weight:700;">● Đang kết nối • AUTO</div>
+        </div>
+        <span style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);">${wStyle === 'scada' ? 'HMI' : (isDark ? 'DARK' : 'LIVE')}</span>
+      </div>
+      <div class="tpv-tabs" style="background:${tabBg};border-bottom:1px solid ${isDark?'#1E293B':'#E2E8F0'};">
+        <span class="tpv-tab" style="background:${tabIdleBg};color:${tabIdleCol};">Màn hình chính</span>
+        <span class="tpv-tab" style="background:${tk.primary};color:#FFFFFF;">Bơm cấp 1</span>
+        <span class="tpv-tab" style="background:${tabIdleBg};color:${tabIdleCol};">Bơm cấp 2</span>
+      </div>
+      <div class="tpv-grid">
+        <div class="tpv-w" style="${cardInline}">
+          <div class="tpv-w-lbl" style="color:${subCol};">ÁP LỰC (V14)</div>
+          <svg viewBox="0 0 100 56" style="width:76px;height:42px;display:block;">
+            <path d="M 14 48 A 36 36 0 0 1 86 48" fill="none" stroke="${trkCol}" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 14 48 A 36 36 0 0 1 86 48" fill="none" stroke="${tk.primary}" stroke-width="8" stroke-linecap="round" stroke-dasharray="60 120"/>
+            <text x="50" y="45" text-anchor="middle" font-size="14" font-weight="900" fill="${txtCol}">2.45</text>
+            <text x="50" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="${subCol}">bar</text>
+          </svg>
+        </div>
+        <div class="tpv-w" style="${cardInline}">
+          <div class="tpv-w-lbl" style="color:${subCol};">BỂ CHỨA (V26)</div>
+          <div class="tpv-w-val" style="color:${tk.primary};">76%</div>
+          <div style="width:84%;height:7px;border-radius:999px;background:${trkCol};overflow:hidden;">
+            <div style="width:76%;height:100%;background:${tk.primary};border-radius:999px;"></div>
+          </div>
+          <div style="font-size:8.5px;font-weight:700;color:${subCol};">141 / 186 m³</div>
+        </div>
+        <div class="tpv-w" style="${cardInline}">
+          <div style="width:24px;height:24px;border-radius:50%;background:${isDark?'#064E3B':'#ECFDF5'};border:2px solid #10B981;display:flex;align-items:center;justify-content:center;color:#10B981;font-size:12px;font-weight:900;">✦</div>
+          <div class="tpv-w-lbl" style="color:${txtCol};">BƠM GIẾNG 1</div>
+          <span class="tpv-w-pill" style="background:${isDark?'rgba(16,185,129,.22)':'#D1FAE5'};color:${isDark?'#6EE7B7':'#047857'};">ĐANG CHẠY • 11.4A</span>
+        </div>
+        <div class="tpv-w" style="${cardInline}">
+          <div class="tpv-w-lbl" style="color:${txtCol};">MÁY NÉN 1</div>
+          <div class="tpv-rk" style="background:${isDark?'#0F172A':'#CBD5E1'};border-color:${isDark?'#334155':'#94A3B8'};">
+            <span style="background:${isDark?'#1E293B':'#F8FAFC'};color:#94A3B8;">O</span>
+            <span style="background:#10B981;color:#FFFFFF;">I</span>
+          </div>
+          <div style="font-size:8.5px;font-weight:800;color:#10B981;">BẬT (ON)</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function updateThemePreviewBoxInPlace(){
+  const box = document.getElementById("themeLivePreviewBox");
+  if(!box || !_themeDraft) return;
+  box.innerHTML = renderThemeLivePreviewHtml(_themeDraft);
+  document.querySelectorAll(".theme-card[data-pid]").forEach(btn => {
+    btn.classList.toggle("active", _themeDraft.mode === "preset" && btn.getAttribute("data-pid") === _themeDraft.presetId);
+  });
+  document.querySelectorAll(".theme-mode-btn[data-wstyle]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-wstyle") === _themeDraft.widgetStyle);
+  });
+  document.querySelectorAll(".theme-mode-btn[data-rad]").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.getAttribute("data-rad")) === Number(_themeDraft.radius));
+  });
+}
+
+window.previewThemePresetDraft = function(pid){
+  if(!THEME_PRESETS[pid]) return;
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  const pr = THEME_PRESETS[pid];
+  _themeDraft.mode = "preset";
+  _themeDraft.presetId = pid;
+  if(pr.defWidgetStyle) _themeDraft.widgetStyle = pr.defWidgetStyle;
+  if(pr.defRadius) _themeDraft.radius = pr.defRadius;
+  updateThemePreviewBoxInPlace();
+};
+
+window.previewWidgetSurfaceDraft = function(styleName){
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.widgetStyle = ["card","scada","glass","bento","neumorph","flat"].includes(styleName) ? styleName : "card";
+  updateThemePreviewBoxInPlace();
+};
+
+window.previewThemeRadiusDraft = function(px){
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.radius = [10,16,22].includes(Number(px)) ? Number(px) : 16;
+  updateThemePreviewBoxInPlace();
+};
+
+window.applyThemeDraftNow = function(){
+  if(!_themeDraft){ closeModal(); return; }
+  detachMemberFromAdminThemeIfNeeded();
+  const st = getAppThemeState();
+  st.mode = _themeDraft.mode;
+  st.presetId = _themeDraft.presetId;
+  st.autoPreviewId = _themeDraft.autoPreviewId;
+  st.widgetStyle = _themeDraft.widgetStyle;
+  st.radius = _themeDraft.radius;
+  st.fxEnabled = _themeDraft.fxEnabled !== false;
+  st.custom = Object.assign({}, _themeDraft.custom);
+  saveAppThemeState();
+  applyAppTheme();
+  const isSyncingAll = (typeof isAdmin === "function" && isAdmin() && getSharedThemeConfig().enabled);
+  syncAdminThemeSnapshotToCloud(isSyncingAll);
+  if(activeStationId) refreshGridValues(true);
+  else renderHomeView();
+  const appliedTk = resolveActiveThemeTokens(st);
+  closeModal();
+  showToast(isSyncingAll
+    ? `🎨 Đã áp dụng & đồng bộ tất cả (${appliedTk.label}) xuống máy thành viên!`
+    : `🎨 Đã áp dụng giao diện ${appliedTk.label}!`);
+};
+
+window.openThemeModal = function(keepDraft=false){
   const st = getAppThemeState();
   const shared = getSharedThemeConfig();
   const det = detectVietnameseSeasonTheme(new Date());
-  const effSt = getEffectiveThemeState();
-  const tk = resolveActiveThemeTokens(effSt);
-  const modernPresets = Object.values(THEME_PRESETS).filter(p => p.cat === "modern");
+  if(!keepDraft || !_themeDraft) initThemeDraftFromCurrent();
+  const draft = _themeDraft;
+  const featured10 = FEATURED_10_THEME_IDS.map(id => THEME_PRESETS[id]).filter(Boolean);
   const vnPresets = Object.values(THEME_PRESETS).filter(p => p.cat === "vn");
   const adminUser = (typeof isAdmin === "function" && isAdmin());
   const memberFollowing = !adminUser && shared.enabled && st.followAdminTheme !== false;
 
   let syncPanelHtml = "";
+  const wStyleNameMap = { card:"Thẻ nổi", scada:"SCADA HMI", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", flat:"Phẳng" };
   if(adminUser){
-    const syncedSummary = shared.syncSource === "auto_vn_only"
-      ? `Tự động theo lịch mùa & lễ hội VN (Hôm nay: ${det.badge})`
-      : `Theo đúng giao diện Admin đang chọn (${resolveActiveThemeTokens(st).label})`;
+    const activeAdminTk = resolveActiveThemeTokens(st);
+    const activeSurfaceName = wStyleNameMap[st.widgetStyle] || "Thẻ nổi";
+    const syncedSummary = `${activeAdminTk.label} • Khung ${activeSurfaceName} • Bo ${Number(st.radius || 16)}px`;
     syncPanelHtml = `
-      <div class="theme-sync-box ${shared.enabled?'on':''}">
-        <div class="theme-sync-row">
-          <div style="min-width:0;">
-            <b style="font-size:12.5px;color:var(--text);">📡 Đồng bộ giao diện lễ hội xuống thành viên</b>
-            <div class="theme-sync-meta">${shared.enabled ? `Đang bật — ${esc(syncedSummary)}` : 'Đang tắt — mỗi máy thành viên tự dùng giao diện riêng.'}</div>
+      <details style="margin-bottom:10px;" ${shared.enabled ? 'open' : ''}>
+        <summary style="font-size:11.5px;font-weight:800;color:var(--primary-d);cursor:pointer;padding:7px 10px;border-radius:10px;background:var(--card-soft);border:1px solid var(--border);">📡 Đồng bộ tất cả giao diện xuống máy thành viên (${shared.enabled?'Đang bật':'Đang tắt'})</summary>
+        <div class="theme-sync-box ${shared.enabled?'on':''}" style="margin-top:6px;margin-bottom:0;">
+          <div class="theme-sync-row">
+            <div style="min-width:0;">
+              <b style="font-size:12px;color:var(--text);">Bật đồng bộ tất cả xuống máy thành viên</b>
+              <div class="theme-sync-meta">${shared.enabled ? `Đang đồng bộ: <b>${esc(syncedSummary)}</b>` : 'Đang tắt — mỗi máy thành viên tự chọn giao diện riêng.'}</div>
+            </div>
+            <button type="button" class="switch-toggle ${shared.enabled?'on':''}" onclick="toggleAdminSharedThemeSync()"></button>
           </div>
-          <button type="button" class="switch-toggle ${shared.enabled?'on':''}" onclick="toggleAdminSharedThemeSync()"></button>
+          ${shared.enabled ? `
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;background:rgba(2,132,199,.07);border:1px solid var(--primary-soft-border);border-radius:9px;padding:7px 9px;">
+              ✅ <b>Đồng bộ toàn bộ:</b> Mẫu giao diện (10 mẫu SCADA/2026, Lễ hội VN, Tự động hoặc Tự phối màu), kiểu khung Widget, độ bo góc và hiệu ứng sẽ tự động cập nhật xuống tất cả máy thành viên mỗi khi Admin bấm <b>Áp dụng</b>.
+            </div>
+            <div class="flex-between gap-6" style="flex-wrap:wrap;">
+              <span class="theme-sync-meta" style="flex:1;">Thành viên vẫn có thể tự tắt trên máy họ nếu muốn dùng giao diện riêng.</span>
+              ${state.config.mode === "firebase" ? `<button type="button" class="btn btn-emerald btn-sm" style="padding:5px 9px;font-size:11px;" onclick="pushSharedThemeNow()">⬆ Đẩy tất cả ngay</button>` : ""}
+            </div>` : ""}
         </div>
-        ${shared.enabled ? `
-          <div>
-            <label style="display:block;font-size:11px;font-weight:800;color:var(--primary-d);margin-bottom:4px;">Nội dung đồng bộ xuống máy thành viên</label>
-            <select id="thSyncSrcSel" onchange="setAdminSharedThemeSource(this.value)" style="padding:7px 9px;font-size:12px;font-weight:700;">
-              <option value="auto_vn_only" ${shared.syncSource==='auto_vn_only'?'selected':''}>✨ Tự động theo lịch mùa &amp; lễ hội Việt Nam (Khuyên dùng)</option>
-              <option value="mirror_admin" ${shared.syncSource==='mirror_admin'?'selected':''}>🎨 Đồng bộ đúng giao diện Admin đang chọn bên dưới</option>
-            </select>
-          </div>
-          <div class="flex-between gap-6" style="flex-wrap:wrap;">
-            <span class="theme-sync-meta" style="flex:1;">Thành viên vẫn có thể tự tắt trên máy họ nếu muốn dùng màu riêng.</span>
-            ${state.config.mode === "firebase" ? `<button type="button" class="btn btn-emerald btn-sm" style="padding:5px 9px;font-size:11px;" onclick="pushSharedThemeNow()">⬆ Đẩy ngay</button>` : ""}
-          </div>
-        ` : ""}
-      </div>`;
+      </details>`;
   } else if(shared.enabled){
-    const adminPreviewTk = resolveActiveThemeTokens(
-      shared.syncSource === "auto_vn_only"
-        ? { mode:"auto_vn", presetId:shared.presetId, autoPreviewId:"", widgetStyle:st.widgetStyle, radius:st.radius, fxEnabled:shared.fxEnabled, custom:st.custom }
-        : shared
-    );
+    const adminPreviewTk = resolveActiveThemeTokens(shared);
+    const adminSurfaceName = wStyleNameMap[shared.widgetStyle] || "Thẻ nổi";
     syncPanelHtml = `
       <div class="theme-sync-box ${memberFollowing?'on':''}">
         <div class="theme-sync-row">
           <div style="min-width:0;">
-            <b style="font-size:12.5px;color:var(--text);">📡 Nhận giao diện mùa lễ hội từ Admin</b>
+            <b style="font-size:12.5px;color:var(--text);">📡 Đồng bộ tất cả giao diện từ Admin</b>
             <div class="theme-sync-meta">${memberFollowing
-              ? `Đang áp dụng từ Admin: <b>${esc(adminPreviewTk.label)}</b>`
-              : `Đang tắt — máy bạn dùng giao diện riêng (Admin đang bật: ${esc(adminPreviewTk.label)})`}</div>
+              ? `Đang áp dụng từ Admin: <b>${esc(adminPreviewTk.label)}</b> • ${adminSurfaceName} (${Number(shared.radius||16)}px)`
+              : `Đang tắt — máy bạn dùng mẫu riêng (Admin: ${esc(adminPreviewTk.label)})`}</div>
           </div>
           <button type="button" class="switch-toggle ${memberFollowing?'on':''}" onclick="toggleFollowAdminTheme()"></button>
         </div>
@@ -14454,10 +15430,10 @@ window.openThemeModal = function(){
   }
 
   const renderPresetCard = (p, activeId) => `
-    <button type="button" class="theme-card ${(!memberFollowing && activeId===p.id)?'active':''}" onclick="selectThemePreset('${p.id}')">
+    <button type="button" class="theme-card ${(draft.mode==='preset' && activeId===p.id)?'active':''}" data-pid="${p.id}" onclick="previewThemePresetDraft('${p.id}')">
       <div class="theme-swatch" style="background:${p.topbarBg};">
         <span>${p.icon}</span>
-        <span class="theme-swatch-dot" style="background:${p.primary};"></span>
+        ${p.tag ? `<span class="theme-card-tag">${esc(p.tag)}</span>` : `<span class="theme-swatch-dot" style="background:${p.primary};"></span>`}
       </div>
       <div class="theme-card-meta">
         <div class="theme-card-name">${esc(p.name)}</div>
@@ -14466,21 +15442,21 @@ window.openThemeModal = function(){
     </button>`;
 
   let modeBodyHtml = "";
-  if(st.mode === "auto_vn"){
+  if(draft.mode === "auto_vn"){
     modeBodyHtml = `
       <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
         <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:3px;">Đang tự động nhận diện hôm nay</div>
         <div style="font-size:14px;font-weight:900;color:var(--text);">${esc(det.badge)}</div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(det.reason)} • Tự đổi màu theo tháng, 4 mùa &amp; các ngày lễ Tết Việt Nam (kể cả lịch Âm 2025–2035).</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(det.reason)} • Tự đổi màu theo 4 mùa &amp; các ngày lễ Tết Việt Nam.</div>
       </div>
       <div class="input-group" style="margin-bottom:10px;">
-        <label>Xem thử giao diện lễ hội / mùa khác (không ảnh hưởng lịch tự động)</label>
+        <label>Xem thử giao diện lễ hội / mùa khác</label>
         <select id="thAutoPrevSel" onchange="setAutoThemePreview(this.value)" style="font-weight:700;">
-          <option value="" ${!st.autoPreviewId?'selected':''}>✨ Đúng ngày hôm nay (${esc(det.badge)})</option>
-          ${vnPresets.map(p=>`<option value="${p.id}" ${st.autoPreviewId===p.id?'selected':''}>${p.icon} ${esc(p.name)} — ${esc(p.sub)}</option>`).join("")}
+          <option value="" ${!draft.autoPreviewId?'selected':''}>✨ Đúng ngày hôm nay (${esc(det.badge)})</option>
+          ${vnPresets.map(p=>`<option value="${p.id}" ${draft.autoPreviewId===p.id?'selected':''}>${p.icon} ${esc(p.name)} — ${esc(p.sub)}</option>`).join("")}
         </select>
       </div>`;
-  } else if(st.mode === "custom"){
+  } else if(draft.mode === "custom"){
     modeBodyHtml = `
       <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:10px;">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -14488,79 +15464,88 @@ window.openThemeModal = function(){
             <b style="font-size:12.5px;color:var(--text);">🌙 Chế độ nền Tối (Dark Mode)</b>
             <div style="font-size:10.5px;color:var(--muted);">Tự chỉnh chữ sáng dịu mắt khi trực ca đêm</div>
           </div>
-          <button type="button" class="switch-toggle ${st.custom.dark?'on':''}" onclick="toggleCustomThemeDark()"></button>
+          <button type="button" class="switch-toggle ${draft.custom.dark?'on':''}" onclick="toggleCustomThemeDark()"></button>
         </div>
         <div class="w-color-row">
           <div class="w-color-cell">
             <label>Màu chủ đạo</label>
-            <input type="color" id="thCustPri" value="${esc(st.custom.primary)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('primary',this.value)">
+            <input type="color" id="thCustPri" value="${esc(draft.custom.primary)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('primary',this.value)">
           </div>
           <div class="w-color-cell">
             <label>Thanh tiêu đề</label>
-            <input type="color" id="thCustHdr" value="${esc(st.custom.header)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('header',this.value)">
+            <input type="color" id="thCustHdr" value="${esc(draft.custom.header)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('header',this.value)">
           </div>
           <div class="w-color-cell">
             <label>Màu nền App</label>
-            <input type="color" id="thCustBg" value="${esc(st.custom.bg)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('bg',this.value)">
+            <input type="color" id="thCustBg" value="${esc(draft.custom.bg)}" style="height:36px;padding:2px;" oninput="updateCustomThemeColor('bg',this.value)">
           </div>
         </div>
       </div>`;
   } else {
     modeBodyHtml = `
-      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Giao diện Hiện đại (6)</div>
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Bộ 10 Mẫu SCADA &amp; Xu Hướng 2026 (Chạm để xem trước)</div>
       <div class="theme-grid">
-        ${modernPresets.map(p => renderPresetCard(p, st.presetId)).join("")}
+        ${featured10.map(p => renderPresetCard(p, draft.presetId)).join("")}
       </div>
-      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Lễ hội &amp; 4 Mùa Việt Nam (9)</div>
-      <div class="theme-grid">
-        ${vnPresets.map(p => renderPresetCard(p, st.presetId)).join("")}
-      </div>`;
+      <details style="margin-bottom:10px;">
+        <summary style="font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;margin-bottom:6px;">🏮 Thêm 9 mẫu Lễ hội &amp; 4 Mùa Việt Nam</summary>
+        <div class="theme-grid" style="margin-top:6px;">
+          ${vnPresets.map(p => renderPresetCard(p, draft.presetId)).join("")}
+        </div>
+      </details>`;
   }
 
-  showModal("🎨 Giao diện & Mùa lễ hội", `
-    ${syncPanelHtml}
-    <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.4;">
-      📱 Giao diện đang hiển thị: <b>${esc(tk.label)}</b>. Để đổi màu riêng từng <b>Widget</b>, bật <b>Chỉnh sửa bố cục → ⚙ Widget</b>.
+  showModal("🎨 Chọn 10 Mẫu Giao Diện & Xem Trước", `
+    <div id="themeLivePreviewBox" class="theme-live-preview-shell" style="background:var(--card-soft);">
+      ${renderThemeLivePreviewHtml(draft)}
     </div>
+    ${syncPanelHtml}
     <div class="theme-mode-tabs">
-      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='auto_vn')?'active':''}" onclick="setThemeMode('auto_vn')">✨ Tự động<br>Lễ hội VN</button>
-      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='preset')?'active':''}" onclick="setThemeMode('preset')">🎨 Bộ màu<br>có sẵn</button>
-      <button type="button" class="theme-mode-btn ${(!memberFollowing && st.mode==='custom')?'active':''}" onclick="setThemeMode('custom')">🖌 Tự phối<br>màu riêng</button>
+      <button type="button" class="theme-mode-btn ${draft.mode==='preset'?'active':''}" onclick="setThemeMode('preset')">🎨 10 Mẫu<br>SCADA &amp; 2026</button>
+      <button type="button" class="theme-mode-btn ${draft.mode==='auto_vn'?'active':''}" onclick="setThemeMode('auto_vn')">✨ Tự động<br>Lễ hội VN</button>
+      <button type="button" class="theme-mode-btn ${draft.mode==='custom'?'active':''}" onclick="setThemeMode('custom')">🖌 Tự phối<br>màu riêng</button>
     </div>
     ${modeBodyHtml}
     <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;">
-      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">Phong cách Widget &amp; Hiệu ứng hiện đại</div>
-      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Kiểu khung Widget</div>
-      <div class="theme-mode-tabs" style="margin-bottom:10px;">
-        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='card'?'active':''}" onclick="setWidgetSurfaceStyle('card')">🪪 Thẻ nổi<br>hiện đại</button>
-        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='glass'?'active':''}" onclick="setWidgetSurfaceStyle('glass')">💎 Kính mờ<br>Glass</button>
-        <button type="button" class="theme-mode-btn ${effSt.widgetStyle==='flat'?'active':''}" onclick="setWidgetSurfaceStyle('flat')">⬜ Tối giản<br>không khung</button>
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">Tùy chỉnh bề mặt Widget &amp; Màn hình</div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Kiểu khung Widget (6 phong cách)</div>
+      <div class="theme-mode-tabs cols-3x2">
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='scada'?'active':''}" data-wstyle="scada" onclick="previewWidgetSurfaceDraft('scada')">🖥️ SCADA<br>Kỹ thuật</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='card'?'active':''}" data-wstyle="card" onclick="previewWidgetSurfaceDraft('card')">🪪 Thẻ nổi<br>Hiện đại</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='glass'?'active':''}" data-wstyle="glass" onclick="previewWidgetSurfaceDraft('glass')">💧 Kính lỏng<br>Glass</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='bento'?'active':''}" data-wstyle="bento" onclick="previewWidgetSurfaceDraft('bento')">🧩 Bento<br>Tối giản</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='neumorph'?'active':''}" data-wstyle="neumorph" onclick="previewWidgetSurfaceDraft('neumorph')">🫧 Soft 3D<br>Nổi mềm</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='flat'?'active':''}" data-wstyle="flat" onclick="previewWidgetSurfaceDraft('flat')">⬜ Phẳng<br>Không khung</button>
       </div>
       <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Độ bo góc thẻ</div>
       <div class="theme-mode-tabs" style="margin-bottom:10px;">
-        <button type="button" class="theme-mode-btn ${effSt.radius===10?'active':''}" onclick="setThemeRadius(10)">Gọn (10px)</button>
-        <button type="button" class="theme-mode-btn ${effSt.radius===16?'active':''}" onclick="setThemeRadius(16)">Hiện đại (16px)</button>
-        <button type="button" class="theme-mode-btn ${effSt.radius===22?'active':''}" onclick="setThemeRadius(22)">Bo mềm (22px)</button>
+        <button type="button" class="theme-mode-btn ${draft.radius===10?'active':''}" data-rad="10" onclick="previewThemeRadiusDraft(10)">Góc kỹ thuật (10px)</button>
+        <button type="button" class="theme-mode-btn ${draft.radius===16?'active':''}" data-rad="16" onclick="previewThemeRadiusDraft(16)">Hiện đại (16px)</button>
+        <button type="button" class="theme-mode-btn ${draft.radius===22?'active':''}" data-rad="22" onclick="previewThemeRadiusDraft(22)">Bo mềm (22px)</button>
       </div>
-      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:3px;">📷 Đệm vùng camera (Tai thỏ / Tràn viền)</div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:6px;line-height:1.35;">Bật <b>Toàn màn hình / Tràn viền</b> khi tạo APK để mất dải trắng trên camera; nếu camera che chữ, chọn mức đệm phù hợp máy này:</div>
-      <div class="theme-mode-tabs cols-4" style="margin-bottom:10px;">
-        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===0?'active':''}" onclick="setThemeNotchPad(0)">Tự động</button>
-        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===24?'active':''}" onclick="setThemeNotchPad(24)">Nhỏ<br>24px</button>
-        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===34?'active':''}" onclick="setThemeNotchPad(34)">Vừa<br>34px</button>
-        <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===44?'active':''}" onclick="setThemeNotchPad(44)">Lớn<br>44px</button>
-      </div>
-      <div class="flex-between">
-        <div>
-          <b style="font-size:12px;color:var(--text);">✨ Họa tiết mùa lễ hội trên tiêu đề</b>
-          <div style="font-size:10.5px;color:var(--muted);">Hoa mai/đào, tuyết rơi, đèn lồng nhẹ — không tốn pin</div>
+      <details style="margin-top:4px;">
+        <summary style="font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;">📷 Đệm vùng camera (Tai thỏ) &amp; Họa tiết lễ hội</summary>
+        <div style="margin-top:8px;">
+          <div class="theme-mode-tabs cols-4" style="margin-bottom:10px;">
+            <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===0?'active':''}" onclick="setThemeNotchPad(0)">Tự động</button>
+            <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===24?'active':''}" onclick="setThemeNotchPad(24)">Nhỏ<br>24px</button>
+            <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===34?'active':''}" onclick="setThemeNotchPad(34)">Vừa<br>34px</button>
+            <button type="button" class="theme-mode-btn ${Number(st.notchPad||0)===44?'active':''}" onclick="setThemeNotchPad(44)">Lớn<br>44px</button>
+          </div>
+          <div class="flex-between">
+            <div>
+              <b style="font-size:12px;color:var(--text);">✨ Họa tiết mùa lễ hội trên tiêu đề</b>
+              <div style="font-size:10.5px;color:var(--muted);">Hoa mai/đào, tuyết rơi, đèn lồng nhẹ</div>
+            </div>
+            <button type="button" class="switch-toggle ${draft.fxEnabled?'on':''}" onclick="toggleThemeFx()"></button>
+          </div>
         </div>
-        <button type="button" class="switch-toggle ${effSt.fxEnabled?'on':''}" onclick="toggleThemeFx()"></button>
-      </div>
+      </details>
     </div>
   `, `
     <button type="button" class="btn btn-ghost btn-sm" style="margin-right:auto;" onclick="resetAppThemeDefault()">↺ Mặc định</button>
-    <button type="button" class="btn btn-primary" onclick="closeModal()">Xong</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">Đóng</button>
+    <button type="button" class="btn btn-emerald" onclick="applyThemeDraftNow()">✓ Áp dụng mẫu này</button>
   `);
 };
 
@@ -14570,42 +15555,49 @@ window.toggleAdminSharedThemeSync = function(){
   const local = getAppThemeState();
   shared.enabled = !shared.enabled;
   if(shared.enabled){
-    const curPr = THEME_PRESETS[local.presetId];
-    if(local.mode === "preset" && curPr && curPr.cat === "vn"){
-      shared.syncSource = "mirror_admin";
-    } else if(!["auto_vn_only","mirror_admin"].includes(shared.syncSource)){
-      shared.syncSource = "auto_vn_only";
-    }
+    shared.syncSource = "mirror_admin";
     syncAdminThemeSnapshotToCloud(true);
-    addAudit("Bật đồng bộ giao diện lễ hội", shared.syncSource === "auto_vn_only" ? "Tự động mùa & lễ hội VN" : resolveActiveThemeTokens(local).label);
-    showToast("Đã BẬT đồng bộ giao diện mùa lễ hội xuống thành viên!");
+    addAudit("Bật đồng bộ tất cả giao diện", `${resolveActiveThemeTokens(local).label} (${local.widgetStyle}, ${local.radius}px)`);
+    showToast("📡 Đã BẬT đồng bộ tất cả giao diện xuống máy thành viên!");
   } else {
     shared.updatedAt = Date.now();
     shared.updatedBy = (currentUser && (currentUser.name || currentUser.username)) || "Admin";
     saveState(true);
     if(state.config.mode === "firebase") fbPushConfig(true);
-    addAudit("Tắt đồng bộ giao diện lễ hội", "Thành viên tự dùng giao diện riêng");
-    showToast("Đã TẮT đồng bộ — mỗi máy thành viên sẽ dùng giao diện riêng.");
+    addAudit("Tắt đồng bộ tất cả giao diện", "Thành viên tự dùng giao diện riêng");
+    showToast("Đã TẮT đồng bộ — mỗi máy thành viên sẽ tự chọn giao diện riêng.");
   }
-  openThemeModal();
+  openThemeModal(true);
 };
 
-window.setAdminSharedThemeSource = function(src){
+window.setAdminSharedThemeSource = function(){
   if(typeof isAdmin !== "function" || !isAdmin()) return;
   const shared = getSharedThemeConfig();
-  shared.syncSource = (src === "mirror_admin") ? "mirror_admin" : "auto_vn_only";
+  shared.syncSource = "mirror_admin";
   syncAdminThemeSnapshotToCloud(true);
-  showToast(shared.syncSource === "auto_vn_only"
-    ? "Đã đặt đồng bộ: Tự động theo lịch mùa & lễ hội VN"
-    : "Đã đặt đồng bộ: Theo đúng giao diện Admin đang chọn");
-  openThemeModal();
+  openThemeModal(true);
 };
 
 window.pushSharedThemeNow = async function(){
   if(typeof isAdmin !== "function" || !isAdmin()) return;
+  if(_themeDraft){
+    const st = getAppThemeState();
+    st.mode = _themeDraft.mode;
+    st.presetId = _themeDraft.presetId;
+    st.autoPreviewId = _themeDraft.autoPreviewId;
+    st.widgetStyle = _themeDraft.widgetStyle;
+    st.radius = _themeDraft.radius;
+    st.fxEnabled = _themeDraft.fxEnabled !== false;
+    st.custom = Object.assign({}, _themeDraft.custom);
+    saveAppThemeState();
+    applyAppTheme();
+    if(activeStationId) refreshGridValues(true);
+    else renderHomeView();
+  }
   syncAdminThemeSnapshotToCloud(false);
   await fbPushConfig(false);
-  openThemeModal();
+  showToast("📡 Đã đẩy toàn bộ giao diện xuống tất cả máy thành viên!");
+  openThemeModal(true);
 };
 
 window.toggleFollowAdminTheme = function(){
@@ -14614,8 +15606,9 @@ window.toggleFollowAdminTheme = function(){
   saveAppThemeState();
   applyAppTheme();
   if(activeStationId) refreshGridValues(true);
+  else renderHomeView();
   showToast(st.followAdminTheme
-    ? "Đã bật nhận giao diện mùa lễ hội từ Admin!"
+    ? "📡 Đã bật đồng bộ tất cả giao diện từ Admin!"
     : "Đã tắt đồng bộ Admin — chuyển sang giao diện riêng của máy bạn.");
   openThemeModal();
 };
@@ -14629,78 +15622,50 @@ function detachMemberFromAdminThemeIfNeeded(){
 }
 
 window.setThemeMode = function(mode){
-  detachMemberFromAdminThemeIfNeeded();
-  const st = getAppThemeState();
-  st.mode = ["auto_vn","preset","custom"].includes(mode) ? mode : "preset";
-  if(st.mode === "auto_vn") st.autoPreviewId = "";
-  saveAppThemeState();
-  applyAppTheme();
-  syncAdminThemeSnapshotToCloud(false);
-  if(activeStationId) refreshGridValues(true);
-  openThemeModal();
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.mode = ["auto_vn","preset","custom"].includes(mode) ? mode : "preset";
+  if(_themeDraft.mode === "auto_vn") _themeDraft.autoPreviewId = "";
+  openThemeModal(true);
 };
 window.selectThemePreset = function(pid){
-  if(!THEME_PRESETS[pid]) return;
-  detachMemberFromAdminThemeIfNeeded();
-  const st = getAppThemeState();
-  st.mode = "preset";
-  st.presetId = pid;
-  saveAppThemeState();
-  applyAppTheme();
-  syncAdminThemeSnapshotToCloud(false);
-  if(activeStationId) refreshGridValues(true);
-  openThemeModal();
+  window.previewThemePresetDraft(pid);
 };
 window.setAutoThemePreview = function(pid){
-  detachMemberFromAdminThemeIfNeeded();
-  const st = getAppThemeState();
-  st.autoPreviewId = (pid && THEME_PRESETS[pid]) ? pid : "";
-  saveAppThemeState();
-  applyAppTheme();
-  if(activeStationId) refreshGridValues(true);
-  openThemeModal();
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.mode = "auto_vn";
+  _themeDraft.autoPreviewId = (pid && THEME_PRESETS[pid]) ? pid : "";
+  updateThemePreviewBoxInPlace();
 };
 window.toggleCustomThemeDark = function(){
-  detachMemberFromAdminThemeIfNeeded();
-  const st = getAppThemeState();
-  st.custom.dark = !st.custom.dark;
-  st.custom.bg = st.custom.dark ? "#0B1220" : "#EEF4FA";
-  saveAppThemeState();
-  applyAppTheme();
-  syncAdminThemeSnapshotToCloud(false);
-  if(activeStationId) refreshGridValues(true);
-  openThemeModal();
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.mode = "custom";
+  _themeDraft.custom.dark = !_themeDraft.custom.dark;
+  _themeDraft.custom.bg = _themeDraft.custom.dark ? "#0B1220" : "#EEF4FA";
+  openThemeModal(true);
 };
-let customThemeSaveTimer = null;
 window.updateCustomThemeColor = function(field, val){
   if(!/^#[0-9a-fA-F]{6}$/.test(val || "")) return;
-  if(isUsingAdminSyncedTheme()) getAppThemeState().followAdminTheme = false;
-  const st = getAppThemeState();
-  st.mode = "custom";
-  st.custom[field] = val;
-  applyAppTheme();
-  clearTimeout(customThemeSaveTimer);
-  customThemeSaveTimer = setTimeout(()=>{
-    customThemeSaveTimer = null;
-    saveAppThemeState();
-    syncAdminThemeSnapshotToCloud(false);
-  }, 320);
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.mode = "custom";
+  _themeDraft.custom[field] = val;
+  updateThemePreviewBoxInPlace();
 };
 window.setWidgetSurfaceStyle = function(styleName){
   const st = getAppThemeState();
-  st.widgetStyle = ["card","glass","flat"].includes(styleName) ? styleName : "card";
-  if(isUsingAdminSyncedTheme() && getSharedThemeConfig().syncSource === "mirror_admin"){
+  st.widgetStyle = ["card","scada","glass","bento","neumorph","flat"].includes(styleName) ? styleName : "card";
+  if(_themeDraft) _themeDraft.widgetStyle = st.widgetStyle;
+  if(isUsingAdminSyncedTheme()){
     st.followAdminTheme = false;
   }
   saveAppThemeState();
   applyAppTheme();
   syncAdminThemeSnapshotToCloud(false);
-  openThemeModal();
+  updateThemePreviewBoxInPlace();
 };
 window.setThemeRadius = function(px){
   const st = getAppThemeState();
   st.radius = [10,16,22].includes(Number(px)) ? Number(px) : 16;
-  if(isUsingAdminSyncedTheme() && getSharedThemeConfig().syncSource === "mirror_admin"){
+  if(isUsingAdminSyncedTheme()){
     st.followAdminTheme = false;
   }
   saveAppThemeState();
@@ -14717,13 +15682,15 @@ window.setThemeNotchPad = function(px){
   openThemeModal();
 };
 window.toggleThemeFx = function(){
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.fxEnabled = !_themeDraft.fxEnabled;
   const st = getAppThemeState();
-  st.fxEnabled = !st.fxEnabled;
+  st.fxEnabled = _themeDraft.fxEnabled;
   if(isUsingAdminSyncedTheme()) st.followAdminTheme = false;
   saveAppThemeState();
   applyAppTheme();
   syncAdminThemeSnapshotToCloud(false);
-  openThemeModal();
+  openThemeModal(true);
 };
 window.resetAppThemeDefault = function(){
   appThemeState = createDefaultThemeState();
@@ -14738,7 +15705,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.79 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.83 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -14928,7 +15895,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.79 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.83 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -15522,7 +16489,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.79) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.83) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -17930,7 +18897,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.79:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.83:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

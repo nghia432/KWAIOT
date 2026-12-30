@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=583">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=583">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=583">
+<link rel="manifest" href="manifest.json?v=584">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=584">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=584">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -424,7 +424,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles (v5.83) */
+/* Switch / Pump & Tactile Rocker Styles (v5.84) */
 .sw-card-btn{width:100%;height:100%;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid #DDE6F0;background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);color:#1E293B;box-shadow:0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9);transition:all .16s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -485,7 +485,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .sw-rk-pill-lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:0 11px;font-size:10px;font-weight:900;letter-spacing:.4px;color:#475569;pointer-events:none;}
 .sw-rocker-pill.on .sw-rk-pill-lbl{justify-content:flex-start;color:#ECFDF5;}
 
-/* Title Position Modes: Top / Inside / Bottom (v5.83) */
+/* Title Position Modes: Top / Inside / Bottom (v5.84) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:1px 6px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 6px 2px;}
@@ -772,7 +772,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.83) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.84) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -806,7 +806,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v5.83) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v5.84) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim{animation-play-state:paused!important;}
@@ -819,33 +819,51 @@ html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .
 
 html.wstyle-card .grid-board:not(.editing) .w-card,
 html.wstyle-scada .grid-board:not(.editing) .w-card,
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card,
 html.wstyle-glass .grid-board:not(.editing) .w-card,
 html.wstyle-bento .grid-board:not(.editing) .w-card,
-html.wstyle-neumorph .grid-board:not(.editing) .w-card{
+html.wstyle-neumorph .grid-board:not(.editing) .w-card,
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card,
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card{
   background:var(--w-card-bg);
   border:1px solid var(--w-card-border);
   box-shadow:var(--w-card-shadow);
 }
 html.wstyle-card .grid-board:not(.editing) .w-card .w-head,
 html.wstyle-scada .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card .w-head,
 html.wstyle-glass .grid-board:not(.editing) .w-card .w-head,
 html.wstyle-bento .grid-board:not(.editing) .w-card .w-head,
-html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
+html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card .w-head,
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card .w-head{padding:5px 7px 1px;}
 html.wstyle-card .grid-board:not(.editing) .w-card .w-body,
 html.wstyle-scada .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card .w-body,
 html.wstyle-glass .grid-board:not(.editing) .w-card .w-body,
 html.wstyle-bento .grid-board:not(.editing) .w-card .w-body,
-html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
+html.wstyle-neumorph .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card .w-body,
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card .w-body{padding:4px 6px 6px;}
 html.wstyle-card .grid-board:not(.editing) .w-card.w-inline-title .w-body,
 html.wstyle-card .grid-board:not(.editing) .w-card.w-no-title .w-body,
 html.wstyle-scada .grid-board:not(.editing) .w-card.w-inline-title .w-body,
 html.wstyle-scada .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card.w-no-title .w-body,
 html.wstyle-glass .grid-board:not(.editing) .w-card.w-inline-title .w-body,
 html.wstyle-glass .grid-board:not(.editing) .w-card.w-no-title .w-body,
 html.wstyle-bento .grid-board:not(.editing) .w-card.w-inline-title .w-body,
 html.wstyle-bento .grid-board:not(.editing) .w-card.w-no-title .w-body,
 html.wstyle-neumorph .grid-board:not(.editing) .w-card.w-inline-title .w-body,
-html.wstyle-neumorph .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+html.wstyle-neumorph .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card.w-no-title .w-body,
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card.w-inline-title .w-body,
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card.w-no-title .w-body{padding:4px;}
+html.wstyle-oled_gold .grid-board:not(.editing) .w-card{border-top:2px solid #F59E0B;}
+html.wstyle-eco_leaf .grid-board:not(.editing) .w-card{border-left:3.5px solid #10B981;}
+html.wstyle-cyber_neon .grid-board:not(.editing) .w-card{border:1.5px solid rgba(34,211,238,.55);box-shadow:0 0 12px rgba(6,182,212,.22),inset 0 0 8px rgba(6,182,212,.08);}
 
 /* SCADA HMI Technical Surface */
 html.wstyle-scada .grid-board:not(.editing) .w-card{
@@ -946,15 +964,16 @@ html.theme-dark .badge-slate{background:#1E293B;color:#CBD5E1;}
 .theme-swatch{height:34px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#fff;font-size:15px;}
 .theme-swatch-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.78);box-shadow:0 1px 4px rgba(0,0,0,.25);}
 .theme-card-tag{font-size:9px;font-weight:900;letter-spacing:.3px;padding:2px 6px;border-radius:999px;background:rgba(15,23,42,.38);color:#fff;border:1px solid rgba(255,255,255,.32);text-transform:uppercase;}
-.theme-live-preview-shell{border-radius:16px;padding:9px;border:1.5px solid var(--border);margin-bottom:11px;transition:background .2s ease;}
-.theme-live-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;flex-wrap:wrap;}
-.theme-live-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;}
-.tpv-phone{border-radius:16px;overflow:hidden;border:2px solid rgba(100,116,139,.35);box-shadow:0 8px 20px rgba(15,23,42,.18);}
-.tpv-topbar{padding:8px 10px;display:flex;align-items:center;justify-content:space-between;color:#fff;}
-.tpv-tabs{display:flex;gap:5px;padding:6px 8px;overflow:hidden;}
-.tpv-tab{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
-.tpv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;}
-.tpv-w{padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-height:66px;transition:all .18s;}
+.theme-live-preview-shell{position:sticky;top:-13px;z-index:12;border-radius:0 0 16px 16px;margin:-13px -15px 11px;padding:8px 11px 9px;border:none;border-bottom:1.5px solid var(--border);background:var(--card);box-shadow:0 8px 22px rgba(15,23,42,.16);transition:background .2s ease;}
+@media(max-width:520px){.theme-live-preview-shell{top:-12px;margin:-12px -13px 10px;padding:7px 10px 8px;}}
+.theme-live-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;}
+.theme-live-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tpv-phone{border-radius:14px;overflow:hidden;border:2px solid rgba(100,116,139,.35);box-shadow:0 4px 12px rgba(15,23,42,.16);}
+.tpv-topbar{padding:6px 9px;display:flex;align-items:center;justify-content:space-between;color:#fff;}
+.tpv-tabs{display:flex;gap:4px;padding:4px 7px;overflow:hidden;}
+.tpv-tab{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.tpv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px 7px;}
+.tpv-w{padding:5px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-height:54px;transition:all .16s;}
 .tpv-w-lbl{font-size:8.5px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;line-height:1.15;}
 .tpv-w-val{font-size:17px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;}
 .tpv-w-pill{font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;}
@@ -1014,7 +1033,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.83) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.84) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1061,7 +1080,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.83) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.84) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1284,7 +1303,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v5.83) */
+/* Corner-Docking Card Layout Modes (v5.84) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1329,7 +1348,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.83) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.84) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1350,7 +1369,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v5.83) */
+/* Widget Tab Changer inside Edit Widget Modal (v5.84) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1368,7 +1387,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.83) */
+/* Dark Mode Polish (v5.84) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1455,7 +1474,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.83 APK</span>
+          <span class="badge badge-sky">v5.84 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1520,7 +1539,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.83</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.84</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -1631,7 +1650,7 @@ const THEME_PRESETS = {
     dark:true, primary:"#F59E0B", primaryD:"#D97706", primarySoft:"rgba(245,158,11,.20)", primarySoftBorder:"rgba(251,191,36,.48)",
     bg:"#05070B", bgGrad:"radial-gradient(circle at 85% 0%,rgba(245,158,11,.13),transparent 42%)",
     topbarBg:"linear-gradient(135deg,#05070B 0%,#111827 65%,#451A03 100%)", metaColor:"#05070B",
-    defWidgetStyle:"card", defRadius:16, fx:[]
+    defWidgetStyle:"oled_gold", defRadius:16, fx:[]
   },
   liquid_glass: {
     id:"liquid_glass", cat:"modern", tag:"2026", icon:"💧", name:"04. Liquid Glass 2026", sub:"Kính lỏng trong suốt tông xanh nước mượt 60FPS",
@@ -1674,7 +1693,7 @@ const THEME_PRESETS = {
     topbarBg:"linear-gradient(135deg,#1E1B4B 0%,#3730A3 55%,#2563EB 100%)", metaColor:"#312E81", fx:[]
   },
   eco_emerald: {
-    id:"eco_emerald", cat:"modern", tag:"ECO", icon:"🌿", name:"09. Xanh Ngọc Eco", defWidgetStyle:"card", defRadius:16, sub:"Mát mắt, sạch & bền vững",
+    id:"eco_emerald", cat:"modern", tag:"ECO", icon:"🌿", name:"09. Xanh Ngọc Eco", defWidgetStyle:"eco_leaf", defRadius:16, sub:"Mát mắt, sạch & bền vững",
     dark:false, primary:"#059669", primaryD:"#047857", primarySoft:"#D1FAE5", primarySoftBorder:"#6EE7B7",
     bg:"#ECFDF5", bgGrad:"radial-gradient(circle at 15% 0%,rgba(16,185,129,.15),transparent 44%),radial-gradient(circle at 88% 14%,rgba(6,182,212,.10),transparent 38%)",
     topbarBg:"linear-gradient(135deg,#064E3B 0%,#047857 58%,#0D9488 100%)", metaColor:"#065F46", fx:[]
@@ -1686,7 +1705,7 @@ const THEME_PRESETS = {
     topbarBg:"linear-gradient(135deg,#431407 0%,#9A3412 52%,#EA580C 100%)", metaColor:"#9A3412", fx:[]
   },
   cyber_neon: {
-    id:"cyber_neon", cat:"modern", tag:"NEON", icon:"⚡", name:"10. Cyber Neon", defWidgetStyle:"scada", defRadius:10, sub:"Đen sâu + Cyan công nghiệp",
+    id:"cyber_neon", cat:"modern", tag:"NEON", icon:"⚡", name:"10. Cyber Neon", defWidgetStyle:"cyber_neon", defRadius:10, sub:"Đen sâu + Cyan công nghiệp",
     dark:true, primary:"#06B6D4", primaryD:"#0891B2", primarySoft:"rgba(6,182,212,.22)", primarySoftBorder:"rgba(34,211,238,.5)",
     bg:"#050914", bgGrad:"radial-gradient(circle at 18% 0%,rgba(6,182,212,.18),transparent 42%),radial-gradient(circle at 86% 18%,rgba(168,85,247,.14),transparent 42%)",
     topbarBg:"linear-gradient(135deg,#030712 0%,#164E63 60%,#0E7490 100%)", metaColor:"#083344", fx:["✦","⚡","✧"]
@@ -1845,7 +1864,7 @@ function sanitizeThemeState(raw){
   if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
   if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
   if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
-  if(["card","scada","glass","bento","neumorph","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if(["card","scada","oled_gold","glass","bento","neumorph","eco_leaf","cyber_neon","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
   if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
   if([0,24,34,44].includes(Number(raw.notchPad))) base.notchPad = Number(raw.notchPad);
   if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
@@ -1884,7 +1903,7 @@ function sanitizeSharedTheme(raw){
   if(["auto_vn","preset","custom"].includes(raw.mode)) base.mode = raw.mode;
   if(raw.presetId && THEME_PRESETS[raw.presetId]) base.presetId = raw.presetId;
   if(raw.autoPreviewId && THEME_PRESETS[raw.autoPreviewId]) base.autoPreviewId = raw.autoPreviewId;
-  if(["card","scada","glass","bento","neumorph","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
+  if(["card","scada","oled_gold","glass","bento","neumorph","eco_leaf","cyber_neon","flat"].includes(raw.widgetStyle)) base.widgetStyle = raw.widgetStyle;
   if([10,16,22].includes(Number(raw.radius))) base.radius = Number(raw.radius);
   if(typeof raw.fxEnabled === "boolean") base.fxEnabled = raw.fxEnabled;
   if(raw.custom && typeof raw.custom === "object"){
@@ -2075,7 +2094,7 @@ function applyAppTheme(){
   lastThemeDateKey = `${nowD.getFullYear()}-${nowD.getMonth()+1}-${nowD.getDate()}`;
 
   root.classList.toggle("theme-dark", !!tk.dark);
-  root.classList.remove("wstyle-card", "wstyle-scada", "wstyle-glass", "wstyle-bento", "wstyle-neumorph", "wstyle-flat");
+  root.classList.remove("wstyle-card", "wstyle-scada", "wstyle-oled_gold", "wstyle-glass", "wstyle-bento", "wstyle-neumorph", "wstyle-eco_leaf", "wstyle-cyber_neon", "wstyle-flat");
   root.classList.add("wstyle-" + (st.widgetStyle || "card"));
 
   const isDark = !!tk.dark;
@@ -2114,6 +2133,18 @@ function applyAppTheme(){
     root.style.setProperty("--w-card-bg", isDark ? "#162032" : "#E6ECF4");
     root.style.setProperty("--w-card-border", isDark ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.82)");
     root.style.setProperty("--w-card-shadow", isDark ? "5px 5px 12px rgba(0,0,0,.48),-4px -4px 10px rgba(51,65,85,.22)" : "5px 5px 11px #C3CFE0,-5px -5px 10px #FFFFFF");
+  } else if(st.widgetStyle === "oled_gold"){
+    root.style.setProperty("--w-card-bg", isDark ? "linear-gradient(155deg,#0D131F,#070A12)" : "#FFFDF7");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(245,158,11,.32)" : "rgba(217,119,6,.32)");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 4px 16px rgba(0,0,0,.45)" : "0 4px 12px rgba(217,119,6,.08)");
+  } else if(st.widgetStyle === "eco_leaf"){
+    root.style.setProperty("--w-card-bg", isDark ? "linear-gradient(155deg,#0B231E,#0F1C22)" : "linear-gradient(155deg,#FFFFFF,#ECFDF5)");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(16,185,129,.35)" : "#A7F3D0");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 4px 14px rgba(0,0,0,.32)" : "0 4px 12px rgba(5,150,105,.08)");
+  } else if(st.widgetStyle === "cyber_neon"){
+    root.style.setProperty("--w-card-bg", isDark ? "#07101F" : "#F0FDFA");
+    root.style.setProperty("--w-card-border", isDark ? "rgba(34,211,238,.55)" : "#06B6D4");
+    root.style.setProperty("--w-card-shadow", isDark ? "0 0 12px rgba(6,182,212,.22)" : "0 3px 12px rgba(6,182,212,.14)");
   } else {
     root.style.setProperty("--w-card-bg", isDark ? "rgba(19,31,51,.94)" : "rgba(255,255,255,.96)");
     root.style.setProperty("--w-card-border", isDark ? "rgba(51,65,85,.72)" : "rgba(203,213,225,.55)");
@@ -2246,7 +2277,7 @@ const DISPLAY_STYLES = {
   hmi:    [{id:"classic",label:"SCADA Chuẩn (3 cụm)"},{id:"compact",label:"Gọn nhẹ (1 hàng)"}]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v5.83) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v5.84) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -3650,7 +3681,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.83": ["Version v5.83", "版本 v5.83", "Version v5.83"],
+  "Phiên bản v5.84": ["Version v5.84", "版本 v5.84", "Version v5.84"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -15183,6 +15214,7 @@ function initThemeDraftFromCurrent(){
     widgetStyle: cur.widgetStyle || "card",
     radius: Number(cur.radius || 16),
     fxEnabled: cur.fxEnabled !== false,
+    autoMatchWidgetStyle: true,
     custom: Object.assign({ dark:false, primary:"#0284C7", header:"#0D3B66", bg:"#EEF4FA" }, cur.custom || {})
   };
   return _themeDraft;
@@ -15227,6 +15259,33 @@ function getThemeSurfacePreviewStyles(tk, wStyle, rad){
       wRad
     };
   }
+  if(wStyle === "oled_gold"){
+    return {
+      cardBg: isDark ? "linear-gradient(155deg,#0D131F,#070A12)" : "#FFFDF7",
+      cardBd: isDark ? "1px solid rgba(245,158,11,.35)" : "1px solid rgba(217,119,6,.35)",
+      cardTop: "2px solid #F59E0B",
+      cardShadow: isDark ? "0 4px 14px rgba(0,0,0,.45)" : "0 3px 10px rgba(217,119,6,.08)",
+      wRad
+    };
+  }
+  if(wStyle === "eco_leaf"){
+    return {
+      cardBg: isDark ? "linear-gradient(155deg,#0B231E,#0F1C22)" : "linear-gradient(155deg,#FFFFFF,#ECFDF5)",
+      cardBd: isDark ? "1px solid rgba(16,185,129,.35)" : "1px solid #A7F3D0",
+      cardTop: "",
+      cardShadow: isDark ? "0 3px 10px rgba(0,0,0,.32)" : "0 3px 10px rgba(5,150,105,.09)",
+      wRad
+    };
+  }
+  if(wStyle === "cyber_neon"){
+    return {
+      cardBg: isDark ? "#07101F" : "#F0FDFA",
+      cardBd: isDark ? "1.5px solid rgba(34,211,238,.6)" : "1.5px solid #06B6D4",
+      cardTop: "",
+      cardShadow: isDark ? "0 0 10px rgba(6,182,212,.25)" : "0 3px 10px rgba(6,182,212,.15)",
+      wRad
+    };
+  }
   if(wStyle === "flat"){
     return {
       cardBg: "transparent",
@@ -15257,7 +15316,7 @@ function renderThemeLivePreviewHtml(draft){
   const tabIdleBg = isDark ? "#1E293B" : "#F1F5F9";
   const tabIdleCol = isDark ? "#94A3B8" : "#475569";
   const cardInline = `background:${surf.cardBg};border:${surf.cardBd};${surf.cardTop ? ("border-top:" + surf.cardTop + ";") : ""}box-shadow:${surf.cardShadow};border-radius:${surf.wRad}px;`;
-  const wStyleLabels = { card:"Thẻ nổi", scada:"SCADA HMI", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", flat:"Không khung" };
+  const wStyleLabels = { card:"Thẻ nổi", scada:"SCADA HMI", oled_gold:"OLED Vàng", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", eco_leaf:"Eco Xanh", cyber_neon:"Cyber Neon", flat:"Không khung" };
 
   return `
     <div class="theme-live-head">
@@ -15327,20 +15386,41 @@ function updateThemePreviewBoxInPlace(){
   });
 }
 
+window.toggleThemeAutoWidgetStyle = function(){
+  if(!_themeDraft) initThemeDraftFromCurrent();
+  _themeDraft.autoMatchWidgetStyle = !_themeDraft.autoMatchWidgetStyle;
+  const sw = document.getElementById("thAutoWStyleSw");
+  const sub = document.getElementById("thAutoWStyleSub");
+  if(sw) sw.classList.toggle("on", !!_themeDraft.autoMatchWidgetStyle);
+  if(sub){
+    sub.textContent = _themeDraft.autoMatchWidgetStyle
+      ? "Đang BẬT — chọn mẫu sẽ tự đổi luôn kiểu khung Widget & bo góc tương ứng"
+      : "Đang TẮT — chọn mẫu chỉ đổi màu, giữ nguyên kiểu khung Widget bạn đang dùng";
+  }
+  if(_themeDraft.autoMatchWidgetStyle && _themeDraft.mode === "preset"){
+    const pr = THEME_PRESETS[_themeDraft.presetId];
+    if(pr && pr.defWidgetStyle) _themeDraft.widgetStyle = pr.defWidgetStyle;
+    if(pr && pr.defRadius) _themeDraft.radius = pr.defRadius;
+    updateThemePreviewBoxInPlace();
+  }
+};
+
 window.previewThemePresetDraft = function(pid){
   if(!THEME_PRESETS[pid]) return;
   if(!_themeDraft) initThemeDraftFromCurrent();
   const pr = THEME_PRESETS[pid];
   _themeDraft.mode = "preset";
   _themeDraft.presetId = pid;
-  if(pr.defWidgetStyle) _themeDraft.widgetStyle = pr.defWidgetStyle;
-  if(pr.defRadius) _themeDraft.radius = pr.defRadius;
+  if(_themeDraft.autoMatchWidgetStyle !== false){
+    if(pr.defWidgetStyle) _themeDraft.widgetStyle = pr.defWidgetStyle;
+    if(pr.defRadius) _themeDraft.radius = pr.defRadius;
+  }
   updateThemePreviewBoxInPlace();
 };
 
 window.previewWidgetSurfaceDraft = function(styleName){
   if(!_themeDraft) initThemeDraftFromCurrent();
-  _themeDraft.widgetStyle = ["card","scada","glass","bento","neumorph","flat"].includes(styleName) ? styleName : "card";
+  _themeDraft.widgetStyle = ["card","scada","oled_gold","glass","bento","neumorph","eco_leaf","cyber_neon","flat"].includes(styleName) ? styleName : "card";
   updateThemePreviewBoxInPlace();
 };
 
@@ -15386,7 +15466,7 @@ window.openThemeModal = function(keepDraft=false){
   const memberFollowing = !adminUser && shared.enabled && st.followAdminTheme !== false;
 
   let syncPanelHtml = "";
-  const wStyleNameMap = { card:"Thẻ nổi", scada:"SCADA HMI", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", flat:"Phẳng" };
+  const wStyleNameMap = { card:"Thẻ nổi", scada:"SCADA HMI", oled_gold:"OLED Vàng", glass:"Kính lỏng", bento:"Bento", neumorph:"Soft 3D", eco_leaf:"Eco Xanh", cyber_neon:"Cyber Neon", flat:"Phẳng" };
   if(adminUser){
     const activeAdminTk = resolveActiveThemeTokens(st);
     const activeSurfaceName = wStyleNameMap[st.widgetStyle] || "Thẻ nổi";
@@ -15483,7 +15563,14 @@ window.openThemeModal = function(keepDraft=false){
       </div>`;
   } else {
     modeBodyHtml = `
-      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Bộ 10 Mẫu SCADA &amp; Xu Hướng 2026 (Chạm để xem trước)</div>
+      <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:11px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="min-width:0;">
+          <b style="font-size:11.5px;color:var(--text);">🧩 Tự đổi kiểu khung Widget theo mẫu</b>
+          <div id="thAutoWStyleSub" style="font-size:10px;color:var(--muted);line-height:1.3;">${draft.autoMatchWidgetStyle!==false ? 'Đang BẬT — chọn mẫu sẽ tự đổi luôn kiểu khung Widget &amp; bo góc tương ứng' : 'Đang TẮT — chọn mẫu chỉ đổi màu, giữ nguyên kiểu khung Widget bạn đang dùng'}</div>
+        </div>
+        <button type="button" id="thAutoWStyleSw" class="switch-toggle ${draft.autoMatchWidgetStyle!==false?'on':''}" onclick="toggleThemeAutoWidgetStyle()"></button>
+      </div>
+      <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:6px;">Bộ 10 Mẫu SCADA &amp; Xu Hướng 2026 (Khung xem trước đã ghim cố định ở trên)</div>
       <div class="theme-grid">
         ${featured10.map(p => renderPresetCard(p, draft.presetId)).join("")}
       </div>
@@ -15508,13 +15595,16 @@ window.openThemeModal = function(keepDraft=false){
     ${modeBodyHtml}
     <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;">
       <div style="font-size:11px;font-weight:800;color:var(--primary-d);text-transform:uppercase;margin-bottom:8px;">Tùy chỉnh bề mặt Widget &amp; Màn hình</div>
-      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Kiểu khung Widget (6 phong cách)</div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Kiểu khung Widget theo mẫu (9 phong cách)</div>
       <div class="theme-mode-tabs cols-3x2">
         <button type="button" class="theme-mode-btn ${draft.widgetStyle==='scada'?'active':''}" data-wstyle="scada" onclick="previewWidgetSurfaceDraft('scada')">🖥️ SCADA<br>Kỹ thuật</button>
-        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='card'?'active':''}" data-wstyle="card" onclick="previewWidgetSurfaceDraft('card')">🪪 Thẻ nổi<br>Hiện đại</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='oled_gold'?'active':''}" data-wstyle="oled_gold" onclick="previewWidgetSurfaceDraft('oled_gold')">🖤 OLED<br>Vàng đồng</button>
         <button type="button" class="theme-mode-btn ${draft.widgetStyle==='glass'?'active':''}" data-wstyle="glass" onclick="previewWidgetSurfaceDraft('glass')">💧 Kính lỏng<br>Glass</button>
         <button type="button" class="theme-mode-btn ${draft.widgetStyle==='bento'?'active':''}" data-wstyle="bento" onclick="previewWidgetSurfaceDraft('bento')">🧩 Bento<br>Tối giản</button>
         <button type="button" class="theme-mode-btn ${draft.widgetStyle==='neumorph'?'active':''}" data-wstyle="neumorph" onclick="previewWidgetSurfaceDraft('neumorph')">🫧 Soft 3D<br>Nổi mềm</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='card'?'active':''}" data-wstyle="card" onclick="previewWidgetSurfaceDraft('card')">🪪 Thẻ nổi<br>Hiện đại</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='eco_leaf'?'active':''}" data-wstyle="eco_leaf" onclick="previewWidgetSurfaceDraft('eco_leaf')">🌿 Xanh Ngọc<br>Eco</button>
+        <button type="button" class="theme-mode-btn ${draft.widgetStyle==='cyber_neon'?'active':''}" data-wstyle="cyber_neon" onclick="previewWidgetSurfaceDraft('cyber_neon')">⚡ Cyber<br>Neon</button>
         <button type="button" class="theme-mode-btn ${draft.widgetStyle==='flat'?'active':''}" data-wstyle="flat" onclick="previewWidgetSurfaceDraft('flat')">⬜ Phẳng<br>Không khung</button>
       </div>
       <div style="font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:5px;">Độ bo góc thẻ</div>
@@ -15652,7 +15742,7 @@ window.updateCustomThemeColor = function(field, val){
 };
 window.setWidgetSurfaceStyle = function(styleName){
   const st = getAppThemeState();
-  st.widgetStyle = ["card","scada","glass","bento","neumorph","flat"].includes(styleName) ? styleName : "card";
+  st.widgetStyle = ["card","scada","oled_gold","glass","bento","neumorph","eco_leaf","cyber_neon","flat"].includes(styleName) ? styleName : "card";
   if(_themeDraft) _themeDraft.widgetStyle = st.widgetStyle;
   if(isUsingAdminSyncedTheme()){
     st.followAdminTheme = false;
@@ -15705,7 +15795,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.83 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.84 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -15895,7 +15985,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.83 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.84 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -16489,7 +16579,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.83) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.84) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -18897,7 +18987,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.83:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.84:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).

@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=574">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=574">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=574">
+<link rel="manifest" href="manifest.json?v=575">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=575">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=575">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.74) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.75) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.74) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.75) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -921,7 +921,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.74) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.75) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1144,7 +1144,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v5.74) */
+/* Corner-Docking Card Layout Modes (v5.75) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1189,11 +1189,32 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.75) */
+.ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
+.ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
+.ew-pin-auto-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.ew-pin-auto-hint{font-size:11px;line-height:1.4;color:#334155;background:#fff;border:1px solid #E2E8F0;border-radius:9px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+.ew-pin-auto-hint.matched{border-color:#7DD3FC;background:#EFF6FF;color:#0C4A6E;}
+.ew-pin-chips{display:flex;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding:6px 1px 2px;}
+.ew-pin-chips::-webkit-scrollbar{display:none;}
+.ew-pin-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0;background:#fff;border:1px solid #CBD5E1;color:#334155;touch-action:pan-x pan-y;transition:all .14s;}
+.ew-pin-chip b{font-family:monospace;font-size:11px;color:#0284C7;}
+.ew-pin-chip.active{background:#0284C7;border-color:#0284C7;color:#fff;}
+.ew-pin-chip.active b{color:#E0F2FE;}
+.ew-pin-paste-wrap{margin-top:7px;padding-top:7px;border-top:1px dashed #BAE6FD;display:flex;flex-direction:column;gap:6px;}
+.ew-pin-paste-wrap textarea{font-family:monospace;font-size:11px;line-height:1.35;resize:vertical;}
+html.theme-dark .ew-pin-auto-box{background:rgba(15,23,42,.88);border-color:#1E3A5F;}
+html.theme-dark .ew-pin-auto-title{color:#7DD3FC;}
+html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
+html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
+html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
+html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
 html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.74) */
+/* Dark Mode Polish (v5.75) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1280,7 +1301,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.74 APK</span>
+          <span class="badge badge-sky">v5.75 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1345,7 +1366,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.74</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.75</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -3003,7 +3024,7 @@ document.addEventListener("click", function(ev){
 document.addEventListener("touchstart", function(ev){
   if(!ev.touches || ev.touches.length !== 1) return;
   const t = ev.target;
-  if(t && t.closest && t.closest(".edit-toolbar-scroll, .st-tabs-bar, .branch-bar, .chart-range-bar, .ai-pin-fs-tabs")){
+  if(t && t.closest && t.closest(".edit-toolbar-scroll, .st-tabs-bar, .branch-bar, .chart-range-bar, .ai-pin-fs-tabs, .ew-pin-chips")){
     window._kwaBtnTouchStartY = null;
     window._kwaBtnTouchStartX = null;
     return;
@@ -3332,7 +3353,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.74": ["Version v5.74", "版本 v5.74", "Version v5.74"],
+  "Phiên bản v5.75": ["Version v5.75", "版本 v5.75", "Version v5.75"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -10655,6 +10676,7 @@ window.confirmCloneStation = function(srcStId){
     cardHeight: getStationCardSizeCfg(src, 1).height,
     cardAutoScale: src.cardAutoScale !== false,
     cardCorner: getStationCardCorner(src),
+    pinCatalog: src.pinCatalog ? JSON.parse(JSON.stringify(src.pinCatalog)) : undefined,
     cardMetrics: Array.isArray(src.cardMetrics) && src.cardMetrics.length ? src.cardMetrics.map((m, idx) => idx===0 ? { ...m, pin: pressPin, unit: pressUnit, low: pressLow, high: pressHigh, label: String(document.getElementById("clPressLblIn")?.value || "").trim() } : { ...m }) : undefined,
     pins: defaultPins(0.0, 0.0, 0),
     online: state.config.mode !== "firebase",
@@ -10967,8 +10989,24 @@ window.applyCardSizeToAllStations = function(){
 window.updateEdStMetric = function(idx, field, val){
   const m = window._edStMetrics && window._edStMetrics[idx];
   if(!m) return;
-  if(field === "pin") m.pin = String(val || "").trim().toUpperCase();
-  else if(field === "label") m.label = String(val || "");
+  if(field === "pin"){
+    m.pin = String(val || "").trim().toUpperCase();
+    const stObj = window._edStPreviewCtx ? getStation(window._edStPreviewCtx.id)?.station : null;
+    const hitM = stObj ? lookupPinInfoForStation(stObj, m.pin) : null;
+    if(hitM && hitM.title && (!m.label || /^THÔNG SỐ\s*\d+$/i.test(m.label) || m._autoLbl)){
+      m.label = hitM.title.toUpperCase().slice(0, 22);
+      m._autoLbl = true;
+      if(hitM.unit) m.unit = hitM.unit;
+      const row = document.querySelector(`#edStMetricsList .st-metric-edit-row[data-midx="${idx}"]`);
+      if(row){
+        const lIn = row.querySelector('input[placeholder="VD: TÂN LẬP"]');
+        const uIn = row.querySelector('input[placeholder="bar"]');
+        if(lIn) lIn.value = m.label;
+        if(uIn && hitM.unit) uIn.value = m.unit;
+      }
+    }
+  }
+  else if(field === "label"){ m.label = String(val || ""); m._autoLbl = false; }
   else if(field === "unit") m.unit = String(val || "");
   else if(field === "decimals") m.decimals = (Number(val) === 0 || Number(val) === 1 || Number(val) === 2) ? Number(val) : 2;
   else if(field === "low") m.low = val === "" ? 0 : Number(val);
@@ -11555,11 +11593,36 @@ window.openEditWidgetModal = function(wid){
   const isStepperWidget = (w.type==="stepper");
   const curStepperCfg = isStepperWidget ? getStepperCfg(w) : null;
 
+  window._ewWidgetType = w.type;
+  window._ewTitleManual = !isDefaultWidgetTitleName(w.title);
+  window._ewAutoUnitSet = false;
+  window._ewLastAutoPin = String(w.pin || "").trim().toUpperCase();
+  const _ewCatCount = Object.keys(getStationPinCatalog(info.station)).length;
+
   showModal(`Cấu hình Widget — ${w.title || w.pin || w.type}`, `
-    <div class="input-group"><label>Tiêu đề Widget <span style="font-weight:500;color:#64748B;">(để trống để ẩn)</span></label><input id="ewTitle" value="${esc(w.title||'')}" placeholder="Để trống nếu muốn ẩn tiêu đề"></div>
+    <div class="input-group"><label>Tiêu đề Widget / Tên nút <span style="font-weight:500;color:#64748B;">(tự nhận từ code, sửa tự do • trống = ẩn)</span></label><input id="ewTitle" value="${esc(w.title||'')}" placeholder="Nhập tên nút hoặc chọn chân V bên dưới..." oninput="onEditWidgetTitleManualInput()"></div>
     <div class="flex gap-8">
-      <div class="input-group" style="flex:1;"><label id="ewPinLbl">${isSubpageWidget?'Mã Trang phụ / Nhánh JSON (VD: SUB_TIME, SUB_FLOW)':(isStepperWidget && curStepperCfg.mode==='dual_same'?'Chân Pin chung MIN &amp; MAX (VD: V11)':(isStepperWidget && curStepperCfg.mode==='dual_split'?'Chân Pin Mức thấp — MIN (VD: V11)':'Chân Pin (VD: V1, V8, V10)'))}</label><input id="ewPin" value="${esc(w.pin||'')}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':(isSubpageWidget?'oninput="updateSubpagePathPreview()"':(isStepperWidget?'oninput="updateStepperPathHint()"':''))}></div>
-      <div class="input-group" style="flex:1;"><label>${isSubpageWidget?'Nhãn nút bấm (để trống = Mở chi tiết)':'Đơn vị (A, bar, %, Hz)'}</label><input id="ewUnit" value="${esc(isSubpageWidget?(curSubCfg.btnText||''):(w.unit||''))}" placeholder="${isSubpageWidget?'VD: 📊 Xem giờ chạy →':''}" ${isChartWidget?'oninput="syncTopPinToChartSeries()"':''}></div>
+      <div class="input-group" style="flex:1;"><label id="ewPinLbl">${isSubpageWidget?'Mã Trang phụ / Nhánh JSON (VD: SUB_TIME, SUB_FLOW)':(isStepperWidget && curStepperCfg.mode==='dual_same'?'Chân Pin chung MIN &amp; MAX (VD: V11)':(isStepperWidget && curStepperCfg.mode==='dual_split'?'Chân Pin Mức thấp — MIN (VD: V11)':'Chân Pin (VD: V0, V1, V14)'))}</label><input id="ewPin" value="${esc(w.pin||'')}" style="text-transform:uppercase;font-weight:800;font-family:monospace;" oninput="onEditWidgetPinInput()"></div>
+      <div class="input-group" style="flex:1;"><label>${isSubpageWidget?'Nhãn nút bấm (để trống = Mở chi tiết)':'Đơn vị (A, bar, %, Hz)'}</label><input id="ewUnit" value="${esc(isSubpageWidget?(curSubCfg.btnText||''):(w.unit||''))}" placeholder="${isSubpageWidget?'VD: 📊 Xem giờ chạy →':''}" oninput="onEditWidgetUnitManualInput()"></div>
+    </div>
+    <div class="ew-pin-auto-box">
+      <div class="ew-pin-auto-head">
+        <span class="ew-pin-auto-title">📖 Tự đọc code nhận diện chân V <span id="ewPinCatBadge" class="badge badge-sky" style="font-size:10px;padding:2px 6px;">${_ewCatCount ? (_ewCatCount + ' chân') : 'Chưa nạp code'}</span></span>
+        <div class="ew-pin-auto-actions">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;background:#fff;" onclick="pickEspCodeForPinCatalog()">📂 Chọn file</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.5px;background:#fff;" onclick="toggleEwPinCodePasteBox()">📋 Dán code</button>
+        </div>
+      </div>
+      <input type="file" id="ewPinCodeFileIn" accept=".cpp,.ino,.h,.txt,.c" class="hidden" onchange="onEwPinCodeFilePicked(this)">
+      <div id="ewPinAutoHint" class="ew-pin-auto-hint"></div>
+      <div id="ewPinChipsBar" class="ew-pin-chips"></div>
+      <div id="ewPinPasteWrap" class="ew-pin-paste-wrap hidden">
+        <textarea id="ewPinCodeTextarea" rows="4" placeholder="Dán mã nguồn main.cpp / .ino của trạm vào đây rồi bấm Đọc tên chân V..."></textarea>
+        <div class="flex gap-6" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 9px;font-size:11px;" onclick="toggleEwPinCodePasteBox(false)">Đóng</button>
+          <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:11px;" onclick="scanPastedCodeForPinCatalog()">⚡ Đọc tên chân V</button>
+        </div>
+      </div>
     </div>
     ${(w.type==="gauge"||w.type==="slider"||w.type==="stepper")?`
       <div class="flex gap-8">
@@ -11828,7 +11891,202 @@ window.openEditWidgetModal = function(wid){
   if(isChoiceWidget){ renderEditOptionsList(); }
   if(isChartWidget){ renderEditChartSeriesList(); }
   if(isSubpageWidget){ renderEditSubRowsList(); }
+  refreshEwPinAutoUi(!window._ewTitleManual);
   if(isChoiceWidget || isChartWidget || isSubpageWidget){ applyI18nToDom(document.getElementById("modalRoot")); }
+};
+
+function renderEwPinChipsHtml(st, activePin){
+  const cat = getStationPinCatalog(st);
+  const pins = Object.keys(cat).sort((a, b) => {
+    const na = /^V(\d+)$/.test(a) ? Number(a.slice(1)) : 999;
+    const nb = /^V(\d+)$/.test(b) ? Number(b.slice(1)) : 999;
+    return na - nb || a.localeCompare(b);
+  });
+  if(!pins.length) return "";
+  return pins.map(p => {
+    const item = cat[p];
+    const lbl = item && item.title ? item.title : p;
+    const isAct = (p === activePin);
+    return `<button type="button" class="ew-pin-chip ${isAct?'active':''}" onclick="selectEwPinFromCatalog('${escJs(p)}')"><b>${esc(p)}</b><span>${esc(lbl)}</span></button>`;
+  }).join("");
+}
+
+function refreshEwPinAutoUi(allowAutoFill=false){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const pinEl = document.getElementById("ewPin");
+  const titleEl = document.getElementById("ewTitle");
+  const unitEl = document.getElementById("ewUnit");
+  const hintEl = document.getElementById("ewPinAutoHint");
+  const chipsEl = document.getElementById("ewPinChipsBar");
+  const badgeEl = document.getElementById("ewPinCatBadge");
+
+  const curPin = String(pinEl ? pinEl.value : "").trim().toUpperCase();
+  const catCount = Object.keys(getStationPinCatalog(st)).length;
+  if(badgeEl) badgeEl.textContent = catCount ? (catCount + " chân") : "Chưa nạp code";
+
+  const hit = curPin ? lookupPinInfoForStation(st, curPin) : null;
+  if(allowAutoFill && hit && hit.title && titleEl){
+    if(!window._ewTitleManual || !titleEl.value.trim() || isDefaultWidgetTitleName(titleEl.value)){
+      titleEl.value = hit.title;
+      window._ewTitleManual = false;
+    }
+    if(unitEl && window._ewWidgetType !== "subpage" && hit.unit && (!unitEl.value.trim() || window._ewAutoUnitSet)){
+      unitEl.value = hit.unit;
+      window._ewAutoUnitSet = true;
+    }
+  }
+
+  if(chipsEl){
+    const chipsHtml = renderEwPinChipsHtml(st, curPin);
+    chipsEl.innerHTML = chipsHtml;
+    chipsEl.classList.toggle("hidden", !chipsHtml);
+  }
+
+  if(hintEl){
+    if(hit && hit.title){
+      const curTitle = String(titleEl ? titleEl.value : "").trim();
+      const sameTitle = normSearchVi(curTitle) === normSearchVi(hit.title);
+      const srcTxt = hit.fromCode ? "từ Code ESP" : "từ trạm";
+      const unitTag = hit.unit ? ` (${esc(hit.unit)})` : "";
+      hintEl.classList.add("matched");
+      hintEl.innerHTML = `
+        <span>⚡ <b>${esc(curPin)}</b> → <b>${esc(hit.title)}</b>${unitTag} <span style="opacity:.75;">(${srcTxt}${sameTitle?' • sửa tự do ở ô Tiêu đề':''})</span></span>
+        ${sameTitle ? "" : `<button type="button" class="btn btn-primary btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="applyEwCodePinName()">↺ Áp tên này</button>`}`;
+    } else if(catCount > 0){
+      hintEl.classList.remove("matched");
+      hintEl.innerHTML = `<span>Chưa có tên cho <b>${esc(curPin || "chân này")}</b> trong danh bạ (${catCount} chân). Chọn chip bên dưới hoặc tự gõ tên ở ô Tiêu đề.</span>`;
+    } else {
+      hintEl.classList.remove("matched");
+      hintEl.innerHTML = `<span>Bấm <b>📂 Chọn file</b> (main.cpp / .ino) hoặc <b>📋 Dán code</b> để tự nhận diện toàn bộ tên chân V và tự đặt tên nút.</span>`;
+    }
+  }
+}
+
+window.onEditWidgetTitleManualInput = function(){
+  const titleEl = document.getElementById("ewTitle");
+  const v = String(titleEl ? titleEl.value : "").trim();
+  window._ewTitleManual = v.length > 0 && !isDefaultWidgetTitleName(v);
+  refreshEwPinAutoUi(false);
+};
+
+window.onEditWidgetUnitManualInput = function(){
+  window._ewAutoUnitSet = false;
+  if(window._ewWidgetType === "chart" && typeof window.syncTopPinToChartSeries === "function"){
+    window.syncTopPinToChartSeries();
+  }
+};
+
+window.onEditWidgetPinInput = function(){
+  const pinEl = document.getElementById("ewPin");
+  const curPin = String(pinEl ? pinEl.value : "").trim().toUpperCase();
+  const pinChanged = (curPin !== window._ewLastAutoPin);
+  window._ewLastAutoPin = curPin;
+  if(window._ewWidgetType === "chart" && typeof window.syncTopPinToChartSeries === "function"){
+    window.syncTopPinToChartSeries();
+  } else if(window._ewWidgetType === "subpage" && typeof window.updateSubpagePathPreview === "function"){
+    window.updateSubpagePathPreview();
+  } else if(window._ewWidgetType === "stepper" && typeof window.updateStepperPathHint === "function"){
+    window.updateStepperPathHint();
+  }
+  refreshEwPinAutoUi(pinChanged);
+};
+
+window.selectEwPinFromCatalog = function(pinStr){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const p = String(pinStr || "").trim().toUpperCase();
+  const pinEl = document.getElementById("ewPin");
+  const titleEl = document.getElementById("ewTitle");
+  const unitEl = document.getElementById("ewUnit");
+  if(pinEl) pinEl.value = p;
+  window._ewLastAutoPin = p;
+  const hit = lookupPinInfoForStation(info.station, p);
+  if(hit && hit.title && titleEl){
+    titleEl.value = hit.title;
+    window._ewTitleManual = false;
+  }
+  if(hit && unitEl && window._ewWidgetType !== "subpage"){
+    if(hit.unit){
+      unitEl.value = hit.unit;
+      window._ewAutoUnitSet = true;
+    }
+  }
+  if(window._ewWidgetType === "chart" && typeof window.syncTopPinToChartSeries === "function"){
+    window.syncTopPinToChartSeries();
+  } else if(window._ewWidgetType === "subpage" && typeof window.updateSubpagePathPreview === "function"){
+    window.updateSubpagePathPreview();
+  } else if(window._ewWidgetType === "stepper" && typeof window.updateStepperPathHint === "function"){
+    window.updateStepperPathHint();
+  }
+  refreshEwPinAutoUi(false);
+};
+
+window.applyEwCodePinName = function(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const pinEl = document.getElementById("ewPin");
+  const titleEl = document.getElementById("ewTitle");
+  const unitEl = document.getElementById("ewUnit");
+  const p = String(pinEl ? pinEl.value : "").trim().toUpperCase();
+  const hit = lookupPinInfoForStation(info.station, p);
+  if(!hit || !hit.title) return;
+  if(titleEl){ titleEl.value = hit.title; window._ewTitleManual = false; }
+  if(unitEl && hit.unit && window._ewWidgetType !== "subpage"){ unitEl.value = hit.unit; window._ewAutoUnitSet = true; }
+  refreshEwPinAutoUi(false);
+  showToast(`✨ Đã đặt tên "${hit.title}" cho chân ${p}`);
+};
+
+window.pickEspCodeForPinCatalog = function(){
+  const inp = document.getElementById("ewPinCodeFileIn");
+  if(inp){ inp.value = ""; inp.click(); }
+};
+
+window.toggleEwPinCodePasteBox = function(forceOpen){
+  const box = document.getElementById("ewPinPasteWrap");
+  if(!box) return;
+  const shouldShow = (typeof forceOpen === "boolean") ? forceOpen : box.classList.contains("hidden");
+  box.classList.toggle("hidden", !shouldShow);
+  if(shouldShow){
+    const ta = document.getElementById("ewPinCodeTextarea");
+    if(ta) ta.focus();
+  }
+};
+
+function applyEspCodeToStationPinCatalog(rawCode){
+  const info = getStation(activeStationId);
+  if(!info) return 0;
+  const cat = extractPinCatalogFromEspCode(rawCode);
+  const count = Object.keys(cat).length;
+  if(!count){
+    showToast("Không tìm thấy chân V nào trong đoạn code (VD: V0, V1, BLYNK_WRITE(V1), /controls/V1)!");
+    return 0;
+  }
+  mergeStationPinCatalog(info.station, cat, true);
+  saveState(true);
+  refreshEwPinAutoUi(true);
+  showToast(`⚡ Đã đọc xong ${count} chân V từ code & tự nhận diện tên nút!`);
+  return count;
+}
+
+window.onEwPinCodeFilePicked = function(inputEl){
+  const f = inputEl && inputEl.files && inputEl.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    const text = String(reader.result || "");
+    applyEspCodeToStationPinCatalog(text);
+  };
+  reader.readAsText(f);
+};
+
+window.scanPastedCodeForPinCatalog = function(){
+  const ta = document.getElementById("ewPinCodeTextarea");
+  const code = String(ta ? ta.value : "");
+  if(!code.trim()) return showToast("Vui lòng dán code ESP vào ô trước!");
+  const n = applyEspCodeToStationPinCatalog(code);
+  if(n > 0) window.toggleEwPinCodePasteBox(false);
 };
 
 function renderEditSubRowsList(){
@@ -12129,6 +12387,9 @@ window.saveEditWidget = function(wid){
   w.title = document.getElementById("ewTitle").value.trim();
   w.pin = document.getElementById("ewPin").value.trim().toUpperCase() || w.pin;
   w.unit = document.getElementById("ewUnit").value.trim();
+  if(w.pin && w.title && !isDefaultWidgetTitleName(w.title)){
+    mergeStationPinCatalog(info.station, [{ pin: w.pin, title: w.title, unit: w.type==="subpage" ? "" : w.unit, kind: w.type }], true);
+  }
   if(document.getElementById("ewMin") && document.getElementById("ewMax")){
     const nextMin = Number(document.getElementById("ewMin").value);
     const nextMax = Number(document.getElementById("ewMax").value);
@@ -13937,7 +14198,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.74 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.75 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -14127,7 +14388,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.74 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.75 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -14721,7 +14982,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.74) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.75) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -15619,6 +15880,190 @@ function classifyTabFromContext(ctxNorm, widgetKind, isProtected){
   return { tab:"main", reason:"Hiển thị tổng quan Màn hình chính" };
 }
 
+function inferNameFromEspVar(varExpr, pin){
+  const v = String(varExpr || "").trim();
+  if(!v) return null;
+  if(/\bResult1\b/i.test(v)) return { title:"Áp lực", unit:"bar" };
+  if(/\bIrms0\b/i.test(v)) return { title:"Ampe Cấp 1 - 1", unit:"A" };
+  if(/\bIrms1\b/i.test(v)) return { title:"Ampe Cấp 1 - 2", unit:"A" };
+  if(/\bIrms2\b/i.test(v)) return { title:"Ampe Bơm 2 - 1", unit:"A" };
+  if(/\bIrms3\b/i.test(v)) return { title:"Ampe Bơm 2 - 2", unit:"A" };
+  if(/\bIrms4\b/i.test(v)) return { title:"Ampe Máy nén 1", unit:"A" };
+  if(/\bIrms5\b/i.test(v)) return { title:"Ampe Máy nén 2", unit:"A" };
+  if(/\bvolume1?\b/i.test(v)) return { title:"Thể tích bể", unit:"m³" };
+  if(/\bsmoothDistance\b/i.test(v)) return { title:"Mực nước bể", unit:"cm" };
+  if(/timerun_G1/i.test(v)) return { title:"Giờ chạy Giếng 1", unit:"h" };
+  if(/timerun_G2/i.test(v)) return { title:"Giờ chạy Giếng 2", unit:"h" };
+  if(/timerun_B1/i.test(v)) return { title:"Giờ chạy Bơm 1", unit:"h" };
+  if(/timerun_B2/i.test(v)) return { title:"Giờ chạy Bơm 2", unit:"h" };
+  return null;
+}
+
+function cleanSmartPinTitle(rawLabel, inlineLabel, varExpr, pin, fallbackTitle){
+  const varHint = inferNameFromEspVar(varExpr, pin);
+  let raw = String(rawLabel || "").trim();
+  let inl = String(inlineLabel || "").trim();
+
+  // Làm sạch chú thích inline dạng --- XỬ LÝ NÚT NHẤN RỬA LỌC 2 (V16) ---
+  const stripDecor = (s) => String(s || "")
+    .replace(/^[-=*•\s]+|[-=*•\s]+$/g, "")
+    .replace(/^(xu\s*ly\s+)?(nut\s*nhan|dieu\s*khien|cai\s*dat|nhan\s+thoi\s+gian|chon\s+khung\s+gio)\s+/i, "")
+    .replace(/^(xử\s*lý\s+)?(nút\s*nhấn|điều\s*khiển|cài\s*đặt)\s+/i, "")
+    .replace(/\s*\((?:chân|chan|pin|mặc định|mac dinh|0:|1:|v\d+|ca\s+1\s+hoặc)[^)]*\)\s*/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const rawNorm = normSearchVi(raw);
+  const inlClean = stripDecor(inl);
+  const inlNorm = normSearchVi(inlClean);
+
+  // Chuẩn hóa các nhãn viết tắt phổ biến trong firmware trạm bơm
+  if(/^button\s*c2\s*[-_ ]*1$/i.test(rawNorm) || /bom\s*cap\s*2\s*[-_ ]*1/.test(inlNorm)) return "Bơm Cấp 2 - 1";
+  if(/^button\s*c2\s*[-_ ]*2$/i.test(rawNorm) || /bom\s*cap\s*2\s*[-_ ]*2/.test(inlNorm)) return "Bơm Cấp 2 - 2";
+  if(/^button\s*c1\s*[-_ ]*1$/i.test(rawNorm) || /bom\s*cap\s*1\s*[-_ ]*(?:may\s*)?1/.test(inlNorm)) return "Bơm Cấp 1 - 1";
+  if(/^button\s*c1\s*[-_ ]*2$/i.test(rawNorm) || /bom\s*cap\s*1\s*[-_ ]*(?:may\s*)?2/.test(inlNorm)) return "Bơm Cấp 1 - 2";
+  if(/^ap\s*luc$/i.test(rawNorm)) return "Áp lực";
+  if(/^terminal\s*key$/i.test(rawNorm)) return "Terminal lệnh";
+  if(/^rua\s*loc$/i.test(rawNorm)) return "Rửa lọc 1";
+  if(/^rua\s*loc\s*2$/i.test(rawNorm) || /rua\s*loc\s*2/.test(inlNorm)) return "Rửa lọc 2";
+  if(/^may\s*nen\s*1$/i.test(inlNorm)) return "Máy nén 1";
+  if(/^may\s*nen\s*2$/i.test(inlNorm)) return "Máy nén 2";
+  if(/^i0\s*[-:]/.test(rawNorm)) return "Ampe Cấp 1 - 1";
+  if(/^i1\s*[-:]/.test(rawNorm)) return "Ampe Cấp 1 - 2";
+  if(/^i2\s*[-:]/.test(rawNorm)) return "Ampe Bơm 2 - 1";
+  if(/^i3\s*[-:]/.test(rawNorm)) return "Ampe Bơm 2 - 2";
+  if(/^min$/i.test(rawNorm) && /ampe|amp/.test(inlNorm)) return "Ampe MIN";
+  if(/^max$/i.test(rawNorm) && /ampe|amp/.test(inlNorm)) return "Ampe MAX";
+  if(/chon\s*che\s*do/.test(inlNorm) && /man.*auto|auto.*man/.test(inlNorm)) return "Chế độ Cấp 2";
+  if(/^menu\s*motor$/i.test(rawNorm)) return "Chọn thiết bị Ampe";
+  if(/^info$/i.test(rawNorm)) return "Xem thông tin";
+  if(/^time\s*input\b/.test(rawNorm)) return "Hẹn giờ AUTO";
+  if(/^chon\s*ca\s*hen\s*gio/.test(rawNorm)) return "Chọn Ca hẹn giờ";
+  if(/^chon\s*bom\s*chay\s*auto/.test(rawNorm)) return "Chọn bơm AUTO";
+  if(/^hen\s*gio\s*auto:\s*gio\s*bat/.test(rawNorm)) return "Giờ BẬT (AUTO)";
+  if(/^hen\s*gio\s*auto:\s*phut\s*bat/.test(rawNorm)) return "Phút BẬT (AUTO)";
+  if(/^hen\s*gio\s*auto:\s*gio\s*tat/.test(rawNorm)) return "Giờ TẮT (AUTO)";
+  if(/^hen\s*gio\s*auto:\s*phut\s*tat/.test(rawNorm)) return "Phút TẮT (AUTO)";
+
+  // Ưu tiên tên gợi ý từ biến cảm biến nếu không có nhãn rõ ràng
+  if(!raw && !inlClean && varHint) return varHint.title;
+  if(varHint && (!raw || /^\*?v\d+/i.test(raw))) return varHint.title;
+
+  // Chọn nhãn ngắn gọn, rõ nghĩa nhất giữa header và inline
+  const rawClean = stripDecor(raw);
+  if(rawClean && rawClean.length >= 2 && rawClean.length <= 36 && !/^(string|info)$/i.test(rawClean)){
+    return rawClean;
+  }
+  if(inlClean && inlClean.length >= 2 && inlClean.length <= 36 && !/^(string|info)$/i.test(inlClean)){
+    return inlClean;
+  }
+  if(raw && raw.length <= 42) return raw;
+  return fallbackTitle || `Thiết bị ${pin}`;
+}
+
+function getStationPinCatalog(st){
+  if(!st || !st.pinCatalog || typeof st.pinCatalog !== "object") return {};
+  return st.pinCatalog;
+}
+
+function mergeStationPinCatalog(st, itemsOrMap, overwriteExisting=true){
+  if(!st) return 0;
+  if(!st.pinCatalog || typeof st.pinCatalog !== "object") st.pinCatalog = {};
+  let added = 0;
+  if(Array.isArray(itemsOrMap)){
+    itemsOrMap.forEach(it => {
+      if(!it || !it.pin) return;
+      const p = String(it.pin).trim().toUpperCase();
+      const title = String(it.title || "").trim();
+      if(!p || !title) return;
+      if(overwriteExisting || !st.pinCatalog[p]){
+        st.pinCatalog[p] = {
+          title: title.slice(0, 48),
+          unit: String(it.unit || "").trim().slice(0, 12),
+          kind: String(it.kind || "").trim().slice(0, 20)
+        };
+        added++;
+      }
+    });
+  } else if(itemsOrMap && typeof itemsOrMap === "object"){
+    Object.keys(itemsOrMap).forEach(k => {
+      const p = String(k || "").trim().toUpperCase();
+      const v = itemsOrMap[k];
+      if(!p || !v || !v.title) return;
+      if(overwriteExisting || !st.pinCatalog[p]){
+        st.pinCatalog[p] = {
+          title: String(v.title).trim().slice(0, 48),
+          unit: String(v.unit || "").trim().slice(0, 12),
+          kind: String(v.kind || "").trim().slice(0, 20)
+        };
+        added++;
+      }
+    });
+  }
+  return added;
+}
+
+function extractPinCatalogFromEspCode(rawCode){
+  const code = String(rawCode || "");
+  if(!code.trim()) return {};
+  const catalog = {};
+  // 1. Lấy từ bộ quét offline chuẩn
+  const parsed = parseEspCodeOffline(code);
+  parsed.forEach(it => {
+    const p = String(it.pin || "").trim().toUpperCase();
+    if(!p || p === "SUB_TIME" || it.kind === "chart") return;
+    catalog[p] = {
+      title: String(it.title || p).trim().slice(0, 48),
+      unit: String(it.unit || "").trim().slice(0, 12),
+      kind: String(it.kind || "value")
+    };
+  });
+  // 2. Bổ sung thêm các chân riêng lẻ trong header/batch (VD: V25, V40..V47 vốn bị gom vào Tank/Subpage ở AI list)
+  for(const m of code.matchAll(/^[ \t]*[*/ \t]*(V\d+)[ \t]*[-:][ \t]*([^\n\r]{1,72})/gm)){
+    const hp = m[1].toUpperCase();
+    const hl = m[2].trim().replace(/\*+\/\s*$/, "").trim();
+    if(!hl || /^\*?V\d+\b/i.test(hl)) continue;
+    if(!catalog[hp]){
+      const nice = cleanSmartPinTitle(hl, "", "", hp, hl);
+      let unit = "";
+      const norm = normSearchVi(nice + " " + hl);
+      if(/ap\s*luc|bar/.test(norm)) unit = "bar";
+      else if(/ampe|amp|^i\d/.test(norm)) unit = "A";
+      else if(/the\s*tich|luu\s*luong|m3/.test(norm)) unit = "m³";
+      else if(/do\s*sau|con\s*lai|muc\s*nuoc/.test(norm)) unit = "cm";
+      else if(/thoi\s*gian\s*chay|gio\s*chay/.test(norm)) unit = "h";
+      catalog[hp] = { title: nice.slice(0, 48), unit, kind: "value" };
+    }
+  }
+  return catalog;
+}
+
+function lookupPinInfoForStation(st, rawPin){
+  const p = String(rawPin || "").trim().toUpperCase();
+  if(!p || !st) return null;
+  const cat = getStationPinCatalog(st);
+  if(cat[p] && cat[p].title) return { pin: p, title: cat[p].title, unit: cat[p].unit || "", kind: cat[p].kind || "", fromCode: true };
+  // Fallback: tra nhanh từ các Widget đã có cùng chân Pin trong trạm
+  if(Array.isArray(st.tabs)){
+    for(const t of st.tabs){
+      for(const w of (t.widgets || [])){
+        if(String(w.pin || "").trim().toUpperCase() === p && String(w.title || "").trim()){
+          return { pin: p, title: String(w.title).trim(), unit: String(w.unit || "").trim(), kind: w.type || "", fromCode: false };
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function isDefaultWidgetTitleName(titleStr){
+  const t = normSearchVi(titleStr || "");
+  if(!t) return true;
+  if(WIDGET_TYPES.some(sp => normSearchVi(sp.name) === t)) return true;
+  if(/^(thiet bi moi|widget|nut bam|cong tac)\s*v?\d*$/.test(t)) return true;
+  return false;
+}
+
 function buildSmartTitleFromContext(pin, ctxRaw, ctxNorm, kind){
   const cmtMatches = Array.from(String(ctxRaw || "").matchAll(/\/\/\s*([^\n]{2,42})/g));
   for(const m of cmtMatches){
@@ -15781,12 +16226,39 @@ function parseEspCodeOffline(rawCode){
     }
   });
 
-  // Đọc bảng chú thích đầu file dạng: *V0 - Button C2 - 1
+  // Đọc bảng chú thích đầu file dạng: *V0 - Button C2 - 1 (chỉ đọc cùng 1 dòng, tránh tràn dòng khi trống)
   const headerLabels = {};
-  for(const m of code.matchAll(/^\s*[*/\s]*(V\d+)\s*[-:]\s*([^\n\r]{2,48})/gm)){
+  for(const m of code.matchAll(/^[ \t]*[*/ \t]*(V\d+)[ \t]*[-:][ \t]*([^\n\r]{1,72})/gm)){
     const hp = m[1].toUpperCase();
     const hl = m[2].trim().replace(/\*+\/\s*$/, "").trim();
-    if(hl && !headerLabels[hp]) headerLabels[hp] = hl;
+    if(hl && !/^\*?V\d+\b/i.test(hl) && !headerLabels[hp]) headerLabels[hp] = hl;
+  }
+  // Đọc chú thích ngay dòng BLYNK_WRITE(Vxx) // ... hoặc dòng chú thích ngay phía trên
+  const inlineWriteLabels = {};
+  lines.forEach((ln, li) => {
+    const bm = ln.match(/BLYNK_WRITE\(\s*(V\d+)\s*\)(?:[ \t]*\/\/[ \t]*([^\n\r]+))?/i);
+    if(bm){
+      const bp = bm[1].toUpperCase();
+      let cmt = (bm[2] || "").trim();
+      if(!cmt && li > 0){
+        const pm = lines[li - 1].match(/^\s*\/\/\s*([^\n\r]+)/);
+        if(pm) cmt = pm[1].trim();
+      }
+      if(cmt && !inlineWriteLabels[bp]) inlineWriteLabels[bp] = cmt;
+    }
+  });
+  // Đọc ánh xạ biến từ snprintf batch/update (&V37=%.2f -> Irms4) và JSON (\"V14\":%.2f -> Result1)
+  const batchVarNames = {};
+  for(const m of code.matchAll(/snprintf\s*\([^;]*?"([^"]*(?:[?&]|\\")V\d+(?:=|\\"\s*:)[^"]*)"\s*,([^;]+)\)/gs)){
+    const fmtStr = m[1];
+    const argsList = m[2].split(",").map(s => s.trim());
+    const specs = Array.from(fmtStr.matchAll(/(?:[?&](V\d+)=|\\"(V\d+)\\"\s*:\s*)?%[0-9.]*[luh]*[a-zA-Z]/g));
+    specs.forEach((sm, si) => {
+      const vp = (sm[1] || sm[2] || "").toUpperCase();
+      if(vp && si < argsList.length && !batchVarNames[vp]){
+        batchVarNames[vp] = argsList[si];
+      }
+    });
   }
   // Đọc kích thước bể chứa nếu có trong code (dai, rong, dosau)
   const mDai = code.match(/\bdai\s*=\s*(\d+)/i);
@@ -15813,9 +16285,12 @@ function parseEspCodeOffline(rawCode){
     if(hasVolPin && hasDepthPin && rec.pin === "V25") return;
 
     const hLbl = headerLabels[rec.pin] || "";
+    const inlLbl = inlineWriteLabels[rec.pin] || "";
+    const varExpr = batchVarNames[rec.pin] || "";
+    const varHint = inferNameFromEspVar(varExpr, rec.pin);
     const aliasTxt = (pinAliasNames[rec.pin] && pinAliasNames[rec.pin].length) ? (`// ${pinAliasNames[rec.pin].join(" ").replace(/_/g, " ")}\n`) : "";
     const pinNameHint = !/^V\d+$/.test(rec.pin) ? (`// ${rec.pin.replace(/_/g, " ")}\n`) : "";
-    const ctxRaw = (hLbl ? (`// ${hLbl}\n`) : "") + aliasTxt + pinNameHint + rec.rawSnippets.join("\n");
+    const ctxRaw = (hLbl ? (`// ${hLbl}\n`) : "") + (inlLbl ? (`// ${inlLbl}\n`) : "") + (varHint ? (`// ${varHint.title}\n`) : "") + aliasTxt + pinNameHint + rec.rawSnippets.join("\n");
     const ctxNorm = normSearchVi(ctxRaw);
     let kind = "value";
     let unit = "";
@@ -15889,10 +16364,14 @@ function parseEspCodeOffline(rawCode){
         break;
       }
     }
+    const smartNiceTitle = cleanSmartPinTitle(hLbl, inlLbl, varExpr, rec.pin, title);
+    if(!finalUnit && varHint && varHint.unit) finalUnit = varHint.unit;
+    if(!finalUnit && /ampe|amp/i.test(normSearchVi(smartNiceTitle))) finalUnit = "A";
+    if(!finalUnit && /ap\s*luc/i.test(normSearchVi(smartNiceTitle))) finalUnit = "bar";
     const itemObj = {
       enabled: true,
       pin: rec.pin,
-      title: hLbl ? hLbl : title,
+      title: smartNiceTitle,
       kind: finalKind,
       tab: finalTab,
       reason: finalReason,
@@ -16762,6 +17241,12 @@ window.runAiCodeAnalysis = async function(engine="offline"){
         const res = await analyzeEspCodeWithGemini(code, apiKey);
         if(res.items && res.items.length){
           aiUiCtx.items = res.items;
+          const _stInfoGem = getStation(aiUiCtx.stId);
+          if(_stInfoGem && _stInfoGem.station){
+            mergeStationPinCatalog(_stInfoGem.station, extractPinCatalogFromEspCode(code), true);
+            mergeStationPinCatalog(_stInfoGem.station, res.items, true);
+            saveState(true);
+          }
           const mTag = res.modelId ? ` (${res.modelId})` : "";
           aiUiCtx.summary = (res.summary || `Gemini AI đã nhận diện ${res.items.length} chân Pin và phân bổ Tab hợp lý.`) + mTag;
           const mSel = document.getElementById("aiModelSelect");
@@ -16782,6 +17267,12 @@ window.runAiCodeAnalysis = async function(engine="offline"){
 
   const parsed = parseEspCodeOffline(code);
   aiUiCtx.items = parsed;
+  const _stInfoOff = getStation(aiUiCtx.stId);
+  if(_stInfoOff && _stInfoOff.station){
+    mergeStationPinCatalog(_stInfoOff.station, extractPinCatalogFromEspCode(code), true);
+    mergeStationPinCatalog(_stInfoOff.station, parsed, true);
+    saveState(true);
+  }
   const tabUsed = new Set(parsed.map(x => x.tab)).size;
   aiUiCtx.summary = parsed.length
     ? `Quét Offline nhận diện ${parsed.length} mục, tự đề xuất chia vào ${tabUsed} Tab vận hành.`
@@ -16808,8 +17299,24 @@ window.updateAiPlanItem = function(idx, field, val){
   if(!aiUiCtx || !aiUiCtx.items[idx]) return;
   const it = aiUiCtx.items[idx];
   if(field === "enabled") it.enabled = !!val;
-  else if(field === "pin") it.pin = String(val || "V1").trim().toUpperCase();
-  else if(field === "title") it.title = String(val || "").trim();
+  else if(field === "pin"){
+    it.pin = String(val || "V1").trim().toUpperCase();
+    const _stInfoP = getStation(aiUiCtx.stId);
+    const _hitP = _stInfoP ? lookupPinInfoForStation(_stInfoP.station, it.pin) : null;
+    if(_hitP && _hitP.title && (!it.title || /^Thiết bị mới\s*V?\d*$/i.test(it.title) || it._autoTitle)){
+      it.title = _hitP.title;
+      it._autoTitle = true;
+      if(_hitP.unit && !it.unit) it.unit = _hitP.unit;
+      const rowEl = document.querySelector(`#aiPinListBox .ai-pin-row[data-ai-idx="${idx}"]`);
+      if(rowEl){
+        const tIn = rowEl.querySelector('input[placeholder="Tên hiển thị"]');
+        const uIn = rowEl.querySelector('input[placeholder="Đơn vị"]');
+        if(tIn) tIn.value = it.title;
+        if(uIn && _hitP.unit && !uIn.value) uIn.value = _hitP.unit;
+      }
+    }
+  }
+  else if(field === "title"){ it.title = String(val || "").trim(); it._autoTitle = false; }
   else if(field === "kind") it.kind = String(val || "value");
   else if(field === "tab") it.tab = String(val || "main");
   else if(field === "unit") it.unit = String(val || "").trim();
@@ -16875,7 +17382,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.74:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.75:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -17260,6 +17767,8 @@ window.applyAiGeneratedLayout = function(){
     st.useTabs = newTabs.length > 1;
   }
 
+  if(aiUiCtx.code) mergeStationPinCatalog(st, extractPinCatalogFromEspCode(aiUiCtx.code), false);
+  mergeStationPinCatalog(st, aiUiCtx.items || [], true);
   const totalWidgets = newTabs.reduce((sum, t) => sum + t.widgets.length, 0);
   activeStationId = st.id;
   activeBranchId = info.branch.id;

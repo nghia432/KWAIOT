@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=576">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=576">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=576">
+<link rel="manifest" href="manifest.json?v=579">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=579">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=579">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -651,7 +651,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 #toastBox{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:110;background:#0F172A;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .22s;max-width:calc(100vw - 24px);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
 #toastBox.show{opacity:1;}
 #toastBox.show.has-action{pointer-events:auto;padding:8px 10px 8px 14px;}
-.toast-msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
 
@@ -708,7 +708,7 @@ html.theme-dark .edit-toolbar-hint{color:#FDE68A;}
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.76) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v5.79) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -874,7 +874,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.76) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v5.79) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -921,7 +921,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.76) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v5.79) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1144,7 +1144,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v5.76) */
+/* Corner-Docking Card Layout Modes (v5.79) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1189,7 +1189,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.76) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v5.79) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1210,7 +1210,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v5.76) */
+/* Widget Tab Changer inside Edit Widget Modal (v5.79) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1228,7 +1228,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v5.76) */
+/* Dark Mode Polish (v5.79) */
 html.theme-dark .station-card{background:#131F33;border-color:#24344D;box-shadow:0 2px 10px rgba(0,0,0,.28);}
 html.theme-dark .station-card.is-online,html.theme-dark .station-card.is-offline{border-color:#24344D;}
 html.theme-dark .station-card:active{background:#182740;}
@@ -1315,7 +1315,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <h2 style="margin:0;font-size:18px;font-weight:900;color:#0F172A;">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:#64748B;">Chọn chế độ kết nối để tiếp tục</div>
           </div>
-          <span class="badge badge-sky">v5.76 APK</span>
+          <span class="badge badge-sky">v5.79 APK</span>
         </div>
 
         <div class="mode-tabs">
@@ -1380,7 +1380,7 @@ html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.76</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v5.79</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2040,51 +2040,115 @@ const DISPLAY_STYLES = {
   clock:  [{id:"digital",label:"Đồng hồ số SCADA"},{id:"led7",label:"LED 7 thanh"},{id:"analog",label:"Đồng hồ kim tròn"},{id:"compact",label:"Gọn nhẹ 1 dòng"}]
 };
 
-/* ==================== INITIAL SEED DATA ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v5.79) ==================== */
+const BLYNK_STANDARD_PIN_CATALOG = {
+  V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
+  V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
+  V2:  { title:"Bơm Cấp 1 - 1",        unit:"",    kind:"switch" },
+  V3:  { title:"Bơm Cấp 1 - 2",        unit:"",    kind:"switch" },
+  V4:  { title:"Chế độ Cấp 2",         unit:"",    kind:"segmented" },
+  V5:  { title:"Chọn thiết bị Ampe",   unit:"",    kind:"menu" },
+  V6:  { title:"Ampe MIN",             unit:"A",   kind:"stepper" },
+  V7:  { title:"Ampe MAX",             unit:"A",   kind:"stepper" },
+  V8:  { title:"Xem thông tin (Info)", unit:"",    kind:"push" },
+  V9:  { title:"Ngày / Giờ ESP",       unit:"",    kind:"value" },
+  V10: { title:"Terminal lệnh",        unit:"",    kind:"terminal" },
+  V13: { title:"Bảo vệ quá dòng",      unit:"",    kind:"switch" },
+  V14: { title:"Áp lực",               unit:"bar", kind:"gauge" },
+  V15: { title:"Rửa lọc 1",            unit:"",    kind:"switch" },
+  V16: { title:"Rửa lọc 2",            unit:"",    kind:"switch" },
+  V17: { title:"Thông báo lỗi",        unit:"",    kind:"switch" },
+  V18: { title:"Hẹn giờ tắt 1 bơm",    unit:"",    kind:"timer" },
+  V20: { title:"Ampe Giếng 1",         unit:"A",   kind:"gauge" },
+  V21: { title:"Ampe Giếng 2",         unit:"A",   kind:"gauge" },
+  V22: { title:"Ampe Bơm 2 - 1",       unit:"A",   kind:"gauge" },
+  V23: { title:"Ampe Bơm 2 - 2",       unit:"A",   kind:"gauge" },
+  V25: { title:"Thể tích bể",          unit:"m³",  kind:"value" },
+  V26: { title:"Mực nước bể",          unit:"cm",  kind:"tank" },
+  V29: { title:"Lưu lượng G1",         unit:"m³",  kind:"value" },
+  V32: { title:"Lưu lượng rửa lọc",    unit:"m³",  kind:"value" },
+  V33: { title:"Giờ BẮT ĐẦU nghỉ",     unit:"h",   kind:"stepper" },
+  V34: { title:"Phút BẮT ĐẦU nghỉ",    unit:"m",   kind:"stepper" },
+  V35: { title:"Giờ CHẠY LẠI",         unit:"h",   kind:"stepper" },
+  V36: { title:"Phút CHẠY LẠI",        unit:"m",   kind:"stepper" },
+  V37: { title:"Ampe Máy nén 1",       unit:"A",   kind:"gauge" },
+  V38: { title:"Ampe Máy nén 2",       unit:"A",   kind:"gauge" },
+  V39: { title:"Máy nén khí 1",        unit:"",    kind:"switch" },
+  V40: { title:"Giờ chạy G1",          unit:"h",   kind:"value" },
+  V41: { title:"Giờ chạy G1 (24h)",    unit:"h",   kind:"value" },
+  V42: { title:"Giờ chạy G2",          unit:"h",   kind:"value" },
+  V43: { title:"Giờ chạy G2 (24h)",    unit:"h",   kind:"value" },
+  V44: { title:"Giờ chạy B1",          unit:"h",   kind:"value" },
+  V45: { title:"Giờ chạy B1 (24h)",    unit:"h",   kind:"value" },
+  V46: { title:"Giờ chạy B2",          unit:"h",   kind:"value" },
+  V47: { title:"Giờ chạy B2 (24h)",    unit:"h",   kind:"value" },
+  V48: { title:"Máy nén khí 2",        unit:"",    kind:"switch" }
+};
+
 function make4TabTemplate(baseId){
   return [
     {
-      id: "t_set", name: "CÀI ĐẶT", icon:{kind:"icon",name:"settings"},
-      widgets: [
-        {id:"w_term", type:"terminal", title:"TERMINAL HỆ THỐNG", pin:"V20", x:0, y:0, w:12, h:4, style:"default", protected:false, icon:{kind:"icon",name:"terminal"}},
-        {id:"w_sub1", type:"subpage", title:"THỜI GIAN VẬN HÀNH", pin:"SUB_TIME", x:0, y:4, w:6, h:2, style:"default", protected:false, icon:{kind:"icon",name:"clock"}},
-        {id:"w_sub2", type:"subpage", title:"LƯU LƯỢNG KHAI THÁC", pin:"SUB_FLOW", x:6, y:4, w:6, h:2, style:"default", protected:false, icon:{kind:"icon",name:"droplet"}},
-        {id:"w_menu1", type:"menu", title:"MENU MOTOR", pin:"V15", x:0, y:6, w:6, h:2, style:"default", protected:true, options:["Bơm 1 chính","Bơm 2 chính","Luân phiên 12h","Chạy song song"], icon:{kind:"icon",name:"menu"}},
-        {id:"w_menu2", type:"menu", title:"MENU TIMER", pin:"V16", x:6, y:6, w:6, h:2, style:"default", protected:true, options:["Tắt hẹn giờ","Theo khung giờ","Theo mực bể"], icon:{kind:"icon",name:"clock"}},
-        {id:"w_min", type:"stepper", title:"BẢO VỆ AMPE MIN", pin:"V11", x:0, y:8, w:6, h:2, style:"classic", min:0, max:20, step:0.5, unit:"A", protected:true, icon:{kind:"icon",name:"shield"}},
-        {id:"w_max", type:"stepper", title:"BẢO VỆ AMPE MAX", pin:"V12", x:6, y:8, w:6, h:2, style:"dial", min:5, max:40, step:0.5, unit:"A", protected:true, icon:{kind:"icon",name:"shield"}},
-        {id:"w_tmr", type:"timer", title:"HẸN GIỜ BƠM TỰ ĐỘNG", pin:"V13", x:0, y:10, w:12, h:4, style:"default", protected:true, icon:{kind:"icon",name:"clock"}}
-      ]
-    },
-    {
-      id: "t_c1", name: "CẤP I", icon:{kind:"icon",name:"fan"},
-      widgets: [
-        {id:"w_p1", type:"switch", title:"BƠM CẤP I - SỐ 1", pin:"V1", x:0, y:0, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
-        {id:"w_a1", type:"gauge", title:"AMPE BƠM CẤP I", pin:"V8", x:6, y:0, w:6, h:3, style:"needle", min:0, max:25, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
-        {id:"w_v1", type:"value", title:"ĐIỆN ÁP 3 PHA", pin:"V9", x:0, y:3, w:6, h:2, style:"led7", unit:"V", protected:false, icon:{kind:"icon",name:"activity"}},
-        {id:"w_led1", type:"led", title:"BÁO QUÁ DÒNG", pin:"V4", x:6, y:3, w:6, h:2, style:"beacon", color:"red", protected:false, icon:{kind:"icon",name:"alert"}},
-        {id:"w_ch1", type:"chart", title:"BIỂU ĐỒ DÒNG AMPE (BẬC THANG)", pin:"V8", pin2:"V10", x:0, y:5, w:12, h:5, style:"step", unit:"A", unit2:"bar", protected:false, icon:{kind:"icon",name:"chart"}}
-      ]
-    },
-    {
       id: "t_c2", name: "CẤP II", icon:{kind:"icon",name:"gauge"},
       widgets: [
-        {id:"w_p2", type:"switch", title:"BƠM CẤP II (BIẾN TẦN)", pin:"V2", x:0, y:0, w:6, h:3, style:"rocker", protected:false, icon:{kind:"icon",name:"power"}},
-        {id:"w_pr", type:"gauge", title:"ÁP LỰC ĐƯỜNG ỐNG", pin:"V10", x:6, y:0, w:6, h:3, style:"vu", min:0, max:5, unit:"bar", protected:false, icon:{kind:"icon",name:"gauge"}},
-        {id:"w_hz", type:"slider", title:"TẦN SỐ BIẾN TẦN (Hz)", pin:"V14", x:0, y:3, w:12, h:3, style:"step", min:0, max:50, step:5, unit:"Hz", protected:false, icon:{kind:"icon",name:"sliders"}},
-        {id:"w_setp", type:"stepper", title:"CÀI ĐẶT ÁP LỰC", pin:"V17", x:0, y:6, w:6, h:2, style:"classic", min:0.5, max:4.5, step:0.1, unit:"bar", protected:false, icon:{kind:"icon",name:"sliders"}},
-        {id:"w_seg", type:"segmented", title:"CHẾ ĐỘ CHẠY", pin:"V18", x:6, y:6, w:6, h:2, style:"default", options:["TẮT","TAY","AUTO"], protected:false, icon:{kind:"icon",name:"layers"}},
-        {id:"w_ch2", type:"chart", title:"ÁP LỰC & AMPE (COMBO)", pin:"V10", pin2:"V8", x:0, y:8, w:12, h:5, style:"combo", unit:"bar", unit2:"A", protected:false, icon:{kind:"icon",name:"chart"}}
+        {id:"w_seg", type:"segmented", title:"CHẾ ĐỘ CẤP 2", pin:"V4", x:0, y:0, w:12, h:2, style:"default", options:["TẮT","MAN","AUTO"], protected:false, icon:{kind:"icon",name:"layers"}},
+        {id:"w_pr", type:"gauge", title:"ÁP LỰC ĐƯỜNG ỐNG", pin:"V14", x:0, y:2, w:12, h:3, style:"vu", min:0, max:6, unit:"bar", protected:false, icon:{kind:"icon",name:"gauge"}},
+        {id:"w_c2_1", type:"switch", title:"BƠM CẤP 2 - 1", pin:"V0", x:0, y:5, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_c2_2", type:"switch", title:"BƠM CẤP 2 - 2", pin:"V1", x:6, y:5, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_a2_1", type:"gauge", title:"AMPE BƠM 2 - 1", pin:"V22", x:0, y:8, w:6, h:3, style:"needle", min:0, max:30, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_a2_2", type:"gauge", title:"AMPE BƠM 2 - 2", pin:"V23", x:6, y:8, w:6, h:3, style:"needle", min:0, max:30, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_ch2", type:"chart", title:"ÁP LỰC & AMPE CẤP 2", pin:"V14", x:0, y:11, w:12, h:5, style:"combo", unit:"bar", chartAutoScale:true, chartSeries:[
+          {label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true},
+          {label:"Ampe B1", pin:"V22", unit:"A", color:"#F59E0B", enabled:true},
+          {label:"Ampe B2", pin:"V23", unit:"A", color:"#10B981", enabled:true}
+        ], protected:false, icon:{kind:"icon",name:"chart"}}
+      ]
+    },
+    {
+      id: "t_c1", name: "CẤP I & LỌC", icon:{kind:"icon",name:"fan"},
+      widgets: [
+        {id:"w_g1", type:"switch", title:"BƠM CẤP 1 - 1", pin:"V2", x:0, y:0, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_g2", type:"switch", title:"BƠM CẤP 1 - 2", pin:"V3", x:6, y:0, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_ag1", type:"gauge", title:"AMPE GIẾNG 1", pin:"V20", x:0, y:3, w:6, h:3, style:"needle", min:0, max:30, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_ag2", type:"gauge", title:"AMPE GIẾNG 2", pin:"V21", x:6, y:3, w:6, h:3, style:"needle", min:0, max:30, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_rl1", type:"switch", title:"RỬA LỌC 1", pin:"V15", x:0, y:6, w:6, h:2, style:"card", protected:false, icon:{kind:"icon",name:"droplet"}},
+        {id:"w_rl2", type:"switch", title:"RỬA LỌC 2", pin:"V16", x:6, y:6, w:6, h:2, style:"card", protected:false, icon:{kind:"icon",name:"droplet"}},
+        {id:"w_mn1", type:"switch", title:"MÁY NÉN KHÍ 1", pin:"V39", x:0, y:8, w:6, h:2, style:"rocker", protected:false, icon:{kind:"icon",name:"fan"}},
+        {id:"w_mn2", type:"switch", title:"MÁY NÉN KHÍ 2", pin:"V48", x:6, y:8, w:6, h:2, style:"rocker", protected:false, icon:{kind:"icon",name:"fan"}},
+        {id:"w_amn1", type:"value", title:"AMPE MÁY NÉN 1", pin:"V37", x:0, y:10, w:6, h:2, style:"clean", unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_amn2", type:"value", title:"AMPE MÁY NÉN 2", pin:"V38", x:6, y:10, w:6, h:2, style:"clean", unit:"A", protected:false, icon:{kind:"icon",name:"zap"}}
       ]
     },
     {
       id: "t_tk", name: "BỂ CHỨA", icon:{kind:"icon",name:"waves"},
       widgets: [
-        {id:"w_tk1", type:"tank", title:"BỒN INOX 3D", pin:"V25", x:0, y:0, w:6, h:4, style:"inox", min:0, max:100, unit:"%", protected:false, icon:{kind:"icon",name:"waves"}},
-        {id:"w_tk2", type:"tank", title:"ĐÀI NƯỚC CAO", pin:"V26", x:6, y:0, w:6, h:4, style:"tower", min:0, max:100, unit:"%", protected:false, icon:{kind:"icon",name:"waves"}},
-        {id:"w_tk3", type:"tank", title:"BỂ NGẦM & PHAO", pin:"V25", x:0, y:4, w:6, h:4, style:"underground", min:0, max:100, unit:"%", protected:false, icon:{kind:"icon",name:"waves"}},
-        {id:"w_tk4", type:"tank", title:"QUẢ CẦU MỰC NƯỚC", pin:"V26", x:6, y:4, w:6, h:4, style:"sphere", min:0, max:100, unit:"%", protected:false, icon:{kind:"icon",name:"waves"}},
-        {id:"w_tkch", type:"chart", title:"MỰC NƯỚC BỂ (CỘT)", pin:"V25", x:0, y:8, w:12, h:4, style:"bar", unit:"%", protected:false, icon:{kind:"icon",name:"chart"}}
+        {id:"w_tk1", type:"tank", title:"BỂ CHỨA NƯỚC SẠCH", pin:"V26", x:0, y:0, w:12, h:5, style:"glass", min:0, max:330, unit:"cm", tankCfg:{showVol:true,showCap:true,showRem:true,showDepth:true,showPct:true,inputMode:"cm",capacity:186,depth:330,volPin:"V25",capPin:"",remPin:"",depthPin:"V26"}, protected:false, icon:{kind:"icon",name:"waves"}},
+        {id:"w_vol", type:"value", title:"THỂ TÍCH BỂ", pin:"V25", x:0, y:5, w:6, h:2, style:"clean", unit:"m³", protected:false, icon:{kind:"icon",name:"droplet"}},
+        {id:"w_dep", type:"value", title:"MỰC NƯỚC BỂ", pin:"V26", x:6, y:5, w:6, h:2, style:"clean", unit:"cm", protected:false, icon:{kind:"icon",name:"waves"}},
+        {id:"w_tkch", type:"chart", title:"BIỂU ĐỒ MỰC NƯỚC BỂ", pin:"V26", x:0, y:7, w:12, h:4, style:"area", unit:"cm", chartSeries:[{label:"Mực nước", pin:"V26", unit:"cm", color:"#0284C7", enabled:true}], protected:false, icon:{kind:"icon",name:"chart"}}
+      ]
+    },
+    {
+      id: "t_set", name: "CÀI ĐẶT", icon:{kind:"icon",name:"settings"},
+      widgets: [
+        {id:"w_term", type:"terminal", title:"TERMINAL LỆNH (mh / active)", pin:"V10", x:0, y:0, w:12, h:4, style:"default", protected:false, icon:{kind:"icon",name:"terminal"}},
+        {id:"w_info", type:"push", title:"XEM THÔNG TIN (INFO)", pin:"V8", x:0, y:4, w:6, h:2, style:"default", protected:false, icon:{kind:"icon",name:"activity"}},
+        {id:"w_time", type:"value", title:"NGÀY / GIỜ ESP", pin:"V9", x:6, y:4, w:6, h:2, style:"clean", unit:"", protected:false, icon:{kind:"icon",name:"clock"}},
+        {id:"w_sub1", type:"subpage", title:"GIỜ CHẠY MÁY BƠM", pin:"SUB_TIME", x:0, y:6, w:6, h:2, style:"default", subCfg:{mode:"pins",btnText:"",col1:"Thiết bị",col2:"Hôm nay",col3:"24h trước",showCol3:true,resetPin:"",resetVal:"1",rows:[
+          {label:"Giếng 1", pin1:"V40", pin2:"V41", fmt:"num2", unit:"h"},
+          {label:"Giếng 2", pin1:"V42", pin2:"V43", fmt:"num2", unit:"h"},
+          {label:"Bơm Cấp 2 - 1", pin1:"V44", pin2:"V45", fmt:"num2", unit:"h"},
+          {label:"Bơm Cấp 2 - 2", pin1:"V46", pin2:"V47", fmt:"num2", unit:"h"}
+        ]}, protected:false, icon:{kind:"icon",name:"clock"}},
+        {id:"w_sub2", type:"subpage", title:"LƯU LƯỢNG KHAI THÁC", pin:"SUB_FLOW", x:6, y:6, w:6, h:2, style:"default", subCfg:{mode:"pins",btnText:"",col1:"Hạng mục",col2:"Giá trị",col3:"",showCol3:false,resetPin:"",resetVal:"1",rows:[
+          {label:"Lưu lượng G1", pin1:"V29", pin2:"", fmt:"num0", unit:"m³"},
+          {label:"Lưu lượng rửa lọc", pin1:"V32", pin2:"", fmt:"num0", unit:"m³"}
+        ]}, protected:false, icon:{kind:"icon",name:"droplet"}},
+        {id:"w_tmr", type:"timer", title:"HẸN GIỜ TẮT LUÂN PHIÊN 1 BƠM", pin:"V18", x:0, y:8, w:12, h:4, style:"default", protected:true, icon:{kind:"icon",name:"clock"}},
+        {id:"w_menu1", type:"menu", title:"CHỌN THIẾT BỊ CÀI AMPE", pin:"V5", x:0, y:12, w:12, h:2, style:"default", protected:true, options:["-- Chọn thiết bị --","Giếng 1 (Cấp 1)","Giếng 2 (Cấp 1)","Bơm 1 (Cấp 2)","Bơm 2 (Cấp 2)","Máy nén 1","Máy nén 2"], icon:{kind:"icon",name:"menu"}},
+        {id:"w_min", type:"stepper", title:"BẢO VỆ AMPE MIN", pin:"V6", x:0, y:14, w:6, h:2, style:"classic", stepperMode:"single", min:0, max:40, step:1, unit:"A", protected:true, icon:{kind:"icon",name:"shield"}},
+        {id:"w_max", type:"stepper", title:"BẢO VỆ AMPE MAX", pin:"V7", x:6, y:14, w:6, h:2, style:"classic", stepperMode:"single", min:0, max:60, step:1, unit:"A", protected:true, icon:{kind:"icon",name:"shield"}},
+        {id:"w_prot", type:"switch", title:"BẢO VỆ QUÁ DÒNG", pin:"V13", x:0, y:16, w:6, h:2, style:"card", protected:true, icon:{kind:"icon",name:"shield"}},
+        {id:"w_noti", type:"switch", title:"THÔNG BÁO LỖI", pin:"V17", x:6, y:16, w:6, h:2, style:"card", protected:true, icon:{kind:"icon",name:"bell"}}
       ]
     }
   ];
@@ -2095,13 +2159,17 @@ function makeSingleScreenTemplate(){
     {
       id: "t_main", name: "MÀN HÌNH CHÍNH", icon:{kind:"icon",name:"home"},
       widgets: [
-        {id:"w_s1", type:"gauge", title:"ÁP LỰC ĐƯỜNG ỐNG", pin:"V10", x:0, y:0, w:6, h:3, style:"arc", min:0, max:5, unit:"bar", protected:false, icon:{kind:"icon",name:"gauge"}},
-        {id:"w_s2", type:"gauge", title:"AMPE MÁY BƠM 1", pin:"V8", x:6, y:0, w:6, h:3, style:"needle", min:0, max:25, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
-        {id:"w_s3", type:"switch", title:"MÁY BƠM 1", pin:"V1", x:0, y:3, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
-        {id:"w_s4", type:"led", title:"BÁO QUÁ DÒNG", pin:"V4", x:6, y:3, w:6, h:3, style:"beacon", color:"red", protected:false, icon:{kind:"icon",name:"alert"}},
-        {id:"w_s5", type:"tank", title:"BỂ CHỨA KÍNH SÓNG", pin:"V25", x:0, y:6, w:6, h:4, style:"glass", min:0, max:100, unit:"%", protected:false, icon:{kind:"icon",name:"waves"}},
-        {id:"w_s6", type:"lcd", title:"TRẠNG THÁI TRẠM", pin:"V21", x:6, y:6, w:6, h:4, style:"green", protected:false, icon:{kind:"icon",name:"monitor"}},
-        {id:"w_s7", type:"chart", title:"BIỂU ĐỒ ÁP LỰC & AMPE", pin:"V10", pin2:"V8", x:0, y:10, w:12, h:5, style:"area", unit:"bar", unit2:"A", protected:false, icon:{kind:"icon",name:"chart"}}
+        {id:"w_s0", type:"segmented", title:"CHẾ ĐỘ CẤP 2", pin:"V4", x:0, y:0, w:12, h:2, style:"default", options:["TẮT","MAN","AUTO"], protected:false, icon:{kind:"icon",name:"layers"}},
+        {id:"w_s1", type:"gauge", title:"ÁP LỰC ĐƯỜNG ỐNG", pin:"V14", x:0, y:2, w:6, h:3, style:"arc", min:0, max:6, unit:"bar", protected:false, icon:{kind:"icon",name:"gauge"}},
+        {id:"w_s2", type:"gauge", title:"AMPE BƠM CẤP 2 - 1", pin:"V22", x:6, y:2, w:6, h:3, style:"needle", min:0, max:30, unit:"A", protected:false, icon:{kind:"icon",name:"zap"}},
+        {id:"w_s3", type:"switch", title:"BƠM CẤP 2 - 1", pin:"V0", x:0, y:5, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_s4", type:"switch", title:"BƠM CẤP 2 - 2", pin:"V1", x:6, y:5, w:6, h:3, style:"pump", protected:false, icon:{kind:"icon",name:"power"}},
+        {id:"w_s5", type:"tank", title:"BỂ CHỨA NƯỚC SẠCH", pin:"V26", x:0, y:8, w:12, h:4, style:"glass", min:0, max:330, unit:"cm", tankCfg:{showVol:true,showCap:true,showRem:true,showDepth:true,showPct:true,inputMode:"cm",capacity:186,depth:330,volPin:"V25",capPin:"",remPin:"",depthPin:"V26"}, protected:false, icon:{kind:"icon",name:"waves"}},
+        {id:"w_s6", type:"terminal", title:"TERMINAL LỆNH (mh / active)", pin:"V10", x:0, y:12, w:12, h:4, style:"default", protected:false, icon:{kind:"icon",name:"terminal"}},
+        {id:"w_s7", type:"chart", title:"BIỂU ĐỒ ÁP LỰC & AMPE", pin:"V14", x:0, y:16, w:12, h:5, style:"area", unit:"bar", chartAutoScale:true, chartSeries:[
+          {label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true},
+          {label:"Ampe B1", pin:"V22", unit:"A", color:"#F59E0B", enabled:true}
+        ], protected:false, icon:{kind:"icon",name:"chart"}}
       ]
     }
   ];
@@ -2109,12 +2177,16 @@ function makeSingleScreenTemplate(){
 
 function defaultPins(p=2.3, a=11.4, on=1){
   return {
-    V1:on, V2:on, V4:0, V8:on?a:0, V9:382, V10:on?p:0.2,
-    V11:2.0, V12:18.0, V13:{start:"05:30",stop:"21:00",days:[1,2,3,4,5,6,0],en:true},
-    V14:on?45:0, V15:0, V16:1, V17:2.5, V18:2,
-    V20:["[SYS] ESP8266 kết nối ổn định","[OK] Cảm biến dòng & áp lực hoạt động"],
-    V21:"BOM 1: CHAY 45Hz|AP:2.3bar I:11.4A",
-    V25:76, V26:62
+    V0:on, V1:on, V2:on, V3:on, V4:2, V5:0, V6:0, V7:0, V8:0,
+    V9:"08:00:00   30/12/2026",
+    V10:["[SYS] Đồng bộ chân V chuẩn Blynk","[INFO] Nhập mh để mở khóa 15s"],
+    V13:1, V14:on?p:0.2, V15:0, V16:0, V17:1,
+    V18:{start:"22:00",stop:"05:00",days:[1,2,3,4,5,6,0],en:true},
+    V20:on?a:0, V21:on?a:0, V22:on?a:0, V23:on?a:0,
+    V25:140, V26:250, V29:0, V32:0,
+    V33:22, V34:0, V35:5, V36:0,
+    V37:0, V38:0, V39:0,
+    V40:0, V41:0, V42:0, V43:0, V44:0, V45:0, V46:0, V47:0, V48:0
   };
 }
 
@@ -3367,7 +3439,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v5.76": ["Version v5.76", "版本 v5.76", "Version v5.76"],
+  "Phiên bản v5.79": ["Version v5.79", "版本 v5.79", "Version v5.79"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -4055,7 +4127,9 @@ function fbEndpoint(path, query=""){
   return `${base}${path}.json${q}`;
 }
 let activePollInFlight = false;
+let activePollStartedAt = 0;
 let bgPollInFlight = false;
+let bgPollStartedAtGlobal = 0;
 let fbTokenFetchedAt = 0;
 let _tokenRefreshPromise = null;
 
@@ -4173,6 +4247,21 @@ function isPhoneOffline(){
   return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
+function isStationEffectivelyOnline(st){
+  if(!st) return false;
+  if(state.config.mode !== "firebase") return st.online !== false;
+  if(isPhoneOffline()) return false;
+  const now = Date.now();
+  const tr = espHeartbeatTrack[st.id];
+  if(st.online && tr && tr.verified && tr.lastSeenAt > 0 && (now - tr.lastSeenAt) <= ESP_OFFLINE_TIMEOUT_MS){
+    return true;
+  }
+  if(st.online && now < appResumeGraceUntil){
+    return true;
+  }
+  return false;
+}
+
 function canSendControlToStation(st, notify=false){
   if(!st) return false;
   if(state.config.mode === "firebase"){
@@ -4182,9 +4271,7 @@ function canSendControlToStation(st, notify=false){
       if(notify) showToast(`${st.name} mất kết nối`);
       return false;
     }
-    const tr = espHeartbeatTrack[st.id];
-    const verified = Boolean(st.online && tr && tr.verified && tr.lastSeenAt > 0 && (Date.now() - tr.lastSeenAt) <= ESP_OFFLINE_TIMEOUT_MS);
-    if(!verified){
+    if(!isStationEffectivelyOnline(st)){
       st.online = false;
       updateTopEspStatus();
       if(notify) showToast(`${st.name} mất kết nối`);
@@ -4202,9 +4289,15 @@ function canSendControlToStation(st, notify=false){
 
 async function fbSendControl(station, pin, val, onFailRevert=null){
   if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !station) return false;
-  // Khi mất kết nối ESP8266 hoặc mất mạng: KHÔNG gửi / KHÔNG lưu lệnh lên Firebase (nhưng không khóa widget trên giao diện)
-  if(!canSendControlToStation(station, true)){
-    return false;
+  // Nếu vừa quay lại app từ nền, đợi nhanh 1 nhịp xác thực live trước khi từ chối lệnh
+  if(!canSendControlToStation(station, false)){
+    if(!isPhoneOffline() && Date.now() < appResumeGraceUntil + 1500){
+      try{ await fbPollActiveStation(true); }catch(_){}
+    }
+    if(!canSendControlToStation(station, true)){
+      if(typeof onFailRevert === "function") onFailRevert();
+      return false;
+    }
   }
 
   const lockKey = `${station.id}|${pin}`;
@@ -4533,17 +4626,78 @@ async function fbPullConfig(silent=false, force=false, opts={}){
 }
 const espHeartbeatTrack = {};
 const rebootGraceUntil = {};
-const ESP_OFFLINE_TIMEOUT_MS = 12000;
+const ESP_OFFLINE_TIMEOUT_MS = 24000;
+const ESP_SERVER_TS_FRESH_MS = 32000;
+const RESUME_GRACE_MS = 7000;
+const ONLINE_CACHE_KEY = "kwa_online_cache_v1";
+const ONLINE_CACHE_MAX_AGE_MS = 180000; // 3 phút: giữ giao diện mượt khi ra vào app liên tục
+let appResumeGraceUntil = 0;
+let lastResumeHandledAt = 0;
+let resumeFastRepollTimer = null;
 
-function resetStationsOnlineStateOnStart(){
+function saveStationOnlineCache(st, tr){
+  if(!st || !tr || state.config.mode !== "firebase") return;
+  try{
+    const map = JSON.parse(localStorage.getItem(ONLINE_CACHE_KEY) || "{}");
+    map[st.id] = {
+      online: !!st.online,
+      ts: Date.now(),
+      hb: tr.lastHb,
+      up: tr.lastUp
+    };
+    localStorage.setItem(ONLINE_CACHE_KEY, JSON.stringify(map));
+  }catch(_){}
+}
+
+function clearStationOnlineCache(){
+  try{ localStorage.removeItem(ONLINE_CACHE_KEY); }catch(_){}
+}
+
+function resetStationsOnlineStateOnStart(preserveRecentCache=false){
   Object.keys(espHeartbeatTrack).forEach(k => { delete espHeartbeatTrack[k]; });
   clearOfflineLocalTouch();
   if(state.config.mode !== "firebase") return;
+  let cache = {};
+  if(preserveRecentCache){
+    try{ cache = JSON.parse(localStorage.getItem(ONLINE_CACHE_KEY) || "{}"); }catch(_){ cache = {}; }
+  } else {
+    clearStationOnlineCache();
+  }
+  const now = Date.now();
+  let anyPreserved = false;
   (state.branches || []).forEach(b=>{
     (b.stations || []).forEach(s=>{
-      if(s) s.online = false;
+      if(!s) return;
+      const c = preserveRecentCache ? cache[s.id] : null;
+      if(c && c.online && c.ts && (now - c.ts) <= ONLINE_CACHE_MAX_AGE_MS){
+        s.online = true;
+        espHeartbeatTrack[s.id] = {
+          lastHb: c.hb != null ? c.hb : null,
+          lastUp: c.up != null ? c.up : null,
+          firstSeenAt: now,
+          lastSeenAt: now,
+          lastPollAt: 0,
+          verified: false,
+          lastRebootAt: 0
+        };
+        anyPreserved = true;
+      } else {
+        s.online = false;
+      }
     });
   });
+  if(anyPreserved){
+    appResumeGraceUntil = Math.max(appResumeGraceUntil, now + RESUME_GRACE_MS);
+  }
+}
+
+function scheduleResumeFastRepoll(){
+  clearTimeout(resumeFastRepollTimer);
+  resumeFastRepollTimer = setTimeout(()=>{
+    if(document.hidden || !currentUser || state.config.mode !== "firebase") return;
+    if(activeStationId) fbPollActiveStation(true);
+    else fbPollVisibleBranchStations();
+  }, 1800);
 }
 
 function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_MS){
@@ -4556,6 +4710,7 @@ function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_
   }
   const now = Date.now();
   const prevOnline = !!st.online;
+  const inResumeGrace = (now < appResumeGraceUntil);
   let tr = espHeartbeatTrack[st.id];
   if(!tr){
     tr = { lastHb: null, lastUp: null, firstSeenAt: 0, lastSeenAt: 0, lastPollAt: 0, verified: false, lastRebootAt: 0 };
@@ -4569,22 +4724,26 @@ function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_
   if(status && status.online === false){
     tr.verified = false;
     st.online = false;
+    saveStationOnlineCache(st, tr);
     return res;
   }
 
   const hb = (status && status.heartbeat != null) ? status.heartbeat : null;
   const up = (status && status.uptime_s != null && !isNaN(Number(status.uptime_s))) ? Number(status.uptime_s) : null;
+  const srvTsRaw = (status && status.server_ts != null) ? Number(status.server_ts) : NaN;
+  const serverTsMs = (!isNaN(srvTsRaw) && srvTsRaw > 1500000000000) ? srvTsRaw : null;
 
-  if(hb == null && up == null){
+  if(hb == null && up == null && serverTsMs === null){
     tr.verified = false;
     st.online = false;
+    saveStationOnlineCache(st, tr);
     return res;
   }
 
   const hbNum = Number(hb);
   const isEpochMs = !isNaN(hbNum) && hbNum > 1500000000000;
   const isEpochSec = !isNaN(hbNum) && hbNum > 1500000000 && hbNum < 10000000000;
-  const epochMsVal = isEpochMs ? hbNum : (isEpochSec ? hbNum * 1000 : null);
+  const epochMsVal = (serverTsMs !== null) ? serverTsMs : (isEpochMs ? hbNum : (isEpochSec ? hbNum * 1000 : null));
   const prevHbNum = tr.lastHb != null ? Number(tr.lastHb) : NaN;
   const gapSinceLastPoll = prevPollAt > 0 ? (now - prevPollAt) : 0;
   const effectiveWindow = Math.max(ESP_OFFLINE_TIMEOUT_MS, pollWindowMs || ESP_OFFLINE_TIMEOUT_MS);
@@ -4602,37 +4761,20 @@ function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_
     res.rebooted = true;
   }
 
-  // CHỐNG ONLINE ẢO KHI MỞ KHÓA ĐIỆN THOẠI SAU GIẤC NGỦ DÀI:
-  // Nếu lần đọc gần nhất cách đây > effectiveWindow (VD: khóa màn hình 1 tiếng trong lúc trạm mất điện),
-  // KHÔNG được coi việc hb khác giá trị 1 tiếng trước là đang Online -> phải lấy mốc mới và đợi thêm 1 nhịp (~1.5s)!
-  const stalePollGap = (prevPollAt > 0 && gapSinceLastPoll > effectiveWindow);
-
-  if((tr.lastHb === null && tr.lastUp === null) || (stalePollGap && epochMsVal === null)){
+  // 1. NHÁNH TỨC THÌ (Ưu tiên): ESP có gửi status.server_ts ({".sv":"timestamp"}) hoặc epoch -> xác thực Online NGAY ở nhịp đầu tiên khi ra vào app!
+  if(epochMsVal !== null){
+    const ageMs = Math.abs(now - epochMsVal);
+    const tsChanged = (tr.lastServerTs != null && epochMsVal !== tr.lastServerTs);
+    const cntChanged = (hb != null && tr.lastHb !== null && hb !== tr.lastHb) || (up != null && tr.lastUp !== null && up !== tr.lastUp);
     tr.lastHb = hb;
     tr.lastUp = up;
-    tr.firstSeenAt = now;
-    if(epochMsVal !== null){
-      if(Math.abs(now - epochMsVal) <= 25000){
-        tr.lastSeenAt = now;
-        tr.verified = true;
-        st.online = true;
-      } else {
-        tr.verified = false;
-        st.online = false;
-      }
-    } else {
-      tr.verified = false;
-      st.online = false;
-    }
-  } else {
-    const changed = (hb != null && hb !== tr.lastHb) || (up != null && up !== tr.lastUp);
-    if(changed){
-      tr.lastHb = hb;
-      tr.lastUp = up;
+    tr.lastServerTs = epochMsVal;
+    if(ageMs <= ESP_SERVER_TS_FRESH_MS){
       tr.lastSeenAt = now;
       tr.verified = true;
       st.online = true;
-    } else if(epochMsVal !== null && Math.abs(now - epochMsVal) <= 15000){
+    } else if(tsChanged || cntChanged){
+      // Phòng trường hợp đồng hồ điện thoại đặt lệch giờ so với máy chủ Firebase: vẫn xác thực bằng sự thay đổi mốc server_ts/heartbeat
       tr.lastSeenAt = now;
       tr.verified = true;
       st.online = true;
@@ -4641,11 +4783,41 @@ function updateStationOnlineFromData(st, data, pollWindowMs=ESP_OFFLINE_TIMEOUT_
       if(!stillAlive) tr.verified = false;
       st.online = stillAlive;
     }
+  } else {
+    // 2. NHÁNH TƯƠNG THÍCH FIRMWARE CŨ (chỉ có bộ đếm heartbeat/uptime_s, chưa có server_ts)
+    const stalePollGap = (prevPollAt > 0 && gapSinceLastPoll > effectiveWindow);
+    const changed = (hb != null && tr.lastHb !== null && hb !== tr.lastHb) || (up != null && tr.lastUp !== null && up !== tr.lastUp);
+
+    if((tr.lastHb === null && tr.lastUp === null) || stalePollGap){
+      tr.lastHb = hb;
+      tr.lastUp = up;
+      tr.firstSeenAt = now;
+      if(prevOnline && inResumeGrace){
+        // Giữ nguyên trạng thái Online trong vùng đệm 7s sau khi quay lại app & tự gọi nhịp kiểm tra nhanh sau 1.8s
+        st.online = true;
+        scheduleResumeFastRepoll();
+      } else {
+        tr.verified = false;
+        st.online = false;
+        scheduleResumeFastRepoll();
+      }
+    } else if(changed){
+      tr.lastHb = hb;
+      tr.lastUp = up;
+      tr.lastSeenAt = now;
+      tr.verified = true;
+      st.online = true;
+    } else {
+      const stillAlive = Boolean((tr.verified && tr.lastSeenAt > 0 && (now - tr.lastSeenAt) <= effectiveWindow) || (prevOnline && inResumeGrace));
+      if(!stillAlive) tr.verified = false;
+      st.online = stillAlive;
+    }
   }
 
   if(hb != null) st.heartbeat = hb;
   res.online = !!st.online;
-  res.recovered = (!prevOnline && !!st.online);
+  res.recovered = (!prevOnline && !!st.online && !inResumeGrace);
+  if(tr.verified || !st.online) saveStationOnlineCache(st, tr);
   return res;
 }
 
@@ -4665,12 +4837,8 @@ function updateTopEspStatus(){
   }
 
   if(activeStation && activeStation.name){
-    const phoneOff = (state.config.mode === "firebase" && isPhoneOffline());
-    const tr = espHeartbeatTrack[activeStation.id];
-    const isOn = (state.config.mode === "firebase")
-      ? Boolean(!phoneOff && activeStation.online && tr && tr.verified && tr.lastSeenAt > 0 && (Date.now() - tr.lastSeenAt) <= ESP_OFFLINE_TIMEOUT_MS)
-      : (activeStation.online !== false);
-    if(state.config.mode === "firebase" && !isOn) activeStation.online = false;
+    const isOn = isStationEffectivelyOnline(activeStation);
+    if(state.config.mode === "firebase" && !isOn && Date.now() >= appResumeGraceUntil) activeStation.online = false;
 
     // Bên trong trạm: ẩn Avatar, Tên người vận hành và Phiên bản -> chỉ hiện Tên trạm + Trạng thái kết nối
     if(avBtn) avBtn.classList.add("hidden");
@@ -4697,8 +4865,13 @@ function updateTopEspStatus(){
   }
 }
 
-async function fbPollActiveStation(){
-  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !activeStationId || activePollInFlight) return;
+async function fbPollActiveStation(force=false){
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !activeStationId) return;
+  if(activePollInFlight){
+    const stuckMs = Date.now() - (activePollStartedAt || 0);
+    if((!force && stuckMs < 8500) || (force && stuckMs < 2500)) return;
+    activePollInFlight = false;
+  }
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
@@ -4711,6 +4884,7 @@ async function fbPollActiveStation(){
   }
   activePollInFlight = true;
   const pollStartedAt = Date.now();
+  activePollStartedAt = pollStartedAt;
   try{
     const data = await fbRequest(`/devices/${st.deviceId}`, "GET");
     if(!data){
@@ -4792,13 +4966,14 @@ async function fbPollActiveStation(){
     if(openOtaCtx && openOtaCtx.stId === st.id) refreshOtaModalLiveStatus();
   }catch(e){
     const tr = espHeartbeatTrack[st.id];
-    if(!tr || !tr.verified || (Date.now() - tr.lastSeenAt) > ESP_OFFLINE_TIMEOUT_MS){
+    if(Date.now() >= appResumeGraceUntil && (!tr || !tr.verified || (Date.now() - tr.lastSeenAt) > ESP_OFFLINE_TIMEOUT_MS)){
       if(tr) tr.verified = false;
       st.online = false;
       updateTopEspStatus();
     }
   } finally {
     activePollInFlight = false;
+    activePollStartedAt = 0;
   }
 }
 
@@ -6634,7 +6809,7 @@ function fitAllStationCards(rootEl=null){
 }
 
 function getStationPressureInfo(st){
-  if(!st) return { pin:"V10", val:0, unit:"bar", low:0.5, high:4.5, style:"card", label:"ÁP LỰC" };
+  if(!st) return { pin:"V14", val:0, unit:"bar", low:0.5, high:4.5, style:"card", label:"ÁP LỰC" };
   let pin = String(st.pressurePin || "").trim().toUpperCase();
   let unit = String(st.pressureUnit || "").trim() || "bar";
   if(!pin && Array.isArray(st.tabs)){
@@ -6650,7 +6825,7 @@ function getStationPressureInfo(st){
       if(pin) break;
     }
   }
-  if(!pin) pin = "V10";
+  if(!pin) pin = "V14";
   const raw = st.pins ? st.pins[pin] : 0;
   const num = Number(raw);
   const lowNum  = (st.pressureLow  !== undefined && st.pressureLow  !== "" && st.pressureLow  !== null) ? Number(st.pressureLow)  : 0.5;
@@ -9670,12 +9845,20 @@ window.sendTerminalCmd = function(wid, pin){
       hiddenUnlocked = true;
       st.pins[pin].push("[OK] Đã mở khóa các Widget bảo mật.");
       addAudit("Mở khóa Widget ẩn", "Qua Terminal", st, info.branch);
+      if(low==="active" && canSendControlToStation(st, false)){
+        st.pins[pin].push("[ESP] Đã gửi lệnh: active");
+        fbSendControl(st, pin, "active");
+      }
     }
   } else if(low==="deactive"){
     if(!isMember()){
       hiddenUnlocked = false;
       st.pins[pin].push("[OK] Đã khóa và ẩn lại Widget bảo mật.");
       addAudit("Khóa Widget ẩn", "Qua Terminal", st, info.branch);
+      if(canSendControlToStation(st, false)){
+        st.pins[pin].push("[ESP] Đã gửi lệnh: deactive");
+        fbSendControl(st, pin, "deactive");
+      }
     } else {
       st.pins[pin].push("[SYS] Đã nhận lệnh.");
     }
@@ -9858,8 +10041,52 @@ async function checkRemoteConfigUpdate(){
 }
 let bgStationCursor = 0;
 
+async function fbPollVisibleBranchStations(){
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !currentUser || isPhoneOffline()) return;
+  const br = getBranch(activeBranchId);
+  const stations = (br && Array.isArray(br.stations)) ? br.stations.slice(0, 6) : [];
+  if(!stations.length) return;
+  await Promise.all(stations.map(async (st) => {
+    try{
+      const prevOnline = !!st.online;
+      const prevCardSig = getStationCardMetricsSig(st);
+      const data = await fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 6000);
+      if(!data) return;
+      const statusRes = updateStationOnlineFromData(st, data, ESP_OFFLINE_TIMEOUT_MS);
+      if(statusRes.online || statusRes.rebooted) clearOfflineLocalTouch(st.id);
+      const termPins = getStationTerminalPins(st);
+      if(data.sensors && typeof data.sensors==="object"){
+        Object.keys(data.sensors).forEach(k=>{
+          const sv = data.sensors[k];
+          if(termPins.has(k.toUpperCase())) return;
+          st.pins[k] = sv;
+        });
+      }
+      if(data.controls && typeof data.controls==="object"){
+        Object.keys(data.controls).forEach(k=>{
+          const cv = data.controls[k];
+          if(termPins.has(k.toUpperCase()) || isControlPinLocked(st.id, k, cv)) return;
+          st.pins[k] = cv;
+        });
+      }
+      if(data.status && typeof data.status === "object"){
+        if(data.status.fw_ver != null && String(data.status.fw_ver).trim()) st.fwVer = normalizeFwVer(data.status.fw_ver);
+        if(data.status.rssi != null && !isNaN(Number(data.status.rssi))) st.rssi = Number(data.status.rssi);
+      }
+      const newCardSig = getStationCardMetricsSig(st);
+      if(!activeStationId && (prevOnline !== !!st.online || newCardSig !== prevCardSig)){
+        if(!patchHomeStationCard(st)) renderHomeView();
+      }
+    }catch(_){}
+  }));
+}
+
 async function fbPollNextBackgroundStation(){
-  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !currentUser || bgPollInFlight) return;
+  if(state.config.mode !== "firebase" || cloudConfigNeedsPull || !currentUser) return;
+  if(bgPollInFlight){
+    if(Date.now() - (bgPollStartedAtGlobal || 0) < 9500) return;
+    bgPollInFlight = false;
+  }
   if(isPhoneOffline()){
     let anyChanged = false;
     visibleBranches().forEach(b=>b.stations.forEach(s=>{
@@ -9885,6 +10112,7 @@ async function fbPollNextBackgroundStation(){
   const bgWindowMs = Math.max(ESP_OFFLINE_TIMEOUT_MS, list.length * 2200 + 8000);
   bgPollInFlight = true;
   const bgPollStartedAt = Date.now();
+  bgPollStartedAtGlobal = bgPollStartedAt;
   try{
     const prevOnline = !!st.online;
     const prevCardSig = getStationCardMetricsSig(st);
@@ -10092,30 +10320,63 @@ function tickClockWidgets(){
   });
 }
 
+function handleAppForegroundResume(reason="resume"){
+  if(document.hidden || !currentUser) return;
+  const now = Date.now();
+  if(now - lastResumeHandledAt < 600) return;
+  lastResumeHandledAt = now;
+
+  tickClockWidgets();
+  if(state.config.mode !== "firebase") return;
+
+  // Mở vùng đệm 7 giây để không chớp đỏ "Mất kết nối" trong lúc xác thực tức thì với Firebase
+  appResumeGraceUntil = Math.max(appResumeGraceUntil, now + RESUME_GRACE_MS);
+
+  // Giải phóng cờ mạng nếu WebView Android đóng băng kết nối fetch cũ khi ẩn xuống nền
+  if(activePollInFlight && (now - (activePollStartedAt || 0)) > 3500) activePollInFlight = false;
+  if(bgPollInFlight && (now - (bgPollStartedAtGlobal || 0)) > 4500) bgPollInFlight = false;
+
+  // Đảm bảo vòng lặp nền vẫn sống sau khi hệ điều hành đánh thức WebView
+  if(!pollTimer) startBackgroundLoop();
+
+  // Làm mới token trong nền nếu đã gần hết hạn (> 35 phút)
+  if(fbRefreshToken && (!fbIdToken || (fbTokenFetchedAt && (now - fbTokenFetchedAt) > 35 * 60 * 1000))){
+    refreshFirebaseIdToken(false).then(()=>{
+      if(activeStationId) fbPollActiveStation(true);
+      else fbPollVisibleBranchStations();
+    }).catch(()=>{});
+  }
+
+  checkCurrentUserAccountStatus(false);
+  if(activeStationId) fbPollActiveStation(true);
+  else fbPollVisibleBranchStations();
+}
+
 document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && currentUser){
-    tickClockWidgets();
-    if(state.config.mode === "firebase"){
-      updateTopEspStatus();
-      checkCurrentUserAccountStatus(true);
-      if(activeStationId) fbPollActiveStation();
-      else fbPollNextBackgroundStation();
-    }
+    handleAppForegroundResume("visibility");
+  }
+});
+window.addEventListener("focus", ()=>{
+  if(!document.hidden && currentUser){
+    handleAppForegroundResume("focus");
   }
 });
 window.addEventListener("offline", ()=>{
   if(state.config.mode !== "firebase" || !currentUser) return;
-  resetStationsOnlineStateOnStart();
+  appResumeGraceUntil = 0;
+  resetStationsOnlineStateOnStart(false);
   updateTopEspStatus();
   if(!activeStationId) renderHomeView();
   showToast("Mất kết nối mạng");
 });
 window.addEventListener("online", ()=>{
   if(state.config.mode !== "firebase" || !currentUser) return;
-  showToast("📶 Đã có mạng trở lại — Đang xác thực lại trạng thái ESP8266...");
+  appResumeGraceUntil = Date.now() + RESUME_GRACE_MS;
+  showToast("📶 Đã có mạng trở lại — Đang đồng bộ trạm...");
   checkCurrentUserAccountStatus(true);
-  if(activeStationId) fbPollActiveStation();
-  else fbPollNextBackgroundStation();
+  if(activeStationId) fbPollActiveStation(true);
+  else fbPollVisibleBranchStations();
 });
 function stopBackgroundLoop(){
   if(pollTimer){ clearInterval(pollTimer); pollTimer=null; }
@@ -10345,7 +10606,7 @@ window.openAddStationModal = function(){
       <div style="font-size:11px;font-weight:800;color:#0369A1;margin-bottom:8px;">Thông số chính hiển thị trên thẻ trạm</div>
       <div class="flex gap-8" style="margin-bottom:8px;">
         <div class="input-group" style="flex:1;margin-bottom:0;"><label style="font-size:11px;">Tên thông số / Nhãn</label><input id="stPressLblIn" value="ÁP LỰC" placeholder="VD: Áp lực, Ampe, Hz" style="padding:6px 8px;font-size:12px;font-weight:700;"></div>
-        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="stPressPinIn" value="V10" placeholder="V10" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
+        <div class="input-group" style="flex:0.7;margin-bottom:0;"><label style="font-size:11px;">Chân Pin</label><input id="stPressPinIn" value="V14" placeholder="V14" style="text-transform:uppercase;font-weight:700;padding:6px 8px;font-size:12px;"></div>
         <div class="input-group" style="flex:0.55;margin-bottom:0;"><label style="font-size:11px;">Đơn vị</label><input id="stPressUnitIn" value="bar" placeholder="bar" style="padding:6px 8px;font-size:12px;"></div>
       </div>
       <div class="input-group" style="margin-bottom:8px;">
@@ -10757,6 +11018,16 @@ window.openStationMenuModal = function(stId){
         </span>
         <span style="color:#94A3B8;font-weight:800;">›</span>
       </button>
+      <button type="button" class="hub-item" onclick="closeModal();openSyncBlynkPinsModal('${st.id}');">
+        <span class="hub-item-left">
+          <span class="hub-ico" style="background:#E0F2FE;color:#0284C7;font-size:15px;">🔄</span>
+          <span>
+            <span>Đồng bộ chân V chuẩn Blynk</span>
+            <span class="hub-sub">Khớp 100% chân V0–V48 (Áp lực V14, Terminal V10, Hẹn giờ V18)</span>
+          </span>
+        </span>
+        <span style="color:#94A3B8;font-weight:800;">›</span>
+      </button>
       <button type="button" class="hub-item" onclick="closeModal();openEspModal('${st.id}');">
         <span class="hub-item-left">
           <span class="hub-ico">${renderIcon('cpu',17,'#0284C7')}</span>
@@ -11081,6 +11352,71 @@ window.applyStatusModeToAllStations = function(){
 window.toggleEdStPreviewOnline = function(){
   window._edStPreviewOnline = !window._edStPreviewOnline;
   window.refreshEdStCardPreview();
+};
+
+window.openSyncBlynkPinsModal = function(stId){
+  const info = getStation(stId || activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const curP = getStationPressureInfo(st);
+  showModal(`🔄 Đồng bộ chân V chuẩn Blynk — ${st.name}`, `
+    <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:12px;padding:10px;margin-bottom:10px;font-size:11.5px;line-height:1.45;color:var(--text);">
+      <b>Bảng chân V chuẩn Blynk (khớp 100% với main.cpp):</b><br>
+      • <b>Cấp 2:</b> V0 (Bơm 1), V1 (Bơm 2), V4 (OFF/MAN/AUTO), V14 (Áp lực bar), V22–V23 (Ampe)<br>
+      • <b>Cấp 1 &amp; Lọc:</b> V2–V3 (Giếng 1–2), V20–V21 (Ampe), V15–V16 (Rửa lọc), V39/V48 (Máy nén), V37–V38 (Ampe MN)<br>
+      • <b>Bể &amp; Cài đặt:</b> V25 (Thể tích m³), V26 (Mực nước cm), V10 (Terminal mh/active), V8 (Info), V9 (Ngày/Giờ), V18 (Hẹn giờ tắt 1 bơm), V5–V7 (Menu/Ampe MIN-MAX), V13/V17 (Bảo vệ/Thông báo), V40–V47 (Giờ chạy)
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applySyncBlynkPinsToStation('${st.id}','catalog_and_card')">
+        <span>
+          <div style="font-size:12.5px;font-weight:800;">1. Giữ bố cục hiện tại — Đồng bộ danh bạ chân V &amp; thẻ trạm</div>
+          <div style="font-size:10.5px;font-weight:500;opacity:.9;margin-top:2px;">Nạp đủ 41 chân V chuẩn Blynk vào gợi ý tên nút &amp; chuyển chân Áp lực trên thẻ (${esc(curP.pin)}) sang V14.</div>
+        </span>
+      </button>
+      <button type="button" class="btn btn-emerald" style="justify-content:flex-start;text-align:left;padding:10px 12px;" onclick="applySyncBlynkPinsToStation('${st.id}','full_4tab')">
+        <span>
+          <div style="font-size:12.5px;font-weight:800;">2. Tạo trọn bộ 4 Tab chuẩn Blynk (CẤP II, CẤP I &amp; LỌC, BỂ CHỨA, CÀI ĐẶT)</div>
+          <div style="font-size:10.5px;font-weight:500;opacity:.9;margin-top:2px;">Thay giao diện trạm bằng đủ các nút, đồng hồ, bể chứa, Terminal V10 &amp; Hẹn giờ V18 khớp main.cpp.</div>
+        </span>
+      </button>
+    </div>
+  `, `<button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>`);
+};
+
+window.applySyncBlynkPinsToStation = function(stId, mode){
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  mergeStationPinCatalog(st, BLYNK_STANDARD_PIN_CATALOG, true);
+
+  // Đồng bộ chân áp lực chính trên thẻ trạm sang V14 nếu đang là V10 hoặc chưa gán
+  if(!st.pressurePin || String(st.pressurePin).toUpperCase() === "V10"){
+    st.pressurePin = "V14";
+    st.pressureUnit = st.pressureUnit || "bar";
+  }
+  if(Array.isArray(st.cardMetrics) && st.cardMetrics.length){
+    st.cardMetrics.forEach(m => {
+      if(String(m.pin || "").toUpperCase() === "V10" && /bar|ap\s*luc/i.test(normSearchVi((m.unit||"") + " " + (m.label||"")))){
+        m.pin = "V14";
+      }
+    });
+  }
+
+  if(mode === "full_4tab"){
+    st.tabs = deepCloneTabs(make4TabTemplate(st.id));
+    st.useTabs = true;
+    activeStationId = st.id;
+    activeBranchId = info.branch.id;
+    activeTabId = st.tabs[0].id;
+    addAudit("Đồng bộ giao diện 4 Tab chuẩn Blynk", st.name, st, info.branch, true);
+    saveState(true); closeModal(); renderApp();
+    showToast(`✅ Đã dựng bộ 4 Tab chuẩn chân V Blynk cho ${st.name}!`);
+    return;
+  }
+
+  addAudit("Đồng bộ danh bạ chân V chuẩn Blynk", st.name, st, info.branch, true);
+  saveState(true); closeModal(); renderApp();
+  showToast(`✅ Đã đồng bộ 41 chân V chuẩn Blynk & Áp lực V14 cho ${st.name}!`);
 };
 
 window.openEditStationModal = function(stId){
@@ -11561,21 +11897,21 @@ window.addWidgetType = function(type){
   let maxY = 0; tab.widgets.forEach(w=>{ if(w.y+w.h>maxY) maxY=w.y+w.h; });
   const nw = {
     id: uid("w"), type, title: spec.name.toUpperCase(),
-    pin: type==="stepper"?"V11":(type==="subpage"?"SUB_TIME":(type==="chart"?"V10":(type==="timer"?"V21":(type==="clock"?"SYS_TIME":(type==="tank"?"V25":(type==="gauge"?"V8":(type==="slider"?"V14":(type==="menu"?"V15":(type==="segmented"?"V18":(type==="terminal"?"V0":"V1")))))))))),
+    pin: type==="stepper"?"V6":(type==="subpage"?"SUB_TIME":(type==="chart"?"V14":(type==="timer"?"V18":(type==="clock"?"V9":(type==="tank"?"V26":(type==="gauge"?"V14":(type==="value"?"V20":(type==="push"?"V8":(type==="menu"?"V5":(type==="segmented"?"V4":(type==="terminal"?"V10":"V0"))))))))))),
     x:0, y:maxY, w:spec.defW, h:spec.defH,
-    style: spec.defStyle, min:0, max:type==="gauge"?25:(type==="slider"?50:(type==="stepper"?40:100)), step:type==="stepper"?0.5:1,
-    unit: type==="chart"?"bar":(type==="gauge"?"A":(type==="tank"?"%":(type==="slider"?"Hz":""))),
-    options: type==="menu" ? ["Bơm 1","Bơm 2","Luân phiên"] : (type==="segmented" ? ["TẮT","TAY","AUTO"] : undefined),
+    style: spec.defStyle, min:0, max:type==="gauge"?6:(type==="slider"?50:(type==="stepper"?40:100)), step:type==="stepper"?1:1,
+    unit: type==="chart"?"bar":(type==="gauge"?"bar":(type==="value"?"A":(type==="tank"?"cm":(type==="stepper"?"A":(type==="slider"?"Hz":""))))),
+    options: type==="menu" ? ["-- Chọn thiết bị --","Giếng 1 (Cấp 1)","Giếng 2 (Cấp 1)","Bơm 1 (Cấp 2)","Bơm 2 (Cấp 2)","Máy nén 1","Máy nén 2"] : (type==="segmented" ? ["TẮT","MAN","AUTO"] : undefined),
     timeMode: type==="clock" ? "realtime" : undefined,
     showSec: type==="clock" ? true : undefined,
     showDate: type==="clock" ? true : undefined,
-    tankCfg: type==="tank" ? {showVol:true, showCap:true, showRem:true, showDepth:true, showPct:true, inputMode:"pct", capacity:186, depth:330, volPin:"", capPin:"", remPin:"", depthPin:""} : undefined,
-    chartSeries: type==="chart" ? [{label:"Áp lực", pin:"V10", unit:"bar", color:"#0284C7", enabled:true}] : undefined,
+    tankCfg: type==="tank" ? {showVol:true, showCap:true, showRem:true, showDepth:true, showPct:true, inputMode:"cm", capacity:186, depth:330, volPin:"V25", capPin:"", remPin:"", depthPin:"V26"} : undefined,
+    chartSeries: type==="chart" ? [{label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true}] : undefined,
     chartAutoScale: type==="chart" ? true : undefined,
     chartRange: type==="chart" ? "1m" : undefined,
     subCfg: type==="subpage" ? makeDefaultSubpageCfg("SUB_TIME") : undefined,
-    stepperMode: type==="stepper" ? "dual_same" : undefined,
-    pinMax: type==="stepper" ? "V12" : undefined,
+    stepperMode: type==="stepper" ? "dual_split" : undefined,
+    pinMax: type==="stepper" ? "V7" : undefined,
     minLabel: type==="stepper" ? "MIN" : undefined,
     maxLabel: type==="stepper" ? "MAX" : undefined,
     lockMinLtMax: type==="stepper" ? true : undefined,
@@ -12338,21 +12674,22 @@ window.loadSubpagePreset = function(kind){
     if(pinEl) pinEl.value = "SUB_FLOW";
     if(tEl && (!tEl.value.trim() || tEl.value.includes("TRANG PHỤ"))) tEl.value = "LƯU LƯỢNG KHAI THÁC";
     window._editSubRows = [
-      { label:"Lưu lượng khai thác", pin1:"FLOW_DAY", pin2:"FLOW_ALL", fmt:"num1", unit:"m³" },
-      { label:"Lưu lượng tức thời", pin1:"FLOW_NOW", pin2:"", fmt:"num1", unit:"m³/h" },
-      { label:"Điện năng tiêu thụ", pin1:"KWH_DAY", pin2:"KWH_ALL", fmt:"num1", unit:"kWh" }
+      { label:"Lưu lượng G1", pin1:"V29", pin2:"", fmt:"num0", unit:"m³" },
+      { label:"Lưu lượng rửa lọc", pin1:"V32", pin2:"", fmt:"num0", unit:"m³" }
     ];
-    showToast("Đã nạp mẫu Lưu lượng khai thác & Điện năng!");
+    showToast("Đã nạp mẫu Lưu lượng chuẩn Blynk (V29, V32)!");
   } else {
     if(c1) c1.value = "Thiết bị";
     if(c2) c2.value = "Hôm nay";
-    if(c3) c3.value = "Tổng lũy kế";
+    if(c3) c3.value = "24h trước";
     if(sc3) sc3.checked = true;
     if(pinEl) pinEl.value = "SUB_TIME";
-    if(tEl && (!tEl.value.trim() || tEl.value.includes("TRANG PHỤ"))) tEl.value = "THỜI GIAN VẬN HÀNH";
+    if(tEl && (!tEl.value.trim() || tEl.value.includes("TRANG PHỤ"))) tEl.value = "GIỜ CHẠY MÁY BƠM";
     window._editSubRows = [
-      { label:"Bơm 1", pin1:"RT_B1_DAY", pin2:"RT_B1_ALL", fmt:"sec_hm", unit:"" },
-      { label:"Bơm 2", pin1:"RT_B2_DAY", pin2:"RT_B2_ALL", fmt:"sec_hm", unit:"" }
+      { label:"Giếng 1 (Cấp 1)", pin1:"V40", pin2:"V41", fmt:"num2", unit:"h" },
+      { label:"Giếng 2 (Cấp 1)", pin1:"V42", pin2:"V43", fmt:"num2", unit:"h" },
+      { label:"Bơm 1 (Cấp 2)",   pin1:"V44", pin2:"V45", fmt:"num2", unit:"h" },
+      { label:"Bơm 2 (Cấp 2)",   pin1:"V46", pin2:"V47", fmt:"num2", unit:"h" }
     ];
     showToast("Đã nạp mẫu Thời gian chạy Bơm (tự đổi giây → giờ phút)!");
   }
@@ -12416,16 +12753,16 @@ window.removeEditChartSeries = function(idx){
 };
 window.loadChartPresetMulti = function(){
   window._editChartSeries = [
-    {label:"Áp lực", pin:"V10", unit:"bar", color:"#0284C7", enabled:true},
-    {label:"Ampe", pin:"V12", unit:"A", color:"#F59E0B", enabled:true},
-    {label:"Mực nước", pin:"V25", unit:"%", color:"#10B981", enabled:true}
+    {label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true},
+    {label:"Ampe Bơm 1", pin:"V22", unit:"A", color:"#F59E0B", enabled:true},
+    {label:"Mực nước", pin:"V26", unit:"cm", color:"#10B981", enabled:true}
   ];
-  if(document.getElementById("ewPin")) document.getElementById("ewPin").value = "V10";
+  if(document.getElementById("ewPin")) document.getElementById("ewPin").value = "V14";
   if(document.getElementById("ewUnit")) document.getElementById("ewUnit").value = "bar";
   const autoChk = document.getElementById("ewChartAutoScale");
   if(autoChk) autoChk.checked = true;
   renderEditChartSeriesList();
-  showToast("Đã nạp mẫu Áp lực (V10) + Ampe (V12) + Mực nước (V25)");
+  showToast("Đã nạp mẫu chuẩn Blynk: Áp lực (V14) + Ampe B1 (V22) + Mực nước (V26)");
 };
 
 function renderEditOptionsList(){
@@ -14401,7 +14738,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.76 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v5.79 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -14591,7 +14928,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.76 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v5.79 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -15185,7 +15522,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.76) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v5.79) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -16165,8 +16502,16 @@ function cleanSmartPinTitle(rawLabel, inlineLabel, varExpr, pin, fallbackTitle){
 }
 
 function getStationPinCatalog(st){
-  if(!st || !st.pinCatalog || typeof st.pinCatalog !== "object") return {};
-  return st.pinCatalog;
+  const merged = Object.assign({}, BLYNK_STANDARD_PIN_CATALOG);
+  if(st && st.pinCatalog && typeof st.pinCatalog === "object"){
+    Object.keys(st.pinCatalog).forEach(k => {
+      const p = String(k || "").trim().toUpperCase();
+      if(p && st.pinCatalog[k] && st.pinCatalog[k].title){
+        merged[p] = st.pinCatalog[k];
+      }
+    });
+  }
+  return merged;
 }
 
 function mergeStationPinCatalog(st, itemsOrMap, overwriteExisting=true){
@@ -17585,7 +17930,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.76:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v5.79:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -17999,8 +18344,8 @@ function makeDefaultSubpageCfg(pin="SUB_TIME"){
       resetPin: "",
       resetVal: "1",
       rows: [
-        { label:"Lưu lượng khai thác", pin1:"FLOW_DAY", pin2:"FLOW_ALL", fmt:"num1", unit:"m³" },
-        { label:"Lưu lượng tức thời", pin1:"FLOW_NOW", pin2:"", fmt:"num1", unit:"m³/h" }
+        { label:"Lưu lượng G1", pin1:"V29", pin2:"", fmt:"num0", unit:"m³" },
+        { label:"Lưu lượng rửa lọc", pin1:"V32", pin2:"", fmt:"num0", unit:"m³" }
       ]
     };
   }
@@ -18009,13 +18354,15 @@ function makeDefaultSubpageCfg(pin="SUB_TIME"){
     btnText: "",
     col1: "Thiết bị",
     col2: "Hôm nay",
-    col3: "Tổng lũy kế",
+    col3: "24h trước",
     showCol3: true,
     resetPin: "",
     resetVal: "1",
     rows: [
-      { label:"Bơm 1", pin1:"RT_B1_DAY", pin2:"RT_B1_ALL", fmt:"sec_hm", unit:"" },
-      { label:"Bơm 2", pin1:"RT_B2_DAY", pin2:"RT_B2_ALL", fmt:"sec_hm", unit:"" }
+      { label:"Giếng 1 (Cấp 1)", pin1:"V40", pin2:"V41", fmt:"num2", unit:"h" },
+      { label:"Giếng 2 (Cấp 1)", pin1:"V42", pin2:"V43", fmt:"num2", unit:"h" },
+      { label:"Bơm 1 (Cấp 2)",   pin1:"V44", pin2:"V45", fmt:"num2", unit:"h" },
+      { label:"Bơm 2 (Cấp 2)",   pin1:"V46", pin2:"V47", fmt:"num2", unit:"h" }
     ]
   };
 }
@@ -18547,6 +18894,12 @@ async function silentRefreshFirebaseAuth(sess){
         saveSession({refreshToken: fbRefreshToken, force: true});
       }
     }
+    // Xác thực trạng thái trạm NGAY LẬP TỨC song song với tải cấu hình (giảm độ trễ mở app từ ~5s xuống <1s)
+    appResumeGraceUntil = Math.max(appResumeGraceUntil, Date.now() + RESUME_GRACE_MS);
+    if(!cloudConfigNeedsPull){
+      if(activeStationId) fbPollActiveStation(true);
+      else fbPollVisibleBranchStations();
+    }
     // Kiểm tra xem tài khoản có bị Admin khóa từ xa không (theo cả UID lẫn Email)
     if(currentUser){
       const stillActive = await checkCurrentUserAccountStatus(true);
@@ -18556,12 +18909,12 @@ async function silentRefreshFirebaseAuth(sess){
     if(activeStationId){
       const stInfo = getStation(activeStationId);
       if(stInfo){
-        fbPollActiveStation();
+        fbPollActiveStation(true);
         fbLoadVisibleChartsHistory(stInfo.station, true);
         fbCleanupStationHistory(stInfo.station);
       }
     } else {
-      fbPollNextBackgroundStation();
+      fbPollVisibleBranchStations();
     }
   }catch(e){}
 }
@@ -18673,7 +19026,7 @@ async function bootApp(){
         await restoreStationSortPrefs();
         await restoreChartCache();
         clearStationTerminalsOnBoot();
-        resetStationsOnlineStateOnStart();
+        resetStationsOnlineStateOnStart(true);
         renderApp();
         startBackgroundLoop();
         if(state.config.mode === "firebase"){
@@ -18695,18 +19048,11 @@ async function bootApp(){
 
 // Khi khôi phục trang từ bfcache: giữ nguyên màn hình hiện tại và cập nhật lại dữ liệu mới nhất
 window.addEventListener("pageshow", function(ev){
-  if(ev && ev.persisted && currentUser){
-    if(state.config.mode === "firebase"){
-      checkCurrentUserAccountStatus(true);
-      if(activeStationId){
-        const stInfo = getStation(activeStationId);
-        if(stInfo){
-          fbPollActiveStation();
-          fbLoadVisibleChartsHistory(stInfo.station, false);
-        }
-      } else {
-        fbPollNextBackgroundStation();
-      }
+  if(currentUser && state.config.mode === "firebase"){
+    handleAppForegroundResume("pageshow");
+    if(ev && ev.persisted && activeStationId){
+      const stInfo = getStation(activeStationId);
+      if(stInfo) fbLoadVisibleChartsHistory(stInfo.station, false);
     }
   }
 });

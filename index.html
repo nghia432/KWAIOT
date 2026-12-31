@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=617">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=617">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=617">
+<link rel="manifest" href="manifest.json?v=620">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=620">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=620">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -448,7 +448,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.17) */
+/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.20) */
 .sw-card-btn{width:100%;height:100%;min-width:0;min-height:0;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid var(--border);background:var(--w-card-bg);color:var(--text);box-shadow:0 2px 6px rgba(15,23,42,.05);transition:transform .12s,background-color .15s,border-color .15s,color .15s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -502,7 +502,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .sw-rk-pill-thumb{width:calc(var(--sw-pill-h,36px) - 8px);height:calc(var(--sw-pill-h,36px) - 8px);border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;flex-shrink:0;}
 .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(calc(var(--sw-pill-w,72px) - var(--sw-pill-h,36px)));}
 
-/* Title Position Modes: Top / Inside / Bottom (v6.17) */
+/* Title Position Modes: Top / Inside / Bottom (v6.20) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:2px 5px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 5px 2px;}
@@ -541,40 +541,112 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .val-unit{font-size:12px;font-weight:700;color:#64748B;margin-left:3px;}
 .val-led7{font-family:"Courier New",monospace;background:#090F1A;color:#22C55E;padding:6px 12px;border-radius:8px;border:2px solid #1E293B;font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);width:100%;text-align:center;}
 
-/* Multi-Pin SuperChart */
-.chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:3px;}
-.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:1px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+/* Multi-Pin SuperChart — Ultra-Modern SCADA 2026 Redesign + Per-Pin Line/Column (v6.20) */
+.chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:6px;}
+.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px;border-radius:12px;background:rgba(241,245,249,.92);border:1px solid rgba(203,213,225,.75);box-shadow:inset 0 1px 2px rgba(15,23,42,.04);touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
 .chart-range-bar::-webkit-scrollbar{display:none;}
-.chart-rng-btn{flex:0 0 auto;padding:3px 7px;border-radius:7px;font-size:9.5px;font-weight:800;background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;text-align:center;white-space:nowrap;transition:all .12s;line-height:1.2;}
-.chart-rng-btn.active{background:#0284C7;color:#fff;border-color:#0284C7;box-shadow:0 2px 6px rgba(2,132,199,.28);}
-.chart-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-shrink:0;width:100%;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:2px 4px;}
-.chart-nav-btn{padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;background:#fff;color:#334155;border:1px solid #CBD5E1;line-height:1.25;white-space:nowrap;flex-shrink:0;}
-.chart-nav-btn:active{background:#E0F2FE;color:#0284C7;}
-.chart-nav-btn:disabled{opacity:.38;pointer-events:none;}
-.chart-nav-btn.pan-on{background:#0284C7;color:#fff;border-color:#0284C7;}
-.chart-nav-btn.live-btn{background:#ECFDF5;color:#059669;border-color:#A7F3D0;}
-.chart-nav-span{flex:1;min-width:0;text-align:center;font-size:9.5px;font-weight:800;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:1px 2px;}
-.chart-nav-span.past{color:#B45309;}
-.w-sm .chart-rng-btn{font-size:8.5px;padding:2px 1px;}
-.w-xs .chart-rng-btn{font-size:7.5px;padding:1px;}
-.chart-cv-box{flex:1;min-height:54px;width:100%;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.chart-rng-btn{flex:0 0 auto;padding:4px 10px;border-radius:9px;font-size:10px;font-weight:800;background:transparent;color:#64748B;border:1px solid transparent;text-align:center;white-space:nowrap;transition:all .16s ease;line-height:1.2;cursor:pointer;letter-spacing:.1px;}
+.chart-rng-btn:hover{color:#0F172A;}
+.chart-rng-btn.active{background:linear-gradient(135deg,#0284C7 0%,#38BDF8 100%);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 3px 10px rgba(2,132,199,.32);}
+.chart-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-shrink:0;width:100%;background:rgba(248,250,252,.94);border:1px solid rgba(226,232,240,.9);border-radius:11px;padding:3px 5px;}
+.chart-nav-btn{padding:3px 9px;border-radius:8px;font-size:10px;font-weight:800;background:#FFFFFF;color:#334155;border:1px solid rgba(203,213,225,.88);line-height:1.25;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(15,23,42,.05);}
+.chart-nav-btn:active{transform:scale(.94);background:#E0F2FE;color:#0284C7;border-color:#7DD3FC;}
+.chart-nav-btn:disabled{opacity:.32;pointer-events:none;}
+.chart-nav-btn.pan-on{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#fff;border-color:#0284C7;box-shadow:0 2px 8px rgba(2,132,199,.30);}
+.chart-nav-btn.live-btn{background:rgba(16,185,129,.12);color:#059669;border-color:rgba(16,185,129,.38);}
+.chart-nav-span{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:10px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:2px 6px;border-radius:999px;}
+.chart-nav-span.is-live-pill{color:#047857;}
+.chart-nav-span.past{color:#B45309;background:rgba(245,158,11,.10);}
+.chart-live-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.22);flex-shrink:0;animation:chartLivePulse 1.8s ease-in-out infinite;}
+@keyframes chartLivePulse{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.26);}50%{box-shadow:0 0 0 5px rgba(16,185,129,.06);}}
+.w-sm .chart-rng-btn{font-size:8.5px;padding:3px 6px;}
+.w-xs .chart-rng-btn{font-size:7.5px;padding:2px 4px;}
+.chart-cv-box{flex:1;min-height:84px;width:100%;position:relative;border-radius:14px;background:radial-gradient(120% 85% at 50% 0%,rgba(14,165,233,.07) 0%,rgba(255,255,255,.96) 58%,rgba(248,250,252,.98) 100%);border:1px solid rgba(203,213,225,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(15,23,42,.04);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 .chart-cv-box canvas{width:100%;height:100%;display:block;touch-action:pan-y;}
-.chart-tooltip{position:absolute;top:4px;z-index:15;pointer-events:auto;background:rgba(15,23,42,.95);color:#fff;border-radius:9px;padding:5px 8px;font-size:10px;line-height:1.35;box-shadow:0 6px 18px rgba(15,23,42,.35);border:1px solid rgba(148,163,184,.32);min-width:118px;max-width:195px;backdrop-filter:blur(4px);}
-.chart-tt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;border-bottom:1px solid rgba(148,163,184,.22);padding-bottom:2px;}
-.chart-tt-time{font-size:9.5px;font-weight:800;color:#7DD3FC;white-space:nowrap;}
-.chart-tt-close{background:rgba(255,255,255,.14);color:#E2E8F0;border:none;border-radius:4px;width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;padding:0;cursor:pointer;flex-shrink:0;}
-.chart-tt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;}
-.chart-tt-name{display:inline-flex;align-items:center;gap:4px;color:#E2E8F0;font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:98px;}
-.chart-tt-val{font-weight:900;color:#fff;}
-.chart-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:1px 2px 0;flex-shrink:0;}
-.chart-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;background:#F8FAFC;border:1px solid #E2E8F0;color:#0F172A;cursor:pointer;line-height:1.2;transition:opacity .15s,background .15s;max-width:100%;}
-.chart-pill.muted{opacity:.42;text-decoration:line-through;background:#F1F5F9;}
-.chart-pill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
-.chart-pill-val{font-weight:900;}
-.w-sm .chart-pill{font-size:9px;padding:1px 5px;}
-.w-xs .chart-legend{gap:2px;}
-.w-xs .chart-pill{font-size:8px;padding:1px 4px;}
+.chart-tooltip{position:absolute;top:7px;z-index:15;pointer-events:auto;background:rgba(10,18,34,.92);color:#fff;border-radius:12px;padding:7px 10px;font-size:10.5px;line-height:1.42;box-shadow:0 12px 30px rgba(2,6,23,.45),0 0 0 1px rgba(148,163,184,.22);min-width:134px;max-width:214px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.chart-tt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;border-bottom:1px solid rgba(148,163,184,.22);padding-bottom:3px;}
+.chart-tt-time{font-size:9.5px;font-weight:800;color:#7DD3FC;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.chart-tt-close{background:rgba(255,255,255,.14);color:#E2E8F0;border:none;border-radius:6px;width:17px;height:17px;font-size:10px;line-height:17px;text-align:center;padding:0;cursor:pointer;flex-shrink:0;}
+.chart-tt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;}
+.chart-tt-name{display:inline-flex;align-items:center;gap:5px;color:#E2E8F0;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:108px;}
+.chart-tt-val{font-weight:900;color:#fff;font-variant-numeric:tabular-nums;}
+.chart-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:1px 1px 0;flex-shrink:0;}
+.chart-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:10px;font-size:10.5px;font-weight:800;background:#FFFFFF;border:1px solid #E2E8F0;color:#1E293B;cursor:pointer;line-height:1.15;transition:all .15s;max-width:100%;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.chart-pill:active{transform:scale(.95);}
+.chart-pill.muted{opacity:.38;filter:grayscale(.75);text-decoration:line-through;background:#F1F5F9;box-shadow:none;}
+.chart-pill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.chart-pill-bar{width:7px;height:10px;border-radius:2.5px 2.5px 1px 1px;flex-shrink:0;display:inline-block;}
+.chart-pill-lbl{color:#475569;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px;}
+.chart-pill-val{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.1px;}
+.w-sm .chart-pill{font-size:9.5px;padding:3px 6px;gap:4px;border-radius:8px;}
+.w-xs .chart-legend{gap:3px;}
+.w-xs .chart-pill{font-size:8.5px;padding:2px 5px;}
 .chart-color-in{width:30px;height:28px;padding:1px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer;flex-shrink:0;}
+/* Per-Pin Series Editor Card (Line vs Column Toggle) */
+.chart-ser-card{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:10px;background:#FFFFFF;border:1px solid #CBD5E1;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+.chart-ser-top{display:flex;align-items:center;gap:5px;}
+.chart-ser-bot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:4px;border-top:1px dashed #E2E8F0;}
+.chart-ser-mode-lbl{font-size:10px;font-weight:800;color:#64748B;white-space:nowrap;}
+.chart-type-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;max-width:196px;}
+.chart-type-btn{padding:4px 7px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#475569;font-size:10.5px;font-weight:800;text-align:center;cursor:pointer;transition:all .14s;line-height:1.2;white-space:nowrap;}
+.chart-type-btn.active{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#fff;border-color:#0284C7;box-shadow:0 2px 6px rgba(2,132,199,.25);}
+/* Optional Dark SCADA Canvas mode (works in both Light & Dark app themes) */
+.chart-wrap.is-dark-canvas{background:linear-gradient(180deg,#0A1324 0%,#0E1A30 100%);border-radius:14px;padding:6px;border:1px solid #1E3252;}
+.chart-wrap.is-dark-canvas .chart-range-bar,html.theme-dark .chart-range-bar{background:#0B1526;border-color:#1E324F;box-shadow:none;}
+.chart-wrap.is-dark-canvas .chart-rng-btn,html.theme-dark .chart-rng-btn{color:#94A3B8;}
+.chart-wrap.is-dark-canvas .chart-rng-btn.active,html.theme-dark .chart-rng-btn.active{color:#fff;}
+.chart-wrap.is-dark-canvas .chart-nav-bar,html.theme-dark .chart-nav-bar{background:#0B1526;border-color:#1E324F;}
+.chart-wrap.is-dark-canvas .chart-nav-btn,html.theme-dark .chart-nav-btn{background:#16253D;color:#E2E8F0;border-color:#2B4266;}
+.chart-wrap.is-dark-canvas .chart-nav-btn.live-btn,html.theme-dark .chart-nav-btn.live-btn{background:rgba(16,185,129,.18);color:#6EE7B7;border-color:rgba(52,211,153,.4);}
+.chart-wrap.is-dark-canvas .chart-nav-span,html.theme-dark .chart-nav-span{color:#E2E8F0;}
+.chart-wrap.is-dark-canvas .chart-nav-span.is-live-pill,html.theme-dark .chart-nav-span.is-live-pill{color:#6EE7B7;}
+.chart-wrap.is-dark-canvas .chart-cv-box,html.theme-dark .chart-cv-box{background:radial-gradient(110% 80% at 50% 0%,rgba(56,189,248,.11) 0%,rgba(10,20,38,.96) 55%,rgba(6,13,26,.98) 100%);border-color:#1E3554;box-shadow:inset 0 1px 0 rgba(148,163,184,.08);}
+.chart-wrap.is-dark-canvas .chart-pill,html.theme-dark .chart-pill{background:#112036;border-color:#253C5E;color:#F1F5F9;box-shadow:none;}
+.chart-wrap.is-dark-canvas .chart-pill-lbl,html.theme-dark .chart-pill-lbl{color:#CBD5E1;}
+.chart-wrap.is-dark-canvas .chart-pill.muted,html.theme-dark .chart-pill.muted{background:#0B1424;}
+html.theme-dark .chart-ser-card{background:#101E33;border-color:#263C5E;}
+html.theme-dark .chart-ser-bot{border-top-color:#223554;}
+html.theme-dark .chart-ser-mode-lbl{color:#94A3B8;}
+html.theme-dark .chart-type-btn:not(.active){background:#0B1525;border-color:#334155;color:#CBD5E1;}
+/* Value Widget Decimals Picker */
+.ew-dec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px;}
+.ew-dec-btn{padding:6px 4px;border-radius:9px;border:1.5px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);color:var(--text,#334155);font-size:10.5px;font-weight:800;text-align:center;cursor:pointer;line-height:1.2;transition:all .14s;}
+.ew-dec-btn small{display:block;font-size:9px;font-weight:700;color:var(--muted,#64748B);margin-top:1px;font-variant-numeric:tabular-nums;}
+.ew-dec-btn.active{border-color:#0284C7;background:rgba(2,132,199,.10);color:#0369A1;box-shadow:0 0 0 2px rgba(2,132,199,.16);}
+.ew-dec-btn.active small{color:#0284C7;}
+html.theme-dark .ew-dec-btn{background:#0B1525;border-color:#283E61;color:#E2E8F0;}
+html.theme-dark .ew-dec-btn.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
+html.theme-dark .ew-dec-btn.active small{color:#7DD3FC;}
+/* Comprehensive Station Report Export Modal (v6.20) */
+.rep-sec-box{background:var(--card-soft,#F8FAFC);border:1px solid var(--border,#E2E8F0);border-radius:12px;padding:10px;margin-bottom:10px;}
+.rep-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.rep-sec-title{font-size:11.5px;font-weight:900;color:var(--primary-d,#0369A1);display:inline-flex;align-items:center;gap:5px;}
+.rep-time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.rep-tick-chip{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;border:1.5px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);color:var(--text,#0F172A);font-size:11.5px;font-weight:800;cursor:pointer;text-align:left;transition:all .14s;line-height:1.15;}
+.rep-tick-chip:active{transform:scale(.97);}
+.rep-tick-chip.active{border-color:#0284C7;background:rgba(2,132,199,.10);color:#0369A1;box-shadow:0 0 0 2px rgba(2,132,199,.16);}
+.rep-tick-box{width:15px;height:15px;border-radius:5px;border:1.5px solid #94A3B8;background:transparent;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;flex-shrink:0;transition:all .14s;}
+.rep-tick-chip.active .rep-tick-box{background:#0284C7;border-color:#0284C7;}
+.rep-tick-chip.full-row{grid-column:1 / -1;justify-content:flex-start;}
+.rep-check-list{display:flex;flex-direction:column;gap:6px;}
+.rep-check-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--border,#E2E8F0);background:var(--card,#FFFFFF);cursor:pointer;font-size:12px;font-weight:700;color:var(--text,#0F172A);}
+.rep-check-row input{width:16px;height:16px;margin:0;accent-color:#0284C7;flex-shrink:0;}
+.rep-check-sub{display:block;font-size:10px;font-weight:600;color:var(--muted,#64748B);margin-top:1px;}
+.rep-pin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:168px;overflow-y:auto;padding-right:2px;}
+.rep-pin-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:9px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);cursor:pointer;min-width:0;}
+.rep-pin-item input{width:15px;height:15px;margin:0;accent-color:#059669;flex-shrink:0;}
+.rep-pin-txt{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.15;}
+.rep-pin-name{font-size:11px;font-weight:800;color:var(--text,#0F172A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rep-pin-code{font-size:9.5px;font-weight:700;color:var(--muted,#64748B);font-family:monospace;}
+.rep-fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.rep-fmt-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 8px;border-radius:10px;border:1.5px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);color:var(--text,#0F172A);font-size:11.5px;font-weight:800;cursor:pointer;transition:all .14s;}
+.rep-fmt-btn.active{border-color:#059669;background:rgba(16,185,129,.12);color:#047857;box-shadow:0 0 0 2px rgba(16,185,129,.16);}
+html.theme-dark .rep-sec-box{background:#111E33;border-color:#243A5C;}
+html.theme-dark .rep-sec-title{color:#7DD3FC;}
+html.theme-dark .rep-tick-chip,html.theme-dark .rep-check-row,html.theme-dark .rep-pin-item,html.theme-dark .rep-fmt-btn{background:#0B1525;border-color:#283E61;color:#E2E8F0;}
+html.theme-dark .rep-tick-chip.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
+html.theme-dark .rep-fmt-btn.active{background:rgba(16,185,129,.22);border-color:#34D399;color:#A7F3D0;}
+html.theme-dark .rep-pin-name{color:#F1F5F9;}
 
 /* LCD */
 .lcd-box{width:100%;border-radius:8px;padding:7px 9px;font-family:"Courier New",monospace;font-size:12px;font-weight:700;line-height:1.45;border:2px solid;}
@@ -736,7 +808,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
-/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.17 — 100% passive, zero scroll jank) */
+/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.20 — 100% passive, zero scroll jank) */
 .kwa-ptr-pill{position:fixed;top:calc(52px + var(--safe-top));left:50%;z-index:115;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:196px;max-width:calc(100vw - 28px);padding:7px 14px 6px;border-radius:999px;background:rgba(15,23,42,.92);color:#F8FAFC;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;transform:translate3d(-50%,-22px,0) scale(.92);transition:opacity .15s ease,transform .18s cubic-bezier(.22,.8,.36,1),background-color .16s,border-color .16s;}
 .kwa-ptr-pill.pulling{transition:none;will-change:transform,opacity;}
 .kwa-ptr-pill.show{opacity:1;}
@@ -803,7 +875,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.17) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.20) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -837,7 +909,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.17) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.20) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim,html.app-paused .hmi-flow-anim-rev,html.app-paused .hmi-impeller-spin,html.app-paused .hmi-wave-anim,html.app-paused .hmi-bubble-anim,html.app-paused .hmi-waterfall-anim,html.app-paused .hmi-halo-pulse{animation-play-state:paused!important;}
@@ -1136,7 +1208,7 @@ html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:
 /* Theme-aware Subpage button & Compact Stepper */
 .subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
-/* Inline Subpage Display (Table & KPI Cards — v6.17) */
+/* Inline Subpage Display (Table & KPI Cards — v6.20) */
 .sub-inline-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;}
 .sub-inline-scroll{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;}
 .sub-inline-expand{position:absolute;top:1px;right:1px;z-index:4;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary-d);border:1px solid var(--primary-soft-border);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;opacity:.86;transition:opacity .14s,transform .12s;}
@@ -1199,7 +1271,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.17) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.20) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1246,7 +1318,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.17) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.20) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1469,7 +1541,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v6.17) */
+/* Corner-Docking Card Layout Modes (v6.20) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1514,7 +1586,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.17) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.20) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1535,7 +1607,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v6.17) */
+/* Widget Tab Changer inside Edit Widget Modal (v6.20) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1553,7 +1625,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v6.17) */
+/* Dark Mode Polish (v6.20) */
 .st-home-hmi-box{width:100%;height:100%;margin-top:0;border-radius:12px;padding:4px 4px 3px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
 .st-home-hmi-box .hmi-wrap{width:100%;height:100%;flex:1;min-height:0;gap:2px;}
 .st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 3px 2px;justify-content:space-between;}
@@ -1636,7 +1708,7 @@ html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4
 html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
 html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 
-/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.17) ===== */
+/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.20) ===== */
 body.kwa-splash-lock{overflow:hidden!important;}
 .kwa-splash{
   position:fixed;inset:0;z-index:9999;
@@ -1952,7 +2024,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.17 APK</span>
+          <span class="badge badge-sky">v6.20 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -2006,7 +2078,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.17</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.20</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2777,7 +2849,7 @@ const DISPLAY_STYLES = {
   ]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.17) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.20) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -4176,7 +4248,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.17": ["Version v6.17", "版本 v6.17", "Version v6.17"],
+  "Phiên bản v6.20": ["Version v6.20", "版本 v6.20", "Version v6.20"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -6006,7 +6078,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.17";
+const APP_VERSION = "6.20";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -7290,26 +7362,38 @@ window.openHeaderSettingsMenu = function(){
 
   let sections = "";
 
-  // 1. THAO TÁC TRẠM ĐANG MỞ (chỉ hiện khi đang ở trong 1 trạm & có quyền sửa)
-  if(activeStationId && canEdit()){
+  // 1. THAO TÁC TRẠM ĐANG MỞ (hiện khi đang ở trong 1 trạm)
+  if(activeStationId){
     const _fwLbl = (info && info.station && info.station.fwVer) ? ("v" + normalizeFwVer(info.station.fwVer)) : "OTA";
     sections += `
       <div class="hub-sec-lbl">Trạm đang mở</div>
       <div class="hub-card-group">
+        ${canEdit() ? `
         <button type="button" class="hub-item" onclick="closeModal();toggleEditMode();">
           <span class="hub-item-left">
             <span class="hub-ico" style="${editMode?'background:#FEF3C7;color:#D97706;':''}">${renderIcon('wrench',16,editMode?'#D97706':'currentColor')}</span>
             <span><span>Chỉnh sửa bố cục</span></span>
           </span>
           <span class="badge ${editMode?(editDraftDirty?'badge-sky':'badge-amber'):'badge-slate'}">${editMode ? (editDraftDirty ? (editDraftChangeCount + ' nháp') : 'Bản nháp') : 'TẮT'}</span>
+        </button>` : ""}
+        <button type="button" class="hub-item" onclick="closeModal();openStationReportModal('${activeStationId}');">
+          <span class="hub-item-left">
+            <span class="hub-ico" style="background:#ECFDF5;color:#059669;font-size:14px;">📊</span>
+            <span>
+              <span>Xuất báo cáo tổng hợp</span>
+              <span class="hub-sub">Chọn 1 phút, 1 giờ, 1 ngày... xuất Excel</span>
+            </span>
+          </span>
+          <span class="badge badge-emerald">Excel</span>
         </button>
+        ${canEdit() ? `
         <button type="button" class="hub-item" onclick="closeModal();openAiCodeUiModal('${activeStationId}');">
           <span class="hub-item-left">
             <span class="hub-ico" style="background:#FEF3C7;color:#D97706;font-size:14px;">✨</span>
             <span><span>Tạo giao diện từ Code (AI)</span></span>
           </span>
           ${chevron}
-        </button>
+        </button>` : ""}
         ${isAdmin() ? `
         <button type="button" class="hub-item" onclick="closeModal();openOtaModal('${activeStationId}');">
           <span class="hub-item-left">
@@ -8820,7 +8904,7 @@ window.stepStationTabBy = function(delta){
   return true;
 };
 
-/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.17) ==================== */
+/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.20) ==================== */
 (function initStationTabSwipeGesture(){
   const wrap = document.getElementById("gridBoardWrap");
   if(!wrap || wrap.dataset.tabSwipeBound === "1") return;
@@ -9009,7 +9093,7 @@ window.stepStationTabBy = function(delta){
     }
   });
 })();
-/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.17) ==================== */
+/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.20) ==================== */
 (function initSmartPullToRefresh(){
   const appEl = document.getElementById("appView");
   if(!appEl || appEl.dataset.ptrBound === "1") return;
@@ -9422,6 +9506,9 @@ function getWidgetRenderSig(st, w){
       return `${valStr}|${String(pins[sc.pinMax] ?? "")}|${cachedThemePaintTag}`;
     }
   }
+  if(w.type === "value"){
+    return `${valStr}|${w.style||""}|${getValueDecimalsMode(w)}|${w.unit||""}|${cachedThemePaintTag}`;
+  }
   return `${valStr}||${cachedThemePaintTag}`;
 }
 
@@ -9438,9 +9525,9 @@ function getChartRenderSig(st, w){
     const last = n ? arr[n - 1] : null;
     const lt = Array.isArray(last) ? last[0] : (last && last.t ? last.t : 0);
     const lv = Array.isArray(last) ? last[1] : (last && last.v != null ? last.v : (st.pins ? st.pins[s.pin] : ""));
-    tail += `|${s.pin}:${n}:${lt}:${lv}`;
+    tail += `|${s.pin}:${s.seriesType||"auto"}:${n}:${lt}:${lv}`;
   }
-  return `${rng}|${pan.endTs || 0}|${cachedThemePaintTag}${tail}`;
+  return `${w.style||"area"}|${w.chartAutoScale!==false?1:0}|${w.chartDarkCanvas?1:0}|${w.chartHideRangeBar?1:0}|${rng}|${pan.endTs || 0}|${cachedThemePaintTag}${tail}`;
 }
 
 function tryPatchWidgetInPlace(card, st, w){
@@ -9511,14 +9598,19 @@ function tryPatchWidgetInPlace(card, st, w){
     }
     card.dataset.gtheme = cachedThemePaintTag;
   }
-  // Cập nhật tại chỗ Value (clean) — không xóa DOM
+  // Cập nhật tại chỗ Value (clean / led7 / badge) — không xóa DOM & tôn trọng định dạng số nguyên/lẻ
   if(w.type === "value" && (!w.style || w.style === "clean" || w.style === "default")){
     const vEl = card.querySelector(".val-big");
     if(vEl){
-      const val = st.pins[w.pin];
-      const num = (val !== undefined && val !== null && val !== "")
-        ? (isValidNumPin(val) ? Number(val).toFixed(1) : String(typeof val === "object" ? JSON.stringify(val) : val))
-        : "0.0";
+      const num = formatValueWidgetNum(st.pins[w.pin], w);
+      if(vEl.textContent !== num) vEl.textContent = num;
+      return true;
+    }
+  }
+  if(w.type === "value" && (w.style === "led7" || w.style === "badge")){
+    const vEl = card.querySelector(".val-num-live");
+    if(vEl){
+      const num = formatValueWidgetNum(st.pins[w.pin], w);
       if(vEl.textContent !== num) vEl.textContent = num;
       return true;
     }
@@ -11545,6 +11637,38 @@ window.openHmiPumpsAmpeModal = function(stId, wid=""){
   `);
 };
 
+function getValueDecimalsMode(w){
+  if(!w) return "1";
+  const d = w.valDecimals;
+  if(d === 0 || d === "0") return "0";
+  if(d === 1 || d === "1") return "1";
+  if(d === 2 || d === "2") return "2";
+  if(d === "auto") return "auto";
+  // Mặc định thông minh: chân đếm EEPROM (V11) hoặc thể tích/độ sâu (V25/V26) tự hiện số nguyên gọn
+  const p = String(w.pin || "").trim().toUpperCase();
+  if(p === "V11" || p === "V25" || p === "V26" || p === "V29" || p === "V32") return "0";
+  return "1";
+}
+
+function formatValueWidgetNum(val, w){
+  const mode = getValueDecimalsMode(w);
+  if(val === undefined || val === null || val === ""){
+    if(mode === "0" || mode === "auto") return "0";
+    return mode === "2" ? "0.00" : "0.0";
+  }
+  if(!isValidNumPin(val)){
+    return String(typeof val === "object" ? JSON.stringify(val) : val);
+  }
+  const n = Number(val);
+  if(mode === "0") return String(Math.round(n));
+  if(mode === "2") return n.toFixed(2);
+  if(mode === "auto"){
+    if(Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+    return String(Number(n.toFixed(2)));
+  }
+  return n.toFixed(1);
+}
+
 function renderWidgetInner(st, w){
   const val = st.pins[w.pin];
   const style = w.style || "default";
@@ -11831,9 +11955,10 @@ function renderWidgetInner(st, w){
     const customLabel = (curRng==="custom" && w.chartCustomLabel) ? w.chartCustomLabel : "Tùy chỉnh";
     const customBtn = `<button type="button" class="chart-rng-btn ${curRng==='custom'?'active':''}" onclick="openChartCustomRangeModal('${w.id}')">⚙ ${esc(customLabel)}</button>`;
     const navHtml = renderChartNavBar(w);
+    const dkWrapCls = w.chartDarkCanvas ? "is-dark-canvas" : "";
     return `
-      <div class="chart-wrap">
-        <div class="chart-range-bar">${rangeBtns}${customBtn}</div>
+      <div class="chart-wrap ${dkWrapCls}">
+        ${w.chartHideRangeBar ? "" : `<div class="chart-range-bar">${rangeBtns}${customBtn}</div>`}
         <div class="chart-nav-bar" id="chartNav_${w.id}">${navHtml}</div>
         <div class="chart-cv-box" id="chartBox_${w.id}" title="Chạm kéo để soi giá trị hoặc bật chế độ Kéo để trượt xem thời gian trước">
           <canvas id="chart_${w.id}"></canvas>
@@ -11844,23 +11969,23 @@ function renderWidgetInner(st, w){
   }
 
   if(w.type==="value"){
-    const num = (val !== undefined && val !== null && val !== "")
-      ? (isValidNumPin(val) ? Number(val).toFixed(1) : esc(typeof val === "object" ? JSON.stringify(val) : val))
-      : "0.0";
-    const unit = w.unit || "";
-    if(style==="led7") return `<div class="val-led7">${showInsideTitle ? `<div class="val-led7-inner-lbl">${esc(wTitleTrim)}</div>` : ""}${num}<span style="font-size:13px;margin-left:4px;color:#86EFAC;">${esc(unit)}</span></div>`;
-    if(style==="badge") return `<span class="badge badge-sky" style="font-size:16px;padding:7px 12px;flex-direction:column;gap:2px;">${showInsideTitle ? `<span style="font-size:9.5px;opacity:.85;text-transform:uppercase;">${esc(wTitleTrim)}</span>` : ""}<span>${num} ${esc(unit)}</span></span>`;
+    const num = formatValueWidgetNum(val, w);
+    const unit = String(w.unit || "").trim();
+    const decMode = getValueDecimalsMode(w);
+    if(style==="led7") return `<div class="val-led7">${showInsideTitle ? `<div class="val-led7-inner-lbl">${esc(wTitleTrim)}</div>` : ""}<span class="val-num-live">${esc(num)}</span>${unit ? `<span style="font-size:13px;margin-left:4px;color:#86EFAC;">${esc(unit)}</span>` : ""}</div>`;
+    if(style==="badge") return `<span class="badge badge-sky" style="font-size:16px;padding:7px 12px;flex-direction:column;gap:2px;">${showInsideTitle ? `<span style="font-size:9.5px;opacity:.85;text-transform:uppercase;">${esc(wTitleTrim)}</span>` : ""}<span><span class="val-num-live">${esc(num)}</span>${unit ? ` ${esc(unit)}` : ""}</span></span>`;
     if(style==="trend"){
       let trCls = "badge-emerald", trTxt = "● Ổn định";
       const hPts = (st.history && Array.isArray(st.history[w.pin])) ? normalizeHistPoints(st.history[w.pin]) : [];
       if(hPts.length >= 2){
         const diff = hPts[hPts.length - 1][1] - hPts[Math.max(0, hPts.length - 4)][1];
-        if(diff > 0.15){ trCls = "badge-amber"; trTxt = `▲ +${diff.toFixed(1)}`; }
-        else if(diff < -0.15){ trCls = "badge-sky"; trTxt = `▼ ${diff.toFixed(1)}`; }
+        const fmtDiff = dVal => decMode === "0" ? String(Math.round(dVal)) : (decMode === "2" ? dVal.toFixed(2) : dVal.toFixed(1));
+        if(diff > 0.15){ trCls = "badge-amber"; trTxt = `▲ +${fmtDiff(diff)}`; }
+        else if(diff < -0.15){ trCls = "badge-sky"; trTxt = `▼ ${fmtDiff(diff)}`; }
       }
-      return `${innerTitleHtml}<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span> <span class="badge ${trCls}">${trTxt}</span></div>`;
+      return `${innerTitleHtml}<div><span class="val-big">${esc(num)}</span>${unit ? `<span class="val-unit">${esc(unit)}</span>` : ""} <span class="badge ${trCls}">${trTxt}</span></div>`;
     }
-    return `${innerTitleHtml}<div><span class="val-big">${num}</span><span class="val-unit">${esc(unit)}</span></div>`;
+    return `${innerTitleHtml}<div><span class="val-big">${esc(num)}</span>${unit ? `<span class="val-unit">${esc(unit)}</span>` : ""}</div>`;
   }
 
   if(w.type==="led"){
@@ -12190,7 +12315,7 @@ function renderWidgetInner(st, w){
 }
 
 /* ==================== CUSTOM CANVAS CHART ENGINE (MULTI-PIN + TIME RANGES + LONG-PRESS SCRUB) ==================== */
-const CHART_COLORS = ["#0284C7", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6", "#EC4899"];
+const CHART_COLORS = ["#0EA5E9", "#10B981", "#F59E0B", "#F43F5E", "#8B5CF6", "#06B6D4"];
 const CHART_RANGES = [
   { id:"1m",  label:"1 phút",  ms: 60 * 1000 },
   { id:"5m",  label:"5 phút",  ms: 5 * 60 * 1000 },
@@ -12227,38 +12352,56 @@ function renderChartNavBar(w){
   const spec = getChartRangeSpec(w.chartRange || "1m", w);
   const isPast = pan.endTs != null;
   const isPan = pan.mode === "pan";
-  let spanTxt = "● Trực tiếp";
+  let spanHtml = `<span class="chart-live-dot"></span><span>Trực tiếp</span>`;
   if(isPast){
     const tEnd = pan.endTs;
     const tStart = tEnd - spec.ms;
-    spanTxt = `${fmtChartTooltipTime(tStart, spec.id)} → ${fmtChartTooltipTime(tEnd, spec.id)}`;
+    spanHtml = `<span>${esc(fmtChartTooltipTime(tStart, spec.id))} → ${esc(fmtChartTooltipTime(tEnd, spec.id))}</span>`;
   }
   return `
-    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',-1)" title="Lùi về trước">◀</button>
-    <button type="button" class="chart-nav-btn ${isPan?'pan-on':''}" onclick="toggleChartPanMode('${w.id}')" title="Chuyển giữa Kéo trượt thời gian và Soi giá trị">${isPan?'✋ Đang kéo':'🔍 Soi'}</button>
-    <span class="chart-nav-span ${isPast?'past':''}" onclick="openChartCustomRangeModal('${w.id}')" title="Nhấn để chọn mốc giờ hoặc ngày cụ thể">${spanTxt}</span>
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',-1)" title="Lùi về trước">‹</button>
+    <button type="button" class="chart-nav-btn ${isPan?'pan-on':''}" onclick="toggleChartPanMode('${w.id}')" title="Chuyển giữa Kéo trượt thời gian và Soi giá trị">${isPan?'✋ Kéo':'🔍 Soi'}</button>
+    <span class="chart-nav-span ${isPast?'past':'is-live-pill'}" onclick="openChartCustomRangeModal('${w.id}')" title="Nhấn để chọn mốc giờ hoặc ngày cụ thể">${spanHtml}</span>
     ${isPast ? `<button type="button" class="chart-nav-btn live-btn" onclick="resetChartToLive('${w.id}')" title="Quay về hiện tại">Live</button>` : ""}
-    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',1)" ${isPast?'':'disabled'} title="Tiến về sau">▶</button>
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',1)" ${isPast?'':'disabled'} title="Tiến về sau">›</button>
   `;
 }
 
+function normalizeChartSeriesType(raw){
+  const v = String(raw || "").trim().toLowerCase();
+  if(v === "bar" || v === "column" || v === "col") return "bar";
+  if(v === "line" || v === "area" || v === "curve") return "line";
+  return "auto";
+}
+
+function resolveChartSeriesType(w, s, idx=0){
+  const explicit = normalizeChartSeriesType(s && s.seriesType);
+  if(explicit === "bar" || explicit === "line") return explicit;
+  const st = (w && w.style) ? String(w.style) : "area";
+  if(st === "bar") return "bar";
+  if(st === "combo") return idx === 0 ? "bar" : "line";
+  return "line";
+}
+
 function getChartSeries(w){
-  if(!w) return [{label:"Áp lực", pin:"V10", unit:"bar", color:CHART_COLORS[0], enabled:true}];
+  if(!w) return [{label:"Áp lực", pin:"V14", unit:"bar", color:CHART_COLORS[0], enabled:true, seriesType:"auto"}];
   if(Array.isArray(w.chartSeries) && w.chartSeries.length){
     return w.chartSeries.map((s, i)=>({
       label: String(s.label || s.pin || `Kênh ${i+1}`).trim(),
-      pin: String(s.pin || "V10").trim().toUpperCase(),
+      pin: String(s.pin || "V14").trim().toUpperCase(),
       unit: String(s.unit || "").trim(),
       color: s.color || CHART_COLORS[i % CHART_COLORS.length],
-      enabled: s.enabled !== false
+      enabled: s.enabled !== false,
+      seriesType: normalizeChartSeriesType(s.seriesType)
     }));
   }
   const list = [{
-    label: String(w.pin || "V10").trim().toUpperCase(),
-    pin: String(w.pin || "V10").trim().toUpperCase(),
+    label: String(w.pin || "V14").trim().toUpperCase(),
+    pin: String(w.pin || "V14").trim().toUpperCase(),
     unit: String(w.unit || "").trim(),
     color: CHART_COLORS[0],
-    enabled: true
+    enabled: true,
+    seriesType: "auto"
   }];
   if(w.pin2){
     list.push({
@@ -12266,7 +12409,8 @@ function getChartSeries(w){
       pin: String(w.pin2).trim().toUpperCase(),
       unit: String(w.unit2 || "").trim(),
       color: CHART_COLORS[1],
-      enabled: true
+      enabled: true,
+      seriesType: "auto"
     });
   }
   return list;
@@ -12553,7 +12697,12 @@ function renderChartLegendPills(st, w){
     const lastNum = hist.length ? hist[hist.length - 1][1] : ((raw !== undefined && raw !== null && raw !== "" && !isNaN(Number(raw))) ? Number(raw) : null);
     const valTxt = lastNum != null ? (Number.isInteger(lastNum) ? String(lastNum) : lastNum.toFixed(1)) : "--";
     const lbl = s.label && s.label !== s.pin ? `${s.label} (${s.pin})` : s.pin;
-    return `<button type="button" class="chart-pill ${s.enabled===false?'muted':''}" onclick="toggleChartSeries('${w.id}',${idx})" title="Nhấn để ẩn/hiện đường ${esc(lbl)}"><span class="chart-pill-dot" style="background:${esc(s.color)};"></span><span>${esc(s.label||s.pin)}:</span><span class="chart-pill-val" style="color:${esc(s.color)};">${valTxt}${s.unit?' '+esc(s.unit):''}</span></button>`;
+    const effType = resolveChartSeriesType(w, s, idx);
+    const marker = effType === "bar"
+      ? `<span class="chart-pill-bar" style="background:${esc(s.color)};" title="Hiển thị Cột"></span>`
+      : `<span class="chart-pill-dot" style="background:${esc(s.color)};" title="Hiển thị Dòng"></span>`;
+    const pillStyle = s.enabled === false ? "" : `border-color:${hexToRgba(s.color, 0.34)};background:linear-gradient(135deg,${hexToRgba(s.color, 0.08)},${hexToRgba(s.color, 0.02)});`;
+    return `<button type="button" class="chart-pill ${s.enabled===false?'muted':''}" style="${pillStyle}" onclick="toggleChartSeries('${w.id}',${idx})" title="Nhấn để ẩn/hiện ${effType==='bar'?'cột':'dòng'} ${esc(lbl)}">${marker}<span class="chart-pill-lbl">${esc(s.label||s.pin)}</span><span class="chart-pill-val" style="color:${esc(s.color)};">${valTxt}${s.unit?' '+esc(s.unit):''}</span></button>`;
   }).join("");
 }
 
@@ -13002,6 +13151,96 @@ function bindChartScrubEvents(st, w){
   });
 }
 
+function calcNiceChartBounds(rawMin, rawMax, tickCount=4){
+  const minVal = rawMin < 0 ? rawMin * 1.1 : 0;
+  let maxVal = rawMax > 0 ? rawMax : (minVal < 0 ? 0 : 10);
+  if(maxVal <= minVal) maxVal = minVal + 1;
+  const rawSpan = (maxVal - minVal) * 1.12;
+  const roughStep = rawSpan / Math.max(1, tickCount);
+  const mag = Math.pow(10, Math.floor(Math.log10(roughStep || 1)));
+  const norm = roughStep / mag;
+  let niceNorm = 1;
+  if(norm <= 1) niceNorm = 1;
+  else if(norm <= 1.5) niceNorm = 1.5;
+  else if(norm <= 2) niceNorm = 2;
+  else if(norm <= 2.5) niceNorm = 2.5;
+  else if(norm <= 5) niceNorm = 5;
+  else niceNorm = 10;
+  const step = niceNorm * mag;
+  const niceMin = minVal < 0 ? Math.floor(minVal / step) * step : 0;
+  let niceMax = Math.ceil(maxVal / step) * step;
+  if(niceMax <= maxVal) niceMax += step;
+  if(niceMax - niceMin < step * 2) niceMax = niceMin + step * tickCount;
+  return { min: niceMin, max: niceMax, step };
+}
+
+function fmtNiceAxisNum(v){
+  if(Math.abs(v) < 1e-6) return "0";
+  if(Math.abs(v) >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+  if(Math.abs(v) >= 100) return String(Math.round(v));
+  if(Math.abs(v - Math.round(v)) < 0.05) return String(Math.round(v));
+  return v.toFixed(1);
+}
+
+function drawRoundedTopBar(ctx, x, y, w, h, r){
+  if(h <= 0 || w <= 0) return;
+  const rad = Math.min(r, w / 2, h);
+  ctx.beginPath();
+  ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h);
+  ctx.closePath();
+}
+
+function drawMonotoneSmoothPath(ctx, coords){
+  const n = coords.length;
+  if(!n) return;
+  ctx.moveTo(coords[0].x, coords[0].y);
+  if(n === 1) return;
+  if(n === 2){
+    ctx.lineTo(coords[1].x, coords[1].y);
+    return;
+  }
+  // Fritsch-Carlson monotone cubic interpolation: mượt mà tự nhiên, KHÔNG bao giờ bị vọt lố / uốn cong giả dưới 0!
+  const dx = new Array(n - 1);
+  const dy = new Array(n - 1);
+  const m = new Array(n - 1);
+  for(let i = 0; i < n - 1; i++){
+    dx[i] = Math.max(0.001, coords[i + 1].x - coords[i].x);
+    dy[i] = coords[i + 1].y - coords[i].y;
+    m[i] = dy[i] / dx[i];
+  }
+  const t = new Array(n);
+  t[0] = m[0];
+  t[n - 1] = m[n - 2];
+  for(let i = 1; i < n - 1; i++){
+    if(m[i - 1] * m[i] <= 0){
+      t[i] = 0;
+    } else {
+      const w1 = dx[i] + 2 * dx[i - 1];
+      const w2 = 2 * dx[i] + dx[i - 1];
+      t[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+    }
+  }
+  for(let i = 0; i < n - 1; i++){
+    if(Math.abs(dy[i]) < 1e-6){
+      t[i] = 0;
+      t[i + 1] = 0;
+    }
+  }
+  for(let i = 0; i < n - 1; i++){
+    const h = dx[i];
+    const cp1x = coords[i].x + h / 3;
+    const cp1y = coords[i].y + t[i] * h / 3;
+    const cp2x = coords[i + 1].x - h / 3;
+    const cp2y = coords[i + 1].y - t[i + 1] * h / 3;
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, coords[i + 1].x, coords[i + 1].y);
+  }
+}
+
 function drawChartCanvas(st, w){
   const cv = document.getElementById("chart_" + w.id);
   if(!cv) return;
@@ -13009,7 +13248,7 @@ function drawChartCanvas(st, w){
   if(rect.width < 10 || rect.height < 10) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = Math.max(160, Math.floor(rect.width));
-  const H = Math.max(64, Math.floor(rect.height));
+  const H = Math.max(70, Math.floor(rect.height));
   const tw = Math.round(W * dpr), th = Math.round(H * dpr);
   if(cv.width !== tw || cv.height !== th){
     cv.width = tw; cv.height = th;
@@ -13025,37 +13264,39 @@ function drawChartCanvas(st, w){
   const tStart = tEnd - rngSpec.ms;
 
   const allSeries = getChartSeries(w);
-  const activeSeries = allSeries.filter(s => s.enabled !== false).map(s => {
-    const rawPts = (st.history && Array.isArray(st.history[s.pin])) ? normalizeHistPoints(st.history[s.pin]) : [];
-    let pts = rawPts.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
-    if(rawPts.length){
-      const prev = rawPts.filter(pt => pt[0] < tStart);
-      if(prev.length && pts.length){
-        pts = [[tStart, prev[prev.length - 1][1]], ...pts];
-      } else if(!pts.length){
-        const lastPt = rawPts[rawPts.length - 1];
-        pts = [[Math.max(tStart, lastPt[0]), lastPt[1]], [tEnd, lastPt[1]]];
+  const activeSeries = allSeries
+    .map((s, origIdx) => ({ ...s, effType: resolveChartSeriesType(w, s, origIdx) }))
+    .filter(s => s.enabled !== false)
+    .map(s => {
+      const rawPts = (st.history && Array.isArray(st.history[s.pin])) ? normalizeHistPoints(st.history[s.pin]) : [];
+      let pts = rawPts.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
+      if(rawPts.length){
+        const prev = rawPts.filter(pt => pt[0] < tStart);
+        if(prev.length && pts.length){
+          pts = [[tStart, prev[prev.length - 1][1]], ...pts];
+        } else if(!pts.length){
+          const lastPt = rawPts[rawPts.length - 1];
+          pts = [[Math.max(tStart, lastPt[0]), lastPt[1]], [tEnd, lastPt[1]]];
+        }
       }
-    }
-    if(!pts.length && st.pins && st.pins[s.pin] !== undefined && st.pins[s.pin] !== null && st.pins[s.pin] !== ""){
-      const nv = Number(st.pins[s.pin]);
-      if(!isNaN(nv) && isFinite(nv)) pts = [[tStart, nv], [tEnd, nv]];
-    } else if(pts.length === 1){
-      pts = [[tStart, pts[0][1]], pts[0]];
-    }
-    const rawMax = pts.length ? Math.max(...pts.map(p=>p[1])) : 10;
-    const rawMin = pts.length ? Math.min(0, ...pts.map(p=>p[1])) : 0;
-    const minV = rawMin < 0 ? rawMin * 1.15 : 0;
-    const maxV = Math.max(minV + 1, rawMax > 0 ? rawMax * 1.15 : (minV < 0 ? 0 : 10));
-    return { ...s, pts, minV, maxV };
-  });
+      if(!pts.length && st.pins && st.pins[s.pin] !== undefined && st.pins[s.pin] !== null && st.pins[s.pin] !== ""){
+        const nv = Number(st.pins[s.pin]);
+        if(!isNaN(nv) && isFinite(nv)) pts = [[tStart, nv], [tEnd, nv]];
+      } else if(pts.length === 1){
+        pts = [[tStart, pts[0][1]], pts[0]];
+      }
+      const rawMax = pts.length ? Math.max(...pts.map(p=>p[1])) : 10;
+      const rawMin = pts.length ? Math.min(0, ...pts.map(p=>p[1])) : 0;
+      const nb = calcNiceChartBounds(rawMin, rawMax, 4);
+      return { ...s, pts, minV: nb.min, maxV: nb.max };
+    });
 
   const hasAnyData = activeSeries.some(s => s.pts.length > 0);
   const ttEl = document.getElementById("chartTT_" + w.id);
   if(!activeSeries.length || !hasAnyData){
     if(ttEl) ttEl.classList.add("hidden");
     ctx.fillStyle = "#94A3B8";
-    ctx.font = "600 11px sans-serif";
+    ctx.font = "700 11px system-ui,-apple-system,sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(trStr("Đang chờ dữ liệu từ chân V đã chọn..."), W / 2, H / 2 + 4);
     ctx.textAlign = "left";
@@ -13066,42 +13307,63 @@ function drawChartCanvas(st, w){
   const useIndependentScale = activeSeries.length > 1 && (w.chartAutoScale !== false) && (distinctUnits.size > 1 || w.chartAutoScale === true);
   const allVals = activeSeries.flatMap(s => s.pts.map(p=>p[1]));
   const sharedMinRaw = allVals.length ? Math.min(0, ...allVals) : 0;
-  const sharedMin = sharedMinRaw < 0 ? sharedMinRaw * 1.15 : 0;
   const sharedMaxRaw = allVals.length ? Math.max(...allVals) : 10;
-  const sharedMax = Math.max(sharedMin + 1, sharedMaxRaw > 0 ? sharedMaxRaw * 1.15 : (sharedMin < 0 ? 0 : 10));
+  const sharedBounds = calcNiceChartBounds(sharedMinRaw, sharedMaxRaw, 4);
+  const sharedMin = sharedBounds.min;
+  const sharedMax = sharedBounds.max;
 
-  const pad = {t:10, r:10, b:18, l:34};
+  const pad = {t:12, r:12, b:20, l:36};
   const gw = Math.max(40, W - pad.l - pad.r);
-  const gh = Math.max(28, H - pad.t - pad.b);
+  const gh = Math.max(32, H - pad.t - pad.b);
 
-  const isDkChart = document.documentElement.classList.contains("theme-dark");
-  const gridCol = isDkChart ? "rgba(148,163,184,0.22)" : "#E2E8F0";
+  const isDkChart = Boolean(w.chartDarkCanvas) || document.documentElement.classList.contains("theme-dark");
+  const gridCol = isDkChart ? "rgba(148,163,184,0.14)" : "rgba(148,163,184,0.22)";
+  const baseLineCol = isDkChart ? "rgba(148,163,184,0.34)" : "rgba(100,116,139,0.32)";
   const axisCol = isDkChart ? "#94A3B8" : "#64748B";
-  const crossCol = isDkChart ? "#E2E8F0" : "#0F172A";
-  const dotBgCol = isDkChart ? "#0F172A" : "#FFFFFF";
+  const crossCol = isDkChart ? "rgba(56,189,248,0.85)" : "rgba(2,132,199,0.72)";
+  const dotBgCol = isDkChart ? "#091324" : "#FFFFFF";
 
-  // Horizontal grid lines & Y axis labels
-  ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
-  ctx.fillStyle = axisCol; ctx.font = "9.5px sans-serif";
-  for(let i=0; i<=3; i++){
-    const y = pad.t + (gh * i / 3);
+  // Subtle vertical guides (quarter, mid, 3/4)
+  ctx.save();
+  ctx.strokeStyle = isDkChart ? "rgba(148,163,184,0.06)" : "rgba(148,163,184,0.12)";
+  ctx.lineWidth = 1;
+  for(let vi = 1; vi <= 3; vi++){
+    const vx = Math.round(pad.l + gw * (vi / 4)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(vx, pad.t); ctx.lineTo(vx, pad.t + gh); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Horizontal hairline dashed grid & right-aligned tabular Y-axis labels
+  const tickCount = 4;
+  ctx.font = "700 9.5px system-ui,-apple-system,sans-serif";
+  ctx.fillStyle = axisCol;
+  ctx.textAlign = "right";
+  for(let i = 0; i <= tickCount; i++){
+    const y = Math.round(pad.t + (gh * i / tickCount)) + 0.5;
+    ctx.save();
+    ctx.strokeStyle = (i === tickCount) ? baseLineCol : gridCol;
+    ctx.lineWidth = 1;
+    if(i !== tickCount) ctx.setLineDash([2.5, 4.5]);
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-    const ratio = 1 - i / 3;
+    ctx.restore();
+
+    const ratio = 1 - i / tickCount;
     const axisVal = sharedMin + (sharedMax - sharedMin) * ratio;
     const lbl = useIndependentScale
       ? `${Math.round(ratio * 100)}%`
-      : (Math.abs(axisVal) >= 100 ? Math.round(axisVal) : axisVal.toFixed(1));
-    ctx.fillText(String(lbl), 2, y + 3);
+      : fmtNiceAxisNum(axisVal);
+    ctx.fillText(lbl, pad.l - 6, y + 3);
   }
 
   // X-axis time labels (Start, Mid, End)
-  ctx.fillStyle = axisCol; ctx.font = "9px sans-serif";
+  ctx.fillStyle = axisCol;
+  ctx.font = "700 9px system-ui,-apple-system,sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText(fmtChartAxisTime(tStart, rngSpec.id), pad.l, H - 3);
+  ctx.fillText(fmtChartAxisTime(tStart, rngSpec.id), pad.l, H - 5);
   ctx.textAlign = "center";
-  ctx.fillText(fmtChartAxisTime(tStart + rngSpec.ms / 2, rngSpec.id), pad.l + gw / 2, H - 3);
+  ctx.fillText(fmtChartAxisTime(tStart + rngSpec.ms / 2, rngSpec.id), pad.l + gw / 2, H - 5);
   ctx.textAlign = "right";
-  ctx.fillText(fmtChartAxisTime(tEnd, rngSpec.id), W - pad.r, H - 3);
+  ctx.fillText(fmtChartAxisTime(tEnd, rngSpec.id), W - pad.r, H - 5);
   ctx.textAlign = "left";
 
   const style = w.style || "area";
@@ -13112,101 +13374,219 @@ function drawChartCanvas(st, w){
     return pad.t + gh - ((clamped - mn) / span) * gh;
   };
 
+  // Partition active series into Columns (Cột) and Lines (Dòng) — draw Columns first, smooth Lines on top!
+  const barSeries = activeSeries.filter(s => s.effType === "bar");
+  const lineSeries = activeSeries.filter(s => s.effType !== "bar");
+
+  // 1) Draw Modern Rounded-Cap Columns with glossy top rim & vertical gradient
+  if(barSeries.length){
+    const k = barSeries.length;
+    const targetBuckets = Math.min(22, Math.max(8, Math.floor(gw / (k > 2 ? 22 : 16))));
+    const slotW = gw / targetBuckets;
+    const groupW = slotW * (k === 1 ? 0.60 : 0.78);
+    const barGap = k > 1 ? 1.8 : 0;
+    const bw = Math.max(3.2, (groupW - barGap * (k - 1)) / k);
+    const baseY = pad.t + gh;
+
+    barSeries.forEach((s, si) => {
+      const mx = useIndependentScale ? s.maxV : sharedMax;
+      const mn = useIndependentScale ? s.minV : sharedMin;
+      const grad = ctx.createLinearGradient(0, pad.t, 0, baseY);
+      grad.addColorStop(0, hexToRgba(s.color, isDkChart ? 0.96 : 0.90));
+      grad.addColorStop(0.55, hexToRgba(s.color, isDkChart ? 0.62 : 0.54));
+      grad.addColorStop(1, hexToRgba(s.color, isDkChart ? 0.16 : 0.14));
+
+      for(let b = 0; b < targetBuckets; b++){
+        const bStart = tStart + (b / targetBuckets) * rngSpec.ms;
+        const bEnd = tStart + ((b + 1) / targetBuckets) * rngSpec.ms;
+        const inB = s.pts.filter(p => p[0] >= bStart && p[0] <= bEnd);
+        let valB = null;
+        if(inB.length){
+          valB = inB.reduce((a, p) => a + p[1], 0) / inB.length;
+        } else {
+          const prevB = s.pts.filter(p => p[0] < bStart);
+          const nextB = s.pts.find(p => p[0] > bEnd);
+          if(prevB.length && nextB){
+            valB = prevB[prevB.length - 1][1];
+          }
+        }
+        if(valB === null) continue;
+        const y = py(valB, mx, mn);
+        const bh = Math.max(0, baseY - y);
+        if(bh < 1) continue;
+        const x = pad.l + b * slotW + (slotW - groupW) / 2 + si * (bw + barGap);
+        const rad = Math.min(5, bw * 0.44);
+
+        ctx.save();
+        drawRoundedTopBar(ctx, x, y, bw, bh, rad);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        // Crisp luminous top cap highlight
+        if(bh >= 4 && bw >= 4){
+          ctx.beginPath();
+          ctx.strokeStyle = hexToRgba(s.color, 1);
+          ctx.lineWidth = 1.6;
+          ctx.lineCap = "round";
+          ctx.moveTo(x + Math.min(rad * 0.7, bw * 0.25), y + 0.9);
+          ctx.lineTo(x + bw - Math.min(rad * 0.7, bw * 0.25), y + 0.9);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    });
+  }
+
+  // 2) Draw Modern Smooth Lines with multi-stop luminous area fills & live value badges
+  const liveBadges = [];
   const drawLineSeries = (s, fillArea, lineW) => {
-    const pts = s.pts;
-    if(!pts.length) return;
+    const rawPts = s.pts;
+    if(!rawPts.length) return;
     const mx = useIndependentScale ? s.maxV : sharedMax;
     const mn = useIndependentScale ? s.minV : sharedMin;
+    const baseY = pad.t + gh;
+
+    const coords = [];
+    const minPxStep = style === "step" ? 0.5 : 3.2;
+    for(let i = 0; i < rawPts.length; i++){
+      const x = pxTime(rawPts[i][0]);
+      const y = py(rawPts[i][1], mx, mn);
+      if(!coords.length){
+        coords.push({ x, y });
+      } else {
+        const last = coords[coords.length - 1];
+        const isLastPt = (i === rawPts.length - 1);
+        if(isLastPt || (x - last.x) >= minPxStep || Math.abs(y - last.y) >= 3.5){
+          if(Math.abs(x - last.x) < 0.25) last.y = y;
+          else coords.push({ x, y });
+        }
+      }
+    }
+    if(!coords.length) return;
+
+    // 3-stop luminous area gradient
+    if(fillArea && coords.length >= 2){
+      ctx.save();
+      ctx.beginPath();
+      if(style === "step"){
+        ctx.moveTo(coords[0].x, coords[0].y);
+        for(let i = 1; i < coords.length; i++){
+          ctx.lineTo(coords[i].x, coords[i - 1].y);
+          ctx.lineTo(coords[i].x, coords[i].y);
+        }
+      } else {
+        drawMonotoneSmoothPath(ctx, coords);
+      }
+      ctx.lineTo(coords[coords.length - 1].x, baseY);
+      ctx.lineTo(coords[0].x, baseY);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.t, 0, baseY);
+      const topAlpha = lineSeries.length > 2 ? (isDkChart ? 0.22 : 0.16) : (lineSeries.length > 1 ? (isDkChart ? 0.28 : 0.22) : (isDkChart ? 0.36 : 0.28));
+      grad.addColorStop(0, hexToRgba(s.color, topAlpha));
+      grad.addColorStop(0.55, hexToRgba(s.color, topAlpha * 0.38));
+      grad.addColorStop(1, hexToRgba(s.color, 0.0));
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp anti-aliased main stroke with soft ambient depth
+    ctx.save();
     ctx.strokeStyle = s.color;
     ctx.lineWidth = lineW;
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
+    ctx.shadowColor = hexToRgba(s.color, isDkChart ? 0.55 : 0.28);
+    ctx.shadowBlur = isDkChart ? 8 : 5;
+    ctx.shadowOffsetY = 2;
     ctx.beginPath();
-    pts.forEach((pt, i) => {
-      const x = pxTime(pt[0]), y = py(pt[1], mx, mn);
-      if(i === 0) ctx.moveTo(x, y);
-      else if(style === "step"){ ctx.lineTo(x, py(pts[i-1][1], mx, mn)); ctx.lineTo(x, y); }
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-
-    if(fillArea){
-      ctx.lineTo(pxTime(pts[pts.length - 1][0]), pad.t + gh);
-      ctx.lineTo(pxTime(pts[0][0]), pad.t + gh);
-      ctx.closePath();
-      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + gh);
-      grad.addColorStop(0, hexToRgba(s.color, activeSeries.length > 1 ? 0.22 : 0.32));
-      grad.addColorStop(1, hexToRgba(s.color, 0.02));
-      ctx.fillStyle = grad;
-      ctx.fill();
+    if(style === "step"){
+      ctx.moveTo(coords[0].x, coords[0].y);
+      for(let i = 1; i < coords.length; i++){
+        ctx.lineTo(coords[i].x, coords[i - 1].y);
+        ctx.lineTo(coords[i].x, coords[i].y);
+      }
+    } else {
+      drawMonotoneSmoothPath(ctx, coords);
     }
+    ctx.stroke();
+    ctx.restore();
 
-    const last = pts[pts.length - 1];
-    const lx = pxTime(last[0]), ly = py(last[1], mx, mn);
+    // Glowing live endpoint beacon
+    const last = coords[coords.length - 1];
+    const lastRawVal = rawPts[rawPts.length - 1][1];
+    ctx.save();
+    ctx.fillStyle = hexToRgba(s.color, isDkChart ? 0.30 : 0.22);
+    ctx.beginPath(); ctx.arc(last.x, last.y, 6.8, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = dotBgCol;
-    ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(last.x, last.y, 3.8, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = s.color;
-    ctx.beginPath(); ctx.arc(lx, ly, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(last.x, last.y, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    liveBadges.push({
+      x: last.x,
+      y: last.y,
+      color: s.color,
+      text: Number.isInteger(lastRawVal) ? String(lastRawVal) : lastRawVal.toFixed(1)
+    });
   };
 
-  if(style === "bar"){
-    const buckets = Math.min(20, Math.max(8, Math.floor(gw / 16)));
-    const slotW = gw / buckets;
-    const k = activeSeries.length;
-    const bw = Math.max(3, (slotW * 0.76) / k);
-    activeSeries.forEach((s, si) => {
-      const mx = useIndependentScale ? s.maxV : sharedMax;
-      ctx.fillStyle = hexToRgba(s.color, 0.82);
-      for(let b=0; b<buckets; b++){
-        const bStart = tStart + (b / buckets) * rngSpec.ms;
-        const bEnd = tStart + ((b + 1) / buckets) * rngSpec.ms;
-        const inB = s.pts.filter(p => p[0] >= bStart && p[0] <= bEnd);
-        if(!inB.length) continue;
-        const avg = inB.reduce((a, p)=>a + p[1], 0) / inB.length;
-        const x = pad.l + b * slotW + (slotW - bw * k) / 2 + si * bw;
-        const y = py(avg, mx);
-        ctx.fillRect(x, y, Math.max(2, bw - 1), Math.max(1, pad.t + gh - y));
-      }
-    });
-  } else if(style === "combo"){
-    const first = activeSeries[0];
-    if(first && first.pts.length){
-      const buckets = Math.min(20, Math.max(8, Math.floor(gw / 16)));
-      const slotW = gw / buckets;
-      const bw = Math.max(5, slotW * 0.58);
-      const mx = useIndependentScale ? first.maxV : sharedMax;
-      ctx.fillStyle = hexToRgba(first.color, 0.56);
-      for(let b=0; b<buckets; b++){
-        const bStart = tStart + (b / buckets) * rngSpec.ms;
-        const bEnd = tStart + ((b + 1) / buckets) * rngSpec.ms;
-        const inB = first.pts.filter(p => p[0] >= bStart && p[0] <= bEnd);
-        if(!inB.length) continue;
-        const avg = inB.reduce((a, p)=>a + p[1], 0) / inB.length;
-        const x = pad.l + (b + 0.5) * slotW - bw / 2;
-        const y = py(avg, mx);
-        ctx.fillRect(x, y, bw, Math.max(1, pad.t + gh - y));
-      }
-    }
-    for(let si = 1; si < activeSeries.length; si++){
-      drawLineSeries(activeSeries[si], false, 2.2);
-    }
-  } else {
-    activeSeries.forEach(s => {
-      drawLineSeries(s, style === "area", style === "spark" ? 2.5 : 2);
-    });
+  if(lineSeries.length){
+    const shouldFill = (style === "area") || (style === "spark") || (style === "combo" && barSeries.length === 0);
+    const strokeW = style === "spark" ? 2.7 : 2.4;
+    lineSeries.forEach(s => drawLineSeries(s, shouldFill, strokeW));
   }
 
-  // Long-press / Scrub Crosshair & Tooltip overlay
+  // Draw sleek non-overlapping mini value callout pill near live endpoints when NOT scrubbing (if <= 3 lines & space allows)
   const scrub = chartScrubState[w.id];
+  if((!scrub || !scrub.active) && liveBadges.length > 0 && liveBadges.length <= 3 && gw >= 150){
+    liveBadges.sort((a, b) => a.y - b.y);
+    const pillH = 14;
+    for(let i = 1; i < liveBadges.length; i++){
+      if(liveBadges[i].y - liveBadges[i - 1].y < pillH + 2){
+        liveBadges[i].y = liveBadges[i - 1].y + pillH + 2;
+      }
+    }
+    ctx.save();
+    ctx.font = "800 8.5px system-ui,-apple-system,sans-serif";
+    ctx.textAlign = "center";
+    liveBadges.forEach(bg => {
+      const twTxt = ctx.measureText(bg.text).width;
+      const pw = Math.max(24, twTxt + 9);
+      const px = Math.min(W - pad.r - pw - 2, Math.max(pad.l + 2, bg.x - pw - 9));
+      const pyBox = Math.max(pad.t + 1, Math.min(pad.t + gh - pillH - 1, bg.y - pillH / 2));
+      ctx.fillStyle = isDkChart ? "rgba(10,20,38,0.86)" : "rgba(255,255,255,0.92)";
+      ctx.strokeStyle = hexToRgba(bg.color, 0.72);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(px, pyBox, pw, pillH, 4.5);
+      else ctx.rect(px, pyBox, pw, pillH);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = bg.color;
+      ctx.fillText(bg.text, px + pw / 2, pyBox + pillH - 3.6);
+    });
+    ctx.restore();
+  }
+
+  // Long-press / Scrub Spotlight Band, Crosshair & Tooltip overlay
   if(scrub && scrub.active){
     const cx = Math.max(pad.l, Math.min(W - pad.r, scrub.x));
     const ratio = (cx - pad.l) / (gw || 1);
     const targetTs = tStart + ratio * rngSpec.ms;
 
+    // Soft vertical spotlight beam behind crosshair
     ctx.save();
+    const beamGrad = ctx.createLinearGradient(cx - 12, 0, cx + 12, 0);
+    beamGrad.addColorStop(0, "rgba(14,165,233,0)");
+    beamGrad.addColorStop(0.5, isDkChart ? "rgba(56,189,248,0.14)" : "rgba(14,165,233,0.10)");
+    beamGrad.addColorStop(1, "rgba(14,165,233,0)");
+    ctx.fillStyle = beamGrad;
+    ctx.fillRect(Math.max(pad.l, cx - 12), pad.t, 24, gh);
+
     ctx.strokeStyle = crossCol;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.moveTo(cx, pad.t);
     ctx.lineTo(cx, pad.t + gh);
@@ -13224,23 +13604,30 @@ function drawChartCanvas(st, w){
       const hx = pxTime(pt[0]);
       const hy = py(pt[1], mx, mn);
 
+      ctx.save();
+      ctx.fillStyle = hexToRgba(s.color, 0.30);
+      ctx.beginPath(); ctx.arc(hx, hy, 8, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = dotBgCol;
-      ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, hy, 4.8, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
 
       const vStr = Number.isInteger(pt[1]) ? String(pt[1]) : pt[1].toFixed(1);
-      ttRows.push(`<div class="chart-tt-row"><span class="chart-tt-name"><span class="chart-pill-dot" style="background:${esc(s.color)};"></span>${esc(s.label||s.pin)}</span><span class="chart-tt-val">${vStr}${s.unit?' '+esc(s.unit):''}</span></div>`);
+      const mk = s.effType === "bar"
+        ? `<span class="chart-pill-bar" style="background:${esc(s.color)};"></span>`
+        : `<span class="chart-pill-dot" style="background:${esc(s.color)};"></span>`;
+      ttRows.push(`<div class="chart-tt-row"><span class="chart-tt-name">${mk}${esc(s.label||s.pin)}</span><span class="chart-tt-val">${vStr}${s.unit?' '+esc(s.unit):''}</span></div>`);
     });
 
     if(ttEl && ttRows.length){
       ttEl.innerHTML = `<div class="chart-tt-head"><span class="chart-tt-time">🕒 ${fmtChartTooltipTime(displayTs, rngSpec.id)}</span><button type="button" class="chart-tt-close" onclick="event.stopPropagation();closeChartTooltip('${w.id}')">✕</button></div>${ttRows.join("")}`;
       ttEl.classList.remove("hidden");
       if(cx > W * 0.55){
-        ttEl.style.left = "6px";
+        ttEl.style.left = "8px";
         ttEl.style.right = "auto";
       } else {
-        ttEl.style.right = "6px";
+        ttEl.style.right = "8px";
         ttEl.style.left = "auto";
       }
     }
@@ -14718,6 +15105,16 @@ window.openStationMenuModal = function(stId){
       </span>
       <span class="badge ${rulesCount && getLocalAlertConfig().alertsEnabled ? 'badge-emerald' : 'badge-slate'}">${getLocalAlertConfig().alertsEnabled ? (rulesCount ? rulesCount + ' quy tắc' : 'Đang bật') : 'Tắt'}</span>
     </button>
+    <button type="button" class="hub-item" onclick="closeModal();openStationReportModal('${st.id}');">
+      <span class="hub-item-left">
+        <span class="hub-ico" style="background:#ECFDF5;color:#059669;font-size:14px;">📊</span>
+        <span>
+          <span>Xuất báo cáo tổng hợp</span>
+          <span class="hub-sub">Tick chọn 1 phút, 1 giờ, 1 ngày... → Excel</span>
+        </span>
+      </span>
+      <span class="badge badge-emerald">Excel</span>
+    </button>
     ${canEdit() ? `
     <button type="button" class="hub-item" onclick="closeModal();openCloneStationModal('${st.id}');">
       <span class="hub-item-left">
@@ -16018,6 +16415,7 @@ window.openEditWidgetModal = function(wid){
     window._ewHmiDraft = null;
   }
   window._ewTitlePos = getWidgetTitlePos(w);
+  window._ewValDecimals = getValueDecimalsMode(w);
   window._ewTitleManual = !isDefaultWidgetTitleName(w.title);
   window._ewAutoUnitSet = false;
   window._ewLastAutoPin = String(w.pin || "").trim().toUpperCase();
@@ -16131,21 +16529,45 @@ window.openEditWidgetModal = function(wid){
           ${styles.map(s=>`<button type="button" class="style-opt ${window._editStyle===s.id?'active':''}" onclick="selectWStyle('${s.id}',this)">${s.label}</button>`).join("")}
         </div>
       </div>`):""}
+    ${w.type==="value" ? `
+      <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;padding:10px;border-radius:12px;">
+        <label style="margin:0;color:#0369A1;">🔢 Định dạng hiển thị số (Số nguyên / Số lẻ)</label>
+        <div class="ew-dec-grid" id="ewValDecGrid">
+          <button type="button" class="ew-dec-btn ${window._ewValDecimals==='0'?'active':''}" onclick="selectEwValDecimals('0',this)">Số nguyên<small>VD: 15</small></button>
+          <button type="button" class="ew-dec-btn ${window._ewValDecimals==='1'?'active':''}" onclick="selectEwValDecimals('1',this)">1 số lẻ<small>VD: 15.0</small></button>
+          <button type="button" class="ew-dec-btn ${window._ewValDecimals==='2'?'active':''}" onclick="selectEwValDecimals('2',this)">2 số lẻ<small>VD: 2.45</small></button>
+          <button type="button" class="ew-dec-btn ${window._ewValDecimals==='auto'?'active':''}" onclick="selectEwValDecimals('auto',this)">Tự gọn<small>15 / 2.4</small></button>
+        </div>
+      </div>` : ""}
     ${isChartWidget ? `
       <div class="input-group" style="background:#F0F9FF;border:1px solid #BAE6FD;padding:10px;border-radius:12px;">
         <div class="flex-between gap-6" style="margin-bottom:8px;flex-wrap:wrap;">
           <label style="margin:0;color:#0369A1;">Các chân V hiển thị trên cùng biểu đồ (Multi-Pin)</label>
           <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10px;" onclick="loadChartPresetMulti()">Mẫu: Áp lực + Ampe + Mực nước</button>
         </div>
-        <label style="display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:700;color:#0F172A;cursor:pointer;">
+        <label style="display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:11.5px;font-weight:700;color:#0F172A;cursor:pointer;">
           <input type="checkbox" id="ewChartAutoScale" ${w.chartAutoScale!==false?'checked':''} style="width:auto;">
           <span>Tự chia tỉ lệ riêng từng kênh (khi ghép nhiều đơn vị: bar, A, %)</span>
         </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:11px;font-weight:700;color:#0F172A;cursor:pointer;">
+            <input type="checkbox" id="ewChartDarkCanvas" ${w.chartDarkCanvas?'checked':''} style="width:auto;">
+            <span>🌙 Nền tối SCADA (Pro)</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:11px;font-weight:700;color:#0F172A;cursor:pointer;">
+            <input type="checkbox" id="ewChartHideRangeBar" ${w.chartHideRangeBar?'checked':''} style="width:auto;">
+            <span>Gọn: ẩn thanh khung giờ</span>
+          </label>
+        </div>
         <div id="ewChartSeriesList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
-        <div class="flex gap-6" style="flex-wrap:wrap;">
-          <input id="ewNewChLabel" placeholder="Tên kênh (VD: Áp lực)" style="padding:6px 7px;font-size:12px;flex:1.2;min-width:95px;">
-          <input id="ewNewChPin" placeholder="Pin (V10)" style="padding:6px 7px;font-size:12px;flex:0.7;min-width:64px;text-transform:uppercase;font-weight:700;">
-          <input id="ewNewChUnit" placeholder="Đơn vị (bar)" style="padding:6px 7px;font-size:12px;flex:0.65;min-width:60px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addEditChartSeries();}">
+        <div class="flex gap-6" style="flex-wrap:wrap;align-items:center;">
+          <input id="ewNewChLabel" placeholder="Tên kênh (VD: Áp lực)" style="padding:6px 7px;font-size:12px;flex:1.2;min-width:92px;">
+          <input id="ewNewChPin" placeholder="Pin (V14)" style="padding:6px 7px;font-size:12px;flex:0.65;min-width:60px;text-transform:uppercase;font-weight:700;">
+          <input id="ewNewChUnit" placeholder="ĐV (bar)" style="padding:6px 7px;font-size:12px;flex:0.55;min-width:52px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addEditChartSeries();}">
+          <select id="ewNewChType" style="padding:6px 6px;font-size:11.5px;font-weight:800;width:auto;flex:0.7;min-width:86px;">
+            <option value="line">〰 Dòng</option>
+            <option value="bar">📊 Cột</option>
+          </select>
           <button type="button" class="btn btn-emerald btn-sm" onclick="addEditChartSeries()">+ Thêm</button>
         </div>
       </div>`:""}
@@ -16865,15 +17287,33 @@ window.loadSubpagePreset = function(kind){
 function renderEditChartSeriesList(){
   const box = document.getElementById("ewChartSeriesList");
   if(!box || !Array.isArray(window._editChartSeries)) return;
-  box.innerHTML = window._editChartSeries.map((s, idx)=>`
-    <div class="flex gap-6" style="align-items:center;">
-      <input type="color" class="chart-color-in" value="${esc(s.color||CHART_COLORS[idx%CHART_COLORS.length])}" oninput="updateEditChartSeries(${idx},'color',this.value)" title="Màu đường">
-      <input value="${esc(s.label||'')}" placeholder="Tên" style="padding:5px 7px;font-size:12px;flex:1.2;min-width:0;" oninput="updateEditChartSeries(${idx},'label',this.value)">
-      <input value="${esc(s.pin||'')}" placeholder="V10" style="padding:5px 6px;font-size:12px;flex:0.65;min-width:48px;text-transform:uppercase;font-weight:700;" oninput="updateEditChartSeries(${idx},'pin',this.value)">
-      <input value="${esc(s.unit||'')}" placeholder="bar" style="padding:5px 6px;font-size:12px;flex:0.55;min-width:42px;" oninput="updateEditChartSeries(${idx},'unit',this.value)">
-      <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px;" onclick="removeEditChartSeries(${idx})" title="Xóa">✕</button>
-    </div>`).join("");
+  const curStyle = window._editStyle || "area";
+  box.innerHTML = window._editChartSeries.map((s, idx)=>{
+    const effType = resolveChartSeriesType({ style: curStyle }, s, idx);
+    return `
+      <div class="chart-ser-card">
+        <div class="chart-ser-top">
+          <input type="color" class="chart-color-in" value="${esc(s.color||CHART_COLORS[idx%CHART_COLORS.length])}" oninput="updateEditChartSeries(${idx},'color',this.value)" title="Màu hiển thị">
+          <input value="${esc(s.label||'')}" placeholder="Tên" style="padding:5px 7px;font-size:12px;flex:1.25;min-width:0;" oninput="updateEditChartSeries(${idx},'label',this.value)">
+          <input value="${esc(s.pin||'')}" placeholder="V14" style="padding:5px 6px;font-size:12px;flex:0.62;min-width:46px;text-transform:uppercase;font-weight:800;font-family:monospace;" oninput="updateEditChartSeries(${idx},'pin',this.value)">
+          <input value="${esc(s.unit||'')}" placeholder="bar" style="padding:5px 6px;font-size:12px;flex:0.52;min-width:40px;" oninput="updateEditChartSeries(${idx},'unit',this.value)">
+          <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px;" onclick="removeEditChartSeries(${idx})" title="Xóa">✕</button>
+        </div>
+        <div class="chart-ser-bot">
+          <span class="chart-ser-mode-lbl">Kiểu chân ${esc(s.pin || ('#'+(idx+1)))}:</span>
+          <div class="chart-type-seg">
+            <button type="button" class="chart-type-btn ${effType==='line'?'active':''}" onclick="setEditChartSeriesType(${idx},'line')">〰 Dòng</button>
+            <button type="button" class="chart-type-btn ${effType==='bar'?'active':''}" onclick="setEditChartSeriesType(${idx},'bar')">📊 Cột</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
 }
+window.setEditChartSeriesType = function(idx, sType){
+  if(!Array.isArray(window._editChartSeries) || !window._editChartSeries[idx]) return;
+  window._editChartSeries[idx].seriesType = (sType === "bar") ? "bar" : "line";
+  renderEditChartSeriesList();
+};
 window.syncTopPinToChartSeries = function(){
   if(!Array.isArray(window._editChartSeries) || !window._editChartSeries.length) return;
   const pEl = document.getElementById("ewPin");
@@ -16895,12 +17335,14 @@ window.addEditChartSeries = function(){
   const lEl = document.getElementById("ewNewChLabel");
   const pEl = document.getElementById("ewNewChPin");
   const uEl = document.getElementById("ewNewChUnit");
+  const tEl = document.getElementById("ewNewChType");
   const pin = pEl ? pEl.value.trim().toUpperCase() : "";
-  if(!pin){ showToast("Nhập mã chân Pin hợp lệ (VD: V10, V12, V25)!"); return; }
+  if(!pin){ showToast("Nhập mã chân Pin hợp lệ (VD: V14, V20, V26)!"); return; }
   const label = (lEl ? lEl.value.trim() : "") || pin;
   const unit = uEl ? uEl.value.trim() : "";
+  const seriesType = (tEl && tEl.value === "bar") ? "bar" : "line";
   const color = CHART_COLORS[window._editChartSeries.length % CHART_COLORS.length];
-  window._editChartSeries.push({label, pin, unit, color, enabled:true});
+  window._editChartSeries.push({label, pin, unit, color, enabled:true, seriesType});
   if(lEl) lEl.value = "";
   if(pEl) pEl.value = "";
   if(uEl) uEl.value = "";
@@ -16918,9 +17360,9 @@ window.removeEditChartSeries = function(idx){
 };
 window.loadChartPresetMulti = function(){
   window._editChartSeries = [
-    {label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true},
-    {label:"Ampe Bơm 1", pin:"V22", unit:"A", color:"#F59E0B", enabled:true},
-    {label:"Mực nước", pin:"V26", unit:"cm", color:"#10B981", enabled:true}
+    {label:"Áp lực", pin:"V14", unit:"bar", color:"#0284C7", enabled:true, seriesType:"line"},
+    {label:"Ampe Bơm 1", pin:"V22", unit:"A", color:"#F59E0B", enabled:true, seriesType:"bar"},
+    {label:"Mực nước", pin:"V26", unit:"cm", color:"#10B981", enabled:true, seriesType:"line"}
   ];
   if(document.getElementById("ewPin")) document.getElementById("ewPin").value = "V14";
   if(document.getElementById("ewUnit")) document.getElementById("ewUnit").value = "bar";
@@ -17103,11 +17545,24 @@ window.selectEwTitlePos = function(pos){
     b.classList.toggle("active", b.getAttribute("data-tpos") === window._ewTitlePos);
   });
 };
+window.selectEwValDecimals = function(mode, btn){
+  window._ewValDecimals = ["0","1","2","auto"].includes(String(mode)) ? String(mode) : "1";
+  document.querySelectorAll("#ewValDecGrid .ew-dec-btn").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+};
 window.selectWStyle = function(sid, btn){
   window._editStyle = sid;
   document.querySelectorAll("#ewStyleGrid .style-opt, #ewStyleGrid .hmi-tpl-card").forEach(b=>b.classList.remove("active"));
   if(btn) btn.classList.add("active");
   if(window._ewWidgetType === "hmi") window.refreshEditHmiPreview();
+  if(window._ewWidgetType === "chart" && Array.isArray(window._editChartSeries)){
+    window._editChartSeries.forEach((s, i) => {
+      if(sid === "bar") s.seriesType = "bar";
+      else if(sid === "combo") s.seriesType = (i === 0 ? "bar" : "line");
+      else s.seriesType = "line";
+    });
+    renderEditChartSeriesList();
+  }
 };
 window.fillEwVisRuleBlynkV4 = function(){
   const en = document.getElementById("ewVisRuleEn");
@@ -17272,7 +17727,8 @@ window.saveEditWidget = function(wid){
         pin: String(s.pin || "").trim().toUpperCase(),
         unit: String(s.unit || "").trim(),
         color: s.color || CHART_COLORS[i % CHART_COLORS.length],
-        enabled: s.enabled !== false
+        enabled: s.enabled !== false,
+        seriesType: normalizeChartSeriesType(s.seriesType)
       }))
       .filter(s => s.pin);
     if(cleaned.length){
@@ -17283,6 +17739,14 @@ window.saveEditWidget = function(wid){
     }
     const autoChk = document.getElementById("ewChartAutoScale");
     if(autoChk) w.chartAutoScale = autoChk.checked;
+    const dkChk = document.getElementById("ewChartDarkCanvas");
+    if(dkChk) w.chartDarkCanvas = dkChk.checked;
+    const hideRngChk = document.getElementById("ewChartHideRangeBar");
+    if(hideRngChk) w.chartHideRangeBar = hideRngChk.checked;
+  }
+  if(w.type==="value"){
+    const dm = String(window._ewValDecimals || "1");
+    w.valDecimals = ["0","1","2","auto"].includes(dm) ? dm : "1";
   }
   if(w.type==="subpage"){
     const modeVal = document.getElementById("ewSubMode")?.value || "auto";
@@ -19098,7 +19562,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.17 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.20 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -19305,7 +19769,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.17 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.20 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -19894,7 +20358,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.17) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.20) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -22302,7 +22766,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.17:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.20:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -23201,6 +23665,823 @@ window.exportSubpageCsv = function(){
   a.click();
   setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(_){} }, 1500);
   showToast(`Đã xuất file KWA_${safeName}.csv!`);
+};
+
+/* ==================== COMPREHENSIVE STATION REPORT EXPORT (.XLSX & .CSV) ==================== */
+const REPORT_TIME_PRESETS = [
+  { id:"1m",  label:"1 phút",  ms: 60 * 1000 },
+  { id:"5m",  label:"5 phút",  ms: 5 * 60 * 1000 },
+  { id:"15m", label:"15 phút", ms: 15 * 60 * 1000 },
+  { id:"1h",  label:"1 giờ",   ms: 60 * 60 * 1000 },
+  { id:"6h",  label:"6 giờ",   ms: 6 * 60 * 60 * 1000 },
+  { id:"1d",  label:"1 ngày",  ms: 24 * 60 * 60 * 1000 },
+  { id:"1w",  label:"1 tuần",  ms: 7 * 24 * 60 * 60 * 1000 },
+  { id:"1M",  label:"1 tháng", ms: 30 * 24 * 60 * 60 * 1000 },
+  { id:"6M",  label:"6 tháng", ms: 180 * 24 * 60 * 60 * 1000 }
+];
+
+let _stationReportDraft = null;
+
+// --- Minimal zero-dependency OOXML (.xlsx) builder (Store ZIP + CRC32 + Styled Multi-Sheet XML) ---
+const _KWA_CRC32_TABLE = (() => {
+  const tbl = new Uint32Array(256);
+  for(let i = 0; i < 256; i++){
+    let c = i;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[i] = c >>> 0;
+  }
+  return tbl;
+})();
+
+function kwaCrc32Bytes(u8){
+  let crc = 0xFFFFFFFF;
+  for(let i = 0; i < u8.length; i++){
+    crc = _KWA_CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function kwaUtf8Encode(str){
+  if(typeof TextEncoder !== "undefined"){
+    return new TextEncoder().encode(String(str));
+  }
+  const s = unescape(encodeURIComponent(String(str)));
+  const out = new Uint8Array(s.length);
+  for(let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+function kwaXmlEsc(val){
+  return String(val ?? "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function kwaExcelColLetter(idx){
+  let s = "";
+  let n = idx + 1;
+  while(n > 0){
+    const rem = (n - 1) % 26;
+    s = String.fromCharCode(65 + rem) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function kwaSanitizeSheetName(name, usedSet){
+  let base = String(name || "Sheet").replace(/[\\/*?:\[\]]/g, " ").replace(/\s+/g, " ").trim() || "Sheet";
+  if(base.length > 28) base = base.slice(0, 28).trim();
+  let cand = base;
+  let n = 2;
+  while(usedSet.has(cand.toLowerCase())){
+    cand = `${base.slice(0, 26)}_${n++}`;
+  }
+  usedSet.add(cand.toLowerCase());
+  return cand;
+}
+
+function kwaBuildZipStoreBlob(entries, mimeType){
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+  entries.forEach(ent => {
+    const nameBytes = kwaUtf8Encode(ent.name);
+    const dataBytes = (ent.data instanceof Uint8Array) ? ent.data : kwaUtf8Encode(ent.data);
+    const crc = kwaCrc32Bytes(dataBytes);
+    const sz = dataBytes.length;
+
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const ldv = new DataView(lfh.buffer);
+    ldv.setUint32(0, 0x04034B50, true);
+    ldv.setUint16(4, 20, true);       // version needed 2.0
+    ldv.setUint16(6, 0x0800, true);   // UTF-8 filename flag
+    ldv.setUint16(8, 0, true);        // method 0 = Store
+    ldv.setUint16(10, dosTime, true);
+    ldv.setUint16(12, dosDate, true);
+    ldv.setUint32(14, crc, true);
+    ldv.setUint32(18, sz, true);
+    ldv.setUint32(22, sz, true);
+    ldv.setUint16(26, nameBytes.length, true);
+    ldv.setUint16(28, 0, true);
+    lfh.set(nameBytes, 30);
+    localParts.push(lfh, dataBytes);
+
+    const cdh = new Uint8Array(46 + nameBytes.length);
+    const cdv = new DataView(cdh.buffer);
+    cdv.setUint32(0, 0x02014B50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0800, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, dosTime, true);
+    cdv.setUint16(14, dosDate, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, sz, true);
+    cdv.setUint32(24, sz, true);
+    cdv.setUint16(28, nameBytes.length, true);
+    cdv.setUint16(30, 0, true);
+    cdv.setUint16(32, 0, true);
+    cdv.setUint16(34, 0, true);
+    cdv.setUint16(36, 0, true);
+    cdv.setUint32(38, 0, true);
+    cdv.setUint32(42, offset, true);
+    cdh.set(nameBytes, 46);
+    centralParts.push(cdh);
+
+    offset += lfh.length + sz;
+  });
+
+  const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054B50, true);
+  edv.setUint16(4, 0, true);
+  edv.setUint16(6, 0, true);
+  edv.setUint16(8, entries.length, true);
+  edv.setUint16(10, entries.length, true);
+  edv.setUint32(12, cdSize, true);
+  edv.setUint32(16, offset, true);
+  edv.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: mimeType });
+}
+
+function buildKwaXlsxBlob(sheetsSpec){
+  const usedNames = new Set();
+  const sheets = (sheetsSpec || []).map((sh, i) => ({
+    id: i + 1,
+    name: kwaSanitizeSheetName(sh.name || `Sheet${i + 1}`, usedNames),
+    rows: Array.isArray(sh.rows) ? sh.rows : [],
+    freezeRow: Number(sh.freezeRow || 0)
+  }));
+  if(!sheets.length){
+    sheets.push({ id: 1, name: "Bao_cao", rows: [{ style: 1, cells: ["Không có dữ liệu"] }], freezeRow: 0 });
+  }
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheets.map(s => `<Override PartName="/xl/worksheets/sheet${s.id}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}
+</Types>`;
+
+  const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheets.map(s => `<sheet name="${kwaXmlEsc(s.name)}" sheetId="${s.id}" r:id="rId${s.id}"/>`).join("")}
+  </sheets>
+</workbook>`;
+
+  const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheets.map(s => `<Relationship Id="rId${s.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${s.id}.xml"/>`).join("")}
+  <Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  // Styles: 0=Normal, 1=Header(Blue bg, white bold), 2=Title(Dark navy bold 13pt), 3=Section/Subheader(Soft sky bg, bold), 4=Zebra/Data bordered
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="4">
+    <font><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FF0369A1"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0284C7"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE0F2FE"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="5">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+    <xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+  const entries = [
+    { name: "[Content_Types].xml", data: contentTypesXml },
+    { name: "_rels/.rels", data: rootRelsXml },
+    { name: "xl/workbook.xml", data: workbookXml },
+    { name: "xl/_rels/workbook.xml.rels", data: wbRelsXml },
+    { name: "xl/styles.xml", data: stylesXml }
+  ];
+
+  sheets.forEach(sh => {
+    const colWidths = [];
+    const rowXmlParts = [];
+    sh.rows.forEach((rowObj, rIdx) => {
+      const cells = Array.isArray(rowObj) ? rowObj : (Array.isArray(rowObj.cells) ? rowObj.cells : []);
+      const rowStyle = (!Array.isArray(rowObj) && rowObj.style != null) ? Number(rowObj.style) : 4;
+      const rNum = rIdx + 1;
+      const cParts = [];
+      cells.forEach((val, cIdx) => {
+        const ref = kwaExcelColLetter(cIdx) + rNum;
+        const txtLen = val === null || val === undefined ? 0 : String(val).length;
+        if(!colWidths[cIdx] || txtLen > colWidths[cIdx]) colWidths[cIdx] = txtLen;
+        if(val === null || val === undefined || val === ""){
+          cParts.push(`<c r="${ref}" s="${rowStyle}"/>`);
+        } else if(typeof val === "number" && isFinite(val)){
+          cParts.push(`<c r="${ref}" t="n" s="${rowStyle}"><v>${val}</v></c>`);
+        } else {
+          cParts.push(`<c r="${ref}" t="inlineStr" s="${rowStyle}"><is><t>${kwaXmlEsc(val)}</t></is></c>`);
+        }
+      });
+      const htAttr = rowStyle === 1 ? ' ht="24" customHeight="1"' : (rowStyle === 2 ? ' ht="22" customHeight="1"' : "");
+      rowXmlParts.push(`<row r="${rNum}"${htAttr}>${cParts.join("")}</row>`);
+    });
+
+    const colsXml = colWidths.length
+      ? `<cols>${colWidths.map((wLen, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(10, Math.min(44, wLen + 4))}" customWidth="1"/>`).join("")}</cols>`
+      : "";
+    const viewXml = sh.freezeRow > 0
+      ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${sh.freezeRow}" topLeftCell="A${sh.freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+      : `<sheetViews><sheetView workbookViewId="0"/></sheetViews>`;
+
+    const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${viewXml}
+  ${colsXml}
+  <sheetData>${rowXmlParts.join("")}</sheetData>
+</worksheet>`;
+    entries.push({ name: `xl/worksheets/sheet${sh.id}.xml`, data: sheetXml });
+  });
+
+  return kwaBuildZipStoreBlob(entries, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+
+function collectStationReportPins(st){
+  const map = new Map();
+  const addPin = (pinRaw, label, unit, priority=5) => {
+    const pin = String(pinRaw || "").trim().toUpperCase();
+    if(!pin || pin === "V10" || pin === "V8" || pin === "V9" || pin === "V18" || pin === "SYS_TIME") return;
+    const prev = map.get(pin);
+    const cleanLbl = String(label || "").trim();
+    const cleanUnit = String(unit || "").trim();
+    if(!prev){
+      map.set(pin, { pin, label: cleanLbl || pin, unit: cleanUnit, priority });
+    } else {
+      if(priority < prev.priority && cleanLbl) prev.label = cleanLbl;
+      if(!prev.unit && cleanUnit) prev.unit = cleanUnit;
+      if(priority < prev.priority) prev.priority = priority;
+    }
+  };
+
+  // 1. Quét từ tất cả Widget trong các Tab của Trạm (Chart, Gauge, Value, Tank, HMI, Subpage)
+  (st.tabs || []).forEach(t => {
+    (t.widgets || []).forEach(w => {
+      if(!w) return;
+      if(w.type === "chart"){
+        getChartSeries(w).forEach(s => addPin(s.pin, s.label, s.unit, 1));
+      } else if(w.type === "gauge" || w.type === "value"){
+        addPin(w.pin, w.title, w.unit, 2);
+      } else if(w.type === "tank"){
+        const tc = getTankCfg(w);
+        addPin(w.pin, w.title || "Mực bể", tc.inputMode === "cm" ? "cm" : "%", 2);
+        if(tc.volPin) addPin(tc.volPin, "Thể tích bể", "m³", 2);
+        if(tc.depthPin) addPin(tc.depthPin, "Độ sâu bể", "cm", 2);
+      } else if(w.type === "hmi"){
+        const hc = getHmiCfg(w, st);
+        if(hc.pressPin) addPin(hc.pressPin, "Áp lực ống", hc.pressUnit || "bar", 2);
+        (hc.tanks || []).forEach((tk, i) => {
+          if(tk.pin) addPin(tk.pin, tk.name || `Mực bể ${i+1}`, tk.mode === "cm" ? "cm" : "%", 2);
+          if(tk.volPin) addPin(tk.volPin, `${tk.name || "Bể"} (Thể tích)`, "m³", 2);
+        });
+        (hc.wellPumps || []).forEach((wp, i) => { if(wp.ampPin) addPin(wp.ampPin, `Ampe ${wp.name || ("G"+(i+1))}`, "A", 2); });
+        (hc.c2Pumps || []).forEach((cp, i) => { if(cp.ampPin) addPin(cp.ampPin, `Ampe ${cp.name || ("B"+(i+1))}`, "A", 2); });
+      } else if(w.type === "subpage"){
+        const sc = getSubpageCfg(w);
+        (sc.rows || []).forEach(r => {
+          if(r.pin1) addPin(r.pin1, r.label ? `${r.label} (Hôm nay)` : r.pin1, r.unit || "", 3);
+          if(r.pin2) addPin(r.pin2, r.label ? `${r.label} (24h trước)` : r.pin2, r.unit || "", 3);
+        });
+      }
+    });
+  });
+
+  // 2. Quét thêm chân có lịch sử trong st.history hoặc số liệu cảm biến đang có trong st.pins
+  const histKeys = (st.history && typeof st.history === "object") ? Object.keys(st.history) : [];
+  histKeys.forEach(p => {
+    const info = (typeof KWA_PIN_CATALOG !== "undefined" && KWA_PIN_CATALOG[p.toUpperCase()]) ? KWA_PIN_CATALOG[p.toUpperCase()] : null;
+    addPin(p, info ? info.title : p, info ? info.unit : "", 4);
+  });
+  const pinKeys = (st.pins && typeof st.pins === "object") ? Object.keys(st.pins) : [];
+  pinKeys.forEach(p => {
+    const val = st.pins[p];
+    if(val !== null && val !== undefined && val !== "" && typeof val !== "object" && !isNaN(Number(val))){
+      const info = (typeof KWA_PIN_CATALOG !== "undefined" && KWA_PIN_CATALOG[p.toUpperCase()]) ? KWA_PIN_CATALOG[p.toUpperCase()] : null;
+      addPin(p, info ? info.title : p, info ? info.unit : "", 5);
+    }
+  });
+
+  return Array.from(map.values()).sort((a, b) => {
+    if(a.priority !== b.priority) return a.priority - b.priority;
+    const na = parseInt(a.pin.replace(/\D+/g, ""), 10);
+    const nb = parseInt(b.pin.replace(/\D+/g, ""), 10);
+    if(!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+    return a.pin.localeCompare(b.pin);
+  });
+}
+
+function fmtReportDateTime(ts){
+  const d = new Date(ts);
+  const p2 = n => String(n).padStart(2, "0");
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+}
+
+function renderStationReportModalBodyHtml(){
+  const d = _stationReportDraft;
+  if(!d) return "";
+  const info = getStation(d.stId);
+  if(!info) return "";
+  const st = info.station;
+  const p2 = n => String(n).padStart(2, "0");
+  const toDtLocal = ts => {
+    const x = new Date(ts);
+    return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}`;
+  };
+  const selectedPinCnt = d.pins.filter(x => d.selectedPins.has(x.pin)).length;
+
+  return `
+    <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:11px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.name)}</div>
+        <div style="font-size:10.5px;color:var(--muted);font-family:monospace;">${esc(st.deviceId)} • ${esc(info.branch.name)}</div>
+      </div>
+      <span class="badge ${st.online?'badge-emerald':'badge-slate'}">${st.online?'● Online':'○ Offline'}</span>
+    </div>
+
+    <div class="rep-sec-box">
+      <div class="rep-sec-head">
+        <span class="rep-sec-title">⏱ 1. Tick chọn khoảng thời gian</span>
+      </div>
+      <div class="rep-time-grid">
+        ${REPORT_TIME_PRESETS.map(p => {
+          const on = d.rangeId === p.id;
+          return `<button type="button" class="rep-tick-chip ${on?'active':''}" onclick="selectStationReportRange('${p.id}')"><span class="rep-tick-box">${on?'✓':''}</span><span>${esc(p.label)}</span></button>`;
+        }).join("")}
+        <button type="button" class="rep-tick-chip full-row ${d.rangeId==='custom'?'active':''}" onclick="selectStationReportRange('custom')">
+          <span class="rep-tick-box">${d.rangeId==='custom'?'✓':''}</span>
+          <span>📅 Tùy chọn khoảng ngày / giờ cụ thể</span>
+        </button>
+      </div>
+      ${d.rangeId === "custom" ? `
+        <div class="flex gap-8" style="margin-top:8px;flex-wrap:wrap;">
+          <div class="input-group" style="flex:1;min-width:130px;margin-bottom:0;">
+            <label style="font-size:10.5px;">Từ thời điểm</label>
+            <input type="datetime-local" id="repCustomStart" value="${toDtLocal(d.customStart)}" onchange="updateStationReportCustomTime()">
+          </div>
+          <div class="input-group" style="flex:1;min-width:130px;margin-bottom:0;">
+            <label style="font-size:10.5px;">Đến thời điểm</label>
+            <input type="datetime-local" id="repCustomEnd" value="${toDtLocal(d.customEnd)}" onchange="updateStationReportCustomTime()">
+          </div>
+        </div>` : ""}
+      <div class="input-group" style="margin:8px 0 0;">
+        <label style="font-size:10.5px;color:var(--muted);">Gộp mẫu dữ liệu lịch sử (nên chọn 5–15 phút khi xuất 1 tuần / 1 tháng)</label>
+        <select id="repSampleMs" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="setStationReportSample(this.value)">
+          <option value="0" ${d.sampleMs===0?'selected':''}>Tất cả điểm đo (Chi tiết nhất)</option>
+          <option value="60000" ${d.sampleMs===60000?'selected':''}>Gộp trung bình mỗi 1 phút</option>
+          <option value="300000" ${d.sampleMs===300000?'selected':''}>Gộp trung bình mỗi 5 phút</option>
+          <option value="900000" ${d.sampleMs===900000?'selected':''}>Gộp trung bình mỗi 15 phút</option>
+          <option value="3600000" ${d.sampleMs===3600000?'selected':''}>Gộp trung bình mỗi 1 giờ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rep-sec-box">
+      <div class="rep-sec-head">
+        <span class="rep-sec-title">📑 2. Chọn nội dung (Sheet) trong báo cáo</span>
+      </div>
+      <div class="rep-check-list">
+        <label class="rep-check-row">
+          <input type="checkbox" ${d.incOverview?'checked':''} onchange="toggleStationReportOpt('incOverview',this.checked)">
+          <span>Tổng quan &amp; Thống kê Min / Max / Trung bình<span class="rep-check-sub">Thông tin trạm, giá trị hiện tại và tổng hợp thống kê từng chân V</span></span>
+        </label>
+        <label class="rep-check-row">
+          <input type="checkbox" ${d.incHistory?'checked':''} onchange="toggleStationReportOpt('incHistory',this.checked)">
+          <span>Lịch sử cảm biến theo thời gian<span class="rep-check-sub">Bảng thời gian chi tiết cho các chân Pin được chọn bên dưới</span></span>
+        </label>
+        <label class="rep-check-row">
+          <input type="checkbox" ${d.incRuntime?'checked':''} onchange="toggleStationReportOpt('incRuntime',this.checked)">
+          <span>Giờ chạy máy bơm &amp; Bảng trang phụ<span class="rep-check-sub">Dữ liệu giờ chạy hôm nay, 24h trước và các bảng thống kê của trạm</span></span>
+        </label>
+        <label class="rep-check-row">
+          <input type="checkbox" ${d.incAudit?'checked':''} onchange="toggleStationReportOpt('incAudit',this.checked)">
+          <span>Nhật ký thao tác vận hành của trạm<span class="rep-check-sub">Các lần bật/tắt bơm, đổi chế độ, lệnh Terminal trong khoảng đã chọn</span></span>
+        </label>
+      </div>
+    </div>
+
+    ${d.incHistory ? `
+    <div class="rep-sec-box">
+      <div class="rep-sec-head">
+        <span class="rep-sec-title">📌 3. Chân Pin trích xuất (${selectedPinCnt}/${d.pins.length})</span>
+        <div class="flex gap-6">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10px;" onclick="setAllStationReportPins(true)">Chọn hết</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:10px;" onclick="setAllStationReportPins(false)">Bỏ chọn</button>
+        </div>
+      </div>
+      <div class="rep-pin-grid">
+        ${d.pins.map(p => `
+          <label class="rep-pin-item">
+            <input type="checkbox" ${d.selectedPins.has(p.pin)?'checked':''} onchange="toggleStationReportPin('${escJs(p.pin)}',this.checked)">
+            <span class="rep-pin-txt">
+              <span class="rep-pin-name">${esc(p.label)}</span>
+              <span class="rep-pin-code">${esc(p.pin)}${p.unit ? (' • ' + esc(p.unit)) : ''}</span>
+            </span>
+          </label>`).join("")}
+      </div>
+    </div>` : ""}
+
+    <div class="rep-sec-box" style="margin-bottom:4px;">
+      <div class="rep-sec-head">
+        <span class="rep-sec-title">💾 4. Định dạng file xuất</span>
+      </div>
+      <div class="rep-fmt-grid">
+        <button type="button" class="rep-fmt-btn ${d.format==='xlsx'?'active':''}" onclick="setStationReportFormat('xlsx')">📗 Excel chuẩn (.xlsx)</button>
+        <button type="button" class="rep-fmt-btn ${d.format==='csv'?'active':''}" onclick="setStationReportFormat('csv')">📄 File CSV (.csv)</button>
+      </div>
+      <div id="repExportStatus" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.35;">
+        💡 File <b>.xlsx</b> chứa nhiều Sheet riêng, giữ nguyên công thức số liệu &amp; tiếng Việt chuẩn trên Excel.
+      </div>
+    </div>`;
+}
+
+function refreshStationReportModal(){
+  const body = document.getElementById("stationReportModalBody");
+  if(!body) return;
+  body.innerHTML = renderStationReportModalBodyHtml();
+}
+
+window.openStationReportModal = function(stId){
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  const pins = collectStationReportPins(st);
+  const now = Date.now();
+  _stationReportDraft = {
+    stId: st.id,
+    rangeId: "1h",
+    customStart: now - 24 * 3600000,
+    customEnd: now,
+    sampleMs: 0,
+    incOverview: true,
+    incHistory: true,
+    incRuntime: true,
+    incAudit: true,
+    pins,
+    selectedPins: new Set(pins.map(p => p.pin)),
+    format: "xlsx"
+  };
+  showModal(`📊 Xuất báo cáo tổng hợp`, `
+    <div id="stationReportModalBody">${renderStationReportModalBodyHtml()}</div>
+  `, `
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Đóng</button>
+    <button type="button" id="btnRunStationReport" class="btn btn-emerald" onclick="executeStationReportExport()">⬇ Xuất báo cáo</button>
+  `);
+};
+
+window.selectStationReportRange = function(rngId){
+  if(!_stationReportDraft) return;
+  _stationReportDraft.rangeId = rngId;
+  refreshStationReportModal();
+};
+
+window.updateStationReportCustomTime = function(){
+  if(!_stationReportDraft) return;
+  const sEl = document.getElementById("repCustomStart");
+  const eEl = document.getElementById("repCustomEnd");
+  if(sEl && sEl.value){
+    const ts = new Date(sEl.value).getTime();
+    if(!isNaN(ts)) _stationReportDraft.customStart = ts;
+  }
+  if(eEl && eEl.value){
+    const ts = new Date(eEl.value).getTime();
+    if(!isNaN(ts)) _stationReportDraft.customEnd = ts;
+  }
+};
+
+window.setStationReportSample = function(val){
+  if(!_stationReportDraft) return;
+  _stationReportDraft.sampleMs = Math.max(0, Number(val) || 0);
+};
+
+window.toggleStationReportOpt = function(key, checked){
+  if(!_stationReportDraft) return;
+  _stationReportDraft[key] = !!checked;
+  refreshStationReportModal();
+};
+
+window.toggleStationReportPin = function(pin, checked){
+  if(!_stationReportDraft) return;
+  if(checked) _stationReportDraft.selectedPins.add(pin);
+  else _stationReportDraft.selectedPins.delete(pin);
+  const titleEl = document.querySelector("#stationReportModalBody .rep-sec-box:nth-of-type(3) .rep-sec-title");
+  if(titleEl){
+    const cnt = _stationReportDraft.pins.filter(x => _stationReportDraft.selectedPins.has(x.pin)).length;
+    titleEl.textContent = `📌 3. Chân Pin trích xuất (${cnt}/${_stationReportDraft.pins.length})`;
+  }
+};
+
+window.setAllStationReportPins = function(selectAll){
+  if(!_stationReportDraft) return;
+  if(selectAll) _stationReportDraft.selectedPins = new Set(_stationReportDraft.pins.map(p => p.pin));
+  else _stationReportDraft.selectedPins = new Set();
+  refreshStationReportModal();
+};
+
+window.setStationReportFormat = function(fmt){
+  if(!_stationReportDraft) return;
+  _stationReportDraft.format = (fmt === "csv") ? "csv" : "xlsx";
+  refreshStationReportModal();
+};
+
+window.executeStationReportExport = async function(){
+  const d = _stationReportDraft;
+  if(!d) return;
+  const info = getStation(d.stId);
+  if(!info) return;
+  const st = info.station;
+
+  if(!d.incOverview && !d.incHistory && !d.incRuntime && !d.incAudit){
+    return showToast("Vui lòng tick chọn ít nhất 1 nội dung báo cáo!");
+  }
+
+  let tStart = 0, tEnd = Date.now(), rangeLabel = "";
+  if(d.rangeId === "custom"){
+    window.updateStationReportCustomTime();
+    tStart = d.customStart;
+    tEnd = d.customEnd;
+    if(!tStart || !tEnd || tEnd <= tStart){
+      return showToast("Khoảng thời gian tùy chọn không hợp lệ (Đến phải lớn hơn Từ)!");
+    }
+    rangeLabel = `${fmtReportDateTime(tStart)} đến ${fmtReportDateTime(tEnd)}`;
+  } else {
+    const preset = REPORT_TIME_PRESETS.find(p => p.id === d.rangeId) || REPORT_TIME_PRESETS[3];
+    tEnd = Date.now();
+    tStart = tEnd - preset.ms;
+    rangeLabel = `${preset.label} gần nhất (${fmtReportDateTime(tStart)} → ${fmtReportDateTime(tEnd)})`;
+  }
+
+  const btn = document.getElementById("btnRunStationReport");
+  const stEl = document.getElementById("repExportStatus");
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang tải dữ liệu...'; }
+  if(stEl) stEl.textContent = "⏳ Đang đồng bộ dữ liệu lịch sử & cảm biến từ Firebase...";
+
+  try{
+    if(state.config.mode === "firebase" && !isPhoneOffline()){
+      const spanMs = Math.max(60000, tEnd - tStart);
+      const jobs = [];
+      if(d.incHistory || d.incOverview){
+        jobs.push(fbLoadStationHistory(st, d.rangeId === "custom" ? "custom" : d.rangeId, true, tEnd, spanMs).catch(()=>null));
+      }
+      if(d.incAudit && canEdit()){
+        jobs.push(fbPullAuditLogs(true).catch(()=>null));
+      }
+      if(activeStationId === st.id){
+        jobs.push(fbPollActiveStation(true).catch(()=>null));
+      } else {
+        jobs.push(fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 5000).then(live => {
+          if(live && typeof live === "object"){
+            if(live.sensors && typeof live.sensors === "object"){
+              Object.keys(live.sensors).forEach(k => { if(k.toUpperCase() !== "V10") st.pins[k] = live.sensors[k]; });
+            }
+            if(live.controls && typeof live.controls === "object"){
+              Object.keys(live.controls).forEach(k => { if(k.toUpperCase() !== "V10") st.pins[k] = live.controls[k]; });
+            }
+            if(live.subpages && typeof live.subpages === "object") st.subpages = live.subpages;
+          }
+        }).catch(()=>null));
+      }
+      await Promise.all(jobs);
+    }
+
+    const chosenPins = d.pins.filter(p => d.selectedPins.has(p.pin));
+    // Tính chuỗi thời gian đã gộp theo mốc thời gian + thống kê Min/Max/Avg từng chân
+    const pinStats = {};
+    const bucketSize = d.sampleMs > 0 ? d.sampleMs : 2000; // Gộp điểm trong 2 giây nếu chọn Chi tiết để cùng 1 nhịp đo nằm chung 1 dòng
+    const timeBuckets = new Map();
+
+    chosenPins.forEach(pObj => {
+      const rawArr = (st.history && Array.isArray(st.history[pObj.pin])) ? normalizeHistPoints(st.history[pObj.pin]) : [];
+      const inRange = rawArr.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
+      if(inRange.length){
+        let minV = Infinity, maxV = -Infinity, sumV = 0;
+        inRange.forEach(pt => {
+          const ts = pt[0], val = pt[1];
+          if(val < minV) minV = val;
+          if(val > maxV) maxV = val;
+          sumV += val;
+          const bKey = Math.floor(ts / bucketSize) * bucketSize;
+          let rowMap = timeBuckets.get(bKey);
+          if(!rowMap){ rowMap = { ts: d.sampleMs > 0 ? bKey : ts, sums: {}, cnts: {} }; timeBuckets.set(bKey, rowMap); }
+          rowMap.sums[pObj.pin] = (rowMap.sums[pObj.pin] || 0) + val;
+          rowMap.cnts[pObj.pin] = (rowMap.cnts[pObj.pin] || 0) + 1;
+        });
+        pinStats[pObj.pin] = {
+          count: inRange.length,
+          min: Number(minV.toFixed(2)),
+          max: Number(maxV.toFixed(2)),
+          avg: Number((sumV / inRange.length).toFixed(2)),
+          last: Number(inRange[inRange.length - 1][1].toFixed(2))
+        };
+      } else {
+        const curRaw = st.pins ? st.pins[pObj.pin] : undefined;
+        const curNum = (curRaw !== undefined && curRaw !== null && curRaw !== "" && !isNaN(Number(curRaw))) ? Number(Number(curRaw).toFixed(2)) : null;
+        pinStats[pObj.pin] = { count: 0, min: curNum, max: curNum, avg: curNum, last: curNum };
+      }
+    });
+
+    const sortedBuckets = Array.from(timeBuckets.entries()).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const sheets = [];
+
+    // SHEET 1: TỔNG QUAN & THỐNG KÊ
+    if(d.incOverview){
+      const rows = [
+        { style: 2, cells: [`BÁO CÁO TỔNG HỢP TRẠM — ${st.name.toUpperCase()}`] },
+        { style: 0, cells: ["Chi nhánh", info.branch.name, "Mã thiết bị", st.deviceId] },
+        { style: 0, cells: ["Khoảng thời gian", rangeLabel, "Thời điểm xuất", fmtReportDateTime(Date.now())] },
+        { style: 0, cells: ["Trạng thái kết nối", st.online ? "Online" : "Offline", "Firmware", st.fwVer ? ("v" + normalizeFwVer(st.fwVer)) : "--"] },
+        { style: 0, cells: ["Tín hiệu WiFi (RSSI)", st.rssi != null ? `${st.rssi} dBm` : "--", "Người xuất", currentUser ? currentUser.name : "--"] },
+        { style: 0, cells: [] },
+        { style: 3, cells: ["THỐNG KÊ CẢM BIẾN TRONG KHOẢNG THỜI GIAN ĐÃ CHỌN"] },
+        { style: 1, cells: ["Tên thông số", "Chân Pin", "Đơn vị", "Hiện tại", "Thấp nhất (Min)", "Cao nhất (Max)", "Trung bình", "Số mẫu"] }
+      ];
+      const overviewPins = chosenPins.length ? chosenPins : d.pins;
+      overviewPins.forEach(pObj => {
+        const s = pinStats[pObj.pin] || { count: 0, min: null, max: null, avg: null, last: null };
+        const rawLive = st.pins ? st.pins[pObj.pin] : undefined;
+        const curV = (rawLive !== undefined && rawLive !== null && rawLive !== "" && !isNaN(Number(rawLive))) ? Number(Number(rawLive).toFixed(2)) : (s.last != null ? s.last : "");
+        rows.push({
+          style: 4,
+          cells: [pObj.label, pObj.pin, pObj.unit || "", curV, s.min != null ? s.min : "", s.max != null ? s.max : "", s.avg != null ? s.avg : "", s.count]
+        });
+      });
+      sheets.push({ name: "Tong_quan", rows, freezeRow: 0 });
+    }
+
+    // SHEET 2: LỊCH SỬ CẢM BIẾN THEO THỜI GIAN
+    if(d.incHistory){
+      const hdr = ["Thời gian", ...chosenPins.map(p => p.unit ? `${p.label} (${p.pin}, ${p.unit})` : `${p.label} (${p.pin})`)];
+      const rows = [
+        { style: 2, cells: [`LỊCH SỬ DỮ LIỆU — ${st.name} (${rangeLabel})`] },
+        { style: 1, cells: hdr }
+      ];
+      if(sortedBuckets.length){
+        sortedBuckets.forEach(bk => {
+          const vals = chosenPins.map(p => {
+            const cnt = bk.cnts[p.pin];
+            if(!cnt) return "";
+            return Number((bk.sums[p.pin] / cnt).toFixed(2));
+          });
+          rows.push({ style: 4, cells: [fmtReportDateTime(bk.ts), ...vals] });
+        });
+      } else {
+        // Nếu chưa có lịch sử lịch trình trong khung giờ, ghi 1 dòng giá trị hiện tại để bảng không bị trống
+        const curRow = chosenPins.map(p => {
+          const raw = st.pins ? st.pins[p.pin] : undefined;
+          return (raw !== undefined && raw !== null && raw !== "" && !isNaN(Number(raw))) ? Number(Number(raw).toFixed(2)) : "";
+        });
+        rows.push({ style: 4, cells: [fmtReportDateTime(Date.now()) + " (Hiện tại)", ...curRow] });
+      }
+      sheets.push({ name: "Lich_su_cam_bien", rows, freezeRow: 2 });
+    }
+
+    // SHEET 3: GIỜ CHẠY MÁY BƠM & TRANG PHỤ
+    if(d.incRuntime){
+      const rows = [
+        { style: 2, cells: [`THỐNG KÊ GIỜ CHẠY & BẢNG PHỤ — ${st.name}`] }
+      ];
+      let addedAny = false;
+      (st.tabs || []).forEach(t => {
+        (t.widgets || []).forEach(w => {
+          if(w && w.type === "subpage"){
+            const built = buildSubpageTableData(st, w, w.pin);
+            if(built && built.table && built.table.rows && built.table.rows.length){
+              addedAny = true;
+              rows.push({ style: 0, cells: [] });
+              rows.push({ style: 3, cells: [w.title || built.subKey] });
+              if(built.table.headers && built.table.headers.length){
+                rows.push({ style: 1, cells: built.table.headers });
+              }
+              built.table.rows.forEach(r => rows.push({ style: 4, cells: r }));
+            }
+          }
+        });
+      });
+      if(!addedAny){
+        const stdPairs = [
+          ["Giếng 1 (Cấp 1)", "V40", "V41"],
+          ["Giếng 2 (Cấp 1)", "V42", "V43"],
+          ["Bơm 1 (Cấp 2)", "V44", "V45"],
+          ["Bơm 2 (Cấp 2)", "V46", "V47"]
+        ];
+        rows.push({ style: 0, cells: [] });
+        rows.push({ style: 1, cells: ["Thiết bị", "Hôm nay (h)", "24h trước (h)"] });
+        stdPairs.forEach(([nm, p1, p2]) => {
+          const v1 = (st.pins && isValidNumPin(st.pins[p1])) ? Number(Number(st.pins[p1]).toFixed(2)) : 0;
+          const v2 = (st.pins && isValidNumPin(st.pins[p2])) ? Number(Number(st.pins[p2]).toFixed(2)) : 0;
+          rows.push({ style: 4, cells: [nm, v1, v2] });
+        });
+      }
+      sheets.push({ name: "Gio_chay_Thong_ke", rows, freezeRow: 0 });
+    }
+
+    // SHEET 4: NHẬT KÝ THAO TÁC TRẠM
+    if(d.incAudit){
+      const stLogs = (state.auditLogs || []).filter(l => {
+        if(!l) return false;
+        const ts = Number(l.time || 0);
+        if(ts < tStart || ts > tEnd + 60000) return false;
+        return String(l.station || "").trim().toLowerCase() === String(st.name || "").trim().toLowerCase();
+      });
+      const rows = [
+        { style: 2, cells: [`NHẬT KÝ THAO TÁC — ${st.name} (${rangeLabel})`] },
+        { style: 1, cells: ["Thời gian", "Người dùng", "Vai trò", "Hành động", "Chi tiết"] }
+      ];
+      if(stLogs.length){
+        stLogs.forEach(l => {
+          rows.push({ style: 4, cells: [fmtReportDateTime(l.time), l.user || "", l.role || "", l.action || "", l.detail || ""] });
+        });
+      } else {
+        rows.push({ style: 4, cells: ["Không có thao tác nào trong khoảng thời gian đã chọn.", "", "", "", ""] });
+      }
+      sheets.push({ name: "Nhat_ky_thao_tac", rows, freezeRow: 2 });
+    }
+
+    const nowD = new Date();
+    const p2 = n => String(n).padStart(2, "0");
+    const stampFile = `${nowD.getFullYear()}${p2(nowD.getMonth()+1)}${p2(nowD.getDate())}_${p2(nowD.getHours())}${p2(nowD.getMinutes())}`;
+    const devSlug = slugifyDeviceId(st.deviceId || st.name) || "tram";
+    const rngTag = d.rangeId === "custom" ? "tuychon" : d.rangeId;
+
+    let blob = null;
+    let fileName = "";
+    if(d.format === "csv"){
+      const csvLines = [];
+      const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      sheets.forEach((sh, si) => {
+        if(si > 0) csvLines.push("");
+        csvLines.push(escCsv(`=== ${sh.name} ===`));
+        sh.rows.forEach(rObj => {
+          const cells = Array.isArray(rObj) ? rObj : (rObj.cells || []);
+          csvLines.push(cells.map(escCsv).join(","));
+        });
+      });
+      blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      fileName = `KWA_BaoCao_${devSlug}_${rngTag}_${stampFile}.csv`;
+    } else {
+      blob = buildKwaXlsxBlob(sheets);
+      fileName = `KWA_BaoCao_${devSlug}_${rngTag}_${stampFile}.xlsx`;
+    }
+
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try{ URL.revokeObjectURL(a.href); }catch(_){} }, 2500);
+
+    addAudit("Xuất báo cáo tổng hợp", `${fileName} (${sheets.length} sheet, ${sortedBuckets.length} mốc lịch sử)`, st, info.branch);
+    showToast(`✅ Đã xuất ${fileName} (${sheets.length} sheet, ${sortedBuckets.length} mốc)!`);
+    if(stEl) stEl.innerHTML = `<span style="color:#059669;font-weight:800;">✅ Đã tải xong: ${esc(fileName)} (${sheets.length} sheet • ${sortedBuckets.length} dòng lịch sử)</span>`;
+  }catch(err){
+    showToast("Lỗi xuất báo cáo: " + (err && err.message ? err.message : "Không xác định"));
+    if(stEl) stEl.innerHTML = `<span style="color:#DC2626;font-weight:800;">❌ Lỗi xuất báo cáo: ${esc(err && err.message ? err.message : "Thử lại")}</span>`;
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = "⬇ Xuất báo cáo"; }
+  }
 };
 
 /* ==================== INIT & AUTO-LOGIN ==================== */

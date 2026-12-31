@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=622">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=622">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=622">
+<link rel="manifest" href="manifest.json?v=623">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=623">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=623">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -448,7 +448,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.22) */
+/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.23) */
 .sw-card-btn{width:100%;height:100%;min-width:0;min-height:0;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid var(--border);background:var(--w-card-bg);color:var(--text);box-shadow:0 2px 6px rgba(15,23,42,.05);transition:transform .12s,background-color .15s,border-color .15s,color .15s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -502,7 +502,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .sw-rk-pill-thumb{width:calc(var(--sw-pill-h,36px) - 8px);height:calc(var(--sw-pill-h,36px) - 8px);border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;flex-shrink:0;}
 .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(calc(var(--sw-pill-w,72px) - var(--sw-pill-h,36px)));}
 
-/* Title Position Modes: Top / Inside / Bottom (v6.22) */
+/* Title Position Modes: Top / Inside / Bottom (v6.23) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:2px 5px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 5px 2px;}
@@ -541,7 +541,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .val-unit{font-size:12px;font-weight:700;color:#64748B;margin-left:3px;}
 .val-led7{font-family:"Courier New",monospace;background:#090F1A;color:#22C55E;padding:6px 12px;border-radius:8px;border:2px solid #1E293B;font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);width:100%;text-align:center;}
 
-/* Multi-Pin SuperChart — Ultra-Modern SCADA 2026 Redesign + Per-Pin Line/Column (v6.22) */
+/* Multi-Pin SuperChart — Ultra-Modern SCADA 2026 Redesign + Per-Pin Line/Column (v6.23) */
 .chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:6px;}
 .chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px;border-radius:12px;background:rgba(241,245,249,.92);border:1px solid rgba(203,213,225,.75);box-shadow:inset 0 1px 2px rgba(15,23,42,.04);touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
 .chart-range-bar::-webkit-scrollbar{display:none;}
@@ -563,6 +563,8 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .w-xs .chart-rng-btn{font-size:7.5px;padding:2px 4px;}
 .chart-cv-box{flex:1;min-height:84px;width:100%;position:relative;border-radius:14px;background:radial-gradient(120% 85% at 50% 0%,rgba(14,165,233,.07) 0%,rgba(255,255,255,.96) 58%,rgba(248,250,252,.98) 100%);border:1px solid rgba(203,213,225,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(15,23,42,.04);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 .chart-cv-box canvas{width:100%;height:100%;display:block;touch-action:pan-y;}
+.chart-cv-box.chart-touch-locked{border-color:#0EA5E9!important;box-shadow:0 0 0 3px rgba(14,165,233,.25),inset 0 0 0 1px rgba(14,165,233,.28)!important;transition:border-color .12s,box-shadow .12s;}
+.chart-lock-badge{position:absolute;top:7px;left:8px;z-index:14;pointer-events:none;padding:3px 8px;border-radius:999px;background:rgba(2,132,199,.92);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1px;box-shadow:0 4px 12px rgba(2,132,199,.32);border:1px solid rgba(186,230,253,.55);display:inline-flex;align-items:center;gap:4px;}
 .chart-tooltip{position:absolute;top:7px;z-index:15;pointer-events:auto;background:rgba(10,18,34,.92);color:#fff;border-radius:12px;padding:7px 10px;font-size:10.5px;line-height:1.42;box-shadow:0 12px 30px rgba(2,6,23,.45),0 0 0 1px rgba(148,163,184,.22);min-width:134px;max-width:214px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 .chart-tt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;border-bottom:1px solid rgba(148,163,184,.22);padding-bottom:3px;}
 .chart-tt-time{font-size:9.5px;font-weight:800;color:#7DD3FC;white-space:nowrap;font-variant-numeric:tabular-nums;}
@@ -617,7 +619,7 @@ html.theme-dark .chart-type-btn:not(.active){background:#0B1525;border-color:#33
 html.theme-dark .ew-dec-btn{background:#0B1525;border-color:#283E61;color:#E2E8F0;}
 html.theme-dark .ew-dec-btn.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-dec-btn.active small{color:#7DD3FC;}
-/* Comprehensive Station Report Export Modal (v6.22) */
+/* Comprehensive Station Report Export Modal (v6.23) */
 .rep-sec-box{background:var(--card-soft,#F8FAFC);border:1px solid var(--border,#E2E8F0);border-radius:12px;padding:10px;margin-bottom:10px;}
 .rep-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .rep-sec-title{font-size:11.5px;font-weight:900;color:var(--primary-d,#0369A1);display:inline-flex;align-items:center;gap:5px;}
@@ -647,7 +649,7 @@ html.theme-dark .rep-tick-chip,html.theme-dark .rep-check-row,html.theme-dark .r
 html.theme-dark .rep-tick-chip.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .rep-fmt-btn.active{background:rgba(16,185,129,.22);border-color:#34D399;color:#A7F3D0;}
 html.theme-dark .rep-pin-name{color:#F1F5F9;}
-/* Google Sheets Auto-Archive Integration (v6.22) */
+/* Google Sheets Auto-Archive Integration (v6.23) */
 .modal.modal-sheets-wide{max-width:960px;height:88vh;}
 .modal.modal-sheets-full{max-width:calc(100vw - 12px)!important;width:calc(100vw - 12px)!important;height:calc(100vh - var(--safe-top) - 16px)!important;max-height:calc(100vh - var(--safe-top) - 16px)!important;}
 .sheets-card-box{background:linear-gradient(135deg,rgba(16,185,129,.09),rgba(2,132,199,.06));border:1.5px solid rgba(16,185,129,.35);border-radius:12px;padding:9px 10px;margin-bottom:10px;}
@@ -830,7 +832,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
-/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.22 — 100% passive, zero scroll jank) */
+/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.23 — 100% passive, zero scroll jank) */
 .kwa-ptr-pill{position:fixed;top:calc(52px + var(--safe-top));left:50%;z-index:115;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:196px;max-width:calc(100vw - 28px);padding:7px 14px 6px;border-radius:999px;background:rgba(15,23,42,.92);color:#F8FAFC;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;transform:translate3d(-50%,-22px,0) scale(.92);transition:opacity .15s ease,transform .18s cubic-bezier(.22,.8,.36,1),background-color .16s,border-color .16s;}
 .kwa-ptr-pill.pulling{transition:none;will-change:transform,opacity;}
 .kwa-ptr-pill.show{opacity:1;}
@@ -897,7 +899,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.22) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.23) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -931,7 +933,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.22) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.23) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim,html.app-paused .hmi-flow-anim-rev,html.app-paused .hmi-impeller-spin,html.app-paused .hmi-wave-anim,html.app-paused .hmi-bubble-anim,html.app-paused .hmi-waterfall-anim,html.app-paused .hmi-halo-pulse{animation-play-state:paused!important;}
@@ -1230,7 +1232,7 @@ html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:
 /* Theme-aware Subpage button & Compact Stepper */
 .subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
-/* Inline Subpage Display (Table & KPI Cards — v6.22) */
+/* Inline Subpage Display (Table & KPI Cards — v6.23) */
 .sub-inline-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;}
 .sub-inline-scroll{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;}
 .sub-inline-expand{position:absolute;top:1px;right:1px;z-index:4;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary-d);border:1px solid var(--primary-soft-border);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;opacity:.86;transition:opacity .14s,transform .12s;}
@@ -1293,7 +1295,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.22) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.23) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1340,7 +1342,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.22) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.23) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1563,7 +1565,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v6.22) */
+/* Corner-Docking Card Layout Modes (v6.23) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1608,7 +1610,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.22) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.23) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1629,7 +1631,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v6.22) */
+/* Widget Tab Changer inside Edit Widget Modal (v6.23) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1647,7 +1649,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v6.22) */
+/* Dark Mode Polish (v6.23) */
 .st-home-hmi-box{width:100%;height:100%;margin-top:0;border-radius:12px;padding:4px 4px 3px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
 .st-home-hmi-box .hmi-wrap{width:100%;height:100%;flex:1;min-height:0;gap:2px;}
 .st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 3px 2px;justify-content:space-between;}
@@ -1730,7 +1732,7 @@ html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4
 html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
 html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 
-/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.22) ===== */
+/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.23) ===== */
 body.kwa-splash-lock{overflow:hidden!important;}
 .kwa-splash{
   position:fixed;inset:0;z-index:9999;
@@ -2046,7 +2048,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.22 APK</span>
+          <span class="badge badge-sky">v6.23 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -2100,7 +2102,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.22</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.23</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2871,7 +2873,7 @@ const DISPLAY_STYLES = {
   ]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.22) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.23) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -3288,6 +3290,8 @@ let editDraftDirty = false;
 let editDraftChangeCount = 0;
 let isSwipingTabNow = false;
 let isPullRefreshingNow = false;
+let isInteractingChartNow = false;
+const CHART_HOLD_LOCK_MS = 230;
 let hiddenUnlocked = false;
 let loginMode = "firebase";
 let sirenOsc = null, sirenCtx = null, sirenTimer = null;
@@ -4271,7 +4275,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.22": ["Version v6.22", "版本 v6.22", "Version v6.22"],
+  "Phiên bản v6.23": ["Version v6.23", "版本 v6.23", "Version v6.23"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -6101,7 +6105,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.22";
+const APP_VERSION = "6.23";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -6209,7 +6213,7 @@ function hasActiveControlLockNow(){
 function canApplyAutoUpdateNow(){
   if(_autoUpdApplying) return false;
   if(isInLayoutDraftMode() || editMode || editDraftDirty) return false;
-  if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow) return false;
+  if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow || isInteractingChartNow) return false;
   if(isAnyModalOpen() || openOtaCtx) return false;
   if(isInteractingWithBoard()) return false;
   if(fbPushInFlight || hasPendingCloudPush) return false;
@@ -8937,7 +8941,7 @@ window.stepStationTabBy = function(delta){
   return true;
 };
 
-/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.22) ==================== */
+/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.23) ==================== */
 (function initStationTabSwipeGesture(){
   const wrap = document.getElementById("gridBoardWrap");
   if(!wrap || wrap.dataset.tabSwipeBound === "1") return;
@@ -8948,10 +8952,11 @@ window.stepStationTabBy = function(delta){
   let snapResetTimer = 0;
 
   // Kiểm tra 0-reflow (chỉ dùng closest, tuyệt đối không gọi getComputedStyle hay scrollWidth trên touchstart!)
+  // Lưu ý: .chart-cv-box dùng cơ chế thông minh: vuốt nhanh (<230ms) = chuyển Tab, chạm giữ đủ lâu (>=230ms) = khóa vào biểu đồ!
   const isBlockedSwipeTarget = (target) => {
     if(!target || !target.closest) return false;
     return Boolean(target.closest(
-      "input, textarea, select, .chart-canvas-box, .chart-range-bar, .chart-nav-bar, .w-slider-pill-wrap, .term-in-row, .st-tabs-bar, .edit-toolbar-scroll, .ai-pin-fs-tabs, .ew-pin-chips"
+      "input, textarea, select, .chart-range-bar, .chart-nav-bar, .w-slider-pill-wrap, .term-in-row, .st-tabs-bar, .edit-toolbar-scroll, .ai-pin-fs-tabs, .ew-pin-chips"
     ));
   };
 
@@ -9015,9 +9020,18 @@ window.stepStationTabBy = function(delta){
     }
   };
 
+  const cancelTabSwipeNow = () => {
+    if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    sw = null;
+    isSwipingTabNow = false;
+    hideSwipeHint();
+    resetBoardTransform(false);
+  };
+  window._cancelStationTabSwipe = cancelTabSwipeNow;
+
   wrap.addEventListener("touchstart", (ev) => {
     if(!ev.touches || ev.touches.length !== 1) { sw = null; isSwipingTabNow = false; return; }
-    if(!activeStationId || editMode || isDraggingWidgetNow || isPullRefreshingNow || isAnyModalOpen()) { sw = null; isSwipingTabNow = false; return; }
+    if(!activeStationId || editMode || isDraggingWidgetNow || isPullRefreshingNow || isInteractingChartNow || isAnyModalOpen()) { sw = null; isSwipingTabNow = false; return; }
     const t0 = ev.touches[0];
     const vw = window.innerWidth || document.documentElement.clientWidth || 360;
     // Chừa mép 22px hai bên để không xung đột cử chỉ Vuốt quay lại của hệ thống Android
@@ -9032,6 +9046,7 @@ window.stepStationTabBy = function(delta){
     const curIdx = Math.max(0, visTabs.findIndex(t => t.id === activeTabId));
 
     if(snapResetTimer){ clearTimeout(snapResetTimer); snapResetTimer = 0; }
+    const inChartBox = Boolean(ev.target && ev.target.closest && ev.target.closest(".chart-cv-box"));
     sw = {
       startX: t0.clientX,
       startY: t0.clientY,
@@ -9039,6 +9054,7 @@ window.stepStationTabBy = function(delta){
       lastY: t0.clientY,
       startTs: Date.now(),
       dir: "",
+      inChartBox,
       prevTab: curIdx > 0 ? visTabs[curIdx - 1] : null,
       nextTab: curIdx < visTabs.length - 1 ? visTabs[curIdx + 1] : null
     };
@@ -9046,11 +9062,8 @@ window.stepStationTabBy = function(delta){
 
   wrap.addEventListener("touchmove", (ev) => {
     if(!sw || !ev.touches || ev.touches.length !== 1) return;
-    if(editMode || isDraggingWidgetNow || isPullRefreshingNow || isAnyModalOpen()){
-      sw = null;
-      isSwipingTabNow = false;
-      hideSwipeHint();
-      resetBoardTransform(false);
+    if(editMode || isDraggingWidgetNow || isPullRefreshingNow || isInteractingChartNow || isAnyModalOpen()){
+      cancelTabSwipeNow();
       return;
     }
     const t = ev.touches[0];
@@ -9061,6 +9074,11 @@ window.stepStationTabBy = function(delta){
     const adx = Math.abs(dx), ady = Math.abs(dy);
 
     if(!sw.dir){
+      // Nếu bắt đầu chạm trên biểu đồ và đã giữ đủ lâu (>= CHART_HOLD_LOCK_MS) -> nhường hoàn toàn cho biểu đồ, không kéo trang!
+      if(sw.inChartBox && (Date.now() - sw.startTs) >= CHART_HOLD_LOCK_MS){
+        cancelTabSwipeNow();
+        return;
+      }
       if(adx < 10 && ady < 10) return;
       if(ady >= adx * 0.85){
         sw.dir = "v"; // Khóa cuộn dọc tự nhiên
@@ -9126,7 +9144,7 @@ window.stepStationTabBy = function(delta){
     }
   });
 })();
-/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.22) ==================== */
+/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.23) ==================== */
 (function initSmartPullToRefresh(){
   const appEl = document.getElementById("appView");
   if(!appEl || appEl.dataset.ptrBound === "1") return;
@@ -9140,7 +9158,7 @@ window.stepStationTabBy = function(delta){
   const isBlockedPtrTarget = (target) => {
     if(!target || !target.closest) return false;
     return Boolean(target.closest(
-      "header.topbar, input, textarea, select, .chart-canvas-box, .chart-range-bar, .chart-nav-bar, .w-slider-pill-wrap, .st-tabs-bar, .branch-bar, .edit-toolbar-scroll, .sub-inline-scroll, .term-log, .modal-backdrop, .confirm-backdrop"
+      "header.topbar, input, textarea, select, .chart-cv-box, .chart-range-bar, .chart-nav-bar, .w-slider-pill-wrap, .st-tabs-bar, .branch-bar, .edit-toolbar-scroll, .sub-inline-scroll, .term-log, .modal-backdrop, .confirm-backdrop"
     ));
   };
 
@@ -9209,7 +9227,7 @@ window.stepStationTabBy = function(delta){
   };
 
   appEl.addEventListener("touchstart", (ev) => {
-    if(refreshBusy || !currentUser || editMode || isDraggingWidgetNow || isSwipingTabNow || isAnyModalOpen()) { ptr = null; return; }
+    if(refreshBusy || !currentUser || editMode || isDraggingWidgetNow || isSwipingTabNow || isInteractingChartNow || isAnyModalOpen()) { ptr = null; return; }
     if(!ev.touches || ev.touches.length !== 1) { ptr = null; return; }
     if(getScrollY() > 1) { ptr = null; return; }
     if(isBlockedPtrTarget(ev.target)) { ptr = null; return; }
@@ -9232,7 +9250,7 @@ window.stepStationTabBy = function(delta){
 
   appEl.addEventListener("touchmove", (ev) => {
     if(!ptr || refreshBusy || !ev.touches || ev.touches.length !== 1) return;
-    if(editMode || isDraggingWidgetNow || isSwipingTabNow || isAnyModalOpen() || getScrollY() > 2){
+    if(editMode || isDraggingWidgetNow || isSwipingTabNow || isInteractingChartNow || isAnyModalOpen() || getScrollY() > 2){
       ptr = null;
       isPullRefreshingNow = false;
       hidePtrPill(false);
@@ -9492,7 +9510,7 @@ const GRID_COLS = 12, GAP = 4;
 function getCellSize(board){ return (board.clientWidth || 348) / GRID_COLS; }
 
 function isInteractingWithBoard(){
-  if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow) return true;
+  if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow || isInteractingChartNow) return true;
   const ae = document.activeElement;
   const board = document.getElementById("gridBoard");
   if(!ae || !board) return false;
@@ -9711,7 +9729,7 @@ function tryPatchWidgetInPlace(card, st, w){
 
 let _gridRefreshRaf = 0;
 function refreshGridValues(forceActiveCards=false){
-  if(document.hidden || isSwipingTabNow || isPullRefreshingNow) return;
+  if(document.hidden || isSwipingTabNow || isPullRefreshingNow || isInteractingChartNow) return;
   if(!forceActiveCards && isAnyModalOpen()) return;
   if(!forceActiveCards && typeof requestAnimationFrame === "function"){
     if(_gridRefreshRaf) return;
@@ -11993,8 +12011,9 @@ function renderWidgetInner(st, w){
       <div class="chart-wrap ${dkWrapCls}">
         ${w.chartHideRangeBar ? "" : `<div class="chart-range-bar">${rangeBtns}${customBtn}</div>`}
         <div class="chart-nav-bar" id="chartNav_${w.id}">${navHtml}</div>
-        <div class="chart-cv-box" id="chartBox_${w.id}" title="Chạm kéo để soi giá trị hoặc bật chế độ Kéo để trượt xem thời gian trước">
+        <div class="chart-cv-box" id="chartBox_${w.id}" title="Chạm giữ nhẹ vào biểu đồ rồi kéo để soi/trượt thời gian • Vuốt nhanh để chuyển trang">
           <canvas id="chart_${w.id}"></canvas>
+          <div class="chart-lock-badge hidden" id="chartLock_${w.id}">✋ Đang kéo biểu đồ</div>
           <div class="chart-tooltip hidden" id="chartTT_${w.id}"></div>
         </div>
         <div class="chart-legend">${renderChartLegendPills(st, w)}</div>
@@ -12777,7 +12796,7 @@ window.toggleChartPanMode = function(wid){
   if(pan.mode === "pan") window.closeChartTooltip(wid);
   const nav = document.getElementById("chartNav_" + wid);
   if(nav) nav.innerHTML = renderChartNavBar(w);
-  showToast(pan.mode === "pan" ? "Chế độ Kéo: vuốt trái/phải trên biểu đồ để xem lại quá khứ" : "Chế độ Soi: chạm kéo để xem giá trị chi tiết");
+  showToast(pan.mode === "pan" ? "Chế độ Kéo: chạm giữ nhẹ vào biểu đồ rồi kéo trái/phải (vuốt nhanh để chuyển trang)" : "Chế độ Soi: chạm giữ vào biểu đồ rồi kéo để soi giá trị (vuốt nhanh để chuyển trang)");
 };
 
 window.stepChartTime = function(wid, dir){
@@ -13098,63 +13117,140 @@ function bindChartScrubEvents(st, w){
 
   box.addEventListener("contextmenu", e => e.preventDefault());
 
-  let touchGesture = null; // { x0, y0, mode: 'pending'|'horiz'|'scroll' }
+  const canSwipeStationTabsNow = () => {
+    const cur = getLiveStationAndWidget();
+    if(!cur || !cur.st || !cur.st.useTabs) return false;
+    const visTabs = getVisibleTabsForUser(cur.st);
+    return Array.isArray(visTabs) && visTabs.length > 1;
+  };
+
+  const setChartLockUi = (locked, showPanBadge=false) => {
+    box.classList.toggle("chart-touch-locked", !!locked);
+    const badge = document.getElementById("chartLock_" + w.id);
+    if(badge){
+      badge.classList.toggle("hidden", !(locked && showPanBadge));
+    }
+  };
+
+  let touchGesture = null; // { x0, y0, lastX, mode: 'pending'|'horiz'|'scroll'|'tab_swipe', holdTimer, locked }
+  const clearHoldTimer = () => {
+    if(touchGesture && touchGesture.holdTimer){
+      clearTimeout(touchGesture.holdTimer);
+      touchGesture.holdTimer = null;
+    }
+  };
+
+  const activateChartLock = (clientX) => {
+    if(!touchGesture) return;
+    clearHoldTimer();
+    touchGesture.mode = "horiz";
+    touchGesture.locked = true;
+    isInteractingChartNow = true;
+    if(typeof window._cancelStationTabSwipe === "function") window._cancelStationTabSwipe();
+    const pan = getChartPan(w.id);
+    const isPanMode = pan.mode === "pan";
+    setChartLockUi(true, isPanMode);
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(_){}
+    if(isPanMode) startPanDrag(clientX);
+    else showAt(clientX, true);
+  };
+
   box.addEventListener("touchstart", e => {
-    if(editMode || !e.touches || !e.touches.length) return;
+    if(editMode || !e.touches) return;
+    if(e.touches.length !== 1){
+      clearHoldTimer();
+      setChartLockUi(false, false);
+      isInteractingChartNow = false;
+      touchGesture = null;
+      return;
+    }
     if(e.target && e.target.closest(".chart-tt-close")) return;
     cachedBoxRect = box.getBoundingClientRect();
-    touchGesture = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, mode: "pending" };
+    const x0 = e.touches[0].clientX;
+    const y0 = e.touches[0].clientY;
+    clearHoldTimer();
+    touchGesture = { x0, y0, lastX: x0, mode: "pending", holdTimer: null, locked: false };
+    // Chạm giữ đủ lâu (CHART_HOLD_LOCK_MS = 230ms) trên biểu đồ -> khóa vào biểu đồ, không kéo qua trang
+    touchGesture.holdTimer = setTimeout(() => {
+      if(!touchGesture || touchGesture.mode !== "pending") return;
+      if(editMode || isSwipingTabNow || isPullRefreshingNow || isDraggingWidgetNow) return;
+      activateChartLock(touchGesture.lastX);
+    }, CHART_HOLD_LOCK_MS);
   }, { passive: true });
 
   box.addEventListener("touchmove", e => {
-    if(editMode || !e.touches || !e.touches.length || !touchGesture) return;
+    if(editMode || !e.touches || e.touches.length !== 1 || !touchGesture) return;
     const cx = e.touches[0].clientX;
     const cy = e.touches[0].clientY;
+    touchGesture.lastX = cx;
+
     if(touchGesture.mode === "pending"){
       const dx = Math.abs(cx - touchGesture.x0);
       const dy = Math.abs(cy - touchGesture.y0);
-      if(dy >= 7 && dy >= dx * 0.9){
-        // Ưu tiên vuốt dọc lướt trang (kể cả vuốt hơi xéo) -> nhường hoàn toàn cho trình duyệt
+      if(dy >= 8 && dy >= dx * 0.85){
+        // Vuốt dọc lướt trang -> hủy giữ biểu đồ, nhường cuộn dọc tự nhiên
+        clearHoldTimer();
         touchGesture.mode = "scroll";
         return;
       }
-      if(dx >= 10 && dx > dy * 1.25){
-        touchGesture.mode = "horiz";
-        const pan = getChartPan(w.id);
-        if(pan.mode === "pan") startPanDrag(touchGesture.x0);
-        else showAt(cx, true);
+      if(dx >= 10 && dx > dy * 1.15){
+        clearHoldTimer();
+        if(canSwipeStationTabsNow()){
+          // Vuốt ngang NHANH trước khi đủ thời gian chạm giữ -> nhường hoàn toàn cho vuốt chuyển Tab/trang!
+          touchGesture.mode = "tab_swipe";
+          const stScrub = chartScrubState[w.id];
+          if(stScrub && stScrub.active) window.closeChartTooltip(w.id);
+          return;
+        }
+        // Trạm chỉ có 1 Tab duy nhất (không có trang để vuốt) -> cho kéo/soi biểu đồ trực tiếp luôn
+        activateChartLock(touchGesture.x0);
       } else {
         return;
       }
     }
+
     if(touchGesture.mode !== "horiz") return;
+    // Đã khóa vào biểu đồ: chặn lan truyền lên #gridBoardWrap để TUYỆT ĐỐI không kéo qua trang
+    e.stopPropagation();
     if(e.cancelable) e.preventDefault();
     scheduleChartMove(cx);
   }, { passive: false });
 
-  box.addEventListener("touchend", () => {
+  const finishChartTouch = (e, cancelled=false) => {
     if(moveRafId){ cancelAnimationFrame(moveRafId); moveRafId = 0; }
-    if(touchGesture && touchGesture.mode === "pending"){
+    const g = touchGesture;
+    clearHoldTimer();
+    touchGesture = null;
+    cachedBoxRect = null;
+    setChartLockUi(false, false);
+
+    if(g && g.locked){
+      isInteractingChartNow = false;
+      if(e && e.stopPropagation) e.stopPropagation();
+      if(typeof window._cancelStationTabSwipe === "function") window._cancelStationTabSwipe();
+      if(panDrag){ endPanDrag(); return; }
+      const s = chartScrubState[w.id];
+      if(s && s.active) scheduleAutoHide();
+      return;
+    }
+
+    isInteractingChartNow = false;
+    if(!cancelled && g && g.mode === "pending"){
       if(getChartPan(w.id).mode !== "pan"){
-        showAt(touchGesture.x0, false);
+        showAt(g.x0, false);
         scheduleAutoHide();
+      } else if(!window._chartPanHoldHintShown){
+        window._chartPanHoldHintShown = true;
+        showToast("💡 Chạm giữ nhẹ vào biểu đồ (~0.25s) rồi kéo để trượt thời gian; vuốt nhanh để chuyển trang");
       }
     }
-    touchGesture = null;
-    cachedBoxRect = null;
     if(panDrag){ endPanDrag(); return; }
     const s = chartScrubState[w.id];
-    if(s && s.active) scheduleAutoHide();
-  }, { passive: true });
+    if(s && s.active && (!g || g.mode !== "tab_swipe")) scheduleAutoHide();
+  };
 
-  box.addEventListener("touchcancel", () => {
-    if(moveRafId){ cancelAnimationFrame(moveRafId); moveRafId = 0; }
-    touchGesture = null;
-    cachedBoxRect = null;
-    if(panDrag){ endPanDrag(); return; }
-    const s = chartScrubState[w.id];
-    if(s && s.active) scheduleAutoHide();
-  }, { passive: true });
+  box.addEventListener("touchend", e => finishChartTouch(e, false), { passive: true });
+  box.addEventListener("touchcancel", e => finishChartTouch(e, true), { passive: true });
 
   box.addEventListener("mousedown", e => {
     if(editMode) return;
@@ -14353,7 +14449,7 @@ function startBackgroundLoop(){
     if(!isDraggingWidgetNow && state.config.mode==="firebase" && (bgAlertTick % 8 === 0)){
       checkCurrentUserAccountStatus(false);
     }
-    if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow || (activeStationId && editMode)) return;
+    if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow || isInteractingChartNow || (activeStationId && editMode)) return;
     if(state.config.mode==="firebase"){
       fbPollActiveStation();
       // Round-robin background alert check for other stations every ~11s
@@ -19617,7 +19713,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.22 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.23 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -19824,7 +19920,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.22 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.23 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -20413,7 +20509,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.22) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.23) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -22821,7 +22917,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.22:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.23:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -24547,7 +24643,7 @@ window.executeStationReportExport = async function(){
   }
 };
 
-/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.22) ==================== */
+/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.23) ==================== */
 let _sheetsModalState = null;
 
 function parseGoogleSheetsInfo(rawUrl){

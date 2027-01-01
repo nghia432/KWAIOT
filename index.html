@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=626">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=626">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=626">
+<link rel="manifest" href="manifest.json?v=628">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=628">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=628">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -448,7 +448,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.26) */
+/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.28) */
 .sw-card-btn{width:100%;height:100%;min-width:0;min-height:0;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid var(--border);background:var(--w-card-bg);color:var(--text);box-shadow:0 2px 6px rgba(15,23,42,.05);transition:transform .12s,background-color .15s,border-color .15s,color .15s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -502,7 +502,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .sw-rk-pill-thumb{width:calc(var(--sw-pill-h,36px) - 8px);height:calc(var(--sw-pill-h,36px) - 8px);border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;flex-shrink:0;}
 .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(calc(var(--sw-pill-w,72px) - var(--sw-pill-h,36px)));}
 
-/* Title Position Modes: Top / Inside / Bottom (v6.26) */
+/* Title Position Modes: Top / Inside / Bottom (v6.28) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:2px 5px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 5px 2px;}
@@ -541,7 +541,7 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .val-unit{font-size:12px;font-weight:700;color:#64748B;margin-left:3px;}
 .val-led7{font-family:"Courier New",monospace;background:#090F1A;color:#22C55E;padding:6px 12px;border-radius:8px;border:2px solid #1E293B;font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);width:100%;text-align:center;}
 
-/* Multi-Pin SuperChart — Blynk-Inspired Minimalist + 60fps Offscreen Cache (v6.26) */
+/* Multi-Pin SuperChart — Blynk-Inspired Minimalist + 60fps Offscreen Cache (v6.28) */
 .chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:3px;}
 .chart-top-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;flex-shrink:0;width:100%;min-height:30px;padding:0 1px;}
 .chart-nav-bar{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;background:transparent;border:none;padding:0;min-width:0;max-width:44%;}
@@ -621,7 +621,7 @@ html.theme-dark .chart-type-btn:not(.active){background:#0B1525;border-color:#33
 html.theme-dark .ew-dec-btn{background:#0B1525;border-color:#283E61;color:#E2E8F0;}
 html.theme-dark .ew-dec-btn.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-dec-btn.active small{color:#7DD3FC;}
-/* Comprehensive Station Report Export Modal (v6.26) */
+/* Comprehensive Station Report Export Modal (v6.28) */
 .rep-sec-box{background:var(--card-soft,#F8FAFC);border:1px solid var(--border,#E2E8F0);border-radius:12px;padding:10px;margin-bottom:10px;}
 .rep-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .rep-sec-title{font-size:11.5px;font-weight:900;color:var(--primary-d,#0369A1);display:inline-flex;align-items:center;gap:5px;}
@@ -651,7 +651,7 @@ html.theme-dark .rep-tick-chip,html.theme-dark .rep-check-row,html.theme-dark .r
 html.theme-dark .rep-tick-chip.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .rep-fmt-btn.active{background:rgba(16,185,129,.22);border-color:#34D399;color:#A7F3D0;}
 html.theme-dark .rep-pin-name{color:#F1F5F9;}
-/* Google Sheets Auto-Archive Integration (v6.26) */
+/* Google Sheets Auto-Archive Integration (v6.28) */
 .modal.modal-sheets-wide{max-width:960px;height:88vh;}
 .modal.modal-sheets-full{max-width:calc(100vw - 12px)!important;width:calc(100vw - 12px)!important;height:calc(100vh - var(--safe-top) - 16px)!important;max-height:calc(100vh - var(--safe-top) - 16px)!important;}
 .sheets-card-box{background:linear-gradient(135deg,rgba(16,185,129,.09),rgba(2,132,199,.06));border:1.5px solid rgba(16,185,129,.35);border-radius:12px;padding:9px 10px;margin-bottom:10px;}
@@ -667,6 +667,162 @@ html.theme-dark .rep-pin-name{color:#F1F5F9;}
 .sheets-iframe-shell{flex:1;min-height:300px;width:100%;border-radius:12px;overflow:hidden;border:1.5px solid var(--border,#CBD5E1);background:#FFFFFF;position:relative;}
 .sheets-iframe-shell iframe{width:100%;height:100%;border:0;display:block;background:#FFFFFF;}
 .sheets-hint-note{font-size:10.5px;color:var(--muted,#64748B);line-height:1.4;padding:6px 9px;border-radius:9px;background:rgba(2,132,199,.06);border:1px dashed rgba(2,132,199,.28);flex-shrink:0;}
+/* Blynk-Style Per-Pin Storage Policy (RAW / 1m AVG / OFF) & Standardized Report (v6.28) */
+.stor-list{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow-y:auto;padding-right:2px;}
+.stor-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:11px;background:var(--card,#FFFFFF);border:1px solid var(--border,#E2E8F0);}
+.stor-pin-info{min-width:0;flex:1;}
+.stor-pin-title{font-size:12px;font-weight:800;color:var(--text,#0F172A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stor-pin-sub{font-size:10px;color:var(--muted,#64748B);font-family:monospace;margin-top:1px;}
+.stor-seg{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;flex-shrink:0;background:var(--card-soft,#F1F5F9);padding:2px;border-radius:9px;border:1px solid var(--border,#CBD5E1);}
+.stor-seg-btn{padding:4px 7px;border-radius:7px;border:none;background:transparent;color:var(--muted,#64748B);font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .14s;line-height:1.2;}
+.stor-seg-btn.active-raw{background:linear-gradient(135deg,#D97706,#F59E0B);color:#FFFFFF;box-shadow:0 2px 6px rgba(245,158,11,.30);}
+.stor-seg-btn.active-avg1m{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#FFFFFF;box-shadow:0 2px 6px rgba(2,132,199,.28);}
+.stor-seg-btn.active-off{background:#64748B;color:#FFFFFF;}
+.stor-kpi-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px;}
+.stor-kpi-card{padding:7px 8px;border-radius:10px;background:var(--card-soft,#F8FAFC);border:1px solid var(--border,#E2E8F0);text-align:center;}
+.stor-kpi-val{font-size:14px;font-weight:900;color:var(--text,#0F172A);font-variant-numeric:tabular-nums;}
+.stor-kpi-lbl{font-size:9.5px;font-weight:700;color:var(--muted,#64748B);margin-top:1px;}
+.rep-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
+.rep-mode-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);color:var(--text,#0F172A);cursor:pointer;text-align:left;transition:all .14s;}
+.rep-mode-btn .rm-t{font-size:11.5px;font-weight:900;}
+.rep-mode-btn .rm-s{font-size:10px;color:var(--muted,#64748B);line-height:1.28;font-weight:600;}
+.rep-mode-btn.active-raw{border-color:#F59E0B;background:rgba(245,158,11,.10);box-shadow:0 0 0 2px rgba(245,158,11,.18);}
+.rep-mode-btn.active-avg{border-color:#0284C7;background:rgba(2,132,199,.10);box-shadow:0 0 0 2px rgba(2,132,199,.16);}
+html.theme-dark .stor-row,html.theme-dark .stor-kpi-card,html.theme-dark .rep-mode-btn{background:#0F1C31;border-color:#263C5E;}
+html.theme-dark .stor-seg{background:#091222;border-color:#263C5E;}
+/* ==================== PC DESKTOP MULTI-COLUMN LAYOUT (v6.28 — 100% MOBILE-SAFE) ==================== */
+/* Mặc định trên điện thoại (<1024px): ẩn hoàn toàn Sidebar & Split Pane, giữ nguyên 100% bố cục mobile */
+.app-body-shell{flex:1;display:flex;flex-direction:column;min-width:0;width:100%;}
+.app-main-area{flex:1;display:flex;flex-direction:column;min-width:0;width:100%;}
+.pc-sidebar,.pc-only-btn,.pc-split-pane-head,.pc-board-pane.secondary-pane{display:none;}
+.pc-boards-layout{width:100%;}
+.pc-board-pane.primary-pane{width:100%;min-width:0;}
+.st-tabs-bar-wrap{display:flex;align-items:center;background:var(--card);border-bottom:1px solid var(--border);}
+.st-tabs-bar-wrap .st-tabs-bar{flex:1;min-width:0;border-bottom:none;}
+.pc-split-toggle-wrap{display:none;align-items:center;gap:6px;padding:0 12px 0 6px;flex-shrink:0;}
+
+@media(min-width:1024px){
+  .pc-only-btn{display:inline-flex;}
+  .app-body-shell{flex-direction:row;align-items:stretch;}
+  .pc-sidebar{
+    display:flex;
+    flex-direction:column;
+    width:264px;
+    flex-shrink:0;
+    background:var(--card,#FFFFFF);
+    border-right:1px solid var(--border,#E2E8F0);
+    position:sticky;
+    top:58px;
+    height:calc(100vh - 58px);
+    overflow:hidden;
+    z-index:20;
+    transition:width .18s ease,opacity .16s ease;
+  }
+  body.pc-sidebar-collapsed .pc-sidebar{width:0;border-right-width:0;opacity:0;pointer-events:none;}
+  .pc-sb-head{padding:10px 12px;border-bottom:1px solid var(--border,#E2E8F0);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;}
+  .pc-sb-home-btn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--border,#E2E8F0);background:var(--card-soft,#F8FAFC);color:var(--text,#0F172A);font-size:12.5px;font-weight:800;cursor:pointer;transition:all .14s;text-align:left;}
+  .pc-sb-home-btn:hover{border-color:#7DD3FC;background:var(--primary-soft,#F0F9FF);}
+  .pc-sb-home-btn.active{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#FFFFFF;border-color:#0284C7;box-shadow:0 3px 10px rgba(2,132,199,.25);}
+  .pc-sb-collapse-btn{width:30px;height:30px;border-radius:9px;border:1px solid var(--border,#E2E8F0);background:var(--card-soft,#F8FAFC);color:var(--muted,#64748B);font-size:13px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .14s;}
+  .pc-sb-collapse-btn:hover{color:var(--primary,#0284C7);border-color:#7DD3FC;}
+  .pc-sb-search-wrap{padding:8px 10px 4px;flex-shrink:0;}
+  .pc-sb-search{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border,#CBD5E1);background:var(--card-soft,#F8FAFC);color:var(--text,#0F172A);font-size:12px;font-weight:600;outline:none;}
+  .pc-sb-search:focus{border-color:#0284C7;background:var(--card,#FFFFFF);}
+  .pc-sb-scroll{flex:1;overflow-y:auto;padding:6px 8px 20px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;}
+  .pc-sb-br-group{display:flex;flex-direction:column;gap:3px;}
+  .pc-sb-br-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px 2px;font-size:10.5px;font-weight:900;letter-spacing:.35px;text-transform:uppercase;color:var(--muted,#64748B);cursor:pointer;border-radius:7px;}
+  .pc-sb-br-head:hover{color:var(--primary-d,#0369A1);background:var(--primary-soft,rgba(2,132,199,.07));}
+  .pc-sb-br-cnt{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--card-soft,#F1F5F9);color:var(--muted,#64748B);font-variant-numeric:tabular-nums;}
+  .pc-sb-br-cnt.all-on{background:rgba(16,185,129,.14);color:#059669;}
+  .pc-sb-st-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 9px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text,#0F172A);cursor:pointer;text-align:left;transition:background .13s,border-color .13s;}
+  .pc-sb-st-btn:hover{background:var(--card-soft,#F1F5F9);border-color:var(--border,#E2E8F0);}
+  .pc-sb-st-btn.active{background:var(--primary-soft,#E0F2FE);border-color:#38BDF8;color:var(--primary-d,#0369A1);box-shadow:0 2px 8px rgba(2,132,199,.12);}
+  .pc-sb-st-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1;}
+  .pc-sb-st-name{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pc-sb-st-val{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;padding:2px 6px;border-radius:7px;background:var(--card-soft,#F1F5F9);color:#0369A1;white-space:nowrap;flex-shrink:0;}
+  .pc-sb-st-val.low{background:#FEF3C7;color:#B45309;}
+  .pc-sb-st-val.high{background:#FEE2E2;color:#B91C1C;}
+  .pc-sb-st-val.off{background:var(--card-soft,#F1F5F9);color:#94A3B8;}
+  .pc-sb-foot{padding:8px 10px;border-top:1px solid var(--border,#E2E8F0);font-size:10.5px;color:var(--muted,#64748B);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--card-soft,#F8FAFC);}
+
+  /* PC Trang chủ rộng: 3 cột (1024-1379px) & 4 cột (>=1380px hoặc khi thu gọn sidebar) */
+  .main-content{max-width:1680px;padding:16px 20px 32px;}
+  .station-grid:not(.home-free-grid){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;}
+  .station-grid:not(.home-free-grid) .station-card{grid-column:span 4;}
+  .station-grid:not(.home-free-grid) .station-card.span-third{grid-column:span 3;}
+  .station-grid:not(.home-free-grid) .station-card.span-half{grid-column:span 4;}
+  .station-grid:not(.home-free-grid) .station-card.st-hmi-card,
+  .station-grid:not(.home-free-grid) .station-card.span-full{grid-column:span 6;}
+  .station-grid.single-station:not(.home-free-grid) .station-card.st-hmi-card{grid-column:1 / span 8;}
+  .station-grid.home-free-grid{max-width:640px;margin:0 auto;}
+
+  /* Màn hình trạm trên PC: căn giữa gọn gàng khi 1 tab hoặc mở rộng khi 2 tab */
+  .grid-board-wrap{max-width:680px;padding:12px 14px 64px;}
+
+  /* Dark mode cho PC Sidebar */
+  html.theme-dark .pc-sidebar{background:#0B1526;border-right-color:#1E324F;}
+  html.theme-dark .pc-sb-head,html.theme-dark .pc-sb-foot{border-color:#1E324F;background:#0D1A2F;}
+  html.theme-dark .pc-sb-home-btn:not(.active),html.theme-dark .pc-sb-collapse-btn,html.theme-dark .pc-sb-search{background:#112036;border-color:#243A5C;color:#E2E8F0;}
+  html.theme-dark .pc-sb-st-btn:hover{background:#12223A;border-color:#243A5C;}
+  html.theme-dark .pc-sb-st-btn.active{background:rgba(14,165,233,.18);border-color:#38BDF8;color:#7DD3FC;}
+  html.theme-dark .pc-sb-st-val:not(.low):not(.high){background:#162844;color:#7DD3FC;}
+  html.theme-dark .pc-sb-br-cnt{background:#14233C;color:#94A3B8;}
+  html.theme-dark .st-tabs-bar-wrap{background:#0F172A;border-bottom-color:var(--border);}
+}
+
+@media(min-width:1380px){
+  /* 4 thẻ trạm/hàng trên màn hình PC FullHD/2K */
+  .station-grid:not(.home-free-grid) .station-card,
+  .station-grid:not(.home-free-grid) .station-card.span-half{grid-column:span 3;}
+  .station-grid:not(.home-free-grid) .station-card.st-hmi-card,
+  .station-grid:not(.home-free-grid) .station-card.span-full{grid-column:span 6;}
+  .station-grid.single-station:not(.home-free-grid) .station-card.span-half{grid-column:1 / span 4;}
+  .station-grid.single-station:not(.home-free-grid) .station-card.st-hmi-card{grid-column:1 / span 6;}
+}
+
+@media(min-width:1240px){
+  body.pc-sidebar-collapsed .station-grid:not(.home-free-grid) .station-card,
+  body.pc-sidebar-collapsed .station-grid:not(.home-free-grid) .station-card.span-half{grid-column:span 3;}
+}
+
+@media(min-width:1180px){
+  .pc-split-toggle-wrap{display:inline-flex;}
+  .pc-split-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--border,#CBD5E1);background:var(--card-soft,#F8FAFC);color:var(--text,#334155);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .14s;}
+  .pc-split-btn:hover{border-color:#38BDF8;color:#0284C7;}
+  .pc-split-btn.active{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#FFFFFF;border-color:#0284C7;box-shadow:0 2px 8px rgba(2,132,199,.28);}
+  html.theme-dark .pc-split-btn:not(.active){background:#13233C;border-color:#294166;color:#CBD5E1;}
+
+  /* Chế độ xem song song 2 Tab trong Trạm */
+  .grid-board-wrap.pc-dual-active{max-width:1380px;padding:12px 16px 64px;}
+  .grid-board-wrap.pc-dual-active .pc-boards-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+  .grid-board-wrap.pc-dual-active .pc-board-pane{
+    background:rgba(255,255,255,.55);
+    border:1px solid var(--border,#E2E8F0);
+    border-radius:16px;
+    padding:8px 8px 14px;
+    box-shadow:0 4px 18px rgba(15,23,42,.05);
+    min-width:0;
+  }
+  html.theme-dark .grid-board-wrap.pc-dual-active .pc-board-pane{background:rgba(15,23,42,.48);border-color:#1E324F;box-shadow:none;}
+  .grid-board-wrap.pc-dual-active .pc-board-pane.secondary-pane{display:block;}
+  .grid-board-wrap.pc-dual-active .pc-split-pane-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:4px 6px 8px;
+    margin-bottom:6px;
+    border-bottom:1px solid var(--border,#E2E8F0);
+  }
+  html.theme-dark .grid-board-wrap.pc-dual-active .pc-split-pane-head{border-bottom-color:#1E324F;}
+  .pc-pane-title{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:var(--primary-d,#0369A1);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pc-pane-tag{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--primary-soft,#E0F2FE);color:var(--primary-d,#0369A1);flex-shrink:0;}
+  .pc-pane-sel{padding:4px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);color:var(--text,#0F172A);font-size:11.5px;font-weight:800;cursor:pointer;max-width:210px;}
+  html.theme-dark .pc-pane-sel{background:#0F1C31;border-color:#294166;color:#E2E8F0;}
+  .pc-pane-swap-btn{padding:4px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card-soft,#F8FAFC);color:var(--muted,#475569);font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;}
+  .pc-pane-swap-btn:hover{border-color:#38BDF8;color:#0284C7;}
+  html.theme-dark .pc-pane-swap-btn{background:#13233C;border-color:#294166;color:#CBD5E1;}
+}
 html.theme-dark .sheets-card-box{background:linear-gradient(135deg,rgba(6,78,59,.35),rgba(12,74,110,.26));border-color:rgba(52,211,153,.42);}
 html.theme-dark .sheets-card-title{color:#6EE7B7;}
 html.theme-dark .sheets-act-btn:not(.primary):not(.sky){background:#0F1C31;border-color:#2A4063;color:#E2E8F0;}
@@ -834,7 +990,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
-/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.26 — 100% passive, zero scroll jank) */
+/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.28 — 100% passive, zero scroll jank) */
 .kwa-ptr-pill{position:fixed;top:calc(52px + var(--safe-top));left:50%;z-index:115;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:196px;max-width:calc(100vw - 28px);padding:7px 14px 6px;border-radius:999px;background:rgba(15,23,42,.92);color:#F8FAFC;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;transform:translate3d(-50%,-22px,0) scale(.92);transition:opacity .15s ease,transform .18s cubic-bezier(.22,.8,.36,1),background-color .16s,border-color .16s;}
 .kwa-ptr-pill.pulling{transition:none;will-change:transform,opacity;}
 .kwa-ptr-pill.show{opacity:1;}
@@ -901,7 +1057,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.26) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.28) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -935,7 +1091,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.26) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.28) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim,html.app-paused .hmi-flow-anim-rev,html.app-paused .hmi-impeller-spin,html.app-paused .hmi-wave-anim,html.app-paused .hmi-bubble-anim,html.app-paused .hmi-waterfall-anim,html.app-paused .hmi-halo-pulse{animation-play-state:paused!important;}
@@ -1234,7 +1390,7 @@ html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:
 /* Theme-aware Subpage button & Compact Stepper */
 .subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
-/* Inline Subpage Display (Table & KPI Cards — v6.26) */
+/* Inline Subpage Display (Table & KPI Cards — v6.28) */
 .sub-inline-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;}
 .sub-inline-scroll{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;}
 .sub-inline-expand{position:absolute;top:1px;right:1px;z-index:4;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary-d);border:1px solid var(--primary-soft-border);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;opacity:.86;transition:opacity .14s,transform .12s;}
@@ -1297,7 +1453,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.26) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.28) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1344,7 +1500,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.26) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.28) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1567,7 +1723,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v6.26) */
+/* Corner-Docking Card Layout Modes (v6.28) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1612,7 +1768,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.26) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.28) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1633,7 +1789,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v6.26) */
+/* Widget Tab Changer inside Edit Widget Modal (v6.28) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1651,7 +1807,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v6.26) */
+/* Dark Mode Polish (v6.28) */
 .st-home-hmi-box{width:100%;height:100%;margin-top:0;border-radius:12px;padding:4px 4px 3px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
 .st-home-hmi-box .hmi-wrap{width:100%;height:100%;flex:1;min-height:0;gap:2px;}
 .st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 3px 2px;justify-content:space-between;}
@@ -1734,7 +1890,7 @@ html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4
 html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
 html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 
-/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.26) ===== */
+/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.28) ===== */
 body.kwa-splash-lock{overflow:hidden!important;}
 .kwa-splash{
   position:fixed;inset:0;z-index:9999;
@@ -2050,7 +2206,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.26 APK</span>
+          <span class="badge badge-sky">v6.28 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -2097,6 +2253,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
     <div id="topbarSeasonFx" class="topbar-season-fx"></div>
     <div class="topbar-row">
       <div class="flex gap-8" style="min-width:0;flex:1;align-items:center;">
+        <button type="button" id="btnPcSidebarToggle" class="btn-icon pc-only-btn" onclick="togglePcSidebar()" title="Ẩn/Hiện thanh chuyển trạm nhanh">☰</button>
         <button type="button" id="btnBackHome" class="btn-icon hidden" onclick="closeStation()" title="Quay lại danh sách trạm">←</button>
         <button type="button" id="topUserAvatarBtn" class="topbar-avatar-btn" onclick="openProfileModal()" title="Đổi tên &amp; Avatar"></button>
         <div class="topbar-user-wrap" id="topHomeHeaderInfo">
@@ -2104,7 +2261,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.26</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.28</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2126,26 +2283,47 @@ body.kwa-splash-lock{overflow:hidden!important;}
     <div class="kwa-ptr-bar"><div id="kwaPtrFill" class="kwa-ptr-bar-fill"></div></div>
   </div>
 
-  <!-- HOME: BRANCHES + STATIONS -->
-  <div id="homeScreen">
-    <div class="branch-bar-wrap">
-      <div class="branch-bar" id="branchBar"></div>
-      <button type="button" id="btnHomeEditLayout" class="home-edit-btn hidden" onclick="toggleHomeEditMode()" title="Kéo di chuyển &amp; thu phóng thẻ trạm">✎ Bố cục</button>
-      <button type="button" id="btnHomeSort" class="branch-sort-btn hidden" onclick="openStationSortModal()" title="Sắp xếp các trạm">⇅</button>
-    </div>
-    <div class="main-content">
-      <div class="station-grid" id="stationGrid"></div>
-    </div>
-  </div>
+  <div id="appBodyShell" class="app-body-shell">
+    <!-- PC DESKTOP QUICK-SWITCH SIDEBAR (CHỈ HIỆN >= 1024px) -->
+    <aside id="pcSidebar" class="pc-sidebar" aria-label="Chuyển trạm nhanh trên máy tính"></aside>
 
-  <!-- STATION DASHBOARD -->
-  <div id="stationScreen" class="hidden">
-    <div id="editToolbar" class="edit-toolbar hidden"></div>
-    <div id="stationTabsBar" class="st-tabs-bar hidden"></div>
-    <div id="gridBoardWrap" class="grid-board-wrap">
-      <div id="gridBoard" class="grid-board"></div>
+    <div id="appMainArea" class="app-main-area">
+      <!-- HOME: BRANCHES + STATIONS -->
+      <div id="homeScreen">
+        <div class="branch-bar-wrap">
+          <div class="branch-bar" id="branchBar"></div>
+          <button type="button" id="btnHomeEditLayout" class="home-edit-btn hidden" onclick="toggleHomeEditMode()" title="Kéo di chuyển &amp; thu phóng thẻ trạm">✎ Bố cục</button>
+          <button type="button" id="btnHomeSort" class="branch-sort-btn hidden" onclick="openStationSortModal()" title="Sắp xếp các trạm">⇅</button>
+        </div>
+        <div class="main-content">
+          <div class="station-grid" id="stationGrid"></div>
+        </div>
+      </div>
+
+      <!-- STATION DASHBOARD -->
+      <div id="stationScreen" class="hidden">
+        <div id="editToolbar" class="edit-toolbar hidden"></div>
+        <div id="stationTabsBarWrap" class="st-tabs-bar-wrap hidden">
+          <div id="stationTabsBar" class="st-tabs-bar hidden"></div>
+          <div id="pcSplitToggleWrap" class="pc-split-toggle-wrap">
+            <button type="button" id="btnPcSplitToggle" class="pc-split-btn" onclick="togglePcSplitView()" title="Bật/tắt chế độ xem song song 2 Tab trên màn hình máy tính">⊞ 2 Tab song song</button>
+          </div>
+        </div>
+        <div id="gridBoardWrap" class="grid-board-wrap">
+          <div class="pc-boards-layout">
+            <div class="pc-board-pane primary-pane">
+              <div id="pcPanePrimaryHead" class="pc-split-pane-head"></div>
+              <div id="gridBoard" class="grid-board"></div>
+            </div>
+            <div id="pcPaneSecondary" class="pc-board-pane secondary-pane">
+              <div id="pcPaneSecondaryHead" class="pc-split-pane-head"></div>
+              <div id="gridBoardSecondary" class="grid-board"></div>
+            </div>
+          </div>
+        </div>
+        <div id="tabSwipeHint" class="tab-swipe-hint" aria-hidden="true"></div>
+      </div>
     </div>
-    <div id="tabSwipeHint" class="tab-swipe-hint" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -2875,7 +3053,7 @@ const DISPLAY_STYLES = {
   ]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.26) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.28) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -4277,7 +4455,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.26": ["Version v6.26", "版本 v6.26", "Version v6.26"],
+  "Phiên bản v6.28": ["Version v6.28", "版本 v6.28", "Version v6.28"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5054,6 +5232,7 @@ function clearFbRuntimeCaches(){
   Object.keys(espHeartbeatTrack).forEach(k => { delete espHeartbeatTrack[k]; });
   Object.keys(fbHistMonthCache).forEach(k => { delete fbHistMonthCache[k]; });
   Object.keys(fbRawDayCache).forEach(k => { delete fbRawDayCache[k]; });
+  Object.keys(fb1mDayCache).forEach(k => { delete fb1mDayCache[k]; });
   Object.keys(fbHistCleanedDev).forEach(k => { delete fbHistCleanedDev[k]; });
   Object.keys(pendingControlLock).forEach(k => { delete pendingControlLock[k]; });
   Object.keys(otaLocalWriteMeta).forEach(k => { delete otaLocalWriteMeta[k]; });
@@ -5307,7 +5486,7 @@ async function fbPushConfig(silent=false){
     const ts = Date.now();
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
-    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "rawHistory" || k === "subpages" || k === "uiHidden" || k === "alertRules" || k === "telegramChatId" || k === "ota" || k === "rssi" || k === "fwVer") ? undefined : v)));
+    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "rawHistory" || k === "min1History" || k === "subpages" || k === "uiHidden" || k === "alertRules" || k === "telegramChatId" || k === "ota" || k === "rssi" || k === "fwVer") ? undefined : v)));
     const appCfgPayload = {
       branches: cleanBranches,
       alertRules: [],
@@ -5719,6 +5898,7 @@ function updateTopEspStatus(){
     homeInfo.classList.remove("hidden");
     stInfo.classList.add("hidden");
   }
+  renderPcSidebar();
 }
 
 async function fbPollActiveStation(force=false){
@@ -6108,7 +6288,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.26";
+const APP_VERSION = "6.28";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -7342,6 +7522,7 @@ function renderApp(){
   }
   updateTopEspStatus();
   renderTopActions();
+  renderPcSidebar();
   applyI18nToDom(document.getElementById('appView'));
 }
 
@@ -7426,6 +7607,17 @@ window.openHeaderSettingsMenu = function(){
           </span>
           <span class="badge ${(info && info.station && parseGoogleSheetsInfo(info.station.sheetsUrl).valid)?'badge-emerald':'badge-slate'}">${(info && info.station && parseGoogleSheetsInfo(info.station.sheetsUrl).valid)?'Đã gắn':'Gắn link'}</span>
         </button>
+        ${canEdit() ? `
+        <button type="button" class="hub-item" onclick="closeModal();openStationStorageModal('${activeStationId}');">
+          <span class="hub-item-left">
+            <span class="hub-ico" style="background:#FEF3C7;color:#D97706;font-size:14px;">💾</span>
+            <span>
+              <span>Cấu hình lưu lịch sử (RAW / 1m AVG)</span>
+              <span class="hub-sub">Chọn chân lưu RAW thực tế hay TB mỗi phút (≥3 tháng)</span>
+            </span>
+          </span>
+          <span class="badge badge-amber">${info && info.station ? getStationStorageSummaryBadge(info.station) : 'RAW'}</span>
+        </button>` : ""}
         ${canEdit() ? `
         <button type="button" class="hub-item" onclick="closeModal();openAiCodeUiModal('${activeStationId}');">
           <span class="hub-item-left">
@@ -8589,7 +8781,7 @@ function renderHomeView(scrollActiveBranch=false){
   }
 
   const orderedStations = getOrderedStations(br);
-  const useFreeGrid = isHomeEditing || orderedStations.some(st => st.homeLayout && typeof st.homeLayout === "object");
+  const useFreeGrid = isHomeEditing || (!isPcDesktopWide() && orderedStations.some(st => st.homeLayout && typeof st.homeLayout === "object"));
   if(useFreeGrid) ensureBranchHomeLayouts(br);
 
   grid.classList.toggle("home-free-grid", useFreeGrid);
@@ -8811,6 +9003,28 @@ function getVisibleTabsForUser(st){
   if(stationCompletelyBlank && canEdit() && !isMember()) return st.tabs;
   return [];
 }
+/* ==================== PC DESKTOP SIDEBAR & DUAL-TAB SPLIT ENGINE (v6.28) ==================== */
+const PC_SIDEBAR_COLLAPSED_KEY = "kwa_pc_sidebar_collapsed_v1";
+const PC_SPLIT_ENABLED_KEY     = "kwa_pc_split_enabled_v1";
+let pcSidebarCollapsed = (() => { try{ return localStorage.getItem(PC_SIDEBAR_COLLAPSED_KEY) === "1"; }catch(_){ return false; } })();
+let pcSplitEnabled     = (() => { try{ const v = localStorage.getItem(PC_SPLIT_ENABLED_KEY); return v === null ? true : (v === "1"); }catch(_){ return true; } })();
+let pcSidebarSearchQ   = "";
+const pcSecondaryTabByStation = {};
+
+function isPcDesktopWide(){
+  return (window.innerWidth || document.documentElement.clientWidth || 0) >= 1024;
+}
+
+function isPcSplitViewport(){
+  return (window.innerWidth || document.documentElement.clientWidth || 0) >= 1180;
+}
+
+function isPcDualTabActive(st){
+  if(!isPcSplitViewport() || !pcSplitEnabled || editMode || !st || !st.useTabs) return false;
+  const vis = getVisibleTabsForUser(st);
+  return Array.isArray(vis) && vis.length > 1;
+}
+
 function getActiveTab(st){
   const tabs = getVisibleTabsForUser(st);
   let t = tabs.find(x=>x.id===activeTabId);
@@ -8820,6 +9034,209 @@ function getActiveTab(st){
     saveActiveViewState();
   }
   return t || null;
+}
+
+function getSecondaryTab(st){
+  if(!st || !isPcDualTabActive(st)) return null;
+  const tabs = getVisibleTabsForUser(st);
+  if(tabs.length <= 1) return null;
+  const primary = getActiveTab(st);
+  const pId = primary ? primary.id : null;
+  const savedId = pcSecondaryTabByStation[st.id];
+  if(savedId && savedId !== pId){
+    const found = tabs.find(x => x.id === savedId);
+    if(found) return found;
+  }
+  // Mặc định ưu tiên Tab có Biểu đồ SuperChart hoặc Tab kế tiếp ngay sau Tab chính
+  const chartTab = tabs.find(x => x.id !== pId && Array.isArray(x.widgets) && x.widgets.some(w => w && w.type === "chart"));
+  if(chartTab){
+    pcSecondaryTabByStation[st.id] = chartTab.id;
+    return chartTab;
+  }
+  const pIdx = Math.max(0, tabs.findIndex(x => x.id === pId));
+  const fallback = tabs[(pIdx + 1) % tabs.length];
+  if(fallback && fallback.id !== pId){
+    pcSecondaryTabByStation[st.id] = fallback.id;
+    return fallback;
+  }
+  return null;
+}
+
+function getVisibleBoardTabs(st){
+  const out = [];
+  const p = getActiveTab(st);
+  if(p) out.push(p);
+  const s = getSecondaryTab(st);
+  if(s && (!p || s.id !== p.id)) out.push(s);
+  return out;
+}
+
+function findWidgetAcrossTabs(st, wid){
+  if(!st || !wid) return null;
+  const vis = getVisibleBoardTabs(st);
+  for(let i = 0; i < vis.length; i++){
+    const w = vis[i] && Array.isArray(vis[i].widgets) ? vis[i].widgets.find(x => x && x.id === wid) : null;
+    if(w) return w;
+  }
+  if(Array.isArray(st.tabs)){
+    for(let i = 0; i < st.tabs.length; i++){
+      const w = st.tabs[i] && Array.isArray(st.tabs[i].widgets) ? st.tabs[i].widgets.find(x => x && x.id === wid) : null;
+      if(w) return w;
+    }
+  }
+  return null;
+}
+
+function syncPcBodyClasses(){
+  if(document.body){
+    document.body.classList.toggle("pc-sidebar-collapsed", Boolean(pcSidebarCollapsed));
+  }
+}
+
+window.togglePcSidebar = function(){
+  pcSidebarCollapsed = !pcSidebarCollapsed;
+  try{ localStorage.setItem(PC_SIDEBAR_COLLAPSED_KEY, pcSidebarCollapsed ? "1" : "0"); }catch(_){}
+  syncPcBodyClasses();
+  setTimeout(() => {
+    if(activeStationId && !isInteractingWithBoard()) renderGridBoard();
+    else if(!activeStationId) fitAllStationCards();
+  }, 210);
+};
+
+window.setPcSidebarSearch = function(val){
+  pcSidebarSearchQ = String(val || "");
+  renderPcSidebar(true);
+};
+
+window.togglePcSplitView = function(){
+  pcSplitEnabled = !pcSplitEnabled;
+  try{ localStorage.setItem(PC_SPLIT_ENABLED_KEY, pcSplitEnabled ? "1" : "0"); }catch(_){}
+  renderStationView();
+  const info = getStation(activeStationId);
+  if(info && state.config.mode === "firebase") fbLoadVisibleChartsHistory(info.station);
+  showToast(pcSplitEnabled ? "⊞ Đã bật chế độ xem song song 2 Tab trên máy tính" : "▢ Đã chuyển về chế độ xem 1 Tab");
+};
+
+window.selectPcSecondaryTab = function(tid){
+  const info = getStation(activeStationId);
+  if(!info || !tid) return;
+  const st = info.station;
+  if(tid === activeTabId){
+    window.swapPcSplitTabs();
+    return;
+  }
+  pcSecondaryTabByStation[st.id] = tid;
+  renderStationView();
+  if(state.config.mode === "firebase") fbLoadVisibleChartsHistory(st);
+};
+
+window.swapPcSplitTabs = function(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const sec = getSecondaryTab(st);
+  if(!sec || sec.id === activeTabId) return;
+  const oldPrimary = activeTabId;
+  activeTabId = sec.id;
+  pcSecondaryTabByStation[st.id] = oldPrimary;
+  saveActiveViewState();
+  saveSession();
+  renderStationView();
+  if(state.config.mode === "firebase") fbLoadVisibleChartsHistory(st);
+};
+
+function getSidebarPrimaryMetricShort(st){
+  if(!st) return { txt: "--", cls: "off" };
+  const metrics = getStationCardMetrics(st);
+  const m = metrics && metrics[0];
+  if(!m) return { txt: st.online ? "ON" : "OFF", cls: st.online ? "" : "off" };
+  const raw = st.pins ? st.pins[m.pin] : undefined;
+  const num = (raw !== undefined && raw !== null && raw !== "" && !isNaN(Number(raw))) ? Number(raw) : null;
+  if(num === null) return { txt: "--", cls: "off" };
+  const dec = Number(m.decimals) === 0 ? 0 : (Number(m.decimals) === 1 ? 1 : 2);
+  const txt = num.toFixed(dec) + (m.unit ? (" " + m.unit) : "");
+  let cls = "";
+  if(!st.online) cls = "off";
+  else if(String(m.color || "auto") === "auto"){
+    if(num <= Number(m.low)) cls = "low";
+    else if(num >= Number(m.high)) cls = "high";
+  }
+  return { txt, cls };
+}
+
+function renderPcSidebar(force=false){
+  syncPcBodyClasses();
+  const sb = document.getElementById("pcSidebar");
+  if(!sb || !currentUser || !isPcDesktopWide()) return;
+  const branches = visibleBranches();
+  const totalStations = branches.reduce((acc, b) => acc + ((b.stations && b.stations.length) || 0), 0);
+  const onlineTotal = branches.reduce((acc, b) => acc + (b.stations || []).filter(s => isStationEffectivelyOnline(s)).length, 0);
+  const q = String(pcSidebarSearchQ || "").trim().toLowerCase();
+
+  const sig = `${activeStationId||"HOME"}|${activeBranchId||""}|${q}|${branches.map(b => b.id + ":" + b.name + ":" + (b.stations||[]).map(s => {
+    const pm = getSidebarPrimaryMetricShort(s);
+    return `${s.id}=${s.name}=${isStationEffectivelyOnline(s)?1:0}=${pm.txt}=${pm.cls}`;
+  }).join(",")).join(";")}`;
+  if(!force && sb.dataset.sbSig === sig) return;
+  sb.dataset.sbSig = sig;
+
+  const groupsHtml = branches.map(br => {
+    const stList = getOrderedStations(br).filter(s => !q || String(s.name||"").toLowerCase().includes(q) || String(s.deviceId||"").toLowerCase().includes(q));
+    if(q && !stList.length) return "";
+    const onCnt = (br.stations || []).filter(s => isStationEffectivelyOnline(s)).length;
+    const totCnt = (br.stations || []).length;
+    const rowsHtml = stList.map(st => {
+      const isOn = isStationEffectivelyOnline(st);
+      const isAct = activeStationId === st.id;
+      const pm = getSidebarPrimaryMetricShort(st);
+      return `
+        <button type="button" class="pc-sb-st-btn ${isAct?'active':''}" onclick="openStation('${escJs(st.id)}')" title="${esc(st.name)} (${esc(st.deviceId)})">
+          <span class="pc-sb-st-left">
+            <span class="st-dot ${isOn?'online':'offline'}"></span>
+            <span class="pc-sb-st-name">${esc(st.name)}</span>
+          </span>
+          <span class="pc-sb-st-val ${pm.cls}">${esc(pm.txt)}</span>
+        </button>`;
+    }).join("");
+    return `
+      <div class="pc-sb-br-group">
+        <div class="pc-sb-br-head" onclick="if(activeStationId){closeStation();}selectBranch('${escJs(br.id)}');" title="Xem tất cả trạm của ${esc(br.name)}">
+          <span>${esc(br.name)}</span>
+          <span class="pc-sb-br-cnt ${totCnt>0 && onCnt===totCnt?'all-on':''}">${onCnt}/${totCnt}</span>
+        </div>
+        ${rowsHtml || `<div style="font-size:11px;color:var(--muted);padding:4px 8px;">Chưa có trạm</div>`}
+      </div>`;
+  }).join("");
+
+  const searchHtml = totalStations >= 5
+    ? `<div class="pc-sb-search-wrap"><input id="pcSbSearchIn" class="pc-sb-search" type="search" value="${esc(pcSidebarSearchQ)}" placeholder="🔍 Tìm nhanh trạm..." oninput="setPcSidebarSearch(this.value)"></div>`
+    : "";
+
+  const hadFocus = document.activeElement && document.activeElement.id === "pcSbSearchIn";
+  const selPos = hadFocus ? document.activeElement.selectionStart : null;
+
+  sb.innerHTML = `
+    <div class="pc-sb-head">
+      <button type="button" class="pc-sb-home-btn ${!activeStationId?'active':''}" onclick="if(activeStationId)closeStation();">
+        <span>🏠</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Tất cả trạm</span>
+      </button>
+      <button type="button" class="pc-sb-collapse-btn" onclick="togglePcSidebar()" title="Thu gọn thanh bên">‹</button>
+    </div>
+    ${searchHtml}
+    <div class="pc-sb-scroll">${groupsHtml || `<div style="font-size:12px;color:var(--muted);text-align:center;padding:18px 8px;">Không tìm thấy trạm phù hợp</div>`}</div>
+    <div class="pc-sb-foot">
+      <span>● ${onlineTotal}/${totalStations} Online</span>
+      <span style="font-weight:800;">PC v6.28</span>
+    </div>`;
+
+  if(hadFocus){
+    const inp = document.getElementById("pcSbSearchIn");
+    if(inp){
+      inp.focus();
+      if(selPos != null) try{ inp.setSelectionRange(selPos, selPos); }catch(_){}
+    }
+  }
 }
 
 function renderStationView(){
@@ -8861,7 +9278,18 @@ function renderStationView(){
   getActiveTab(st);
   tabsBar.dataset.visTabIds = visTabs.map(t => t.id).join(",");
   const showTabs = (st.useTabs && visTabs.length > 0) || (editMode && visTabs.length > 1);
+  const tabsBarWrap = document.getElementById("stationTabsBarWrap");
+  const splitWrap = document.getElementById("pcSplitToggleWrap");
+  const splitBtn = document.getElementById("btnPcSplitToggle");
+  const canDualNow = !editMode && st.useTabs && visTabs.length > 1;
+  if(splitWrap) splitWrap.style.display = canDualNow ? "" : "none";
+  if(splitBtn){
+    const dualOn = isPcDualTabActive(st);
+    splitBtn.classList.toggle("active", dualOn);
+    splitBtn.textContent = dualOn ? "⊞ Đang xem 2 Tab" : "⊞ 2 Tab song song";
+  }
   if(showTabs){
+    if(tabsBarWrap) tabsBarWrap.classList.remove("hidden");
     tabsBar.classList.remove("hidden");
     const editFlag = (editMode && canEdit()) ? "1" : "0";
     const tabSig = st.id + "|" + editFlag + "|" + visTabs.map(t => `${t.id}:${t.name||""}:${t.icon?(t.icon.kind+"_"+(t.icon.name||"")):""}`).join(";;");
@@ -8889,6 +9317,7 @@ function renderStationView(){
       try{ actTabBtn.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" }); }catch(_){}
     }
   } else {
+    if(tabsBarWrap) tabsBarWrap.classList.add("hidden");
     tabsBar.classList.add("hidden");
   }
 
@@ -8944,7 +9373,7 @@ window.stepStationTabBy = function(delta){
   return true;
 };
 
-/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.26) ==================== */
+/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.28) ==================== */
 (function initStationTabSwipeGesture(){
   const wrap = document.getElementById("gridBoardWrap");
   if(!wrap || wrap.dataset.tabSwipeBound === "1") return;
@@ -9045,7 +9474,7 @@ window.stepStationTabBy = function(delta){
     if(!info || !info.station) { sw = null; return; }
     const st = info.station;
     const visTabs = getVisibleTabsForUser(st);
-    if(!st.useTabs || visTabs.length <= 1) { sw = null; return; }
+    if(!st.useTabs || visTabs.length <= 1 || isPcDualTabActive(st)) { sw = null; return; }
     const curIdx = Math.max(0, visTabs.findIndex(t => t.id === activeTabId));
 
     if(snapResetTimer){ clearTimeout(snapResetTimer); snapResetTimer = 0; }
@@ -9147,7 +9576,7 @@ window.stepStationTabBy = function(delta){
     }
   });
 })();
-/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.26) ==================== */
+/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.28) ==================== */
 (function initSmartPullToRefresh(){
   const appEl = document.getElementById("appView");
   if(!appEl || appEl.dataset.ptrBound === "1") return;
@@ -9516,8 +9945,9 @@ function isInteractingWithBoard(){
   if(isDraggingWidgetNow || isSwipingTabNow || isPullRefreshingNow || isInteractingChartNow) return true;
   const ae = document.activeElement;
   const board = document.getElementById("gridBoard");
+  const board2 = document.getElementById("gridBoardSecondary");
   if(!ae || !board) return false;
-  if(!board.contains(ae)) return false;
+  if(!board.contains(ae) && !(board2 && board2.contains(ae))) return false;
   const tag = (ae.tagName || "").toUpperCase();
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 }
@@ -9749,31 +10179,16 @@ function refreshGridValues(forceActiveCards=false){
   _runRefreshGridValuesNow(forceActiveCards);
 }
 
-function _runRefreshGridValuesNow(forceActiveCards=false){
-  if(document.hidden) return;
-  if(!forceActiveCards && isAnyModalOpen()) return;
-  const info = getStation(activeStationId);
-  if(!info) return;
-  const st = info.station;
-  const tabsBar = document.getElementById("stationTabsBar");
-  const curVisTabIds = getVisibleTabsForUser(st).map(t => t.id).join(",");
-  if(tabsBar && tabsBar.dataset.visTabIds !== undefined && tabsBar.dataset.visTabIds !== curVisTabIds){
-    if(!isInteractingWithBoard()) renderStationView();
-    return;
-  }
-  const tab = getActiveTab(st);
-  const board = document.getElementById("gridBoard");
-  if(!tab || !board) return;
-
+function _refreshSingleBoardValues(board, st, tab, forceActiveCards){
+  if(!board || !tab) return true;
   const widgets = tab.widgets.filter(w => isWidgetVisibleOnBoard(st, w, editMode));
-  const visKey = widgets.map(w => w.id).join(",");
+  const visKey = tab.id + ":" + widgets.map(w => w.id).join(",");
 
   const cards = board.querySelectorAll(".w-card");
   if(cards.length !== widgets.length || board.dataset.visKey !== visKey){
-    if(!isInteractingWithBoard()) renderGridBoard();
-    return;
+    return false;
   }
-  // Tra cứu O(1) thay vì querySelector lặp lại trên mỗi Widget
+
   const cardById = new Map();
   for(let ci = 0; ci < cards.length; ci++){
     const cEl = cards[ci];
@@ -9799,7 +10214,6 @@ function _runRefreshGridValuesNow(forceActiveCards=false){
     const card = cardById.get(w.id);
     if(!card) return;
     if(w.type === "terminal"){
-      // Chỉ cập nhật phần .term-log khi nội dung đổi — giữ nguyên ô nhập & bàn phím Android
       const logEl = card.querySelector(".term-log");
       if(logEl){
         const lines = getCleanTerminalLines(st.pins[w.pin]).slice(-8);
@@ -9812,7 +10226,6 @@ function _runRefreshGridValuesNow(forceActiveCards=false){
       }
       return;
     }
-    // Giữ nguyên bàn phím Android / thanh kéo đang giữ tay khi có polling nền
     if(shouldSkipFocusedCard(card)) return;
     if(w.type === "chart"){
       if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
@@ -9839,7 +10252,6 @@ function _runRefreshGridValuesNow(forceActiveCards=false){
       }
       return;
     }
-    // Đồng hồ thời gian thực cập nhật nhẹ tại chỗ bởi tickClockWidgets() -> không dựng lại DOM ở đây
     if(w.type === "clock" && (w.timeMode || "realtime") === "realtime") return;
 
     const nextSig = getWidgetRenderSig(st, w);
@@ -9854,6 +10266,37 @@ function _runRefreshGridValuesNow(forceActiveCards=false){
       fitGridWidgetCard(card, Boolean(editMode && canEdit() && !isMember()));
     }
   });
+  return true;
+}
+
+function _runRefreshGridValuesNow(forceActiveCards=false){
+  if(document.hidden) return;
+  if(!forceActiveCards && isAnyModalOpen()) return;
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const tabsBar = document.getElementById("stationTabsBar");
+  const curVisTabIds = getVisibleTabsForUser(st).map(t => t.id).join(",");
+  if(tabsBar && tabsBar.dataset.visTabIds !== undefined && tabsBar.dataset.visTabIds !== curVisTabIds){
+    if(!isInteractingWithBoard()) renderStationView();
+    return;
+  }
+  const tab = getActiveTab(st);
+  const board = document.getElementById("gridBoard");
+  if(!tab || !board) return;
+
+  const ok1 = _refreshSingleBoardValues(board, st, tab, forceActiveCards);
+  if(!ok1){
+    if(!isInteractingWithBoard()) renderGridBoard();
+    return;
+  }
+
+  const secTab = !editMode ? getSecondaryTab(st) : null;
+  const board2 = document.getElementById("gridBoardSecondary");
+  if(secTab && board2){
+    const ok2 = _refreshSingleBoardValues(board2, st, secTab, forceActiveCards);
+    if(!ok2 && !isInteractingWithBoard()) renderGridBoard();
+  }
 }
 
 function getWidgetTitlePos(w){
@@ -10081,32 +10524,26 @@ function fitAllGridWidgets(board=null, isEditing=false){
   b.querySelectorAll(".w-card").forEach(card => fitGridWidgetCard(card, isEditing));
 }
 
-function renderGridBoard(){
-  const info = getStation(activeStationId);
-  if(!info) return;
-  const st = info.station;
-  const tab = getActiveTab(st);
-  const board = document.getElementById("gridBoard");
-  const isEditing = editMode && canEdit() && !isMember();
+function renderSingleBoardInto(board, st, tab, isEditing){
+  if(!board) return;
   board.classList.toggle("editing", isEditing);
 
   if(!tab){
     board.style.height = "220px";
     board.style.backgroundSize = "";
+    board.dataset.visKey = "";
     board.innerHTML = isEditing
       ? `<div style="padding:36px;text-align:center;color:var(--muted);">Chưa có Widget nào. Bấm <b>+ Widget</b> để thêm.</div>`
       : "";
     return;
   }
 
-  // Filter widgets strictly by role, active/deactive, ESP ui_hidden & Blynk-style Pin condition!
   const widgets = tab.widgets.filter(w => isWidgetVisibleOnBoard(st, w, isEditing));
-  board.dataset.visKey = widgets.map(w => w.id).join(",");
+  board.dataset.visKey = tab.id + ":" + widgets.map(w => w.id).join(",");
 
   if(!widgets.length){
     board.style.height = "220px";
     board.style.backgroundSize = "";
-    // Tuyệt đối KHÔNG hiện thông báo có Widget ẩn để đảm bảo bảo mật kín đáo hoàn toàn
     board.innerHTML = isEditing
       ? `<div style="padding:36px;text-align:center;color:var(--muted);">Tab này chưa có Widget. Bấm <b>+ Widget</b> để thêm.</div>`
       : "";
@@ -10173,7 +10610,6 @@ function renderGridBoard(){
       </div>`;
   }).join("");
 
-  // Gán chữ ký dữ liệu ban đầu để refreshGridValues() không dựng lại DOM thừa khi dữ liệu chưa đổi
   widgets.forEach(w=>{
     const card = board.querySelector(`[data-wid="${w.id}"]`);
     if(!card) return;
@@ -10190,8 +10626,6 @@ function renderGridBoard(){
     }
   });
 
-  // CHỈ gắn kéo lên nút chấm góc trái ([data-drag-wid]) và thu phóng lên góc ↘ ([data-resize-wid]);
-  // Toàn bộ phần còn lại của Widget & nền lưới để trình duyệt lướt lên/xuống hoàn toàn tự nhiên!
   if(isEditing){
     const guardHandleTouchMove = ev=>{
       ev.stopPropagation();
@@ -10214,6 +10648,54 @@ function renderGridBoard(){
   }
   applyI18nToDom(board);
   fitAllGridWidgets(board, isEditing);
+}
+
+function renderGridBoard(){
+  const info = getStation(activeStationId);
+  if(!info) return;
+  const st = info.station;
+  const isEditing = editMode && canEdit() && !isMember();
+  const wrap = document.getElementById("gridBoardWrap");
+  const primaryBoard = document.getElementById("gridBoard");
+  const secondaryBoard = document.getElementById("gridBoardSecondary");
+  const priHead = document.getElementById("pcPanePrimaryHead");
+  const secHead = document.getElementById("pcPaneSecondaryHead");
+
+  const primaryTab = getActiveTab(st);
+  const dualActive = !isEditing && isPcDualTabActive(st);
+  const secondaryTab = dualActive ? getSecondaryTab(st) : null;
+
+  if(wrap) wrap.classList.toggle("pc-dual-active", Boolean(dualActive && secondaryTab));
+
+  if(dualActive && secondaryTab && priHead && secHead){
+    const visTabs = getVisibleTabsForUser(st);
+    priHead.innerHTML = `
+      <span class="pc-pane-title">${renderIcon(primaryTab.icon,14,'currentColor')}<span>${esc(primaryTab.name || "Tab chính")}</span></span>
+      <span class="pc-pane-tag">Khung trái</span>`;
+    secHead.innerHTML = `
+      <span class="pc-pane-title">
+        ${renderIcon(secondaryTab.icon,14,'currentColor')}
+        <select class="pc-pane-sel" aria-label="Chọn Tab khung phải" onchange="selectPcSecondaryTab(this.value)">
+          ${visTabs.map(t => `<option value="${esc(t.id)}" ${t.id===secondaryTab.id?'selected':''}>${esc(t.name)}</option>`).join("")}
+        </select>
+      </span>
+      <button type="button" class="pc-pane-swap-btn" onclick="swapPcSplitTabs()" title="Hoán đổi vị trí Tab trái &amp; phải">⇄ Đổi bên</button>`;
+  } else {
+    if(priHead) priHead.innerHTML = "";
+    if(secHead) secHead.innerHTML = "";
+  }
+
+  renderSingleBoardInto(primaryBoard, st, primaryTab, isEditing);
+
+  if(secondaryBoard){
+    if(dualActive && secondaryTab){
+      renderSingleBoardInto(secondaryBoard, st, secondaryTab, false);
+    } else {
+      secondaryBoard.innerHTML = "";
+      secondaryBoard.style.height = "";
+      secondaryBoard.dataset.visKey = "";
+    }
+  }
 }
 
 function startGridInteraction(e, wid, mode){
@@ -12388,14 +12870,37 @@ const CHART_RANGES = [
 ];
 const FB_HIST_MAX_MONTHS = 6;
 const FB_HIST_KEEP_MONTHS = 3;
-const FB_RAW_KEEP_DAYS = 7;                   // Tầng 1 (RAW sự kiện): giữ 7 ngày gần nhất trên Firebase
-const FB_RAW_MAX_RANGE_MS = 3 * 86400000;     // Tự động tải tầng RAW cho khung giờ <= 3 ngày
+const FB_RAW_KEEP_DAYS = 95;                  // Lưu tối thiểu 3 tháng (95 ngày) cho cả Tầng 1 RAW & Tầng 2 1m AVG
+const FB_1M_KEEP_DAYS = 95;                   // Tầng 2 (1-Phút AVG): lưu tối thiểu 95 ngày (3 tháng+)
+const FB_RAW_CHART_MAX_RANGE_MS = 24 * 3600000; // SuperChart tự nạp RAW theo từng giờ cho khung <= 1 ngày (tiết kiệm băng thông)
+const FB_1M_CHART_MAX_RANGE_MS  = 7 * 86400000; // SuperChart tự nạp 1-Phút AVG cho khung <= 7 ngày; >7 ngày dùng tổng hợp tháng
+const KWA_DEFAULT_RAW_PINS = new Set(["V14", "V20", "V21", "V22", "V23", "V37", "V38"]);
+const KWA_DEFAULT_AVG1M_PINS = new Set(["V25", "V26", "V29", "V32", "V40", "V41", "V42", "V43", "V44", "V45", "V46", "V47", "V11"]);
+const KWA_STD_REPORT_COLS = [
+  { pin: "V14", label: "Áp lực",             unit: "bar", defMode: "raw"   },
+  { pin: "V20", label: "Ampe Giếng 1",       unit: "A",   defMode: "raw"   },
+  { pin: "V21", label: "Ampe Giếng 2",       unit: "A",   defMode: "raw"   },
+  { pin: "V22", label: "Ampe Bơm C2-1",      unit: "A",   defMode: "raw"   },
+  { pin: "V23", label: "Ampe Bơm C2-2",      unit: "A",   defMode: "raw"   },
+  { pin: "V37", label: "Ampe Máy nén 1",     unit: "A",   defMode: "raw"   },
+  { pin: "V38", label: "Ampe Máy nén 2",     unit: "A",   defMode: "raw"   },
+  { pin: "V26", label: "Mực nước bể",        unit: "cm",  defMode: "avg1m" },
+  { pin: "V25", label: "Thể tích bể",        unit: "m³",  defMode: "avg1m" },
+  { pin: "V40", label: "Giờ chạy G1",        unit: "h",   defMode: "avg1m" },
+  { pin: "V42", label: "Giờ chạy G2",        unit: "h",   defMode: "avg1m" },
+  { pin: "V44", label: "Giờ chạy B1",        unit: "h",   defMode: "avg1m" },
+  { pin: "V46", label: "Giờ chạy B2",        unit: "h",   defMode: "avg1m" },
+  { pin: "V29", label: "Lưu lượng G1",       unit: "m³",  defMode: "avg1m" },
+  { pin: "V32", label: "Lưu lượng rửa lọc",  unit: "m³",  defMode: "avg1m" },
+  { pin: "V11", label: "Bộ đếm EEPROM",      unit: "",    defMode: "avg1m" }
+];
 const chartScrubState = {};
 const chartPanState = {};      // { [wid]: { endTs: null|number, mode: "scrub", tier: "auto"|"avg" } }
 const chartBaseLayerCache = {}; // Offscreen 60fps cache: { [wid]: { key, canvas, ... } }
-const fbHistMonthCache = {};   // Bộ nhớ đệm Tầng 2 (AVG tháng) trong RAM
-const fbRawDayCache = {};      // Bộ nhớ đệm Tầng 1 (RAW ngày) trong RAM
-const fbHistCleanedDev = {};   // Tự kiểm tra dọn cả 2 tầng (7 ngày RAW + 6 tháng AVG) mỗi phiên
+const fbHistMonthCache = {};   // Bộ nhớ đệm Tầng 3 (AVG tháng 10p) trong RAM
+const fb1mDayCache = {};       // Bộ nhớ đệm Tầng 2 (1-Phút AVG theo ngày) trong RAM
+const fbRawDayCache = {};      // Bộ nhớ đệm Tầng 1 (RAW theo giờ YYYY-MM-DD/HH) trong RAM
+const fbHistCleanedDev = {};   // Tự kiểm tra dọn dữ liệu quá hạn (95 ngày RAW/1m + 6 tháng tổng hợp)
 
 function getChartRangeSpec(rngId, w=null){
   if(rngId === "custom" && w && Number(w.chartCustomMs) >= 60000){
@@ -12411,25 +12916,68 @@ function getChartPan(wid){
   return chartPanState[wid];
 }
 
+function getStationRetentionDays(st){
+  const n = Number(st && st.retentionDays);
+  return (!isNaN(n) && n >= 90 && n <= 365) ? Math.round(n) : FB_RAW_KEEP_DAYS;
+}
+
+function getDefaultPinStorageMode(pin){
+  const pu = String(pin || "").trim().toUpperCase();
+  if(KWA_DEFAULT_RAW_PINS.has(pu)) return "raw";
+  if(KWA_DEFAULT_AVG1M_PINS.has(pu)) return "avg1m";
+  return "off";
+}
+
+function getStationStorageCfg(st){
+  const saved = (st && st.storageCfg && typeof st.storageCfg === "object") ? st.storageCfg : {};
+  const out = {};
+  KWA_STD_REPORT_COLS.forEach(c => {
+    const v = saved[c.pin];
+    out[c.pin] = (v === "raw" || v === "avg1m" || v === "off") ? v : c.defMode;
+  });
+  Object.keys(saved).forEach(k => {
+    if(k.startsWith("_")) return;
+    const pu = String(k || "").trim().toUpperCase();
+    const v = saved[k];
+    if(pu && (v === "raw" || v === "avg1m" || v === "off")) out[pu] = v;
+  });
+  return out;
+}
+
+function getPinStorageMode(st, pin){
+  const pu = String(pin || "").trim().toUpperCase();
+  if(!pu) return "off";
+  if(st && st.storageCfg && typeof st.storageCfg === "object"){
+    const v = st.storageCfg[pu];
+    if(v === "raw" || v === "avg1m" || v === "off") return v;
+  }
+  return getDefaultPinStorageMode(pu);
+}
+
+function getStationStorageSummaryBadge(st){
+  const cfg = getStationStorageCfg(st);
+  let rCnt = 0, mCnt = 0;
+  Object.keys(cfg).forEach(k => {
+    if(cfg[k] === "raw") rCnt++;
+    else if(cfg[k] === "avg1m") mCnt++;
+  });
+  return `${rCnt} RAW • ${mCnt} 1m`;
+}
+
 function shouldUseRawTierForWindow(rngMs, endTs=null, tierMode="auto"){
   if(tierMode === "avg") return false;
-  if(rngMs > FB_RAW_MAX_RANGE_MS) return false;
+  if(rngMs > FB_RAW_CHART_MAX_RANGE_MS) return false;
   const now = Date.now();
   const winEnd = endTs || now;
-  const rawCutoff = now - (FB_RAW_KEEP_DAYS + 1) * 86400000;
+  const rawCutoff = now - (FB_RAW_KEEP_DAYS + 2) * 86400000;
   return winEnd >= rawCutoff;
 }
 
-function getDayKeysForRange(rngMs, endTs=null){
-  const now = Date.now();
-  const winEnd = Math.min(now, endTs || now);
-  const minAllowed = now - FB_RAW_KEEP_DAYS * 86400000;
-  const winStart = Math.max(minAllowed, winEnd - rngMs);
-  if(winEnd < minAllowed) return [];
+function getDayKeysForWindow(tStart, tEnd, maxDays=96){
   const keys = [];
-  const d = new Date(winStart);
+  const d = new Date(tStart);
   d.setHours(0, 0, 0, 0);
-  const endD = new Date(winEnd);
+  const endD = new Date(tEnd);
   endD.setHours(23, 59, 59, 999);
   while(d.getTime() <= endD.getTime()){
     const y = d.getFullYear();
@@ -12437,9 +12985,159 @@ function getDayKeysForRange(rngMs, endTs=null){
     const day = String(d.getDate()).padStart(2, "0");
     keys.push(`${y}-${m}-${day}`);
     d.setDate(d.getDate() + 1);
-    if(keys.length >= 4) break;
+    if(keys.length >= maxDays) break;
   }
   return keys;
+}
+
+function getDayKeysForRange(rngMs, endTs=null){
+  const now = Date.now();
+  const winEnd = Math.min(now, endTs || now);
+  const winStart = Math.max(now - (FB_RAW_KEEP_DAYS + 2) * 86400000, winEnd - rngMs);
+  if(winEnd < winStart) return [];
+  return getDayKeysForWindow(winStart, winEnd, 8);
+}
+
+function getHourSlotsForRange(tStart, tEnd, maxHours=28){
+  const slots = [];
+  const d = new Date(tStart);
+  d.setMinutes(0, 0, 0);
+  const endMs = Math.min(Date.now() + 60000, tEnd);
+  while(d.getTime() <= endMs){
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    slots.push({ dayKey: `${y}-${m}-${day}`, hh, key: `${y}-${m}-${day}/${hh}` });
+    d.setHours(d.getHours() + 1);
+    if(slots.length >= maxHours) break;
+  }
+  return slots;
+}
+
+// Giải mã đa định dạng:
+// 1. Chuỗi RAW nén theo lô (v6.28): "V14,V20,...|1798761602:3.05,11.15;+2:3.06,11.12"
+// 2. Chuỗi 1-phút gọn (v6.28):      "V14=3.05,V20=11.15,V26=169"
+// 3. JSON object chuẩn (legacy):    { "1798761602000": { "V14": 3.05, ... } }
+function appendPackedRawChunkToMap(chunkStr, pinsMap){
+  if(typeof chunkStr !== "string") return;
+  const barIdx = chunkStr.indexOf("|");
+  if(barIdx < 1) return;
+  const pinNames = chunkStr.slice(0, barIdx).split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+  if(!pinNames.length) return;
+  const body = chunkStr.slice(barIdx + 1);
+  if(!body) return;
+  const recs = body.split(";");
+  let curSec = 0;
+  for(let i = 0; i < recs.length; i++){
+    const part = recs[i];
+    if(!part) continue;
+    const colon = part.indexOf(":");
+    if(colon < 1) continue;
+    const tTok = part.slice(0, colon).trim();
+    if(tTok.startsWith("+")){
+      const dt = Number(tTok.slice(1));
+      if(isNaN(dt) || curSec <= 0) continue;
+      curSec += dt;
+    } else {
+      const absT = Number(tTok);
+      if(isNaN(absT) || absT <= 0) continue;
+      curSec = absT > 10000000000 ? Math.floor(absT / 1000) : absT;
+    }
+    const tsMs = curSec * 1000;
+    const vals = part.slice(colon + 1).split(",");
+    for(let k = 0; k < pinNames.length && k < vals.length; k++){
+      const rawV = vals[k];
+      if(rawV === "" || rawV === undefined) continue;
+      const nv = Number(rawV);
+      if(!isNaN(nv) && isFinite(nv)){
+        const pn = pinNames[k];
+        if(!pinsMap[pn]) pinsMap[pn] = [];
+        pinsMap[pn].push([tsMs, nv]);
+      }
+    }
+  }
+}
+
+function appendCompactKvStringToMap(kvStr, tsMs, pinsMap){
+  if(typeof kvStr !== "string" || !kvStr || !tsMs) return;
+  const pairs = kvStr.split(",");
+  for(let i = 0; i < pairs.length; i++){
+    const eq = pairs[i].indexOf("=");
+    if(eq < 1) continue;
+    const pn = pairs[i].slice(0, eq).trim().toUpperCase();
+    const nv = Number(pairs[i].slice(eq + 1));
+    if(pn && !isNaN(nv) && isFinite(nv)){
+      if(!pinsMap[pn]) pinsMap[pn] = [];
+      pinsMap[pn].push([tsMs, nv]);
+    }
+  }
+}
+
+function parseRawNodeFlexible(data, pinsMap){
+  if(!data) return pinsMap;
+  if(typeof data === "string"){
+    appendPackedRawChunkToMap(data, pinsMap);
+    return pinsMap;
+  }
+  if(typeof data !== "object") return pinsMap;
+  Object.keys(data).forEach(k => {
+    const v = data[k];
+    if(typeof v === "string"){
+      appendPackedRawChunkToMap(v, pinsMap);
+    } else if(v && typeof v === "object"){
+      // Nhánh theo giờ ("00".."23") hoặc nhánh bản ghi legacy epochMs
+      const kNum = Number(k);
+      if(/^\d{10,13}$/.test(k) && !isNaN(kNum) && kNum > 1500000000){
+        const tsMs = kNum < 10000000000 ? kNum * 1000 : kNum;
+        Object.keys(v).forEach(pin => {
+          const nv = Number(v[pin]);
+          if(v[pin] !== "" && v[pin] !== null && !isNaN(nv) && isFinite(nv)){
+            const pu = pin.toUpperCase();
+            if(!pinsMap[pu]) pinsMap[pu] = [];
+            pinsMap[pu].push([tsMs, nv]);
+          }
+        });
+      } else {
+        parseRawNodeFlexible(v, pinsMap);
+      }
+    }
+  });
+  return pinsMap;
+}
+
+function parse1mDayNodeFlexible(dayKey, data, pinsMap){
+  if(!data || typeof data !== "object") return pinsMap;
+  const parts = String(dayKey || "").split("-");
+  if(parts.length !== 3) return pinsMap;
+  const yr = Number(parts[0]), mo = Number(parts[1]) - 1, dy = Number(parts[2]);
+  // Cấu trúc chuẩn v6.28: /history_1m/{id}/{YYYY-MM-DD}/{HH}/{MM} = "V14=3.05,V20=11.15,..."
+  Object.keys(data).forEach(hhKey => {
+    const hhVal = data[hhKey];
+    if(!hhVal || typeof hhVal !== "object") return;
+    const hh = Number(hhKey);
+    if(isNaN(hh) || hh < 0 || hh > 23) return;
+    Object.keys(hhVal).forEach(mmKey => {
+      const mm = Number(mmKey);
+      if(isNaN(mm) || mm < 0 || mm > 59) return;
+      // Quy ước múi giờ VN UTC+7 để khớp tuyệt đối với khóa ngày/giờ trên ESP8266
+      const tsMs = Date.UTC(yr, mo, dy, hh - 7, mm, 0);
+      const rec = hhVal[mmKey];
+      if(typeof rec === "string"){
+        appendCompactKvStringToMap(rec, tsMs, pinsMap);
+      } else if(rec && typeof rec === "object"){
+        Object.keys(rec).forEach(pin => {
+          const nv = Number(rec[pin]);
+          if(rec[pin] !== "" && rec[pin] !== null && !isNaN(nv) && isFinite(nv)){
+            const pu = pin.toUpperCase();
+            if(!pinsMap[pu]) pinsMap[pu] = [];
+            pinsMap[pu].push([tsMs, nv]);
+          }
+        });
+      }
+    });
+  });
+  return pinsMap;
 }
 
 function mergeRawAndAvgPoints(avgPts, rawPts, tStart, tEnd){
@@ -12688,21 +13386,29 @@ function mergePinPoints(basePts, extraPts){
   return compactHistSeries(merged, Date.now());
 }
 
-// Tải lịch sử 2 tầng từ Firebase:
-//   - Tầng 2 (AVG dài hạn 3-6 tháng): /history/{deviceId}/{YYYY-MM}
-//   - Tầng 1 (RAW sự kiện 7 ngày):    /history_raw/{deviceId}/{YYYY-MM-DD} (tự nạp cho khung giờ <= 3 ngày)
+// Tải lịch sử 3 tầng thông minh từ Firebase:
+//   - Tầng 1 (RAW từng lần quét, >=95 ngày): /history_raw/{ID}/{YYYY-MM-DD}/{HH} (chỉ tải các GIỜ trong khung <=24h)
+//   - Tầng 2 (1-Phút AVG, >=95 ngày):        /history_1m/{ID}/{YYYY-MM-DD}       (tải cho khung <=7 ngày)
+//   - Tầng 3 (Tổng hợp tháng, 3-6 tháng):    /history/{ID}/{YYYY-MM}             (tải cho khung dài & dữ liệu cũ)
 async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, customMs=null){
   if(!st || state.config.mode !== "firebase") return;
   const spec = customMs ? { ms: customMs } : getChartRangeSpec(rngId);
-  const months = getMonthKeysForRange(spec.ms, endTs);
-  const needRaw = shouldUseRawTierForWindow(spec.ms, endTs, "auto");
-  const rawDays = needRaw ? getDayKeysForRange(spec.ms, endTs) : [];
   const now = Date.now();
+  const winEnd = endTs || now;
+  const winStart = winEnd - spec.ms;
+
+  const months = getMonthKeysForRange(spec.ms, endTs);
+  const need1m = spec.ms <= FB_1M_CHART_MAX_RANGE_MS && winEnd >= (now - (FB_1M_KEEP_DAYS + 2) * 86400000);
+  const days1m = need1m ? getDayKeysForWindow(Math.max(now - (FB_1M_KEEP_DAYS + 2) * 86400000, winStart), Math.min(now, winEnd), 8) : [];
+  const needRaw = shouldUseRawTierForWindow(spec.ms, endTs, "auto");
+  const rawHours = needRaw ? getHourSlotsForRange(winStart, winEnd, 26) : [];
+
   const dNow = new Date(now);
   const curYM = `${dNow.getFullYear()}-${String(dNow.getMonth()+1).padStart(2,"0")}`;
   const curDay = `${curYM}-${String(dNow.getDate()).padStart(2,"0")}`;
+  const curHourKey = `${curDay}/${String(dNow.getHours()).padStart(2,"0")}`;
 
-  const parseFirebaseHistoryRecords = (data) => {
+  const parseMonthlyJson = (data) => {
     const pinsMap = {};
     if(data && typeof data === "object"){
       Object.keys(data).forEach(tsKey => {
@@ -12714,8 +13420,9 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
         Object.keys(rec).forEach(pin => {
           const val = Number(rec[pin]);
           if(rec[pin] !== "" && rec[pin] !== null && !isNaN(val) && isFinite(val)){
-            if(!pinsMap[pin]) pinsMap[pin] = [];
-            pinsMap[pin].push([tsMs, val]);
+            const pu = pin.toUpperCase();
+            if(!pinsMap[pu]) pinsMap[pu] = [];
+            pinsMap[pu].push([tsMs, val]);
           }
         });
       });
@@ -12726,16 +13433,16 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
   let anyFetched = false;
   const jobs = [];
 
-  // 1) Tải Tầng 2 (AVG tháng)
+  // 1) Tầng 3: Tổng hợp tháng (/history/{id}/{YYYY-MM})
   months.forEach(ym => {
     jobs.push((async () => {
       const cKey = `${st.deviceId}|${ym}`;
       const cached = fbHistMonthCache[cKey];
-      const ttl = (ym === curYM) ? 20000 : 120000;
+      const ttl = (ym === curYM) ? 25000 : 180000;
       if(!force && cached && (now - cached.fetchedAt) < ttl) return;
       try{
         const data = await fbRequest(`/history/${st.deviceId}/${ym}`, "GET");
-        fbHistMonthCache[cKey] = { fetchedAt: Date.now(), pins: parseFirebaseHistoryRecords(data) };
+        fbHistMonthCache[cKey] = { fetchedAt: Date.now(), pins: parseMonthlyJson(data) };
         const cacheKeys = Object.keys(fbHistMonthCache);
         if(cacheKeys.length > 18){
           cacheKeys.sort((a,b)=>(fbHistMonthCache[a].fetchedAt||0)-(fbHistMonthCache[b].fetchedAt||0));
@@ -12746,20 +13453,44 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
     })());
   });
 
-  // 2) Tải Tầng 1 (RAW sự kiện theo ngày — chỉ cho khung giờ <= 3 ngày trong 7 ngày gần nhất)
-  rawDays.forEach(dayKey => {
+  // 2) Tầng 2: Trung bình mỗi 1 phút (/history_1m/{id}/{YYYY-MM-DD})
+  days1m.forEach(dayKey => {
     jobs.push((async () => {
-      const rKey = `${st.deviceId}|${dayKey}`;
-      const cached = fbRawDayCache[rKey];
-      const ttl = (dayKey === curDay) ? 12000 : 180000;
+      const mKey = `${st.deviceId}|${dayKey}`;
+      const cached = fb1mDayCache[mKey];
+      const ttl = (dayKey === curDay) ? 25000 : 300000;
       if(!force && cached && (now - cached.fetchedAt) < ttl) return;
       try{
-        const data = await fbRequest(`/history_raw/${st.deviceId}/${dayKey}`, "GET");
-        fbRawDayCache[rKey] = { fetchedAt: Date.now(), pins: parseFirebaseHistoryRecords(data) };
+        const data = await fbRequest(`/history_1m/${st.deviceId}/${dayKey}`, "GET");
+        const pinsMap = {};
+        parse1mDayNodeFlexible(dayKey, data, pinsMap);
+        fb1mDayCache[mKey] = { fetchedAt: Date.now(), pins: pinsMap };
+        const mKeys = Object.keys(fb1mDayCache);
+        if(mKeys.length > 36){
+          mKeys.sort((a,b)=>(fb1mDayCache[a].fetchedAt||0)-(fb1mDayCache[b].fetchedAt||0));
+          mKeys.slice(0, mKeys.length - 36).forEach(k => { delete fb1mDayCache[k]; });
+        }
+        anyFetched = true;
+      }catch(e){}
+    })());
+  });
+
+  // 3) Tầng 1: RAW từng lần quét theo GIỜ (/history_raw/{id}/{YYYY-MM-DD}/{HH}) — chỉ tải đúng giờ cần xem!
+  rawHours.forEach(slot => {
+    jobs.push((async () => {
+      const rKey = `${st.deviceId}|${slot.key}`;
+      const cached = fbRawDayCache[rKey];
+      const ttl = (slot.key === curHourKey) ? 10000 : 300000;
+      if(!force && cached && (now - cached.fetchedAt) < ttl) return;
+      try{
+        const data = await fbRequest(`/history_raw/${st.deviceId}/${slot.dayKey}/${slot.hh}`, "GET");
+        const pinsMap = {};
+        parseRawNodeFlexible(data, pinsMap);
+        fbRawDayCache[rKey] = { fetchedAt: Date.now(), pins: pinsMap };
         const rKeys = Object.keys(fbRawDayCache);
-        if(rKeys.length > 24){
+        if(rKeys.length > 60){
           rKeys.sort((a,b)=>(fbRawDayCache[a].fetchedAt||0)-(fbRawDayCache[b].fetchedAt||0));
-          rKeys.slice(0, rKeys.length - 24).forEach(k => { delete fbRawDayCache[k]; });
+          rKeys.slice(0, rKeys.length - 60).forEach(k => { delete fbRawDayCache[k]; });
         }
         anyFetched = true;
       }catch(e){}
@@ -12768,11 +13499,19 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
 
   await Promise.all(jobs);
 
-  // Gộp Tầng 2 (AVG) vào st.history
+  // Gộp Tầng 3 (Monthly) + Tầng 2 (1m AVG) vào st.history
   if(!st.history) st.history = {};
   const fbCombined = {};
   months.forEach(ym => {
     const entry = fbHistMonthCache[`${st.deviceId}|${ym}`];
+    if(!entry || !entry.pins) return;
+    Object.keys(entry.pins).forEach(pin => {
+      if(!fbCombined[pin]) fbCombined[pin] = [];
+      fbCombined[pin].push(...entry.pins[pin]);
+    });
+  });
+  days1m.forEach(dayKey => {
+    const entry = fb1mDayCache[`${st.deviceId}|${dayKey}`];
     if(!entry || !entry.pins) return;
     Object.keys(entry.pins).forEach(pin => {
       if(!fbCombined[pin]) fbCombined[pin] = [];
@@ -12787,52 +13526,56 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
     scheduleChartCacheSave();
   }
 
-  // Gộp Tầng 1 (RAW) vào st.rawHistory (giữ nguyên toàn bộ điểm sự kiện, KHÔNG nén mất đỉnh/đáy!)
-  if(rawDays.length){
+  // Gộp Tầng 1 (RAW) vào st.rawHistory (KHÔNG nén mất đỉnh/đáy!)
+  if(rawHours.length){
     if(!st.rawHistory || typeof st.rawHistory !== "object") st.rawHistory = {};
     const rawCombined = {};
-    rawDays.forEach(dayKey => {
-      const entry = fbRawDayCache[`${st.deviceId}|${dayKey}`];
+    rawHours.forEach(slot => {
+      const entry = fbRawDayCache[`${st.deviceId}|${slot.key}`];
       if(!entry || !entry.pins) return;
       Object.keys(entry.pins).forEach(pin => {
         if(!rawCombined[pin]) rawCombined[pin] = [];
         rawCombined[pin].push(...entry.pins[pin]);
       });
     });
-    const minRawTs = now - (FB_RAW_KEEP_DAYS + 1) * 86400000;
+    const minRawTs = Math.min(winStart - 3600000, now - 48 * 3600000);
     Object.keys(rawCombined).forEach(pin => {
       const m = new Map();
       const prevRaw = Array.isArray(st.rawHistory[pin]) ? st.rawHistory[pin] : [];
       prevRaw.forEach(pt => { if(pt && pt.length >= 2 && pt[0] >= minRawTs) m.set(pt[0], pt[1]); });
-      rawCombined[pin].forEach(pt => { if(pt && pt.length >= 2 && pt[0] >= minRawTs) m.set(pt[0], pt[1]); });
+      rawCombined[pin].forEach(pt => { if(pt && pt.length >= 2) m.set(pt[0], pt[1]); });
       st.rawHistory[pin] = Array.from(m.entries()).sort((a, b) => a[0] - b[0]);
     });
   }
 
   if((anyFetched || force) && activeStationId === st.id && !editMode){
-    const tab = getActiveTab(st);
-    if(tab && Array.isArray(tab.widgets)){
-      tab.widgets.filter(w=>w.type==="chart").forEach(w=>{
-        if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
-        delete chartBaseLayerCache[w.id];
-        const card = document.querySelector(`[data-wid="${w.id}"]`);
-        const leg = card && card.querySelector(".chart-legend");
-        if(leg) leg.innerHTML = renderChartLegendPills(st, w);
-        drawChartCanvas(st, w);
-      });
-    }
+    getVisibleBoardTabs(st).forEach(tab => {
+      if(tab && Array.isArray(tab.widgets)){
+        tab.widgets.filter(w=>w.type==="chart").forEach(w=>{
+          if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
+          delete chartBaseLayerCache[w.id];
+          const card = document.querySelector(`[data-wid="${w.id}"]`);
+          const leg = card && card.querySelector(".chart-legend");
+          if(leg) leg.innerHTML = renderChartLegendPills(st, w);
+          drawChartCanvas(st, w);
+        });
+      }
+    });
   }
 }
 
-// Tự dọn dữ liệu 2 tầng trên Firebase:
-//   - Tầng 2 (/history):     > 6 tháng -> giữ 3 tháng mới + tháng hiện tại
-//   - Tầng 1 (/history_raw): > 7 ngày  -> xóa các ngày quá hạn để giữ Firebase siêu nhẹ
+// Tự dọn dữ liệu 3 tầng trên Firebase (bảo đảm lưu tối thiểu >= 3 tháng = 95 ngày):
+//   - /history_raw & /history_1m: xóa ngày cũ hơn retentionDays (mặc định 95 ngày)
+//   - /history:                   > 6 tháng -> giữ 3 tháng mới + tháng hiện tại
 async function fbCleanupStationHistory(st){
   if(!st || state.config.mode !== "firebase" || !canEdit()) return;
   if(fbHistCleanedDev[st.deviceId]) return;
   fbHistCleanedDev[st.deviceId] = true;
+  const keepDays = getStationRetentionDays(st);
+  const cutoffDate = new Date(Date.now() - keepDays * 86400000);
+  const cutoffKey = `${cutoffDate.getFullYear()}-${String(cutoffDate.getMonth()+1).padStart(2,"0")}-${String(cutoffDate.getDate()).padStart(2,"0")}`;
+
   try{
-    // 1. Dọn Tầng 2 (AVG tháng)
     const shallow = await fbRequest(`/history/${st.deviceId}`, "GET", null, "shallow=true");
     if(shallow && typeof shallow === "object"){
       const months = Object.keys(shallow).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
@@ -12844,35 +13587,37 @@ async function fbCleanupStationHistory(st){
           delete fbHistMonthCache[`${st.deviceId}|${ym}`];
         }
         if(toDel.length){
-          addAudit("Tự dọn lịch sử AVG Firebase", `Đã xóa ${toDel.length} tháng cũ (${toDel.join(", ")}), giữ ${months.length - toDel.length} tháng mới`, st);
+          addAudit("Tự dọn lịch sử tháng Firebase", `Đã xóa ${toDel.length} tháng cũ (${toDel.join(", ")})`, st);
         }
       }
     }
   }catch(e){}
 
-  try{
-    // 2. Dọn Tầng 1 (RAW ngày > FB_RAW_KEEP_DAYS)
-    const shallowRaw = await fbRequest(`/history_raw/${st.deviceId}`, "GET", null, "shallow=true");
-    if(shallowRaw && typeof shallowRaw === "object"){
-      const cutoffDate = new Date(Date.now() - FB_RAW_KEEP_DAYS * 86400000);
-      const cutoffKey = `${cutoffDate.getFullYear()}-${String(cutoffDate.getMonth()+1).padStart(2,"0")}-${String(cutoffDate.getDate()).padStart(2,"0")}`;
-      const oldDays = Object.keys(shallowRaw).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < cutoffKey).sort();
-      for(const dk of oldDays){
-        await fbRequest(`/history_raw/${st.deviceId}/${dk}`, "DELETE");
-        delete fbRawDayCache[`${st.deviceId}|${dk}`];
+  for(const branchPath of [`/history_raw/${st.deviceId}`, `/history_1m/${st.deviceId}`]){
+    try{
+      const sh = await fbRequest(branchPath, "GET", null, "shallow=true");
+      if(sh && typeof sh === "object"){
+        const oldDays = Object.keys(sh).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < cutoffKey).sort();
+        for(const dk of oldDays){
+          await fbRequest(`${branchPath}/${dk}`, "DELETE");
+        }
+        if(oldDays.length){
+          addAudit("Tự dọn lịch sử quá hạn", `Đã xóa ${oldDays.length} ngày cũ quá ${keepDays} ngày tại ${branchPath}`, st);
+        }
       }
-      if(oldDays.length){
-        addAudit("Tự dọn lịch sử RAW Firebase", `Đã xóa ${oldDays.length} ngày RAW cũ quá ${FB_RAW_KEEP_DAYS} ngày`, st);
-      }
-    }
-  }catch(e){}
+    }catch(e){}
+  }
 }
 
 function fbLoadVisibleChartsHistory(st, force=false){
   if(!st || state.config.mode !== "firebase") return;
-  const tab = getActiveTab(st);
-  if(!tab || !Array.isArray(tab.widgets)) return;
-  const charts = tab.widgets.filter(w=>w.type==="chart");
+  const visTabs = getVisibleBoardTabs(st);
+  const charts = [];
+  visTabs.forEach(t => {
+    if(t && Array.isArray(t.widgets)){
+      t.widgets.forEach(w => { if(w && w.type === "chart") charts.push(w); });
+    }
+  });
   if(!charts.length) return;
   let maxSpec = CHART_RANGES[0];
   let maxCustomMs = null;
@@ -12929,8 +13674,7 @@ function refreshSingleChartWidget(st, w){
 window.setChartRange = function(wid, rngId){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   w.chartRange = rngId;
   saveState(false);
@@ -12949,8 +13693,7 @@ window.toggleChartPanMode = function(wid){
 window.toggleChartDataTier = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x => x.id === wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const pan = getChartPan(wid);
   pan.tier = (pan.tier === "avg") ? "auto" : "avg";
@@ -12974,8 +13717,7 @@ window.toggleChartDataTier = function(wid){
 window.stepChartTime = function(wid, dir){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const pan = getChartPan(wid);
   const spec = getChartRangeSpec(w.chartRange || "1m", w);
@@ -12999,8 +13741,7 @@ window.stepChartTime = function(wid, dir){
 window.resetChartToLive = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const pan = getChartPan(wid);
   pan.endTs = null;
@@ -13012,8 +13753,7 @@ window.resetChartToLive = function(wid){
 window.openChartCustomRangeModal = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const pan = getChartPan(wid);
   const curMs = Number(w.chartCustomMs) || (15 * 60000);
@@ -13053,8 +13793,7 @@ window.openChartCustomRangeModal = function(wid){
 window.applyChartCustomRange = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const num = Math.max(1, Number(document.getElementById("chCustNum")?.value || 15));
   const unit = document.getElementById("chCustUnit")?.value || "m";
@@ -13088,8 +13827,7 @@ window.applyChartCustomRange = function(wid){
 window.toggleChartSeries = function(wid, idx){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const list = getChartSeries(w);
   if(!list[idx]) return;
@@ -13225,8 +13963,7 @@ window.closeChartTooltip = function(wid){
   if(tt) tt.classList.add("hidden");
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(w){
     drawChartCanvas(info.station, w);
     updateChartLegendForScrub(info.station, w, null);
@@ -13254,8 +13991,7 @@ function bindChartScrubEvents(st, w){
   const getLiveStationAndWidget = () => {
     const info = getStation(activeStationId);
     if(!info) return { st, w };
-    const tab = getActiveTab(info.station);
-    const liveW = (tab && tab.widgets.find(x=>x.id===w.id)) || w;
+    const liveW = findWidgetAcrossTabs(info.station, w.id) || w;
     return { st: info.station, w: liveW };
   };
 
@@ -14627,6 +15363,7 @@ async function fbPollVisibleBranchStations(){
       }
     }catch(_){}
   }));
+  renderPcSidebar();
 }
 
 async function fbPollNextBackgroundStation(){
@@ -14783,9 +15520,9 @@ function tickClockWidgets(){
   const info = getStation(activeStationId);
   if(!info) return;
   const st = info.station;
-  const tab = getActiveTab(st);
-  const board = document.getElementById("gridBoard");
-  if(!tab || !board) return;
+  const visTabs = getVisibleBoardTabs(st);
+  const board = document.getElementById("gridBoardWrap");
+  if(!visTabs.length || !board) return;
   const ae = document.activeElement;
   const now = new Date();
   const pad2 = n => String(n).padStart(2, "0");
@@ -14793,7 +15530,9 @@ function tickClockWidgets(){
   const daysLoc = (LANG_META[getAppLang()] || LANG_META.vi).days;
   const dateStr = `${daysLoc[now.getDay()]}, ${pad2(now.getDate())}/${pad2(now.getMonth()+1)}/${now.getFullYear()}`;
 
-  tab.widgets.forEach(w=>{
+  const allVisWidgets = [];
+  visTabs.forEach(t => { if(t && Array.isArray(t.widgets)) allVisWidgets.push(...t.widgets); });
+  allVisWidgets.forEach(w=>{
     if(w.type !== "clock") return;
     if((w.timeMode || "realtime") !== "realtime") return;
     const card = board.querySelector(`[data-wid="${w.id}"]`);
@@ -14925,6 +15664,7 @@ window.closeModal = function(){
   openSubpageCtx = null;
   openHmiAmpeCtx = null;
   _sheetsModalState = null;
+  _storageModalDraft = null;
   stopOtaModalLivePoll();
   if(_aiConvertAbortCtrl){ try{ _aiConvertAbortCtrl.abort(); }catch(_){} _aiConvertAbortCtrl = null; }
   if(aiUiCtx) aiUiCtx.pinListFullscreen = false;
@@ -15566,6 +16306,17 @@ window.openStationMenuModal = function(stId){
       </span>
       <span class="badge ${parseGoogleSheetsInfo(st.sheetsUrl).valid?'badge-emerald':'badge-slate'}">${parseGoogleSheetsInfo(st.sheetsUrl).valid?'Đã gắn':'Gắn link'}</span>
     </button>
+    ${canEdit() ? `
+    <button type="button" class="hub-item" onclick="closeModal();openStationStorageModal('${st.id}');">
+      <span class="hub-item-left">
+        <span class="hub-ico" style="background:#FEF3C7;color:#D97706;font-size:14px;">💾</span>
+        <span>
+          <span>Cấu hình lưu lịch sử (RAW / 1m AVG)</span>
+          <span class="hub-sub">Blynk-style: chọn từng chân RAW hay TB/phút (≥3 tháng)</span>
+        </span>
+      </span>
+      <span class="badge badge-amber">${getStationStorageSummaryBadge(st)}</span>
+    </button>` : ""}
     ${canEdit() ? `
     <button type="button" class="hub-item" onclick="closeModal();openCloneStationModal('${st.id}');">
       <span class="hub-item-left">
@@ -18337,8 +19088,7 @@ window.duplicateWidget = function(wid){
 window.deleteWidget = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
-  const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = findWidgetAcrossTabs(info.station, wid);
   if(!w) return;
   const label = w.title || w.pin || w.type;
   openConfirmModal({
@@ -19293,6 +20043,10 @@ window.openSettingsModal = function(){
       ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
       ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'"
     },
+    "history_1m": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'"
+    },
     "audit_logs": {
       ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'",
       ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
@@ -20031,7 +20785,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.26 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.28 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -20238,7 +20992,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.26 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.28 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -20827,7 +21581,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.26) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.28) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -23235,7 +23989,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.26:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.28:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -24495,6 +25249,122 @@ function fmtReportDateTime(ts){
   return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
 }
 
+function buildStandardizedReportColumns(st, d){
+  const seen = new Set();
+  const cols = [];
+  const pinMetaByCode = {};
+  (d.pins || []).forEach(p => { pinMetaByCode[p.pin] = p; });
+
+  if(d.useStdSchema){
+    // Giữ nguyên bộ 16 tham số chuẩn cố định thứ tự cho TẤT CẢ các trạm (dễ gộp file/phân tích tự động)
+    KWA_STD_REPORT_COLS.forEach(std => {
+      const m = pinMetaByCode[std.pin];
+      if(!d.selectedPins.has(std.pin) && m) return;
+      seen.add(std.pin);
+      cols.push({
+        pin: std.pin,
+        label: std.label,
+        unit: std.unit,
+        storageMode: getPinStorageMode(st, std.pin),
+        isStd: true
+      });
+    });
+  }
+
+  // Thêm các chân bổ sung khác của trạm (nếu người dùng tick chọn)
+  (d.pins || []).forEach(p => {
+    if(seen.has(p.pin) || !d.selectedPins.has(p.pin)) return;
+    seen.add(p.pin);
+    cols.push({
+      pin: p.pin,
+      label: p.label,
+      unit: p.unit || "",
+      storageMode: getPinStorageMode(st, p.pin),
+      isStd: false
+    });
+  });
+
+  return cols;
+}
+
+// Tải dữ liệu lịch sử trực tiếp từ Firebase theo khoảng [tStart, tEnd] cho xuất báo cáo (hỗ trợ đủ 3 tháng!)
+async function fetchReportHistoryRange(st, tStart, tEnd, exportMode, onProgress){
+  const rawPinsMap = {};
+  const avg1mPinsMap = {};
+  const avgMonthPinsMap = {};
+
+  const days = getDayKeysForWindow(tStart, tEnd, 190);
+  const months = getMonthKeysForRange(Math.max(60000, tEnd - tStart), tEnd);
+
+  // Chạy theo từng lô song song nhỏ (BATCH=6) để không nghẽn mạng di động & cập nhật tiến độ mượt
+  const runBatched = async (items, worker, phaseLabel) => {
+    const BATCH = 6;
+    for(let i = 0; i < items.length; i += BATCH){
+      const slice = items.slice(i, i + BATCH);
+      if(typeof onProgress === "function"){
+        onProgress(`⏳ ${phaseLabel}: ${Math.min(items.length, i + slice.length)}/${items.length}...`);
+      }
+      await Promise.all(slice.map(worker));
+    }
+  };
+
+  if(exportMode === "raw"){
+    // Nếu khoảng <= 36 giờ: chỉ tải đúng các giờ cần thiết; nếu dài hơn: tải theo ngày
+    if((tEnd - tStart) <= 36 * 3600000){
+      const slots = getHourSlotsForRange(tStart, tEnd, 40);
+      await runBatched(slots, async (slot) => {
+        try{
+          const data = await fbRequest(`/history_raw/${st.deviceId}/${slot.dayKey}/${slot.hh}`, "GET", null, "", 12000);
+          parseRawNodeFlexible(data, rawPinsMap);
+        }catch(_){}
+      }, "Đang tải dữ liệu gốc (RAW theo giờ)");
+    } else {
+      await runBatched(days, async (dayKey) => {
+        try{
+          const data = await fbRequest(`/history_raw/${st.deviceId}/${dayKey}`, "GET", null, "", 18000);
+          parseRawNodeFlexible(data, rawPinsMap);
+        }catch(_){}
+      }, "Đang tải dữ liệu gốc (RAW theo ngày)");
+    }
+  }
+
+  // Luôn tải thêm Tầng 2 (1-Phút AVG) để:
+  // - Có dữ liệu 1 phút cho các chân cấu hình `avg1m` khi xuất RAW
+  // - Có đủ dữ liệu chuẩn 1 phút khi xuất ở chế độ `avg1m`
+  await runBatched(days, async (dayKey) => {
+    try{
+      const data = await fbRequest(`/history_1m/${st.deviceId}/${dayKey}`, "GET", null, "", 15000);
+      parse1mDayNodeFlexible(dayKey, data, avg1mPinsMap);
+    }catch(_){}
+  }, "Đang tải dữ liệu trung bình 1 phút");
+
+  // Tải thêm Tầng 3 (/history/{id}/{YYYY-MM}) để bù đầy đủ các ngày trước khi bật firmware v6.28
+  await runBatched(months, async (ym) => {
+    try{
+      const data = await fbRequest(`/history/${st.deviceId}/${ym}`, "GET", null, "", 15000);
+      if(data && typeof data === "object"){
+        Object.keys(data).forEach(tsKey => {
+          const tsNum = Number(tsKey);
+          if(isNaN(tsNum) || tsNum <= 0) return;
+          const tsMs = tsNum < 10000000000 ? tsNum * 1000 : tsNum;
+          const rec = data[tsKey];
+          if(!rec || typeof rec !== "object") return;
+          Object.keys(rec).forEach(pin => {
+            const nv = Number(rec[pin]);
+            if(rec[pin] !== "" && rec[pin] !== null && !isNaN(nv) && isFinite(nv)){
+              const pu = pin.toUpperCase();
+              if(!avgMonthPinsMap[pu]) avgMonthPinsMap[pu] = [];
+              avgMonthPinsMap[pu].push([tsMs, nv]);
+            }
+          });
+        });
+      }
+    }catch(_){}
+  }, "Đang kiểm tra dữ liệu tổng hợp tháng");
+
+  return { rawPinsMap, avg1mPinsMap, avgMonthPinsMap };
+}
+
 function renderStationReportModalBodyHtml(){
   const d = _stationReportDraft;
   if(!d) return "";
@@ -24507,6 +25377,7 @@ function renderStationReportModalBodyHtml(){
     return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}`;
   };
   const selectedPinCnt = d.pins.filter(x => d.selectedPins.has(x.pin)).length;
+  const isRawExport = d.exportMode === "raw";
 
   return `
     <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:11px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -24514,14 +25385,17 @@ function renderStationReportModalBodyHtml(){
         <div style="font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.name)}</div>
         <div style="font-size:10.5px;color:var(--muted);font-family:monospace;">${esc(st.deviceId)} • ${esc(info.branch.name)}</div>
       </div>
-      <span class="badge ${st.online?'badge-emerald':'badge-slate'}">${st.online?'● Online':'○ Offline'}</span>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+        ${canEdit() ? `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10px;" onclick="closeModal();openStationStorageModal('${escJs(st.id)}')">💾 Cài RAW</button>` : ""}
+        <span class="badge ${st.online?'badge-emerald':'badge-slate'}">${st.online?'● Online':'○ Offline'}</span>
+      </div>
     </div>
 
     ${renderStationSheetsQuickCardHtml(st)}
 
     <div class="rep-sec-box">
       <div class="rep-sec-head">
-        <span class="rep-sec-title">⏱ 1. Tick chọn khoảng thời gian</span>
+        <span class="rep-sec-title">⏱ 1. Chọn khoảng thời gian (lưu tối thiểu 3 tháng)</span>
       </div>
       <div class="rep-time-grid">
         ${REPORT_TIME_PRESETS.map(p => {
@@ -24544,34 +25418,56 @@ function renderStationReportModalBodyHtml(){
             <input type="datetime-local" id="repCustomEnd" value="${toDtLocal(d.customEnd)}" onchange="updateStationReportCustomTime()">
           </div>
         </div>` : ""}
+
+      <div style="margin-top:9px;">
+        <div style="font-size:10.5px;font-weight:800;color:var(--muted);">Chế độ trích xuất dữ liệu</div>
+        <div class="rep-mode-grid">
+          <button type="button" class="rep-mode-btn ${isRawExport?'active-raw':''}" onclick="setStationReportExportMode('raw')">
+            <span class="rm-t">⚡ Dữ liệu gốc (RAW)</span>
+            <span class="rm-s">Giữ nguyên từng mốc giây thực tế thiết bị quét &amp; gửi (Ampe, Áp lực)</span>
+          </button>
+          <button type="button" class="rep-mode-btn ${!isRawExport?'active-avg':''}" onclick="setStationReportExportMode('avg1m')">
+            <span class="rm-t">📊 Trung bình / phút</span>
+            <span class="rm-s">Chuẩn 1 dòng/phút (hoặc gộp 5p/15p/1h), gọn nhẹ khi xuất 1–3 tháng</span>
+          </button>
+        </div>
+      </div>
+
+      ${!isRawExport ? `
       <div class="input-group" style="margin:8px 0 0;">
-        <label style="font-size:10.5px;color:var(--muted);">Gộp mẫu dữ liệu lịch sử (nên chọn 5–15 phút khi xuất 1 tuần / 1 tháng)</label>
+        <label style="font-size:10.5px;color:var(--muted);">Độ phân giải gộp trung bình</label>
         <select id="repSampleMs" style="padding:6px 8px;font-size:11.5px;font-weight:700;" onchange="setStationReportSample(this.value)">
-          <option value="0" ${d.sampleMs===0?'selected':''}>Tất cả điểm đo (Chi tiết nhất)</option>
-          <option value="60000" ${d.sampleMs===60000?'selected':''}>Gộp trung bình mỗi 1 phút</option>
+          <option value="60000" ${d.sampleMs===60000?'selected':''}>Trung bình mỗi 1 phút (Chuẩn mặc định)</option>
           <option value="300000" ${d.sampleMs===300000?'selected':''}>Gộp trung bình mỗi 5 phút</option>
           <option value="900000" ${d.sampleMs===900000?'selected':''}>Gộp trung bình mỗi 15 phút</option>
           <option value="3600000" ${d.sampleMs===3600000?'selected':''}>Gộp trung bình mỗi 1 giờ</option>
         </select>
-      </div>
+      </div>` : `
+      <div style="font-size:10.5px;color:#B45309;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.30);border-radius:8px;padding:6px 8px;margin-top:7px;line-height:1.35;">
+        ⚡ <b>Chế độ RAW:</b> Các chân cấu hình <b>RAW</b> (Áp lực, Ampe) xuất nguyên vẹn mọi lần quét; các chân <b>1m AVG</b> xuất theo mốc từng phút. Khi xuất RAW trên 7 ngày nên chọn định dạng <b>.csv</b> để mở siêu nhanh.
+      </div>`}
     </div>
 
     <div class="rep-sec-box">
       <div class="rep-sec-head">
-        <span class="rep-sec-title">📑 2. Chọn nội dung (Sheet) trong báo cáo</span>
+        <span class="rep-sec-title">📑 2. Cấu trúc &amp; Chuẩn hóa báo cáo (KWA-RPT-v2)</span>
       </div>
       <div class="rep-check-list">
+        <label class="rep-check-row" style="background:rgba(16,185,129,.08);border-radius:8px;padding:5px 7px;margin-bottom:2px;">
+          <input type="checkbox" ${d.useStdSchema?'checked':''} onchange="toggleStationReportOpt('useStdSchema',this.checked)">
+          <span><b>Đồng bộ bộ cột chuẩn cho TẤT CẢ các trạm</b><span class="rep-check-sub">Cố định đúng 16 tham số chuẩn + Mã trạm để hệ thống tự gộp báo cáo mọi trạm không lệch cột</span></span>
+        </label>
         <label class="rep-check-row">
           <input type="checkbox" ${d.incOverview?'checked':''} onchange="toggleStationReportOpt('incOverview',this.checked)">
-          <span>Tổng quan &amp; Thống kê Min / Max / Trung bình<span class="rep-check-sub">Thông tin trạm, giá trị hiện tại và tổng hợp thống kê từng thông số</span></span>
+          <span>Tổng quan &amp; Thống kê Min / Max / Trung bình<span class="rep-check-sub">Thông tin trạm chuẩn hóa, chế độ lưu từng tham số &amp; thống kê toàn khoảng</span></span>
         </label>
         <label class="rep-check-row">
           <input type="checkbox" ${d.incHistory?'checked':''} onchange="toggleStationReportOpt('incHistory',this.checked)">
-          <span>Lịch sử cảm biến theo thời gian<span class="rep-check-sub">Bảng thời gian chi tiết cho các chân Pin được chọn bên dưới</span></span>
+          <span>Lịch sử cảm biến theo thời gian<span class="rep-check-sub">Bảng chi tiết theo chế độ RAW hoặc Trung bình/phút đã chọn</span></span>
         </label>
         <label class="rep-check-row">
           <input type="checkbox" ${d.incRuntime?'checked':''} onchange="toggleStationReportOpt('incRuntime',this.checked)">
-          <span>Giờ chạy máy bơm &amp; Bảng trang phụ<span class="rep-check-sub">Dữ liệu giờ chạy hôm nay, 24h trước và các bảng thống kê của trạm</span></span>
+          <span>Giờ chạy máy bơm &amp; Bảng trang phụ<span class="rep-check-sub">Giờ chạy hôm nay, 24h trước và bảng trang phụ theo chuẩn cột thống nhất</span></span>
         </label>
         <label class="rep-check-row">
           <input type="checkbox" ${d.incAudit?'checked':''} onchange="toggleStationReportOpt('incAudit',this.checked)">
@@ -24583,21 +25479,25 @@ function renderStationReportModalBodyHtml(){
     ${d.incHistory ? `
     <div class="rep-sec-box">
       <div class="rep-sec-head">
-        <span class="rep-sec-title">📌 3. Chân Pin trích xuất (${selectedPinCnt}/${d.pins.length})</span>
+        <span class="rep-sec-title">📌 3. Thông số trích xuất (${selectedPinCnt}/${d.pins.length})</span>
         <div class="flex gap-6">
           <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10px;" onclick="setAllStationReportPins(true)">Chọn hết</button>
           <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:10px;" onclick="setAllStationReportPins(false)">Bỏ chọn</button>
         </div>
       </div>
       <div class="rep-pin-grid">
-        ${d.pins.map(p => `
+        ${d.pins.map(p => {
+          const pm = getPinStorageMode(st, p.pin);
+          const tag = pm === "raw" ? "RAW" : (pm === "avg1m" ? "1m" : "Tắt");
+          return `
           <label class="rep-pin-item">
             <input type="checkbox" ${d.selectedPins.has(p.pin)?'checked':''} onchange="toggleStationReportPin('${escJs(p.pin)}',this.checked)">
             <span class="rep-pin-txt">
               <span class="rep-pin-name">${esc(p.label)}</span>
-              <span class="rep-pin-code">${esc(p.pin)}${p.unit ? (' • ' + esc(p.unit)) : ''}</span>
+              <span class="rep-pin-code">${tag}${p.unit ? (' • ' + esc(p.unit)) : ''}</span>
             </span>
-          </label>`).join("")}
+          </label>`;
+        }).join("")}
       </div>
     </div>` : ""}
 
@@ -24610,7 +25510,7 @@ function renderStationReportModalBodyHtml(){
         <button type="button" class="rep-fmt-btn ${d.format==='csv'?'active':''}" onclick="setStationReportFormat('csv')">📄 File CSV (.csv)</button>
       </div>
       <div id="repExportStatus" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.35;">
-        💡 File <b>.xlsx</b> chứa nhiều Sheet riêng, giữ nguyên công thức số liệu &amp; tiếng Việt chuẩn trên Excel.
+        💡 Mẫu <b>KWA-RPT-v2</b> giữ cấu trúc đồng bộ cho tất cả các trạm. Chọn <b>.csv</b> nếu xuất RAW dài ngày (&gt; 50.000 dòng).
       </div>
     </div>`;
 }
@@ -24629,10 +25529,12 @@ window.openStationReportModal = function(stId){
   const now = Date.now();
   _stationReportDraft = {
     stId: st.id,
-    rangeId: "1h",
+    rangeId: "1d",
     customStart: now - 24 * 3600000,
     customEnd: now,
-    sampleMs: 0,
+    exportMode: "avg1m",   // "raw" | "avg1m"
+    sampleMs: 60000,       // Mặc định 1 phút chuẩn
+    useStdSchema: true,    // Đồng bộ nhất quán tham số cho TẤT CẢ các trạm
     incOverview: true,
     incHistory: true,
     incRuntime: true,
@@ -24652,6 +25554,19 @@ window.openStationReportModal = function(stId){
 window.selectStationReportRange = function(rngId){
   if(!_stationReportDraft) return;
   _stationReportDraft.rangeId = rngId;
+  // Gợi ý thông minh: khung ngắn <= 1h ưu tiên RAW; khung dài >= 1 tuần gợi ý 1m AVG
+  if(rngId === "1m" || rngId === "5m" || rngId === "15m" || rngId === "1h"){
+    _stationReportDraft.exportMode = "raw";
+  }
+  refreshStationReportModal();
+};
+
+window.setStationReportExportMode = function(mode){
+  if(!_stationReportDraft) return;
+  _stationReportDraft.exportMode = (mode === "raw") ? "raw" : "avg1m";
+  if(_stationReportDraft.exportMode === "avg1m" && _stationReportDraft.sampleMs < 60000){
+    _stationReportDraft.sampleMs = 60000;
+  }
   refreshStationReportModal();
 };
 
@@ -24671,7 +25586,7 @@ window.updateStationReportCustomTime = function(){
 
 window.setStationReportSample = function(val){
   if(!_stationReportDraft) return;
-  _stationReportDraft.sampleMs = Math.max(0, Number(val) || 0);
+  _stationReportDraft.sampleMs = Math.max(60000, Number(val) || 60000);
 };
 
 window.toggleStationReportOpt = function(key, checked){
@@ -24684,11 +25599,7 @@ window.toggleStationReportPin = function(pin, checked){
   if(!_stationReportDraft) return;
   if(checked) _stationReportDraft.selectedPins.add(pin);
   else _stationReportDraft.selectedPins.delete(pin);
-  const titleEl = document.querySelector("#stationReportModalBody .rep-sec-box:nth-of-type(3) .rep-sec-title");
-  if(titleEl){
-    const cnt = _stationReportDraft.pins.filter(x => _stationReportDraft.selectedPins.has(x.pin)).length;
-    titleEl.textContent = `📌 3. Chân Pin trích xuất (${cnt}/${_stationReportDraft.pins.length})`;
-  }
+  refreshStationReportModal();
 };
 
 window.setAllStationReportPins = function(selectAll){
@@ -24723,9 +25634,9 @@ window.executeStationReportExport = async function(){
     if(!tStart || !tEnd || tEnd <= tStart){
       return showToast("Khoảng thời gian tùy chọn không hợp lệ (Đến phải lớn hơn Từ)!");
     }
-    rangeLabel = `${fmtReportDateTime(tStart)} đến ${fmtReportDateTime(tEnd)}`;
+    rangeLabel = `${fmtReportDateTime(tStart)} → ${fmtReportDateTime(tEnd)}`;
   } else {
-    const preset = REPORT_TIME_PRESETS.find(p => p.id === d.rangeId) || REPORT_TIME_PRESETS[3];
+    const preset = REPORT_TIME_PRESETS.find(p => p.id === d.rangeId) || REPORT_TIME_PRESETS[5];
     tEnd = Date.now();
     tStart = tEnd - preset.ms;
     rangeLabel = `${preset.label} gần nhất (${fmtReportDateTime(tStart)} → ${fmtReportDateTime(tEnd)})`;
@@ -24733,23 +25644,21 @@ window.executeStationReportExport = async function(){
 
   const btn = document.getElementById("btnRunStationReport");
   const stEl = document.getElementById("repExportStatus");
-  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang tải dữ liệu...'; }
-  if(stEl) stEl.textContent = "⏳ Đang đồng bộ dữ liệu lịch sử & cảm biến từ Firebase...";
+  const setStatusTxt = (txt) => { if(stEl) stEl.textContent = txt; };
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang tải...'; }
+  setStatusTxt("⏳ Đang đồng bộ dữ liệu lịch sử & cảm biến từ Firebase...");
 
   try{
+    let fetched = { rawPinsMap: {}, avg1mPinsMap: {}, avgMonthPinsMap: {} };
     if(state.config.mode === "firebase" && !isPhoneOffline()){
-      const spanMs = Math.max(60000, tEnd - tStart);
-      const jobs = [];
-      if(d.incHistory || d.incOverview){
-        jobs.push(fbLoadStationHistory(st, d.rangeId === "custom" ? "custom" : d.rangeId, true, tEnd, spanMs).catch(()=>null));
-      }
+      const sideJobs = [];
       if(d.incAudit && canEdit()){
-        jobs.push(fbPullAuditLogs(true).catch(()=>null));
+        sideJobs.push(fbPullAuditLogs(true).catch(()=>null));
       }
       if(activeStationId === st.id){
-        jobs.push(fbPollActiveStation(true).catch(()=>null));
+        sideJobs.push(fbPollActiveStation(true).catch(()=>null));
       } else {
-        jobs.push(fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 5000).then(live => {
+        sideJobs.push(fbRequest(`/devices/${st.deviceId}`, "GET", null, "", 5000).then(live => {
           if(live && typeof live === "object"){
             if(live.sensors && typeof live.sensors === "object"){
               Object.keys(live.sensors).forEach(k => { if(k.toUpperCase() !== "V10") st.pins[k] = live.sensors[k]; });
@@ -24761,34 +25670,69 @@ window.executeStationReportExport = async function(){
           }
         }).catch(()=>null));
       }
-      await Promise.all(jobs);
+      if(d.incHistory || d.incOverview){
+        fetched = await fetchReportHistoryRange(st, tStart, tEnd, d.exportMode, setStatusTxt);
+      }
+      await Promise.all(sideJobs);
     }
 
-    const chosenPins = d.pins.filter(p => d.selectedPins.has(p.pin));
-    // Tính chuỗi thời gian đã gộp theo mốc thời gian + thống kê Min/Max/Avg từng chân
+    setStatusTxt("⚙ Đang tổng hợp bảng chuẩn hóa KWA-RPT-v2...");
+    const reportCols = buildStandardizedReportColumns(st, d);
+    const isRawMode = d.exportMode === "raw";
+    const bucketSize = isRawMode ? 1000 : Math.max(60000, d.sampleMs || 60000);
+    const modeLabelShort = isRawMode ? "RAW" : (bucketSize === 60000 ? "TB 1 phút" : `TB ${Math.round(bucketSize/60000)} phút`);
+    const modeLabelFull = isRawMode ? "Dữ liệu gốc (RAW mỗi lần thiết bị gửi)" : `Trung bình chuẩn (${modeLabelShort})`;
+
     const pinStats = {};
-    const bucketSize = d.sampleMs > 0 ? d.sampleMs : 2000; // Gộp điểm trong 2 giây nếu chọn Chi tiết để cùng 1 nhịp đo nằm chung 1 dòng
     const timeBuckets = new Map();
 
-    chosenPins.forEach(pObj => {
-      const avgArr = (st.history && Array.isArray(st.history[pObj.pin])) ? normalizeHistPoints(st.history[pObj.pin]) : [];
-      const t1Arr = (shouldUseRawTierForWindow(tEnd - tStart, tEnd, "auto") && st.rawHistory && Array.isArray(st.rawHistory[pObj.pin])) ? st.rawHistory[pObj.pin] : null;
-      const rawArr = (t1Arr && t1Arr.length) ? mergeRawAndAvgPoints(avgArr, t1Arr, tStart, tEnd) : avgArr;
-      const inRange = rawArr.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
+    reportCols.forEach(col => {
+      const pCode = col.pin;
+      const pinMode = col.storageMode;
+      const mergedMap = new Map();
+
+      const addPts = (arr) => {
+        if(!Array.isArray(arr)) return;
+        for(let i = 0; i < arr.length; i++){
+          const pt = arr[i];
+          if(pt && pt.length >= 2 && pt[0] >= tStart && pt[0] <= tEnd + 2000){
+            mergedMap.set(pt[0], pt[1]);
+          }
+        }
+      };
+
+      // Thứ tự ưu tiên nguồn dữ liệu (ghi sau thắng ghi trước):
+      // Tầng 3 (10p tháng) -> Tầng 2 (1-phút AVG) -> RAM live -> Tầng 1 (RAW gốc nếu xuất RAW & chân bật RAW)
+      addPts(fetched.avgMonthPinsMap[pCode]);
+      addPts(fetched.avg1mPinsMap[pCode]);
+      if(st.history && Array.isArray(st.history[pCode])) addPts(normalizeHistPoints(st.history[pCode]));
+      if(isRawMode){
+        addPts(fetched.rawPinsMap[pCode]);
+        if(st.rawHistory && Array.isArray(st.rawHistory[pCode])) addPts(st.rawHistory[pCode]);
+      }
+
+      const inRange = Array.from(mergedMap.entries()).sort((a, b) => a[0] - b[0]);
       if(inRange.length){
         let minV = Infinity, maxV = -Infinity, sumV = 0;
-        inRange.forEach(pt => {
-          const ts = pt[0], val = pt[1];
+        for(let i = 0; i < inRange.length; i++){
+          const ts = inRange[i][0], val = inRange[i][1];
           if(val < minV) minV = val;
           if(val > maxV) maxV = val;
           sumV += val;
-          const bKey = Math.floor(ts / bucketSize) * bucketSize;
+          const bKey = isRawMode ? Math.floor(ts / 1000) * 1000 : Math.floor(ts / bucketSize) * bucketSize;
           let rowMap = timeBuckets.get(bKey);
-          if(!rowMap){ rowMap = { ts: d.sampleMs > 0 ? bKey : ts, sums: {}, cnts: {} }; timeBuckets.set(bKey, rowMap); }
-          rowMap.sums[pObj.pin] = (rowMap.sums[pObj.pin] || 0) + val;
-          rowMap.cnts[pObj.pin] = (rowMap.cnts[pObj.pin] || 0) + 1;
-        });
-        pinStats[pObj.pin] = {
+          if(!rowMap){
+            rowMap = { ts: bKey, vals: {}, sums: {}, cnts: {} };
+            timeBuckets.set(bKey, rowMap);
+          }
+          if(isRawMode){
+            rowMap.vals[pCode] = Number(val.toFixed(2));
+          } else {
+            rowMap.sums[pCode] = (rowMap.sums[pCode] || 0) + val;
+            rowMap.cnts[pCode] = (rowMap.cnts[pCode] || 0) + 1;
+          }
+        }
+        pinStats[pCode] = {
           count: inRange.length,
           min: Number(minV.toFixed(2)),
           max: Number(maxV.toFixed(2)),
@@ -24796,108 +25740,122 @@ window.executeStationReportExport = async function(){
           last: Number(inRange[inRange.length - 1][1].toFixed(2))
         };
       } else {
-        const curRaw = st.pins ? st.pins[pObj.pin] : undefined;
+        const curRaw = st.pins ? st.pins[pCode] : undefined;
         const curNum = (curRaw !== undefined && curRaw !== null && curRaw !== "" && !isNaN(Number(curRaw))) ? Number(Number(curRaw).toFixed(2)) : null;
-        pinStats[pObj.pin] = { count: 0, min: curNum, max: curNum, avg: curNum, last: curNum };
+        pinStats[pCode] = { count: 0, min: curNum, max: curNum, avg: curNum, last: curNum };
       }
     });
 
     const sortedBuckets = Array.from(timeBuckets.entries()).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+    // Tự chuyển sang CSV an toàn nếu RAW quá lớn (> 55.000 dòng) tránh tràn RAM trình duyệt khi đóng gói XML .xlsx
+    let effFormat = d.format;
+    if(effFormat === "xlsx" && sortedBuckets.length > 55000){
+      effFormat = "csv";
+      showToast(`⚡ Có ${sortedBuckets.length.toLocaleString("vi-VN")} dòng RAW — tự xuất định dạng CSV để mở siêu nhanh & không tràn bộ nhớ!`);
+    }
+
     const sheets = [];
 
-    // SHEET 1: TỔNG QUAN & THỐNG KÊ
+    // SHEET 1: TỔNG QUAN & THỐNG KÊ (ĐỒNG BỘ CHUẨN KWA-RPT-v2 CHO MỌI TRẠM)
     if(d.incOverview){
       const rows = [
         { style: 2, cells: [`BÁO CÁO TỔNG HỢP TRẠM — ${st.name.toUpperCase()}`] },
-        { style: 0, cells: ["Chi nhánh", info.branch.name, "Mã thiết bị", st.deviceId] },
-        { style: 0, cells: ["Khoảng thời gian", rangeLabel, "Thời điểm xuất", fmtReportDateTime(Date.now())] },
+        { style: 0, cells: ["Mã trạm (Device ID)", st.deviceId, "Tên trạm", st.name] },
+        { style: 0, cells: ["Chi nhánh", info.branch.name, "Phiên bản mẫu", "KWA-RPT-v2"] },
+        { style: 0, cells: ["Chế độ trích xuất", modeLabelFull, "Thời điểm xuất", fmtReportDateTime(Date.now())] },
+        { style: 0, cells: ["Khoảng thời gian", rangeLabel, "Thời hạn lưu trạm", `${getStationRetentionDays(st)} ngày`] },
         { style: 0, cells: ["Trạng thái kết nối", st.online ? "Online" : "Offline", "Firmware", st.fwVer ? ("v" + normalizeFwVer(st.fwVer)) : "--"] },
         { style: 0, cells: ["Tín hiệu WiFi (RSSI)", st.rssi != null ? `${st.rssi} dBm` : "--", "Người xuất", currentUser ? currentUser.name : "--"] },
         { style: 0, cells: [] },
-        { style: 3, cells: ["THỐNG KÊ CẢM BIẾN TRONG KHOẢNG THỜI GIAN ĐÃ CHỌN"] },
-        { style: 1, cells: ["Tên thông số", "Đơn vị", "Hiện tại", "Thấp nhất (Min)", "Cao nhất (Max)", "Trung bình", "Số mẫu"] }
+        { style: 3, cells: ["THỐNG KÊ THAM SỐ CHUẨN TRONG KHOẢNG THỜI GIAN ĐÃ CHỌN"] },
+        { style: 1, cells: ["Tên thông số", "Chế độ lưu", "Đơn vị", "Hiện tại", "Thấp nhất (Min)", "Cao nhất (Max)", "Trung bình", "Số mẫu"] }
       ];
-      const overviewPins = chosenPins.length ? chosenPins : d.pins;
-      overviewPins.forEach(pObj => {
-        const s = pinStats[pObj.pin] || { count: 0, min: null, max: null, avg: null, last: null };
-        const rawLive = st.pins ? st.pins[pObj.pin] : undefined;
+      reportCols.forEach(col => {
+        const s = pinStats[col.pin] || { count: 0, min: null, max: null, avg: null, last: null };
+        const rawLive = st.pins ? st.pins[col.pin] : undefined;
         const curV = (rawLive !== undefined && rawLive !== null && rawLive !== "" && !isNaN(Number(rawLive))) ? Number(Number(rawLive).toFixed(2)) : (s.last != null ? s.last : "");
+        const modeTxt = col.storageMode === "raw" ? "RAW" : (col.storageMode === "avg1m" ? "TB 1 phút" : "Tắt");
         rows.push({
           style: 4,
-          cells: [pObj.label, pObj.unit || "", curV, s.min != null ? s.min : "", s.max != null ? s.max : "", s.avg != null ? s.avg : "", s.count]
+          cells: [col.label, modeTxt, col.unit || "", curV, s.min != null ? s.min : "", s.max != null ? s.max : "", s.avg != null ? s.avg : "", s.count]
         });
       });
       sheets.push({ name: "Tong_quan", rows, freezeRow: 0 });
     }
 
-    // SHEET 2: LỊCH SỬ CẢM BIẾN THEO THỜI GIAN
+    // SHEET 2: LỊCH SỬ CẢM BIẾN (ĐỒNG BỘ CỘT CHUẨN TOÀN HỆ THỐNG)
     if(d.incHistory){
-      const hdr = ["Thời gian", ...chosenPins.map(p => p.unit ? `${p.label} (${p.unit})` : p.label)];
+      const hdr = [
+        "Thời gian",
+        "Mã trạm",
+        "Chế độ",
+        ...reportCols.map(c => c.unit ? `${c.label} (${c.unit})` : c.label)
+      ];
       const rows = [
-        { style: 2, cells: [`LỊCH SỬ DỮ LIỆU — ${st.name} (${rangeLabel})`] },
+        { style: 2, cells: [`LỊCH SỬ DỮ LIỆU (${modeLabelShort.toUpperCase()}) — ${st.name} (${rangeLabel})`] },
         { style: 1, cells: hdr }
       ];
       if(sortedBuckets.length){
-        sortedBuckets.forEach(bk => {
-          const vals = chosenPins.map(p => {
-            const cnt = bk.cnts[p.pin];
+        for(let i = 0; i < sortedBuckets.length; i++){
+          const bk = sortedBuckets[i];
+          const vals = reportCols.map(c => {
+            if(isRawMode){
+              return (bk.vals[c.pin] !== undefined) ? bk.vals[c.pin] : "";
+            }
+            const cnt = bk.cnts[c.pin];
             if(!cnt) return "";
-            return Number((bk.sums[p.pin] / cnt).toFixed(2));
+            return Number((bk.sums[c.pin] / cnt).toFixed(2));
           });
-          rows.push({ style: 4, cells: [fmtReportDateTime(bk.ts), ...vals] });
-        });
+          rows.push({ style: 4, cells: [fmtReportDateTime(bk.ts), st.deviceId, modeLabelShort, ...vals] });
+        }
       } else {
-        // Nếu chưa có lịch sử lịch trình trong khung giờ, ghi 1 dòng giá trị hiện tại để bảng không bị trống
-        const curRow = chosenPins.map(p => {
-          const raw = st.pins ? st.pins[p.pin] : undefined;
+        const curRow = reportCols.map(c => {
+          const raw = st.pins ? st.pins[c.pin] : undefined;
           return (raw !== undefined && raw !== null && raw !== "" && !isNaN(Number(raw))) ? Number(Number(raw).toFixed(2)) : "";
         });
-        rows.push({ style: 4, cells: [fmtReportDateTime(Date.now()) + " (Hiện tại)", ...curRow] });
+        rows.push({ style: 4, cells: [fmtReportDateTime(Date.now()) + " (Hiện tại)", st.deviceId, modeLabelShort, ...curRow] });
       }
       sheets.push({ name: "Lich_su_cam_bien", rows, freezeRow: 2 });
     }
 
-    // SHEET 3: GIỜ CHẠY MÁY BƠM & TRANG PHỤ
+    // SHEET 3: GIỜ CHẠY MÁY BƠM & TRANG PHỤ (ĐỒNG BỘ CỘT MÃ TRẠM)
     if(d.incRuntime){
       const rows = [
-        { style: 2, cells: [`THỐNG KÊ GIỜ CHẠY & BẢNG PHỤ — ${st.name}`] }
+        { style: 2, cells: [`THỐNG KÊ GIỜ CHẠY & BẢNG PHỤ — ${st.name}`] },
+        { style: 0, cells: [] },
+        { style: 1, cells: ["Mã trạm", "Thiết bị", "Hôm nay (h)", "24h trước (h)"] }
       ];
-      let addedAny = false;
+      const stdPairs = [
+        ["Giếng 1 (Cấp 1)", "V40", "V41"],
+        ["Giếng 2 (Cấp 1)", "V42", "V43"],
+        ["Bơm 1 (Cấp 2)", "V44", "V45"],
+        ["Bơm 2 (Cấp 2)", "V46", "V47"]
+      ];
+      stdPairs.forEach(([nm, p1, p2]) => {
+        const v1 = (st.pins && isValidNumPin(st.pins[p1])) ? Number(Number(st.pins[p1]).toFixed(2)) : 0;
+        const v2 = (st.pins && isValidNumPin(st.pins[p2])) ? Number(Number(st.pins[p2]).toFixed(2)) : 0;
+        rows.push({ style: 4, cells: [st.deviceId, nm, v1, v2] });
+      });
       (st.tabs || []).forEach(t => {
         (t.widgets || []).forEach(w => {
           if(w && w.type === "subpage"){
             const built = buildSubpageTableData(st, w, w.pin);
             if(built && built.table && built.table.rows && built.table.rows.length){
-              addedAny = true;
               rows.push({ style: 0, cells: [] });
               rows.push({ style: 3, cells: [w.title || built.subKey] });
               if(built.table.headers && built.table.headers.length){
-                rows.push({ style: 1, cells: built.table.headers });
+                rows.push({ style: 1, cells: ["Mã trạm", ...built.table.headers] });
               }
-              built.table.rows.forEach(r => rows.push({ style: 4, cells: r }));
+              built.table.rows.forEach(r => rows.push({ style: 4, cells: [st.deviceId, ...r] }));
             }
           }
         });
       });
-      if(!addedAny){
-        const stdPairs = [
-          ["Giếng 1 (Cấp 1)", "V40", "V41"],
-          ["Giếng 2 (Cấp 1)", "V42", "V43"],
-          ["Bơm 1 (Cấp 2)", "V44", "V45"],
-          ["Bơm 2 (Cấp 2)", "V46", "V47"]
-        ];
-        rows.push({ style: 0, cells: [] });
-        rows.push({ style: 1, cells: ["Thiết bị", "Hôm nay (h)", "24h trước (h)"] });
-        stdPairs.forEach(([nm, p1, p2]) => {
-          const v1 = (st.pins && isValidNumPin(st.pins[p1])) ? Number(Number(st.pins[p1]).toFixed(2)) : 0;
-          const v2 = (st.pins && isValidNumPin(st.pins[p2])) ? Number(Number(st.pins[p2]).toFixed(2)) : 0;
-          rows.push({ style: 4, cells: [nm, v1, v2] });
-        });
-      }
       sheets.push({ name: "Gio_chay_Thong_ke", rows, freezeRow: 0 });
     }
 
-    // SHEET 4: NHẬT KÝ THAO TÁC TRẠM
+    // SHEET 4: NHẬT KÝ THAO TÁC TRẠM (ĐỒNG BỘ CỘT MÃ TRẠM)
     if(d.incAudit){
       const stLogs = (state.auditLogs || []).filter(l => {
         if(!l) return false;
@@ -24907,14 +25865,14 @@ window.executeStationReportExport = async function(){
       });
       const rows = [
         { style: 2, cells: [`NHẬT KÝ THAO TÁC — ${st.name} (${rangeLabel})`] },
-        { style: 1, cells: ["Thời gian", "Người dùng", "Vai trò", "Hành động", "Chi tiết"] }
+        { style: 1, cells: ["Thời gian", "Mã trạm", "Người dùng", "Vai trò", "Hành động", "Chi tiết"] }
       ];
       if(stLogs.length){
         stLogs.forEach(l => {
-          rows.push({ style: 4, cells: [fmtReportDateTime(l.time), l.user || "", l.role || "", l.action || "", l.detail || ""] });
+          rows.push({ style: 4, cells: [fmtReportDateTime(l.time), st.deviceId, l.user || "", l.role || "", l.action || "", l.detail || ""] });
         });
       } else {
-        rows.push({ style: 4, cells: ["Không có thao tác nào trong khoảng thời gian đã chọn.", "", "", "", ""] });
+        rows.push({ style: 4, cells: ["Không có thao tác nào trong khoảng thời gian đã chọn.", st.deviceId, "", "", "", ""] });
       }
       sheets.push({ name: "Nhat_ky_thao_tac", rows, freezeRow: 2 });
     }
@@ -24924,10 +25882,11 @@ window.executeStationReportExport = async function(){
     const stampFile = `${nowD.getFullYear()}${p2(nowD.getMonth()+1)}${p2(nowD.getDate())}_${p2(nowD.getHours())}${p2(nowD.getMinutes())}`;
     const devSlug = slugifyDeviceId(st.deviceId || st.name) || "tram";
     const rngTag = d.rangeId === "custom" ? "tuychon" : d.rangeId;
+    const modeSlug = isRawMode ? "RAW" : (bucketSize === 60000 ? "AVG1m" : `AVG${Math.round(bucketSize/60000)}m`);
 
     let blob = null;
     let fileName = "";
-    if(d.format === "csv"){
+    if(effFormat === "csv"){
       const csvLines = [];
       const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       sheets.forEach((sh, si) => {
@@ -24939,10 +25898,10 @@ window.executeStationReportExport = async function(){
         });
       });
       blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      fileName = `KWA_BaoCao_${devSlug}_${rngTag}_${stampFile}.csv`;
+      fileName = `KWA_BaoCao_${devSlug}_${modeSlug}_${rngTag}_${stampFile}.csv`;
     } else {
       blob = buildKwaXlsxBlob(sheets);
-      fileName = `KWA_BaoCao_${devSlug}_${rngTag}_${stampFile}.xlsx`;
+      fileName = `KWA_BaoCao_${devSlug}_${modeSlug}_${rngTag}_${stampFile}.xlsx`;
     }
 
     const a = document.createElement("a");
@@ -24953,18 +25912,231 @@ window.executeStationReportExport = async function(){
     a.remove();
     setTimeout(() => { try{ URL.revokeObjectURL(a.href); }catch(_){} }, 2500);
 
-    addAudit("Xuất báo cáo tổng hợp", `${fileName} (${sheets.length} sheet, ${sortedBuckets.length} mốc lịch sử)`, st, info.branch);
-    showToast(`✅ Đã xuất ${fileName} (${sheets.length} sheet, ${sortedBuckets.length} mốc)!`);
-    if(stEl) stEl.innerHTML = `<span style="color:#059669;font-weight:800;">✅ Đã tải xong: ${esc(fileName)} (${sheets.length} sheet • ${sortedBuckets.length} dòng lịch sử)</span>`;
+    addAudit("Xuất báo cáo tổng hợp", `${fileName} (${modeLabelShort}, ${sheets.length} sheet, ${sortedBuckets.length} dòng)`, st, info.branch);
+    showToast(`✅ Đã xuất ${fileName} (${sortedBuckets.length} dòng ${modeLabelShort})!`);
+    if(stEl) stEl.innerHTML = `<span style="color:#059669;font-weight:800;">✅ Đã tải xong: ${esc(fileName)} (${modeLabelShort} • ${sortedBuckets.length.toLocaleString("vi-VN")} dòng)</span>`;
   }catch(err){
     showToast("Lỗi xuất báo cáo: " + (err && err.message ? err.message : "Không xác định"));
-    if(stEl) stEl.innerHTML = `<span style="color:#DC2626;font-weight:800;">❌ Lỗi xuất báo cáo: ${esc(err && err.message ? err.message : "Thử lại")}</span>`;
-  } finally {
-    if(btn){ btn.disabled = false; btn.textContent = "⬇ Xuất báo cáo"; }
+    if(stEl) stEl.innerHTML = `<span style="color:#DC2626;font-weight:800;">⚠ Lỗi: ${esc(err && err.message ? err.message : "Không thể xuất báo cáo")}</span>`;
+  }finally{
+    if(btn){ btn.disabled = false; btn.innerHTML = "⬇ Xuất báo cáo"; }
   }
 };
 
-/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.26) ==================== */
+/* ==================== BLYNK-STYLE PER-PIN STORAGE SETTINGS (RAW / 1m AVG / OFF) ==================== */
+let _storageModalDraft = null;
+
+function collectStorageConfigPins(st){
+  const seen = new Set();
+  const list = [];
+  const pinCat = getStationPinCatalog(st);
+  KWA_STD_REPORT_COLS.forEach(c => {
+    seen.add(c.pin);
+    list.push({ pin: c.pin, label: c.label, unit: c.unit, isStd: true });
+  });
+  collectStationReportPins(st).forEach(p => {
+    if(seen.has(p.pin)) return;
+    seen.add(p.pin);
+    const ci = pinCat[p.pin];
+    list.push({ pin: p.pin, label: (ci && ci.title) ? ci.title : p.label, unit: p.unit || (ci ? ci.unit : ""), isStd: false });
+  });
+  return list;
+}
+
+function estimateStorageMbForDays(cfgMap, days){
+  let rawCnt = 0, avgCnt = 0;
+  Object.keys(cfgMap).forEach(k => {
+    if(cfgMap[k] === "raw") rawCnt++;
+    else if(cfgMap[k] === "avg1m") avgCnt++;
+  });
+  // Packed RAW (~24k quét/ngày, ~6 byte/chân + 8 byte mốc giờ) + 1m AVG (1.440 mẫu/ngày, ~8 byte/chân)
+  const rawBytesPerDay = rawCnt > 0 ? 24000 * (8 + rawCnt * 5.2) : 0;
+  const avgBytesPerDay = (rawCnt + avgCnt) > 0 ? 1440 * (12 + (rawCnt + avgCnt) * 7.5) : 0;
+  return (((rawBytesPerDay + avgBytesPerDay) * days) / (1024 * 1024)).toFixed(1);
+}
+
+function renderStationStorageModalBodyHtml(){
+  const d = _storageModalDraft;
+  if(!d) return "";
+  const info = getStation(d.stId);
+  if(!info) return "";
+  const st = info.station;
+  let rawCnt = 0, avgCnt = 0, offCnt = 0;
+  d.pins.forEach(p => {
+    const m = d.cfg[p.pin] || "off";
+    if(m === "raw") rawCnt++;
+    else if(m === "avg1m") avgCnt++;
+    else offCnt++;
+  });
+  const estMb = estimateStorageMbForDays(d.cfg, d.retentionDays);
+
+  return `
+    <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:11px;padding:8px 10px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:900;color:var(--text);">${esc(st.name)}</div>
+        <div style="font-size:10.5px;color:var(--muted);font-family:monospace;">Đồng bộ trực tiếp xuống /devices/${esc(st.deviceId)}/storage_cfg</div>
+      </div>
+      <span class="badge badge-amber">${rawCnt} RAW</span>
+    </div>
+
+    <div class="stor-kpi-bar">
+      <div class="stor-kpi-card">
+        <div class="stor-kpi-val" style="color:#D97706;">${rawCnt}</div>
+        <div class="stor-kpi-lbl">Chân RAW thực tế</div>
+      </div>
+      <div class="stor-kpi-card">
+        <div class="stor-kpi-val" style="color:#0284C7;">${avgCnt}</div>
+        <div class="stor-kpi-lbl">Chân TB 1 phút</div>
+      </div>
+      <div class="stor-kpi-card">
+        <div class="stor-kpi-val" style="color:#059669;">~${estMb} MB</div>
+        <div class="stor-kpi-lbl">Ước tính / ${d.retentionDays} ngày</div>
+      </div>
+    </div>
+
+    <div class="input-group" style="margin-bottom:8px;">
+      <label style="font-size:11px;">Thời hạn lưu tối thiểu trên Firebase (tự xóa dữ liệu quá hạn)</label>
+      <select id="storRetDaysSel" style="padding:6px 8px;font-size:12px;font-weight:800;" onchange="setStationStorageRetention(this.value)">
+        <option value="95" ${d.retentionDays===95?'selected':''}>3 tháng (95 ngày — Khuyên dùng cho Firebase miễn phí)</option>
+        <option value="125" ${d.retentionDays===125?'selected':''}>4 tháng (125 ngày)</option>
+        <option value="185" ${d.retentionDays===185?'selected':''}>6 tháng (185 ngày)</option>
+      </select>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+      <button type="button" class="btn btn-amber btn-sm" style="padding:4px 8px;font-size:10.5px;" onclick="applyStationStoragePreset('kwaco')">⚡ Chuẩn KWACO (Áp lực + Ampe = RAW)</button>
+      <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:10.5px;" onclick="applyStationStoragePreset('all_avg1m')">📊 Tất cả 1m AVG</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:10.5px;" onclick="applyStationStoragePreset('all_raw')">🔥 Tất cả RAW</button>
+    </div>
+
+    <div class="stor-list">
+      ${d.pins.map(p => {
+        const mode = d.cfg[p.pin] || "off";
+        return `
+        <div class="stor-row">
+          <div class="stor-pin-info">
+            <div class="stor-pin-title">${esc(p.label)}${p.unit ? ` <span style="font-weight:600;color:var(--muted);">(${esc(p.unit)})</span>` : ""}</div>
+            <div class="stor-pin-sub">${esc(p.pin)}${p.isStd ? " • Chuẩn báo cáo" : ""}</div>
+          </div>
+          <div class="stor-seg">
+            <button type="button" class="stor-seg-btn ${mode==='raw'?'active-raw':''}" onclick="setStationPinStorageMode('${escJs(p.pin)}','raw')">RAW</button>
+            <button type="button" class="stor-seg-btn ${mode==='avg1m'?'active-avg1m':''}" onclick="setStationPinStorageMode('${escJs(p.pin)}','avg1m')">1m AVG</button>
+            <button type="button" class="stor-seg-btn ${mode==='off'?'active-off':''}" onclick="setStationPinStorageMode('${escJs(p.pin)}','off')">Tắt</button>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div style="font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.4;">
+      • <b>RAW:</b> ESP8266 lưu nguyên vẹn giá trị mỗi khi quét &amp; gửi lên web (nén lô 12s vào <code>/history_raw</code>, giữ ≥ 3 tháng) và đồng thời tự sinh bản TB 1 phút.<br>
+      • <b>1m AVG:</b> ESP8266 tính trung bình chuẩn mỗi phút vào <code>/history_1m</code> (giữ ≥ 3 tháng).<br>
+      • <b>Tắt:</b> Chỉ hiển thị giá trị tức thời, không lưu lịch sử.
+    </div>`;
+}
+
+function refreshStationStorageModal(){
+  const body = document.getElementById("stationStorageModalBody");
+  if(!body) return;
+  body.innerHTML = renderStationStorageModalBodyHtml();
+}
+
+window.openStationStorageModal = function(stId){
+  if(!canEdit() || isMember()) return showToast("Tài khoản Member không có quyền sửa cấu hình lưu trữ.");
+  const info = getStation(stId);
+  if(!info) return;
+  const st = info.station;
+  const pins = collectStorageConfigPins(st);
+  const cfg = getStationStorageCfg(st);
+  pins.forEach(p => { if(!cfg[p.pin]) cfg[p.pin] = getDefaultPinStorageMode(p.pin); });
+  _storageModalDraft = {
+    stId: st.id,
+    retentionDays: getStationRetentionDays(st),
+    pins,
+    cfg
+  };
+  showModal(`💾 Cấu hình lưu lịch sử (RAW / 1m AVG)`, `
+    <div id="stationStorageModalBody">${renderStationStorageModalBodyHtml()}</div>
+  `, `
+    <button type="button" class="btn btn-outline btn-sm" onclick="applyStationStorageToAllStations()" title="Áp dụng cấu hình RAW / 1m AVG này cho toàn bộ các trạm để đồng bộ hệ thống">Áp dụng tất cả trạm</button>
+    <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+    <button type="button" class="btn btn-emerald" onclick="saveStationStorageConfig()">💾 Lưu &amp; Đồng bộ ESP</button>
+  `);
+};
+
+window.setStationStorageRetention = function(val){
+  if(!_storageModalDraft) return;
+  const n = Number(val);
+  _storageModalDraft.retentionDays = (!isNaN(n) && n >= 90) ? Math.round(n) : 95;
+  refreshStationStorageModal();
+};
+
+window.setStationPinStorageMode = function(pin, mode){
+  if(!_storageModalDraft) return;
+  _storageModalDraft.cfg[pin] = mode;
+  refreshStationStorageModal();
+};
+
+window.applyStationStoragePreset = function(preset){
+  if(!_storageModalDraft) return;
+  _storageModalDraft.pins.forEach(p => {
+    if(preset === "kwaco"){
+      _storageModalDraft.cfg[p.pin] = getDefaultPinStorageMode(p.pin);
+    } else if(preset === "all_avg1m"){
+      _storageModalDraft.cfg[p.pin] = "avg1m";
+    } else if(preset === "all_raw"){
+      _storageModalDraft.cfg[p.pin] = "raw";
+    }
+  });
+  refreshStationStorageModal();
+};
+
+async function pushStorageCfgToDevice(st){
+  if(!st || state.config.mode !== "firebase" || isPhoneOffline()) return false;
+  const payload = Object.assign({}, getStationStorageCfg(st), {
+    _retDays: getStationRetentionDays(st),
+    _updatedAt: Date.now()
+  });
+  try{
+    await fbRequest(`/devices/${st.deviceId}/storage_cfg`, "PUT", payload, "", 6000);
+    return true;
+  }catch(_){
+    return false;
+  }
+}
+
+window.saveStationStorageConfig = async function(){
+  if(!_storageModalDraft) return;
+  const info = getStation(_storageModalDraft.stId);
+  if(!info) return;
+  const st = info.station;
+  st.storageCfg = Object.assign({}, _storageModalDraft.cfg);
+  st.retentionDays = _storageModalDraft.retentionDays;
+  addAudit("Cấu hình lưu lịch sử", `${st.name}: ${getStationStorageSummaryBadge(st)}, giữ ${st.retentionDays} ngày`, st, info.branch);
+  saveState(true);
+  const okDev = await pushStorageCfgToDevice(st);
+  closeModal();
+  showToast(okDev
+    ? `✅ Đã lưu & gửi cấu hình RAW/1m AVG xuống ${st.name}!`
+    : `✅ Đã lưu cấu hình cho ${st.name} (sẽ tự đồng bộ khi có mạng).`);
+};
+
+window.applyStationStorageToAllStations = async function(){
+  if(!_storageModalDraft) return;
+  const cfgCopy = Object.assign({}, _storageModalDraft.cfg);
+  const retDays = _storageModalDraft.retentionDays;
+  const list = allStations();
+  list.forEach(item => {
+    item.station.storageCfg = Object.assign({}, cfgCopy);
+    item.station.retentionDays = retDays;
+  });
+  saveState(true);
+  await Promise.all(list.map(item => pushStorageCfgToDevice(item.station)));
+  addAudit("Đồng bộ cấu hình RAW toàn hệ thống", `Áp dụng cho ${list.length} trạm (${retDays} ngày)`);
+  closeModal();
+  showToast(`✅ Đã đồng bộ cấu hình RAW / 1m AVG cho tất cả ${list.length} trạm!`);
+};
+
+/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.28) ==================== */
 let _sheetsModalState = null;
 
 function parseGoogleSheetsInfo(rawUrl){
@@ -25300,8 +26472,9 @@ window.addEventListener("resize", ()=>{
     lastWinWidth = window.innerWidth;
     clearTimeout(resizeRenderTimer);
     resizeRenderTimer = setTimeout(()=>{
-      if(activeStationId && !editMode && !isInteractingWithBoard()) renderGridBoard();
-      else if(!activeStationId){ const sg = document.getElementById('stationGrid'); if(sg && sg.classList.contains('home-free-grid') && !isDraggingHomeCardNow) renderHomeView(false); else fitAllStationCards(); }
+      renderPcSidebar(true);
+      if(activeStationId && !editMode && !isInteractingWithBoard()) renderStationView();
+      else if(!activeStationId && !isDraggingHomeCardNow) renderHomeView(false);
       if(document.getElementById("edStCardPreview")) window.refreshEdStCardPreview();
     }, 150);
   }

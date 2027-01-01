@@ -11,9 +11,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>KWA IoT Studio — Quản Lý Trạm Cấp Nước</title>
-<link rel="manifest" href="manifest.json?v=623">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=623">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=623">
+<link rel="manifest" href="manifest.json?v=626">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=626">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=626">
 <style>
 :root{
   --bg:#EEF4FA; --bg-grad:radial-gradient(circle at 12% 0%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 88% 12%,rgba(99,102,241,.09),transparent 38%);
@@ -448,7 +448,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .grid-board.editing .w-card.w-no-title > .w-body{padding:2px;}
 
 /* ===== WIDGET STYLES ===== */
-/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.23) */
+/* Switch / Pump & Tactile Rocker Styles — Zero-Clipping & Auto-Scaled Title Priority (v6.26) */
 .sw-card-btn{width:100%;height:100%;min-width:0;min-height:0;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:13px;border:1.5px solid var(--border);background:var(--w-card-bg);color:var(--text);box-shadow:0 2px 6px rgba(15,23,42,.05);transition:transform .12s,background-color .15s,border-color .15s,color .15s;overflow:hidden;position:relative;}
 .sw-card-btn:active{transform:scale(.975);}
 .sw-card-btn.on{background:linear-gradient(145deg,#10B981 0%,#059669 100%);color:#fff;border-color:#059669;box-shadow:0 4px 14px rgba(16,185,129,.34);}
@@ -502,7 +502,7 @@ html.theme-dark .grid-board.editing .w-card.cond-vis{border:1.5px dashed #38BDF8
 .sw-rk-pill-thumb{width:calc(var(--sw-pill-h,36px) - 8px);height:calc(var(--sw-pill-h,36px) - 8px);border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F1F5F9);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .2s cubic-bezier(.2,.9,.3,1);transform:translateX(0);z-index:2;flex-shrink:0;}
 .sw-rocker-pill.on .sw-rk-pill-thumb{transform:translateX(calc(var(--sw-pill-w,72px) - var(--sw-pill-h,36px)));}
 
-/* Title Position Modes: Top / Inside / Bottom (v6.23) */
+/* Title Position Modes: Top / Inside / Bottom (v6.26) */
 .grid-board:not(.editing) .w-card.w-title-bottom{flex-direction:column-reverse;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-head{padding:2px 5px 5px;}
 .grid-board:not(.editing) .w-card.w-title-bottom .w-body{padding:5px 5px 2px;}
@@ -541,48 +541,52 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .val-unit{font-size:12px;font-weight:700;color:#64748B;margin-left:3px;}
 .val-led7{font-family:"Courier New",monospace;background:#090F1A;color:#22C55E;padding:6px 12px;border-radius:8px;border:2px solid #1E293B;font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 8px rgba(34,197,94,.7);width:100%;text-align:center;}
 
-/* Multi-Pin SuperChart — Ultra-Modern SCADA 2026 Redesign + Per-Pin Line/Column (v6.23) */
-.chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:6px;}
-.chart-range-bar{display:flex;align-items:center;gap:3px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px;border-radius:12px;background:rgba(241,245,249,.92);border:1px solid rgba(203,213,225,.75);box-shadow:inset 0 1px 2px rgba(15,23,42,.04);touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
-.chart-range-bar::-webkit-scrollbar{display:none;}
-.chart-rng-btn{flex:0 0 auto;padding:4px 10px;border-radius:9px;font-size:10px;font-weight:800;background:transparent;color:#64748B;border:1px solid transparent;text-align:center;white-space:nowrap;transition:all .16s ease;line-height:1.2;cursor:pointer;letter-spacing:.1px;}
-.chart-rng-btn:hover{color:#0F172A;}
-.chart-rng-btn.active{background:linear-gradient(135deg,#0284C7 0%,#38BDF8 100%);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 3px 10px rgba(2,132,199,.32);}
-.chart-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-shrink:0;width:100%;background:rgba(248,250,252,.94);border:1px solid rgba(226,232,240,.9);border-radius:11px;padding:3px 5px;}
-.chart-nav-btn{padding:3px 9px;border-radius:8px;font-size:10px;font-weight:800;background:#FFFFFF;color:#334155;border:1px solid rgba(203,213,225,.88);line-height:1.25;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(15,23,42,.05);}
-.chart-nav-btn:active{transform:scale(.94);background:#E0F2FE;color:#0284C7;border-color:#7DD3FC;}
-.chart-nav-btn:disabled{opacity:.32;pointer-events:none;}
-.chart-nav-btn.pan-on{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#fff;border-color:#0284C7;box-shadow:0 2px 8px rgba(2,132,199,.30);}
-.chart-nav-btn.live-btn{background:rgba(16,185,129,.12);color:#059669;border-color:rgba(16,185,129,.38);}
-.chart-nav-span{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:10px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:2px 6px;border-radius:999px;}
-.chart-nav-span.is-live-pill{color:#047857;}
-.chart-nav-span.past{color:#B45309;background:rgba(245,158,11,.10);}
-.chart-live-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.22);flex-shrink:0;animation:chartLivePulse 1.8s ease-in-out infinite;}
-@keyframes chartLivePulse{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.26);}50%{box-shadow:0 0 0 5px rgba(16,185,129,.06);}}
-.w-sm .chart-rng-btn{font-size:8.5px;padding:3px 6px;}
-.w-xs .chart-rng-btn{font-size:7.5px;padding:2px 4px;}
-.chart-cv-box{flex:1;min-height:84px;width:100%;position:relative;border-radius:14px;background:radial-gradient(120% 85% at 50% 0%,rgba(14,165,233,.07) 0%,rgba(255,255,255,.96) 58%,rgba(248,250,252,.98) 100%);border:1px solid rgba(203,213,225,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(15,23,42,.04);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+/* Multi-Pin SuperChart — Blynk-Inspired Minimalist + 60fps Offscreen Cache (v6.26) */
+.chart-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;gap:3px;}
+.chart-top-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;flex-shrink:0;width:100%;min-height:30px;padding:0 1px;}
+.chart-nav-bar{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;background:transparent;border:none;padding:0;min-width:0;max-width:44%;}
+.chart-nav-btn{padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800;background:transparent;color:#64748B;border:1px solid transparent;line-height:1.15;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background .12s,color .12s;}
+.chart-nav-btn:active{background:rgba(15,23,42,.08);color:#0F172A;}
+.chart-nav-btn:disabled{opacity:.26;pointer-events:none;}
+.chart-nav-btn.live-btn{background:rgba(16,185,129,.14);color:#059669;border-color:rgba(16,185,129,.35);font-size:9.5px;padding:2px 6px;}
+.chart-nav-btn.tier-raw{background:rgba(245,158,11,.15);color:#D97706;border-color:rgba(245,158,11,.42);font-size:8.5px;padding:1.5px 5px;letter-spacing:.2px;}
+.chart-nav-btn.tier-avg{background:rgba(14,165,233,.13);color:#0284C7;border-color:rgba(14,165,233,.36);font-size:8.5px;padding:1.5px 5px;letter-spacing:.2px;}
+.chart-nav-span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:2px 4px;border-radius:6px;min-width:0;}
+.chart-nav-span.is-live-pill{color:#059669;}
+.chart-nav-span.past{color:#B45309;background:rgba(245,158,11,.12);}
+.chart-live-dot{width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 0 2.5px rgba(16,185,129,.22);flex-shrink:0;animation:chartLivePulse 2s ease-in-out infinite;}
+@keyframes chartLivePulse{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.25);}50%{box-shadow:0 0 0 4.5px rgba(16,185,129,.06);}}
+/* Blynk-style compact stacked Legend + Live/Scrubbed Values on top-right */
+.chart-legend{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:4px 10px;padding:0;flex:1;min-width:0;}
+.chart-pill{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;padding:1px 2px;border-radius:6px;background:transparent;border:none;color:#1E293B;cursor:pointer;line-height:1.1;transition:opacity .14s;max-width:100%;text-align:right;}
+.chart-pill:active{opacity:.68;}
+.chart-pill.muted{opacity:.32;filter:grayscale(.85);}
+.chart-pill.muted .chart-pill-lbl{text-decoration:line-through;}
+.chart-pill-top{display:inline-flex;align-items:center;gap:4px;max-width:100%;}
+.chart-pill-dot{width:6.5px;height:6.5px;border-radius:50%;flex-shrink:0;}
+.chart-pill-bar{width:6px;height:8.5px;border-radius:2px 2px 1px 1px;flex-shrink:0;display:inline-block;}
+.chart-pill-lbl{color:#64748B;font-size:9.5px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78px;}
+.chart-pill-val{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px;line-height:1.15;}
+.chart-wrap.is-scrubbing .chart-pill-val{font-size:12.5px;}
+.w-sm .chart-pill-lbl{font-size:8.5px;max-width:60px;}
+.w-sm .chart-pill-val{font-size:10.5px;}
+.w-xs .chart-legend{gap:2px 6px;}
+.w-xs .chart-pill-lbl{font-size:8px;}
+.w-xs .chart-pill-val{font-size:9.5px;}
+/* Edge-to-Edge Maximized Plot Area (Zero heavy frame) */
+.chart-cv-box{flex:1;min-height:92px;width:100%;position:relative;border-radius:8px;background:transparent;border:none;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .12s;}
 .chart-cv-box canvas{width:100%;height:100%;display:block;touch-action:pan-y;}
-.chart-cv-box.chart-touch-locked{border-color:#0EA5E9!important;box-shadow:0 0 0 3px rgba(14,165,233,.25),inset 0 0 0 1px rgba(14,165,233,.28)!important;transition:border-color .12s,box-shadow .12s;}
-.chart-lock-badge{position:absolute;top:7px;left:8px;z-index:14;pointer-events:none;padding:3px 8px;border-radius:999px;background:rgba(2,132,199,.92);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1px;box-shadow:0 4px 12px rgba(2,132,199,.32);border:1px solid rgba(186,230,253,.55);display:inline-flex;align-items:center;gap:4px;}
-.chart-tooltip{position:absolute;top:7px;z-index:15;pointer-events:auto;background:rgba(10,18,34,.92);color:#fff;border-radius:12px;padding:7px 10px;font-size:10.5px;line-height:1.42;box-shadow:0 12px 30px rgba(2,6,23,.45),0 0 0 1px rgba(148,163,184,.22);min-width:134px;max-width:214px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
-.chart-tt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;border-bottom:1px solid rgba(148,163,184,.22);padding-bottom:3px;}
-.chart-tt-time{font-size:9.5px;font-weight:800;color:#7DD3FC;white-space:nowrap;font-variant-numeric:tabular-nums;}
-.chart-tt-close{background:rgba(255,255,255,.14);color:#E2E8F0;border:none;border-radius:6px;width:17px;height:17px;font-size:10px;line-height:17px;text-align:center;padding:0;cursor:pointer;flex-shrink:0;}
-.chart-tt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;}
-.chart-tt-name{display:inline-flex;align-items:center;gap:5px;color:#E2E8F0;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:108px;}
-.chart-tt-val{font-weight:900;color:#fff;font-variant-numeric:tabular-nums;}
-.chart-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:1px 1px 0;flex-shrink:0;}
-.chart-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:10px;font-size:10.5px;font-weight:800;background:#FFFFFF;border:1px solid #E2E8F0;color:#1E293B;cursor:pointer;line-height:1.15;transition:all .15s;max-width:100%;box-shadow:0 1px 4px rgba(15,23,42,.05);}
-.chart-pill:active{transform:scale(.95);}
-.chart-pill.muted{opacity:.38;filter:grayscale(.75);text-decoration:line-through;background:#F1F5F9;box-shadow:none;}
-.chart-pill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-.chart-pill-bar{width:7px;height:10px;border-radius:2.5px 2.5px 1px 1px;flex-shrink:0;display:inline-block;}
-.chart-pill-lbl{color:#475569;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px;}
-.chart-pill-val{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.1px;}
-.w-sm .chart-pill{font-size:9.5px;padding:3px 6px;gap:4px;border-radius:8px;}
-.w-xs .chart-legend{gap:3px;}
-.w-xs .chart-pill{font-size:8.5px;padding:2px 5px;}
+.chart-cv-box.chart-touch-locked{box-shadow:inset 0 0 0 1.5px rgba(16,185,129,.42);border-radius:8px;}
+.chart-lock-badge{position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:16;pointer-events:none;padding:2px 9px;border-radius:999px;background:rgba(15,23,42,.86);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1px;box-shadow:0 3px 10px rgba(15,23,42,.24);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.chart-tooltip{display:none!important;}
+/* Bottom Blynk-Style Flat Time-Range Selector */
+.chart-range-bar{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-shrink:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 0 0;border-radius:0;background:transparent;border:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+.chart-range-bar::-webkit-scrollbar{display:none;}
+.chart-rng-btn{flex:1 0 auto;min-width:28px;padding:4px 6px;border-radius:7px;font-size:10.5px;font-weight:800;background:transparent;color:#475569;border:none;text-align:center;white-space:nowrap;transition:background .14s,color .14s;line-height:1.2;cursor:pointer;letter-spacing:.1px;}
+.chart-rng-btn:active{background:rgba(15,23,42,.06);}
+.chart-rng-btn.active{background:#10B981;color:#FFFFFF;box-shadow:0 2px 7px rgba(16,185,129,.32);}
+.w-sm .chart-rng-btn{font-size:9px;padding:3px 4px;min-width:22px;}
+.w-xs .chart-rng-btn{font-size:8px;padding:2px 3px;min-width:18px;}
 .chart-color-in{width:30px;height:28px;padding:1px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer;flex-shrink:0;}
 /* Per-Pin Series Editor Card (Line vs Column Toggle) */
 .chart-ser-card{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:10px;background:#FFFFFF;border:1px solid #CBD5E1;box-shadow:0 1px 3px rgba(15,23,42,.04);}
@@ -593,19 +597,17 @@ html.theme-dark .ew-input-clear-btn{background:#1E293B;border-color:#475569;colo
 .chart-type-btn{padding:4px 7px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#475569;font-size:10.5px;font-weight:800;text-align:center;cursor:pointer;transition:all .14s;line-height:1.2;white-space:nowrap;}
 .chart-type-btn.active{background:linear-gradient(135deg,#0284C7,#0EA5E9);color:#fff;border-color:#0284C7;box-shadow:0 2px 6px rgba(2,132,199,.25);}
 /* Optional Dark SCADA Canvas mode (works in both Light & Dark app themes) */
-.chart-wrap.is-dark-canvas{background:linear-gradient(180deg,#0A1324 0%,#0E1A30 100%);border-radius:14px;padding:6px;border:1px solid #1E3252;}
-.chart-wrap.is-dark-canvas .chart-range-bar,html.theme-dark .chart-range-bar{background:#0B1526;border-color:#1E324F;box-shadow:none;}
-.chart-wrap.is-dark-canvas .chart-rng-btn,html.theme-dark .chart-rng-btn{color:#94A3B8;}
-.chart-wrap.is-dark-canvas .chart-rng-btn.active,html.theme-dark .chart-rng-btn.active{color:#fff;}
-.chart-wrap.is-dark-canvas .chart-nav-bar,html.theme-dark .chart-nav-bar{background:#0B1526;border-color:#1E324F;}
-.chart-wrap.is-dark-canvas .chart-nav-btn,html.theme-dark .chart-nav-btn{background:#16253D;color:#E2E8F0;border-color:#2B4266;}
+.chart-wrap.is-dark-canvas{background:linear-gradient(180deg,#0A1324 0%,#0E1A30 100%);border-radius:12px;padding:7px 7px 5px;border:1px solid #1E3252;}
+.chart-wrap.is-dark-canvas .chart-nav-btn,html.theme-dark .chart-nav-btn{color:#94A3B8;}
 .chart-wrap.is-dark-canvas .chart-nav-btn.live-btn,html.theme-dark .chart-nav-btn.live-btn{background:rgba(16,185,129,.18);color:#6EE7B7;border-color:rgba(52,211,153,.4);}
-.chart-wrap.is-dark-canvas .chart-nav-span,html.theme-dark .chart-nav-span{color:#E2E8F0;}
+.chart-wrap.is-dark-canvas .chart-nav-btn.tier-raw,html.theme-dark .chart-nav-btn.tier-raw{background:rgba(245,158,11,.22);color:#FCD34D;border-color:rgba(251,191,36,.45);}
+.chart-wrap.is-dark-canvas .chart-nav-btn.tier-avg,html.theme-dark .chart-nav-btn.tier-avg{background:rgba(14,165,233,.22);color:#7DD3FC;border-color:rgba(56,189,248,.42);}
+.chart-wrap.is-dark-canvas .chart-nav-span,html.theme-dark .chart-nav-span{color:#CBD5E1;}
 .chart-wrap.is-dark-canvas .chart-nav-span.is-live-pill,html.theme-dark .chart-nav-span.is-live-pill{color:#6EE7B7;}
-.chart-wrap.is-dark-canvas .chart-cv-box,html.theme-dark .chart-cv-box{background:radial-gradient(110% 80% at 50% 0%,rgba(56,189,248,.11) 0%,rgba(10,20,38,.96) 55%,rgba(6,13,26,.98) 100%);border-color:#1E3554;box-shadow:inset 0 1px 0 rgba(148,163,184,.08);}
-.chart-wrap.is-dark-canvas .chart-pill,html.theme-dark .chart-pill{background:#112036;border-color:#253C5E;color:#F1F5F9;box-shadow:none;}
-.chart-wrap.is-dark-canvas .chart-pill-lbl,html.theme-dark .chart-pill-lbl{color:#CBD5E1;}
-.chart-wrap.is-dark-canvas .chart-pill.muted,html.theme-dark .chart-pill.muted{background:#0B1424;}
+.chart-wrap.is-dark-canvas .chart-pill-lbl,html.theme-dark .chart-pill-lbl{color:#94A3B8;}
+.chart-wrap.is-dark-canvas .chart-rng-btn,html.theme-dark .chart-rng-btn{color:#94A3B8;}
+.chart-wrap.is-dark-canvas .chart-rng-btn.active,html.theme-dark .chart-rng-btn.active{background:#10B981;color:#FFFFFF;}
+.chart-wrap.is-dark-canvas .chart-lock-badge,html.theme-dark .chart-lock-badge{background:rgba(30,41,59,.94);border:1px solid rgba(148,163,184,.35);}
 html.theme-dark .chart-ser-card{background:#101E33;border-color:#263C5E;}
 html.theme-dark .chart-ser-bot{border-top-color:#223554;}
 html.theme-dark .chart-ser-mode-lbl{color:#94A3B8;}
@@ -619,7 +621,7 @@ html.theme-dark .chart-type-btn:not(.active){background:#0B1525;border-color:#33
 html.theme-dark .ew-dec-btn{background:#0B1525;border-color:#283E61;color:#E2E8F0;}
 html.theme-dark .ew-dec-btn.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-dec-btn.active small{color:#7DD3FC;}
-/* Comprehensive Station Report Export Modal (v6.23) */
+/* Comprehensive Station Report Export Modal (v6.26) */
 .rep-sec-box{background:var(--card-soft,#F8FAFC);border:1px solid var(--border,#E2E8F0);border-radius:12px;padding:10px;margin-bottom:10px;}
 .rep-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .rep-sec-title{font-size:11.5px;font-weight:900;color:var(--primary-d,#0369A1);display:inline-flex;align-items:center;gap:5px;}
@@ -649,7 +651,7 @@ html.theme-dark .rep-tick-chip,html.theme-dark .rep-check-row,html.theme-dark .r
 html.theme-dark .rep-tick-chip.active{background:rgba(2,132,199,.24);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .rep-fmt-btn.active{background:rgba(16,185,129,.22);border-color:#34D399;color:#A7F3D0;}
 html.theme-dark .rep-pin-name{color:#F1F5F9;}
-/* Google Sheets Auto-Archive Integration (v6.23) */
+/* Google Sheets Auto-Archive Integration (v6.26) */
 .modal.modal-sheets-wide{max-width:960px;height:88vh;}
 .modal.modal-sheets-full{max-width:calc(100vw - 12px)!important;width:calc(100vw - 12px)!important;height:calc(100vh - var(--safe-top) - 16px)!important;max-height:calc(100vh - var(--safe-top) - 16px)!important;}
 .sheets-card-box{background:linear-gradient(135deg,rgba(16,185,129,.09),rgba(2,132,199,.06));border:1.5px solid rgba(16,185,129,.35);border-radius:12px;padding:9px 10px;margin-bottom:10px;}
@@ -832,7 +834,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .toast-msg{overflow:hidden;white-space:normal;line-height:1.35;text-align:center;word-break:break-word;}
 .toast-act-btn{padding:5px 10px;border-radius:999px;background:#38BDF8;color:#0F172A;font-size:12px;font-weight:800;border:none;cursor:pointer;flex-shrink:0;}
 .toast-act-btn:active{background:#7DD3FC;}
-/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.23 — 100% passive, zero scroll jank) */
+/* Smart Long-Pull Ratio Pull-to-Refresh Pill (v6.26 — 100% passive, zero scroll jank) */
 .kwa-ptr-pill{position:fixed;top:calc(52px + var(--safe-top));left:50%;z-index:115;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:196px;max-width:calc(100vw - 28px);padding:7px 14px 6px;border-radius:999px;background:rgba(15,23,42,.92);color:#F8FAFC;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;transform:translate3d(-50%,-22px,0) scale(.92);transition:opacity .15s ease,transform .18s cubic-bezier(.22,.8,.36,1),background-color .16s,border-color .16s;}
 .kwa-ptr-pill.pulling{transition:none;will-change:transform,opacity;}
 .kwa-ptr-pill.show{opacity:1;}
@@ -899,7 +901,7 @@ html.theme-dark .sheets-hint-note{background:rgba(14,165,233,.10);border-color:r
 .switch-toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .switch-toggle.on::after{transform:translateX(18px);}
 
-/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.23) ===== */
+/* ===== MODERN THEME ENGINE, SEASONAL FX, DARK MODE & PER-WIDGET COLORS (v6.26) ===== */
 body{background-color:var(--bg);background-image:none;position:relative;transition:background-color .25s ease,color .2s ease;}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--bg-grad);transform:translateZ(0);}
 .topbar{background:var(--topbar-bg);color:var(--topbar-text);position:sticky;top:0;overflow:hidden;transition:background .3s ease;}
@@ -933,7 +935,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hub-group-btn.sky,.member-cfg-btn{background:var(--primary-soft);border-color:var(--primary-soft-border);color:var(--primary-d);}
 .w-icon{color:var(--primary);}
 
-/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.23) */
+/* Modern & SCADA Widget Surface Styles (card / scada / glass / bento / neumorph / flat) — GPU Optimized (v6.26) */
 .w-card{border-radius:var(--w-radius);contain:layout paint style;}
 .station-card{contain:layout paint style;}
 html.app-paused .impeller-spin,html.app-paused .tank-wave-anim,html.app-paused .beacon-on,html.app-paused .fx-item,html.app-paused .hmi-flow-anim,html.app-paused .hmi-flow-anim-rev,html.app-paused .hmi-impeller-spin,html.app-paused .hmi-wave-anim,html.app-paused .hmi-bubble-anim,html.app-paused .hmi-waterfall-anim,html.app-paused .hmi-halo-pulse{animation-play-state:paused!important;}
@@ -1232,7 +1234,7 @@ html.theme-dark .theme-sync-box.on{background:rgba(14,165,233,.16);border-color:
 /* Theme-aware Subpage button & Compact Stepper */
 .subpage-open-btn{width:100%;height:100%;color:var(--primary-d);border-color:var(--primary-soft-border);background:var(--primary-soft);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.theme-dark .subpage-open-btn{color:#E0F2FE;background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.42);}
-/* Inline Subpage Display (Table & KPI Cards — v6.23) */
+/* Inline Subpage Display (Table & KPI Cards — v6.26) */
 .sub-inline-wrap{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;}
 .sub-inline-scroll{width:100%;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;}
 .sub-inline-expand{position:absolute;top:1px;right:1px;z-index:4;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary-d);border:1px solid var(--primary-soft-border);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;opacity:.86;transition:opacity .14s,transform .12s;}
@@ -1295,7 +1297,7 @@ html.theme-dark .member-status-box{background:#17253B;border-color:#2A3D5C;}
 html.theme-dark .member-card.locked,html.theme-dark .member-status-box.locked,html.theme-dark .member-danger-box{background:rgba(153,27,27,.25);border-color:rgba(248,113,113,.45);}
 html.theme-dark .tank-chk-item{color:#E2E8F0;}
 
-/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.23) ===== */
+/* ===== AI & CODE-TO-UI SMART TAB BUILDER (v6.26) ===== */
 .ai-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .ai-layout-card{border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;background:var(--card);text-align:left;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:3px;}
 .ai-layout-card:active{transform:scale(.97);}
@@ -1342,7 +1344,7 @@ html.theme-dark .ai-tab-add-btn{background:rgba(14,165,233,.2)!important;border-
 html.theme-dark .ai-tab-chip-add,html.theme-dark .ai-pin-fs-chip.add-chip{color:#7DD3FC!important;border-color:#38BDF8!important;}
 html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#334155;color:#94A3B8;}
 
-/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.23) ===== */
+/* ===== BLYNK-STYLE CLEAN STATION CARD & MULTI-METRIC (v6.26) ===== */
 .main-content{padding:12px 10px 24px;}
 .station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start;}
 .station-card{grid-column:span 3;}
@@ -1565,7 +1567,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-blynk-item .st-blynk-val-row{max-width:100%;overflow:hidden;}
 .st-blynk-lbl,.st-blynk-num,.st-blynk-unit,.st-name{transition:font-size .08s ease;}
 .st-card-fit-wrap{width:100%;overflow:hidden;}
-/* Corner-Docking Card Layout Modes (v6.23) */
+/* Corner-Docking Card Layout Modes (v6.26) */
 .station-card.corner-tl{justify-content:flex-start;}
 .station-card.corner-tl .st-pin-slot{margin-top:0;}
 
@@ -1610,7 +1612,7 @@ html.theme-dark .ai-ctab-ico-btn:not(.active){background:#1E293B;border-color:#3
 .st-corner-btn{padding:6px 4px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:#334155;font-size:10.5px;font-weight:800;text-align:center;line-height:1.2;transition:all .14s;}
 .st-corner-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-d);box-shadow:0 0 0 2px rgba(2,132,199,.14);}
 html.theme-dark .st-corner-btn:not(.active){background:#17253B;border-color:#2A3D5C;color:#E2E8F0;}
-/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.23) */
+/* Auto-Read Code & V-Pin Naming Assistant inside Edit Widget Modal (v6.26) */
 .ew-pin-auto-box{background:linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%);border:1px solid #BAE6FD;border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-pin-auto-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .ew-pin-auto-title{font-size:11px;font-weight:800;color:#0369A1;display:inline-flex;align-items:center;gap:5px;}
@@ -1631,7 +1633,7 @@ html.theme-dark .ew-pin-auto-hint{background:#17253B;border-color:#2A3D5C;color:
 html.theme-dark .ew-pin-auto-hint.matched{background:rgba(14,165,233,.16);border-color:#38BDF8;color:#E0F2FE;}
 html.theme-dark .ew-pin-chip:not(.active){background:#17253B;border-color:#2A3D5C;color:#CBD5E1;}
 html.theme-dark .ew-pin-chip:not(.active) b{color:#38BDF8;}
-/* Widget Tab Changer inside Edit Widget Modal (v6.23) */
+/* Widget Tab Changer inside Edit Widget Modal (v6.26) */
 .ew-tab-box{background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin-bottom:12px;}
 .ew-tab-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .ew-tab-title{font-size:11px;font-weight:800;color:var(--primary-d);display:inline-flex;align-items:center;gap:5px;}
@@ -1649,7 +1651,7 @@ html.theme-dark .st-size-btn:not(.active){background:#17253B;border-color:#2A3D5
 html.theme-dark .st-size-btn:not(.active) span{color:#94A3B8;}
 html.theme-dark .st-card-preview-meta,html.theme-dark .st-size-val-badge{background:rgba(56,189,248,.18);color:#7DD3FC;}
 
-/* Dark Mode Polish (v6.23) */
+/* Dark Mode Polish (v6.26) */
 .st-home-hmi-box{width:100%;height:100%;margin-top:0;border-radius:12px;padding:4px 4px 3px;background:rgba(2,132,199,.04);border:1px solid rgba(148,163,184,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0;}
 .st-home-hmi-box .hmi-wrap{width:100%;height:100%;flex:1;min-height:0;gap:2px;}
 .st-home-hmi-box .hmi-top-meta{font-size:calc(10px * var(--hmi-fs, 1));padding:1px 3px 2px;justify-content:space-between;}
@@ -1732,7 +1734,7 @@ html.theme-dark .station-card.ind-topbar_pill.is-offline::before{background:#EF4
 html.theme-dark .st-status-chip.online{background:rgba(0,210,196,.18);color:#5EEAD4;}
 html.theme-dark .st-status-chip.offline{background:rgba(239,68,68,.2);color:#FCA5A5;}
 
-/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.23) ===== */
+/* ===== SPLASH SCREEN — MẪU 3: SMART 3D STATION (v6.26) ===== */
 body.kwa-splash-lock{overflow:hidden!important;}
 .kwa-splash{
   position:fixed;inset:0;z-index:9999;
@@ -2048,7 +2050,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.23 APK</span>
+          <span class="badge badge-sky">v6.26 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -2102,7 +2104,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.23</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.26</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -2873,7 +2875,7 @@ const DISPLAY_STYLES = {
   ]
 };
 
-/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.23) ==================== */
+/* ==================== BLYNK-SYNCED STANDARD PIN CATALOG & SEED DATA (v6.26) ==================== */
 const BLYNK_STANDARD_PIN_CATALOG = {
   V0:  { title:"Bơm Cấp 2 - 1",        unit:"",    kind:"switch" },
   V1:  { title:"Bơm Cấp 2 - 2",        unit:"",    kind:"switch" },
@@ -3291,7 +3293,7 @@ let editDraftChangeCount = 0;
 let isSwipingTabNow = false;
 let isPullRefreshingNow = false;
 let isInteractingChartNow = false;
-const CHART_HOLD_LOCK_MS = 230;
+const CHART_HOLD_LOCK_MS = 200;
 let hiddenUnlocked = false;
 let loginMode = "firebase";
 let sirenOsc = null, sirenCtx = null, sirenTimer = null;
@@ -4275,7 +4277,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.23": ["Version v6.23", "版本 v6.23", "Version v6.23"],
+  "Phiên bản v6.26": ["Version v6.26", "版本 v6.26", "Version v6.26"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -5051,6 +5053,7 @@ function clearFirebaseAuthTokens(){
 function clearFbRuntimeCaches(){
   Object.keys(espHeartbeatTrack).forEach(k => { delete espHeartbeatTrack[k]; });
   Object.keys(fbHistMonthCache).forEach(k => { delete fbHistMonthCache[k]; });
+  Object.keys(fbRawDayCache).forEach(k => { delete fbRawDayCache[k]; });
   Object.keys(fbHistCleanedDev).forEach(k => { delete fbHistCleanedDev[k]; });
   Object.keys(pendingControlLock).forEach(k => { delete pendingControlLock[k]; });
   Object.keys(otaLocalWriteMeta).forEach(k => { delete otaLocalWriteMeta[k]; });
@@ -5304,7 +5307,7 @@ async function fbPushConfig(silent=false){
     const ts = Date.now();
     state._updatedAt = ts;
     ensureAllStationsAlerts(state);
-    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "subpages" || k === "uiHidden" || k === "alertRules" || k === "telegramChatId" || k === "ota" || k === "rssi" || k === "fwVer") ? undefined : v)));
+    const cleanBranches = JSON.parse(JSON.stringify(state.branches, (k, v) => ((k === "history" || k === "rawHistory" || k === "subpages" || k === "uiHidden" || k === "alertRules" || k === "telegramChatId" || k === "ota" || k === "rssi" || k === "fwVer") ? undefined : v)));
     const appCfgPayload = {
       branches: cleanBranches,
       alertRules: [],
@@ -6105,7 +6108,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.23";
+const APP_VERSION = "6.26";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -8941,7 +8944,7 @@ window.stepStationTabBy = function(delta){
   return true;
 };
 
-/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.23) ==================== */
+/* ==================== SMOOTH HORIZONTAL SWIPE TO SWITCH TABS (v6.26) ==================== */
 (function initStationTabSwipeGesture(){
   const wrap = document.getElementById("gridBoardWrap");
   if(!wrap || wrap.dataset.tabSwipeBound === "1") return;
@@ -9144,7 +9147,7 @@ window.stepStationTabBy = function(delta){
     }
   });
 })();
-/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.23) ==================== */
+/* ==================== SMART LONG-PULL RATIO PULL-TO-REFRESH (v6.26) ==================== */
 (function initSmartPullToRefresh(){
   const appEl = document.getElementById("appView");
   if(!appEl || appEl.dataset.ptrBound === "1") return;
@@ -12003,20 +12006,22 @@ function renderWidgetInner(st, w){
     const rangeBtns = CHART_RANGES.map(r=>
       `<button type="button" class="chart-rng-btn ${curRng===r.id?'active':''}" onclick="setChartRange('${w.id}','${r.id}')">${r.label}</button>`
     ).join("");
-    const customLabel = (curRng==="custom" && w.chartCustomLabel) ? w.chartCustomLabel : "Tùy chỉnh";
-    const customBtn = `<button type="button" class="chart-rng-btn ${curRng==='custom'?'active':''}" onclick="openChartCustomRangeModal('${w.id}')">⚙ ${esc(customLabel)}</button>`;
+    const customLabel = (curRng==="custom" && w.chartCustomLabel) ? w.chartCustomLabel : "⚙";
+    const customBtn = `<button type="button" class="chart-rng-btn ${curRng==='custom'?'active':''}" onclick="openChartCustomRangeModal('${w.id}')" title="Tùy chỉnh khoảng giờ &amp; xem ngày cụ thể">${esc(customLabel)}</button>`;
     const navHtml = renderChartNavBar(w);
     const dkWrapCls = w.chartDarkCanvas ? "is-dark-canvas" : "";
     return `
-      <div class="chart-wrap ${dkWrapCls}">
-        ${w.chartHideRangeBar ? "" : `<div class="chart-range-bar">${rangeBtns}${customBtn}</div>`}
-        <div class="chart-nav-bar" id="chartNav_${w.id}">${navHtml}</div>
+      <div class="chart-wrap ${dkWrapCls}" id="chartWrap_${w.id}">
+        <div class="chart-top-head">
+          <div class="chart-nav-bar" id="chartNav_${w.id}">${navHtml}</div>
+          <div class="chart-legend">${renderChartLegendPills(st, w)}</div>
+        </div>
         <div class="chart-cv-box" id="chartBox_${w.id}" title="Chạm giữ nhẹ vào biểu đồ rồi kéo để soi/trượt thời gian • Vuốt nhanh để chuyển trang">
           <canvas id="chart_${w.id}"></canvas>
-          <div class="chart-lock-badge hidden" id="chartLock_${w.id}">✋ Đang kéo biểu đồ</div>
+          <div class="chart-lock-badge hidden" id="chartLock_${w.id}"></div>
           <div class="chart-tooltip hidden" id="chartTT_${w.id}"></div>
         </div>
-        <div class="chart-legend">${renderChartLegendPills(st, w)}</div>
+        ${w.chartHideRangeBar ? "" : `<div class="chart-range-bar">${rangeBtns}${customBtn}</div>`}
       </div>`;
   }
 
@@ -12369,21 +12374,28 @@ function renderWidgetInner(st, w){
 /* ==================== CUSTOM CANVAS CHART ENGINE (MULTI-PIN + TIME RANGES + LONG-PRESS SCRUB) ==================== */
 const CHART_COLORS = ["#0EA5E9", "#10B981", "#F59E0B", "#F43F5E", "#8B5CF6", "#06B6D4"];
 const CHART_RANGES = [
-  { id:"1m",  label:"1 phút",  ms: 60 * 1000 },
-  { id:"5m",  label:"5 phút",  ms: 5 * 60 * 1000 },
-  { id:"15m", label:"15 phút", ms: 15 * 60 * 1000 },
-  { id:"1h",  label:"1 giờ",   ms: 60 * 60 * 1000 },
-  { id:"1d",  label:"1 ngày",  ms: 24 * 60 * 60 * 1000 },
-  { id:"1w",  label:"1 tuần",  ms: 7 * 24 * 60 * 60 * 1000 },
-  { id:"1M",  label:"1 tháng", ms: 30 * 24 * 60 * 60 * 1000 },
-  { id:"6M",  label:"6 tháng", ms: 180 * 24 * 60 * 60 * 1000 }
+  { id:"1m",  label:"1p",  ms: 60 * 1000 },
+  { id:"5m",  label:"5p",  ms: 5 * 60 * 1000 },
+  { id:"15m", label:"15p", ms: 15 * 60 * 1000 },
+  { id:"1h",  label:"1h",  ms: 60 * 60 * 1000 },
+  { id:"6h",  label:"6h",  ms: 6 * 60 * 60 * 1000 },
+  { id:"12h", label:"12h", ms: 12 * 60 * 60 * 1000 },
+  { id:"1d",  label:"1d",  ms: 24 * 60 * 60 * 1000 },
+  { id:"1w",  label:"1wk", ms: 7 * 24 * 60 * 60 * 1000 },
+  { id:"1M",  label:"1Mo", ms: 30 * 24 * 60 * 60 * 1000 },
+  { id:"3M",  label:"3Mo", ms: 90 * 24 * 60 * 60 * 1000 },
+  { id:"6M",  label:"6Mo", ms: 180 * 24 * 60 * 60 * 1000 }
 ];
 const FB_HIST_MAX_MONTHS = 6;
 const FB_HIST_KEEP_MONTHS = 3;
+const FB_RAW_KEEP_DAYS = 7;                   // Tầng 1 (RAW sự kiện): giữ 7 ngày gần nhất trên Firebase
+const FB_RAW_MAX_RANGE_MS = 3 * 86400000;     // Tự động tải tầng RAW cho khung giờ <= 3 ngày
 const chartScrubState = {};
-const chartPanState = {};      // { [wid]: { endTs: null|number, mode: "scrub"|"pan" } }
-const fbHistMonthCache = {};   // Bộ nhớ đệm RAM tạm (KHÔNG ghi bộ nhớ điện thoại)
-const fbHistCleanedDev = {};   // Tự kiểm tra dọn 6 tháng mỗi phiên
+const chartPanState = {};      // { [wid]: { endTs: null|number, mode: "scrub", tier: "auto"|"avg" } }
+const chartBaseLayerCache = {}; // Offscreen 60fps cache: { [wid]: { key, canvas, ... } }
+const fbHistMonthCache = {};   // Bộ nhớ đệm Tầng 2 (AVG tháng) trong RAM
+const fbRawDayCache = {};      // Bộ nhớ đệm Tầng 1 (RAW ngày) trong RAM
+const fbHistCleanedDev = {};   // Tự kiểm tra dọn cả 2 tầng (7 ngày RAW + 6 tháng AVG) mỗi phiên
 
 function getChartRangeSpec(rngId, w=null){
   if(rngId === "custom" && w && Number(w.chartCustomMs) >= 60000){
@@ -12395,27 +12407,79 @@ function getChartRangeSpec(rngId, w=null){
 }
 
 function getChartPan(wid){
-  if(!chartPanState[wid]) chartPanState[wid] = { endTs: null, mode: "scrub" };
+  if(!chartPanState[wid]) chartPanState[wid] = { endTs: null, mode: "scrub", tier: "auto" };
   return chartPanState[wid];
+}
+
+function shouldUseRawTierForWindow(rngMs, endTs=null, tierMode="auto"){
+  if(tierMode === "avg") return false;
+  if(rngMs > FB_RAW_MAX_RANGE_MS) return false;
+  const now = Date.now();
+  const winEnd = endTs || now;
+  const rawCutoff = now - (FB_RAW_KEEP_DAYS + 1) * 86400000;
+  return winEnd >= rawCutoff;
+}
+
+function getDayKeysForRange(rngMs, endTs=null){
+  const now = Date.now();
+  const winEnd = Math.min(now, endTs || now);
+  const minAllowed = now - FB_RAW_KEEP_DAYS * 86400000;
+  const winStart = Math.max(minAllowed, winEnd - rngMs);
+  if(winEnd < minAllowed) return [];
+  const keys = [];
+  const d = new Date(winStart);
+  d.setHours(0, 0, 0, 0);
+  const endD = new Date(winEnd);
+  endD.setHours(23, 59, 59, 999);
+  while(d.getTime() <= endD.getTime()){
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    keys.push(`${y}-${m}-${day}`);
+    d.setDate(d.getDate() + 1);
+    if(keys.length >= 4) break;
+  }
+  return keys;
+}
+
+function mergeRawAndAvgPoints(avgPts, rawPts, tStart, tEnd){
+  const map = new Map();
+  if(Array.isArray(avgPts)){
+    for(let i = 0; i < avgPts.length; i++){
+      const p = avgPts[i];
+      if(p && p.length >= 2) map.set(p[0], p[1]);
+    }
+  }
+  if(Array.isArray(rawPts)){
+    for(let i = 0; i < rawPts.length; i++){
+      const p = rawPts[i];
+      if(p && p.length >= 2 && p[0] >= tStart - 60000 && p[0] <= tEnd + 5000){
+        map.set(p[0], p[1]);
+      }
+    }
+  }
+  return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
 }
 
 function renderChartNavBar(w){
   const pan = getChartPan(w.id);
   const spec = getChartRangeSpec(w.chartRange || "1m", w);
   const isPast = pan.endTs != null;
-  const isPan = pan.mode === "pan";
-  let spanHtml = `<span class="chart-live-dot"></span><span>Trực tiếp</span>`;
+  const rawEligible = shouldUseRawTierForWindow(spec.ms, pan.endTs, "auto");
+  const isRawActive = shouldUseRawTierForWindow(spec.ms, pan.endTs, pan.tier || "auto");
+  const tierBtnHtml = rawEligible
+    ? `<button type="button" class="chart-nav-btn ${isRawActive?'tier-raw':'tier-avg'}" onclick="toggleChartDataTier('${w.id}')" title="${isRawActive?'Đang dùng Tầng 1 RAW (chi tiết sự kiện 7 ngày) + AVG — Nhấn để xem chỉ AVG':'Đang xem Tầng 2 AVG (trung bình) — Nhấn để bật lại RAW'}">${isRawActive?'RAW':'AVG'}</button>`
+    : `<span class="chart-nav-btn tier-avg" style="cursor:default;opacity:.82;" title="Khung giờ dài dùng Tầng 2 AVG (3-6 tháng) siêu nhẹ">AVG</span>`;
+  let spanHtml = `<span class="chart-live-dot"></span><span>Live</span>`;
   if(isPast){
-    const tEnd = pan.endTs;
-    const tStart = tEnd - spec.ms;
-    spanHtml = `<span>${esc(fmtChartTooltipTime(tStart, spec.id))} → ${esc(fmtChartTooltipTime(tEnd, spec.id))}</span>`;
+    spanHtml = `<span>${esc(fmtChartTooltipTime(pan.endTs, spec.id))}</span>`;
   }
   return `
-    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',-1)" title="Lùi về trước">‹</button>
-    <button type="button" class="chart-nav-btn ${isPan?'pan-on':''}" onclick="toggleChartPanMode('${w.id}')" title="Chuyển giữa Kéo trượt thời gian và Soi giá trị">${isPan?'✋ Kéo':'🔍 Soi'}</button>
-    <span class="chart-nav-span ${isPast?'past':'is-live-pill'}" onclick="openChartCustomRangeModal('${w.id}')" title="Nhấn để chọn mốc giờ hoặc ngày cụ thể">${spanHtml}</span>
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',-1)" title="Lùi 1 khung giờ">‹</button>
+    <span class="chart-nav-span ${isPast?'past':'is-live-pill'}" onclick="openChartCustomRangeModal('${w.id}')" title="Chọn mốc giờ/ngày cụ thể">${spanHtml}</span>
+    ${tierBtnHtml}
     ${isPast ? `<button type="button" class="chart-nav-btn live-btn" onclick="resetChartToLive('${w.id}')" title="Quay về hiện tại">Live</button>` : ""}
-    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',1)" ${isPast?'':'disabled'} title="Tiến về sau">›</button>
+    <button type="button" class="chart-nav-btn" onclick="stepChartTime('${w.id}',1)" ${isPast?'':'disabled'} title="Tiến 1 khung giờ">›</button>
   `;
 }
 
@@ -12624,49 +12688,87 @@ function mergePinPoints(basePts, extraPts){
   return compactHistSeries(merged, Date.now());
 }
 
-// Tải lịch sử trực tiếp từ Firebase /history/{deviceId}/{YYYY-MM} (chỉ giữ tạm trong RAM, KHÔNG lưu bộ nhớ điện thoại)
+// Tải lịch sử 2 tầng từ Firebase:
+//   - Tầng 2 (AVG dài hạn 3-6 tháng): /history/{deviceId}/{YYYY-MM}
+//   - Tầng 1 (RAW sự kiện 7 ngày):    /history_raw/{deviceId}/{YYYY-MM-DD} (tự nạp cho khung giờ <= 3 ngày)
 async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, customMs=null){
   if(!st || state.config.mode !== "firebase") return;
   const spec = customMs ? { ms: customMs } : getChartRangeSpec(rngId);
   const months = getMonthKeysForRange(spec.ms, endTs);
+  const needRaw = shouldUseRawTierForWindow(spec.ms, endTs, "auto");
+  const rawDays = needRaw ? getDayKeysForRange(spec.ms, endTs) : [];
   const now = Date.now();
-  const curYM = `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,"0")}`;
+  const dNow = new Date(now);
+  const curYM = `${dNow.getFullYear()}-${String(dNow.getMonth()+1).padStart(2,"0")}`;
+  const curDay = `${curYM}-${String(dNow.getDate()).padStart(2,"0")}`;
+
+  const parseFirebaseHistoryRecords = (data) => {
+    const pinsMap = {};
+    if(data && typeof data === "object"){
+      Object.keys(data).forEach(tsKey => {
+        const tsNum = Number(tsKey);
+        if(isNaN(tsNum) || tsNum <= 0) return;
+        const tsMs = tsNum < 10000000000 ? tsNum * 1000 : tsNum;
+        const rec = data[tsKey];
+        if(!rec || typeof rec !== "object") return;
+        Object.keys(rec).forEach(pin => {
+          const val = Number(rec[pin]);
+          if(rec[pin] !== "" && rec[pin] !== null && !isNaN(val) && isFinite(val)){
+            if(!pinsMap[pin]) pinsMap[pin] = [];
+            pinsMap[pin].push([tsMs, val]);
+          }
+        });
+      });
+    }
+    return pinsMap;
+  };
 
   let anyFetched = false;
-  await Promise.all(months.map(async ym => {
-    const cKey = `${st.deviceId}|${ym}`;
-    const cached = fbHistMonthCache[cKey];
-    const ttl = (ym === curYM) ? 20000 : 120000;
-    if(!force && cached && (now - cached.fetchedAt) < ttl) return;
-    try{
-      const data = await fbRequest(`/history/${st.deviceId}/${ym}`, "GET");
-      const pinsMap = {};
-      if(data && typeof data === "object"){
-        Object.keys(data).forEach(tsKey => {
-          const tsNum = Number(tsKey);
-          if(isNaN(tsNum) || tsNum <= 0) return;
-          const tsMs = tsNum < 10000000000 ? tsNum * 1000 : tsNum;
-          const rec = data[tsKey];
-          if(!rec || typeof rec !== "object") return;
-          Object.keys(rec).forEach(pin => {
-            const val = Number(rec[pin]);
-            if(rec[pin] !== "" && rec[pin] !== null && !isNaN(val) && isFinite(val)){
-              if(!pinsMap[pin]) pinsMap[pin] = [];
-              pinsMap[pin].push([tsMs, val]);
-            }
-          });
-        });
-      }
-      fbHistMonthCache[cKey] = { fetchedAt: Date.now(), pins: pinsMap };
-      const cacheKeys = Object.keys(fbHistMonthCache);
-      if(cacheKeys.length > 18){
-        cacheKeys.sort((a,b)=>(fbHistMonthCache[a].fetchedAt||0)-(fbHistMonthCache[b].fetchedAt||0));
-        cacheKeys.slice(0, cacheKeys.length - 18).forEach(k => { delete fbHistMonthCache[k]; });
-      }
-      anyFetched = true;
-    }catch(e){}
-  }));
+  const jobs = [];
 
+  // 1) Tải Tầng 2 (AVG tháng)
+  months.forEach(ym => {
+    jobs.push((async () => {
+      const cKey = `${st.deviceId}|${ym}`;
+      const cached = fbHistMonthCache[cKey];
+      const ttl = (ym === curYM) ? 20000 : 120000;
+      if(!force && cached && (now - cached.fetchedAt) < ttl) return;
+      try{
+        const data = await fbRequest(`/history/${st.deviceId}/${ym}`, "GET");
+        fbHistMonthCache[cKey] = { fetchedAt: Date.now(), pins: parseFirebaseHistoryRecords(data) };
+        const cacheKeys = Object.keys(fbHistMonthCache);
+        if(cacheKeys.length > 18){
+          cacheKeys.sort((a,b)=>(fbHistMonthCache[a].fetchedAt||0)-(fbHistMonthCache[b].fetchedAt||0));
+          cacheKeys.slice(0, cacheKeys.length - 18).forEach(k => { delete fbHistMonthCache[k]; });
+        }
+        anyFetched = true;
+      }catch(e){}
+    })());
+  });
+
+  // 2) Tải Tầng 1 (RAW sự kiện theo ngày — chỉ cho khung giờ <= 3 ngày trong 7 ngày gần nhất)
+  rawDays.forEach(dayKey => {
+    jobs.push((async () => {
+      const rKey = `${st.deviceId}|${dayKey}`;
+      const cached = fbRawDayCache[rKey];
+      const ttl = (dayKey === curDay) ? 12000 : 180000;
+      if(!force && cached && (now - cached.fetchedAt) < ttl) return;
+      try{
+        const data = await fbRequest(`/history_raw/${st.deviceId}/${dayKey}`, "GET");
+        fbRawDayCache[rKey] = { fetchedAt: Date.now(), pins: parseFirebaseHistoryRecords(data) };
+        const rKeys = Object.keys(fbRawDayCache);
+        if(rKeys.length > 24){
+          rKeys.sort((a,b)=>(fbRawDayCache[a].fetchedAt||0)-(fbRawDayCache[b].fetchedAt||0));
+          rKeys.slice(0, rKeys.length - 24).forEach(k => { delete fbRawDayCache[k]; });
+        }
+        anyFetched = true;
+      }catch(e){}
+    })());
+  });
+
+  await Promise.all(jobs);
+
+  // Gộp Tầng 2 (AVG) vào st.history
   if(!st.history) st.history = {};
   const fbCombined = {};
   months.forEach(ym => {
@@ -12677,7 +12779,6 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
       fbCombined[pin].push(...entry.pins[pin]);
     });
   });
-
   Object.keys(fbCombined).forEach(pin => {
     const livePts = normalizeHistPoints(st.history[pin]);
     st.history[pin] = mergePinPoints(fbCombined[pin], livePts);
@@ -12686,11 +12787,34 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
     scheduleChartCacheSave();
   }
 
+  // Gộp Tầng 1 (RAW) vào st.rawHistory (giữ nguyên toàn bộ điểm sự kiện, KHÔNG nén mất đỉnh/đáy!)
+  if(rawDays.length){
+    if(!st.rawHistory || typeof st.rawHistory !== "object") st.rawHistory = {};
+    const rawCombined = {};
+    rawDays.forEach(dayKey => {
+      const entry = fbRawDayCache[`${st.deviceId}|${dayKey}`];
+      if(!entry || !entry.pins) return;
+      Object.keys(entry.pins).forEach(pin => {
+        if(!rawCombined[pin]) rawCombined[pin] = [];
+        rawCombined[pin].push(...entry.pins[pin]);
+      });
+    });
+    const minRawTs = now - (FB_RAW_KEEP_DAYS + 1) * 86400000;
+    Object.keys(rawCombined).forEach(pin => {
+      const m = new Map();
+      const prevRaw = Array.isArray(st.rawHistory[pin]) ? st.rawHistory[pin] : [];
+      prevRaw.forEach(pt => { if(pt && pt.length >= 2 && pt[0] >= minRawTs) m.set(pt[0], pt[1]); });
+      rawCombined[pin].forEach(pt => { if(pt && pt.length >= 2 && pt[0] >= minRawTs) m.set(pt[0], pt[1]); });
+      st.rawHistory[pin] = Array.from(m.entries()).sort((a, b) => a[0] - b[0]);
+    });
+  }
+
   if((anyFetched || force) && activeStationId === st.id && !editMode){
     const tab = getActiveTab(st);
     if(tab && Array.isArray(tab.widgets)){
       tab.widgets.filter(w=>w.type==="chart").forEach(w=>{
         if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
+        delete chartBaseLayerCache[w.id];
         const card = document.querySelector(`[data-wid="${w.id}"]`);
         const leg = card && card.querySelector(".chart-legend");
         if(leg) leg.innerHTML = renderChartLegendPills(st, w);
@@ -12700,24 +12824,45 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
   }
 }
 
-// Tự dọn dữ liệu Firebase dự phòng trên App (cùng quy tắc 6 tháng -> xóa 3 tháng cũ, giữ 3 tháng mới + tháng hiện tại)
+// Tự dọn dữ liệu 2 tầng trên Firebase:
+//   - Tầng 2 (/history):     > 6 tháng -> giữ 3 tháng mới + tháng hiện tại
+//   - Tầng 1 (/history_raw): > 7 ngày  -> xóa các ngày quá hạn để giữ Firebase siêu nhẹ
 async function fbCleanupStationHistory(st){
   if(!st || state.config.mode !== "firebase" || !canEdit()) return;
   if(fbHistCleanedDev[st.deviceId]) return;
+  fbHistCleanedDev[st.deviceId] = true;
   try{
+    // 1. Dọn Tầng 2 (AVG tháng)
     const shallow = await fbRequest(`/history/${st.deviceId}`, "GET", null, "shallow=true");
-    fbHistCleanedDev[st.deviceId] = true;
-    if(!shallow || typeof shallow !== "object") return;
-    const months = Object.keys(shallow).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
-    if(months.length > FB_HIST_MAX_MONTHS){
-      const keepBuckets = FB_HIST_KEEP_MONTHS + 1;
-      const toDel = months.slice(0, months.length - keepBuckets);
-      for(const ym of toDel){
-        await fbRequest(`/history/${st.deviceId}/${ym}`, "DELETE");
-        delete fbHistMonthCache[`${st.deviceId}|${ym}`];
+    if(shallow && typeof shallow === "object"){
+      const months = Object.keys(shallow).filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
+      if(months.length > FB_HIST_MAX_MONTHS){
+        const keepBuckets = FB_HIST_KEEP_MONTHS + 1;
+        const toDel = months.slice(0, months.length - keepBuckets);
+        for(const ym of toDel){
+          await fbRequest(`/history/${st.deviceId}/${ym}`, "DELETE");
+          delete fbHistMonthCache[`${st.deviceId}|${ym}`];
+        }
+        if(toDel.length){
+          addAudit("Tự dọn lịch sử AVG Firebase", `Đã xóa ${toDel.length} tháng cũ (${toDel.join(", ")}), giữ ${months.length - toDel.length} tháng mới`, st);
+        }
       }
-      if(toDel.length){
-        addAudit("Tự dọn lịch sử Firebase", `Đã xóa ${toDel.length} tháng cũ (${toDel.join(", ")}), giữ lại ${months.length - toDel.length} tháng mới`, st);
+    }
+  }catch(e){}
+
+  try{
+    // 2. Dọn Tầng 1 (RAW ngày > FB_RAW_KEEP_DAYS)
+    const shallowRaw = await fbRequest(`/history_raw/${st.deviceId}`, "GET", null, "shallow=true");
+    if(shallowRaw && typeof shallowRaw === "object"){
+      const cutoffDate = new Date(Date.now() - FB_RAW_KEEP_DAYS * 86400000);
+      const cutoffKey = `${cutoffDate.getFullYear()}-${String(cutoffDate.getMonth()+1).padStart(2,"0")}-${String(cutoffDate.getDate()).padStart(2,"0")}`;
+      const oldDays = Object.keys(shallowRaw).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < cutoffKey).sort();
+      for(const dk of oldDays){
+        await fbRequest(`/history_raw/${st.deviceId}/${dk}`, "DELETE");
+        delete fbRawDayCache[`${st.deviceId}|${dk}`];
+      }
+      if(oldDays.length){
+        addAudit("Tự dọn lịch sử RAW Firebase", `Đã xóa ${oldDays.length} ngày RAW cũ quá ${FB_RAW_KEEP_DAYS} ngày`, st);
       }
     }
   }catch(e){}
@@ -12741,20 +12886,32 @@ function fbLoadVisibleChartsHistory(st, force=false){
   fbLoadStationHistory(st, maxSpec.id, force, null, maxCustomMs);
 }
 
+function fmtChartDisplayNum(v, unit){
+  if(v === null || v === undefined || isNaN(v)) return "--";
+  const u = String(unit || "").trim().toLowerCase();
+  const isPrecise = (u === "bar" || u === "kg" || u === "mpa");
+  const absV = Math.abs(v);
+  let txt;
+  if(isPrecise) txt = v.toFixed(2);
+  else if(Number.isInteger(v) && absV >= 100) txt = String(Math.round(v));
+  else if(Math.abs(v - Math.round(v)) < 1e-6) txt = String(Math.round(v));
+  else txt = v.toFixed(1);
+  return txt + (unit ? String(unit).trim() : "");
+}
+
 function renderChartLegendPills(st, w){
   const series = getChartSeries(w);
   return series.map((s, idx)=>{
     const raw = st.pins ? st.pins[s.pin] : undefined;
     const hist = (st.history && Array.isArray(st.history[s.pin])) ? normalizeHistPoints(st.history[s.pin]) : [];
     const lastNum = hist.length ? hist[hist.length - 1][1] : ((raw !== undefined && raw !== null && raw !== "" && !isNaN(Number(raw))) ? Number(raw) : null);
-    const valTxt = lastNum != null ? (Number.isInteger(lastNum) ? String(lastNum) : lastNum.toFixed(1)) : "--";
+    const valTxt = fmtChartDisplayNum(lastNum, s.unit);
     const lbl = s.label && s.label !== s.pin ? `${s.label} (${s.pin})` : s.pin;
     const effType = resolveChartSeriesType(w, s, idx);
     const marker = effType === "bar"
       ? `<span class="chart-pill-bar" style="background:${esc(s.color)};" title="Hiển thị Cột"></span>`
       : `<span class="chart-pill-dot" style="background:${esc(s.color)};" title="Hiển thị Dòng"></span>`;
-    const pillStyle = s.enabled === false ? "" : `border-color:${hexToRgba(s.color, 0.34)};background:linear-gradient(135deg,${hexToRgba(s.color, 0.08)},${hexToRgba(s.color, 0.02)});`;
-    return `<button type="button" class="chart-pill ${s.enabled===false?'muted':''}" style="${pillStyle}" onclick="toggleChartSeries('${w.id}',${idx})" title="Nhấn để ẩn/hiện ${effType==='bar'?'cột':'dòng'} ${esc(lbl)}">${marker}<span class="chart-pill-lbl">${esc(s.label||s.pin)}</span><span class="chart-pill-val" style="color:${esc(s.color)};">${valTxt}${s.unit?' '+esc(s.unit):''}</span></button>`;
+    return `<button type="button" class="chart-pill ${s.enabled===false?'muted':''}" onclick="toggleChartSeries('${w.id}',${idx})" title="Nhấn để ẩn/hiện ${effType==='bar'?'cột':'dòng'} ${esc(lbl)}"><span class="chart-pill-top">${marker}<span class="chart-pill-lbl">${esc(s.label||s.pin)}</span></span><span class="chart-pill-val" style="color:${esc(s.color)};">${esc(valTxt)}</span></button>`;
   }).join("");
 }
 
@@ -12786,17 +12943,32 @@ window.setChartRange = function(wid, rngId){
 };
 
 window.toggleChartPanMode = function(wid){
+  showToast("Chạm giữ nhẹ vào biểu đồ rồi kéo trái/phải để xem số liệu & trượt thời gian mượt mà!");
+};
+
+window.toggleChartDataTier = function(wid){
   const info = getStation(activeStationId);
   if(!info) return;
   const tab = getActiveTab(info.station);
-  const w = tab && tab.widgets.find(x=>x.id===wid);
+  const w = tab && tab.widgets.find(x => x.id === wid);
   if(!w) return;
   const pan = getChartPan(wid);
-  pan.mode = (pan.mode === "pan") ? "scrub" : "pan";
-  if(pan.mode === "pan") window.closeChartTooltip(wid);
+  pan.tier = (pan.tier === "avg") ? "auto" : "avg";
+  delete chartBaseLayerCache[wid];
   const nav = document.getElementById("chartNav_" + wid);
-  if(nav) nav.innerHTML = renderChartNavBar(w);
-  showToast(pan.mode === "pan" ? "Chế độ Kéo: chạm giữ nhẹ vào biểu đồ rồi kéo trái/phải (vuốt nhanh để chuyển trang)" : "Chế độ Soi: chạm giữ vào biểu đồ rồi kéo để soi giá trị (vuốt nhanh để chuyển trang)");
+  if(nav){
+    const nextNav = renderChartNavBar(w);
+    nav.dataset.navHtml = nextNav;
+    nav.innerHTML = nextNav;
+  }
+  if(pan.tier === "auto" && state.config.mode === "firebase"){
+    const spec = getChartRangeSpec(w.chartRange || "1m", w);
+    fbLoadStationHistory(info.station, w.chartRange || "1m", false, pan.endTs, spec.ms);
+  }
+  drawChartCanvas(info.station, w);
+  showToast(pan.tier === "avg"
+    ? "📊 Tầng 2 (AVG): Chỉ hiển thị dữ liệu trung bình nén nhẹ"
+    : "⚡ Mô hình 2 tầng (RAW + AVG): Hiển thị chi tiết mọi biến động sự kiện");
 };
 
 window.stepChartTime = function(wid, dir){
@@ -12961,16 +13133,20 @@ function pushHistory(st, pin, v){
 function fmtChartAxisTime(ts, rngId){
   const d = new Date(ts);
   const p2 = n => String(n).padStart(2, "0");
-  if(rngId === "1m" || rngId === "5m") return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
-  if(rngId === "1h" || rngId === "1d") return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  if(rngId === "1m") return `${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+  if(rngId === "5m" || rngId === "15m" || rngId === "1h") return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  if(rngId === "6h" || rngId === "12h" || rngId === "1d") return `${p2(d.getHours())}h`;
   return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`;
 }
 
 function fmtChartTooltipTime(ts, rngId){
   const d = new Date(ts);
   const p2 = n => String(n).padStart(2, "0");
-  if(rngId === "1m" || rngId === "5m" || rngId === "15m" || rngId === "1h"){
+  if(rngId === "1m" || rngId === "5m"){
     return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+  }
+  if(rngId === "15m" || rngId === "1h" || rngId === "6h" || rngId === "12h" || rngId === "1d"){
+    return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
   }
   return `${p2(d.getDate())}/${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 }
@@ -12983,6 +13159,59 @@ function findNearestHistPoint(pts, targetTs){
     if(diff < bestDiff){ best = pts[i]; bestDiff = diff; }
   }
   return best;
+}
+
+function sampleHistAtTs(pts, targetTs, mode="line"){
+  if(!pts || !pts.length) return null;
+  if(pts.length === 1) return { ts: pts[0][0], val: pts[0][1], exact: true };
+  if(targetTs <= pts[0][0]) return { ts: pts[0][0], val: pts[0][1], exact: true };
+  const last = pts[pts.length - 1];
+  if(targetTs >= last[0]) return { ts: last[0], val: last[1], exact: true };
+  // Binary search for bracketing segment [lo, hi]
+  let lo = 0, hi = pts.length - 1;
+  while(hi - lo > 1){
+    const mid = (lo + hi) >> 1;
+    if(pts[mid][0] <= targetTs) lo = mid;
+    else hi = mid;
+  }
+  const p1 = pts[lo], p2 = pts[hi];
+  if(mode === "bar"){
+    return (targetTs - p1[0] <= p2[0] - targetTs)
+      ? { ts: p1[0], val: p1[1], exact: true }
+      : { ts: p2[0], val: p2[1], exact: true };
+  }
+  if(mode === "step"){
+    return { ts: targetTs, val: p1[1], exact: false };
+  }
+  const dt = p2[0] - p1[0];
+  const frac = dt > 0 ? Math.max(0, Math.min(1, (targetTs - p1[0]) / dt)) : 0;
+  return { ts: targetTs, val: p1[1] + (p2[1] - p1[1]) * frac, exact: false };
+}
+
+function updateChartLegendForScrub(st, w, valByPin){
+  const card = document.querySelector(`[data-wid="${w.id}"]`);
+  const wrap = document.getElementById("chartWrap_" + w.id);
+  const leg = card && card.querySelector(".chart-legend");
+  if(wrap) wrap.classList.toggle("is-scrubbing", Boolean(valByPin));
+  if(!leg) return;
+  if(!valByPin){
+    const liveHtml = renderChartLegendPills(st, w);
+    card.dataset.lsig = liveHtml;
+    leg.innerHTML = liveHtml;
+    return;
+  }
+  const pills = leg.querySelectorAll(".chart-pill");
+  const series = getChartSeries(w);
+  for(let idx = 0; idx < pills.length; idx++){
+    const s = series[idx];
+    if(!s) continue;
+    const vEl = pills[idx].querySelector(".chart-pill-val");
+    const v = valByPin[s.pin];
+    if(vEl && v !== undefined && v !== null && !isNaN(v)){
+      const nextTxt = fmtChartDisplayNum(v, s.unit);
+      if(vEl.textContent !== nextTxt) vEl.textContent = nextTxt;
+    }
+  }
 }
 
 window.closeChartTooltip = function(wid){
@@ -12998,7 +13227,10 @@ window.closeChartTooltip = function(wid){
   if(!info) return;
   const tab = getActiveTab(info.station);
   const w = tab && tab.widgets.find(x=>x.id===wid);
-  if(w) drawChartCanvas(info.station, w);
+  if(w){
+    drawChartCanvas(info.station, w);
+    updateChartLegendForScrub(info.station, w, null);
+  }
 };
 
 function bindChartScrubEvents(st, w){
@@ -13027,58 +13259,174 @@ function bindChartScrubEvents(st, w){
     return { st: info.station, w: liveW };
   };
 
-  let panDrag = null;
   let moveRafId = 0;
+  let edgeRafId = 0;
+  let edgeLastTs = 0;
+  let lastEdgeFetchAt = 0;
   let pendingClientX = 0;
+  let activePointerX = 0;
+  let isPointerHolding = false;
 
-  const showAt = (clientX, isDragging) => {
-    const prev = chartScrubState[w.id];
-    if(prev && prev.hideTimer){ clearTimeout(prev.hideTimer); }
-    chartScrubState[w.id] = { active: true, dragging: isDragging, x: getRelX(clientX), hideTimer: null };
-    const cur = getLiveStationAndWidget();
-    drawChartCanvas(cur.st, cur.w);
-  };
-
-  const startPanDrag = clientX => {
-    const cur = getLiveStationAndWidget();
-    const pan = getChartPan(w.id);
-    const spec = getChartRangeSpec(cur.w.chartRange || "1m", cur.w);
-    const rect = getBoxRect(true);
-    panDrag = {
-      startX: clientX,
-      startEndTs: pan.endTs != null ? pan.endTs : Date.now(),
-      msPerPx: spec.ms / Math.max(80, rect.width - 44),
-      spec
-    };
-  };
-
-  const movePanDrag = clientX => {
-    if(!panDrag) return;
-    const cur = getLiveStationAndWidget();
-    const pan = getChartPan(w.id);
-    const dx = clientX - panDrag.startX;
-    // Vuốt sang phải (dx > 0) = kéo lùi về quá khứ; vuốt sang trái (dx < 0) = tiến về hiện tại
-    const now = Date.now();
-    const minTs = now - 180 * 24 * 3600000;
-    const nextEnd = panDrag.startEndTs - dx * panDrag.msPerPx;
-    pan.endTs = (nextEnd >= now - 1500) ? null : Math.max(minTs, Math.round(nextEnd));
-    const nav = document.getElementById("chartNav_" + w.id);
-    if(nav){
-      const nextNav = renderChartNavBar(cur.w);
-      if(nav.dataset.navHtml !== nextNav){
-        nav.dataset.navHtml = nextNav;
-        nav.innerHTML = nextNav;
+  const setChartLockUi = (locked, badgeText="") => {
+    box.classList.toggle("chart-touch-locked", !!locked);
+    const badge = document.getElementById("chartLock_" + w.id);
+    if(badge){
+      if(locked && badgeText){
+        if(badge.textContent !== badgeText) badge.textContent = badgeText;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
       }
     }
+  };
+
+  const syncNavBarHtml = (liveW) => {
+    const nav = document.getElementById("chartNav_" + w.id);
+    if(!nav) return;
+    const nextNav = renderChartNavBar(liveW);
+    if(nav.dataset.navHtml !== nextNav){
+      nav.dataset.navHtml = nextNav;
+      nav.innerHTML = nextNav;
+    }
+  };
+
+  const fetchHistoryIfNeeded = (cur, force=false) => {
+    if(state.config.mode !== "firebase") return;
+    const now = Date.now();
+    if(!force && (now - lastEdgeFetchAt) < 1200) return;
+    lastEdgeFetchAt = now;
+    const pan = getChartPan(w.id);
+    const spec = getChartRangeSpec(cur.w.chartRange || "1m", cur.w);
+    fbLoadStationHistory(cur.st, cur.w.chartRange || "1m", false, pan.endTs, spec.ms);
+  };
+
+  const stopEdgeScroll = (doFinalFetch=false) => {
+    if(edgeRafId){
+      cancelAnimationFrame(edgeRafId);
+      edgeRafId = 0;
+    }
+    edgeLastTs = 0;
+    if(doFinalFetch){
+      const cur = getLiveStationAndWidget();
+      const pan = getChartPan(w.id);
+      if(pan.endTs != null) fetchHistoryIfNeeded(cur, true);
+    }
+  };
+
+  // Kiểm tra vị trí ngón tay/chuột có nằm trong vùng mép trái/phải để tự trượt dòng thời gian mượt 60fps
+  const calcEdgeScrollVelocity = (clientX) => {
+    const rect = getBoxRect(false);
+    const W = Math.max(160, rect.width || 300);
+    const plotL = 36;
+    const plotR = W - 12;
+    const gw = Math.max(40, plotR - plotL);
+    const relX = clientX - rect.left;
+    const zone = Math.max(28, Math.min(54, gw * 0.17));
+
+    // Mép trái -> lùi về quá khứ (dir = -1)
+    if(relX < plotL + zone){
+      const depth = Math.max(0, Math.min(1.6, (plotL + zone - relX) / zone));
+      return { dir: -1, intensity: depth };
+    }
+    // Mép phải -> tiến về hiện tại Live (dir = +1)
+    if(relX > plotR - zone){
+      const depth = Math.max(0, Math.min(1.6, (relX - (plotR - zone)) / zone));
+      return { dir: 1, intensity: depth };
+    }
+    return { dir: 0, intensity: 0 };
+  };
+
+  const stepEdgeScrollFrame = (nowRaf) => {
+    edgeRafId = 0;
+    if(!isPointerHolding) return;
+    const s = chartScrubState[w.id];
+    if(!s || !s.dragging) return;
+
+    const vel = calcEdgeScrollVelocity(activePointerX);
+    if(vel.dir === 0){
+      edgeLastTs = 0;
+      setChartLockUi(true, "");
+      return;
+    }
+
+    const cur = getLiveStationAndWidget();
+    const pan = getChartPan(w.id);
+    const nowMs = Date.now();
+    // Nếu đang kéo về phải mà đã ở trạng thái Live thì dừng êm ái
+    if(vel.dir > 0 && pan.endTs == null){
+      edgeLastTs = 0;
+      setChartLockUi(true, "");
+      return;
+    }
+
+    const dtSec = edgeLastTs ? Math.min(0.05, Math.max(0.008, (nowRaf - edgeLastTs) / 1000)) : 0.016;
+    edgeLastTs = nowRaf;
+
+    const spec = getChartRangeSpec(cur.w.chartRange || "1m", cur.w);
+    // Tốc độ mượt tăng dần: từ ~18% khung giờ/giây (mép trong) lên tới ~85% khung giờ/giây (ép sát mép)
+    const speedFracPerSec = 0.18 + Math.pow(vel.intensity, 1.35) * 0.42;
+    const deltaMs = spec.ms * speedFracPerSec * dtSec * vel.dir;
+    const minTs = nowMs - 180 * 24 * 3600000;
+    const baseEnd = pan.endTs != null ? pan.endTs : nowMs;
+    const nextEnd = baseEnd + deltaMs;
+
+    if(nextEnd >= nowMs - 1200){
+      pan.endTs = null;
+      setChartLockUi(true, "");
+    } else {
+      pan.endTs = Math.max(minTs, Math.round(nextEnd));
+      setChartLockUi(true, vel.dir < 0 ? "« Đang lùi quá khứ" : "Đang tiến về Live »");
+    }
+
+    s.x = getRelX(activePointerX);
+    syncNavBarHtml(cur.w);
     drawChartCanvas(cur.st, cur.w);
+    fetchHistoryIfNeeded(cur, false);
+
+    if(isPointerHolding && !(vel.dir > 0 && pan.endTs == null)){
+      edgeRafId = requestAnimationFrame(stepEdgeScrollFrame);
+    }
+  };
+
+  const ensureEdgeScrollLoop = () => {
+    if(!isPointerHolding) return;
+    const vel = calcEdgeScrollVelocity(activePointerX);
+    if(vel.dir !== 0){
+      const pan = getChartPan(w.id);
+      if(vel.dir > 0 && pan.endTs == null){
+        stopEdgeScroll(false);
+        setChartLockUi(true, "");
+        return;
+      }
+      if(!edgeRafId){
+        edgeLastTs = 0;
+        edgeRafId = requestAnimationFrame(stepEdgeScrollFrame);
+      }
+    } else {
+      stopEdgeScroll(false);
+      setChartLockUi(true, "");
+    }
+  };
+
+  const showAt = (clientX, isDragging) => {
+    activePointerX = clientX;
+    const prev = chartScrubState[w.id];
+    if(prev && prev.hideTimer){ clearTimeout(prev.hideTimer); }
+    const prevSide = prev ? prev.ttSide : null;
+    chartScrubState[w.id] = {
+      active: true,
+      dragging: isDragging,
+      x: getRelX(clientX),
+      ttSide: prevSide,
+      hideTimer: null
+    };
+    const cur = getLiveStationAndWidget();
+    drawChartCanvas(cur.st, cur.w);
+    if(isDragging) ensureEdgeScrollLoop();
   };
 
   const flushChartMoveFrame = () => {
     moveRafId = 0;
-    if(panDrag){
-      movePanDrag(pendingClientX);
-      return;
-    }
     const s = chartScrubState[w.id];
     if(s && s.dragging){
       showAt(pendingClientX, true);
@@ -13087,19 +13435,9 @@ function bindChartScrubEvents(st, w){
 
   const scheduleChartMove = (clientX) => {
     pendingClientX = clientX;
+    activePointerX = clientX;
     if(!moveRafId){
       moveRafId = requestAnimationFrame(flushChartMoveFrame);
-    }
-  };
-
-  const endPanDrag = () => {
-    if(moveRafId){ cancelAnimationFrame(moveRafId); moveRafId = 0; }
-    if(!panDrag) return;
-    panDrag = null;
-    cachedBoxRect = null;
-    const cur = getLiveStationAndWidget();
-    if(state.config.mode === "firebase"){
-      fbEnsureChartHistoryForRange(cur.st, cur.w, false);
     }
   };
 
@@ -13112,7 +13450,8 @@ function bindChartScrubEvents(st, w){
       delete chartScrubState[w.id];
       const cur = getLiveStationAndWidget();
       drawChartCanvas(cur.st, cur.w);
-    }, 3800);
+      updateChartLegendForScrub(cur.st, cur.w, null);
+    }, 3500);
   };
 
   box.addEventListener("contextmenu", e => e.preventDefault());
@@ -13122,14 +13461,6 @@ function bindChartScrubEvents(st, w){
     if(!cur || !cur.st || !cur.st.useTabs) return false;
     const visTabs = getVisibleTabsForUser(cur.st);
     return Array.isArray(visTabs) && visTabs.length > 1;
-  };
-
-  const setChartLockUi = (locked, showPanBadge=false) => {
-    box.classList.toggle("chart-touch-locked", !!locked);
-    const badge = document.getElementById("chartLock_" + w.id);
-    if(badge){
-      badge.classList.toggle("hidden", !(locked && showPanBadge));
-    }
   };
 
   let touchGesture = null; // { x0, y0, lastX, mode: 'pending'|'horiz'|'scroll'|'tab_swipe', holdTimer, locked }
@@ -13146,20 +13477,20 @@ function bindChartScrubEvents(st, w){
     touchGesture.mode = "horiz";
     touchGesture.locked = true;
     isInteractingChartNow = true;
+    isPointerHolding = true;
     if(typeof window._cancelStationTabSwipe === "function") window._cancelStationTabSwipe();
-    const pan = getChartPan(w.id);
-    const isPanMode = pan.mode === "pan";
-    setChartLockUi(true, isPanMode);
-    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(_){}
-    if(isPanMode) startPanDrag(clientX);
-    else showAt(clientX, true);
+    setChartLockUi(true, "");
+    try{ if(navigator.vibrate) navigator.vibrate(10); }catch(_){}
+    showAt(clientX, true);
   };
 
   box.addEventListener("touchstart", e => {
     if(editMode || !e.touches) return;
     if(e.touches.length !== 1){
       clearHoldTimer();
-      setChartLockUi(false, false);
+      stopEdgeScroll(false);
+      isPointerHolding = false;
+      setChartLockUi(false, "");
       isInteractingChartNow = false;
       touchGesture = null;
       return;
@@ -13170,7 +13501,7 @@ function bindChartScrubEvents(st, w){
     const y0 = e.touches[0].clientY;
     clearHoldTimer();
     touchGesture = { x0, y0, lastX: x0, mode: "pending", holdTimer: null, locked: false };
-    // Chạm giữ đủ lâu (CHART_HOLD_LOCK_MS = 230ms) trên biểu đồ -> khóa vào biểu đồ, không kéo qua trang
+    // Chạm giữ nhẹ (~230ms) trên biểu đồ -> tự khóa vào biểu đồ & hiện ngay vạch soi + số liệu chạy mượt
     touchGesture.holdTimer = setTimeout(() => {
       if(!touchGesture || touchGesture.mode !== "pending") return;
       if(editMode || isSwipingTabNow || isPullRefreshingNow || isDraggingWidgetNow) return;
@@ -13188,7 +13519,6 @@ function bindChartScrubEvents(st, w){
       const dx = Math.abs(cx - touchGesture.x0);
       const dy = Math.abs(cy - touchGesture.y0);
       if(dy >= 8 && dy >= dx * 0.85){
-        // Vuốt dọc lướt trang -> hủy giữ biểu đồ, nhường cuộn dọc tự nhiên
         clearHoldTimer();
         touchGesture.mode = "scroll";
         return;
@@ -13196,13 +13526,13 @@ function bindChartScrubEvents(st, w){
       if(dx >= 10 && dx > dy * 1.15){
         clearHoldTimer();
         if(canSwipeStationTabsNow()){
-          // Vuốt ngang NHANH trước khi đủ thời gian chạm giữ -> nhường hoàn toàn cho vuốt chuyển Tab/trang!
+          // Vuốt ngang nhanh trước khi đủ thời gian chạm giữ -> nhường hoàn toàn cho vuốt chuyển Tab/trang
           touchGesture.mode = "tab_swipe";
           const stScrub = chartScrubState[w.id];
           if(stScrub && stScrub.active) window.closeChartTooltip(w.id);
           return;
         }
-        // Trạm chỉ có 1 Tab duy nhất (không có trang để vuốt) -> cho kéo/soi biểu đồ trực tiếp luôn
+        // Trạm chỉ có 1 Tab -> khóa soi/kéo trực tiếp ngay
         activateChartLock(touchGesture.x0);
       } else {
         return;
@@ -13210,7 +13540,6 @@ function bindChartScrubEvents(st, w){
     }
 
     if(touchGesture.mode !== "horiz") return;
-    // Đã khóa vào biểu đồ: chặn lan truyền lên #gridBoardWrap để TUYỆT ĐỐI không kéo qua trang
     e.stopPropagation();
     if(e.cancelable) e.preventDefault();
     scheduleChartMove(cx);
@@ -13220,31 +13549,34 @@ function bindChartScrubEvents(st, w){
     if(moveRafId){ cancelAnimationFrame(moveRafId); moveRafId = 0; }
     const g = touchGesture;
     clearHoldTimer();
+    isPointerHolding = false;
+    stopEdgeScroll(true);
     touchGesture = null;
     cachedBoxRect = null;
-    setChartLockUi(false, false);
+    setChartLockUi(false, "");
 
     if(g && g.locked){
       isInteractingChartNow = false;
       if(e && e.stopPropagation) e.stopPropagation();
       if(typeof window._cancelStationTabSwipe === "function") window._cancelStationTabSwipe();
-      if(panDrag){ endPanDrag(); return; }
+      // Giống Blynk: thả tay sau khi giữ & kéo -> tắt vạch soi & trả số liệu trực tiếp sạch sẽ ngay lập tức
       const s = chartScrubState[w.id];
-      if(s && s.active) scheduleAutoHide();
+      if(s){
+        if(s.hideTimer) clearTimeout(s.hideTimer);
+        delete chartScrubState[w.id];
+      }
+      const cur = getLiveStationAndWidget();
+      drawChartCanvas(cur.st, cur.w);
+      updateChartLegendForScrub(cur.st, cur.w, null);
       return;
     }
 
     isInteractingChartNow = false;
     if(!cancelled && g && g.mode === "pending"){
-      if(getChartPan(w.id).mode !== "pan"){
-        showAt(g.x0, false);
-        scheduleAutoHide();
-      } else if(!window._chartPanHoldHintShown){
-        window._chartPanHoldHintShown = true;
-        showToast("💡 Chạm giữ nhẹ vào biểu đồ (~0.25s) rồi kéo để trượt thời gian; vuốt nhanh để chuyển trang");
-      }
+      // Chạm nhanh 1 cái -> hiện nhanh giá trị tại điểm vừa chạm
+      showAt(g.x0, false);
+      scheduleAutoHide();
     }
-    if(panDrag){ endPanDrag(); return; }
     const s = chartScrubState[w.id];
     if(s && s.active && (!g || g.mode !== "tab_swipe")) scheduleAutoHide();
   };
@@ -13252,27 +13584,38 @@ function bindChartScrubEvents(st, w){
   box.addEventListener("touchend", e => finishChartTouch(e, false), { passive: true });
   box.addEventListener("touchcancel", e => finishChartTouch(e, true), { passive: true });
 
+  // Hỗ trợ kéo chuột mượt 60fps + tự trượt mép trên máy tính
   box.addEventListener("mousedown", e => {
     if(editMode) return;
     if(e.target && e.target.closest(".chart-tt-close")) return;
     e.preventDefault();
     cachedBoxRect = box.getBoundingClientRect();
-    const pan = getChartPan(w.id);
-    if(pan.mode === "pan") startPanDrag(e.clientX);
-    else showAt(e.clientX, true);
+    isPointerHolding = true;
+    isInteractingChartNow = true;
+    setChartLockUi(true, "");
+    showAt(e.clientX, true);
 
     const onMouseMove = mv => {
       scheduleChartMove(mv.clientX);
     };
     const onMouseUp = () => {
       if(moveRafId){ cancelAnimationFrame(moveRafId); moveRafId = 0; }
+      isPointerHolding = false;
+      isInteractingChartNow = false;
+      stopEdgeScroll(true);
+      setChartLockUi(false, "");
       cachedBoxRect = null;
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("blur", onMouseUp);
-      if(panDrag){ endPanDrag(); return; }
       const s = chartScrubState[w.id];
-      if(s && s.dragging) scheduleAutoHide();
+      if(s && s.dragging){
+        if(s.hideTimer) clearTimeout(s.hideTimer);
+        delete chartScrubState[w.id];
+        const cur = getLiveStationAndWidget();
+        drawChartCanvas(cur.st, cur.w);
+        updateChartLegendForScrub(cur.st, cur.w, null);
+      }
     };
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
@@ -13376,392 +13719,359 @@ function drawChartCanvas(st, w){
   const rect = cv.parentElement.getBoundingClientRect();
   if(rect.width < 10 || rect.height < 10) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const W = Math.max(160, Math.floor(rect.width));
-  const H = Math.max(70, Math.floor(rect.height));
+  const W = Math.max(150, Math.floor(rect.width));
+  const H = Math.max(76, Math.floor(rect.height));
   const tw = Math.round(W * dpr), th = Math.round(H * dpr);
   if(cv.width !== tw || cv.height !== th){
     cv.width = tw; cv.height = th;
   }
   const ctx = cv.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
 
   const rngSpec = getChartRangeSpec(w.chartRange || "1m", w);
   const pan = getChartPan(w.id);
+  const scrub = chartScrubState[w.id];
+  const isScrubbing = Boolean(scrub && scrub.active);
+  const isDkChart = Boolean(w.chartDarkCanvas) || document.documentElement.classList.contains("theme-dark");
+  const style = w.style || "area";
+  const allSeries = getChartSeries(w);
+
+  // Khi đang giữ tay kéo soi (không tự cuộn mép), khóa tEnd theo cache để tận dụng 100% lớp nền Offscreen 60fps
+  let cache = chartBaseLayerCache[w.id];
   const now = Date.now();
-  const tEnd = pan.endTs != null ? pan.endTs : now;
+  const liveEndTs = pan.endTs != null ? pan.endTs : ((isScrubbing && cache && cache.tEnd) ? cache.tEnd : now);
+  const tEnd = liveEndTs;
   const tStart = tEnd - rngSpec.ms;
 
-  const allSeries = getChartSeries(w);
-  const activeSeries = allSeries
-    .map((s, origIdx) => ({ ...s, effType: resolveChartSeriesType(w, s, origIdx) }))
-    .filter(s => s.enabled !== false)
-    .map(s => {
-      const rawPts = (st.history && Array.isArray(st.history[s.pin])) ? normalizeHistPoints(st.history[s.pin]) : [];
-      let pts = rawPts.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
-      if(rawPts.length){
-        const prev = rawPts.filter(pt => pt[0] < tStart);
-        if(prev.length && pts.length){
-          pts = [[tStart, prev[prev.length - 1][1]], ...pts];
-        } else if(!pts.length){
-          const lastPt = rawPts[rawPts.length - 1];
-          pts = [[Math.max(tStart, lastPt[0]), lastPt[1]], [tEnd, lastPt[1]]];
-        }
-      }
-      if(!pts.length && st.pins && st.pins[s.pin] !== undefined && st.pins[s.pin] !== null && st.pins[s.pin] !== ""){
-        const nv = Number(st.pins[s.pin]);
-        if(!isNaN(nv) && isFinite(nv)) pts = [[tStart, nv], [tEnd, nv]];
-      } else if(pts.length === 1){
-        pts = [[tStart, pts[0][1]], pts[0]];
-      }
-      const rawMax = pts.length ? Math.max(...pts.map(p=>p[1])) : 10;
-      const rawMin = pts.length ? Math.min(0, ...pts.map(p=>p[1])) : 0;
-      const nb = calcNiceChartBounds(rawMin, rawMax, 4);
-      return { ...s, pts, minV: nb.min, maxV: nb.max };
-    });
+  const useRawTier = shouldUseRawTierForWindow(rngSpec.ms, pan.endTs, pan.tier || "auto");
 
-  const hasAnyData = activeSeries.some(s => s.pts.length > 0);
-  const ttEl = document.getElementById("chartTT_" + w.id);
-  if(!activeSeries.length || !hasAnyData){
-    if(ttEl) ttEl.classList.add("hidden");
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "700 11px system-ui,-apple-system,sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(trStr("Đang chờ dữ liệu từ chân V đã chọn..."), W / 2, H / 2 + 4);
-    ctx.textAlign = "left";
-    return;
+  // Chữ ký nhanh cho lớp nền (nhận biết có cần vẽ lại đồ thị gốc hay chỉ blit tức thì rồi vẽ vạch soi!)
+  let dataSig = `${W}x${H}@${dpr}|${style}|${w.chartAutoScale!==false?1:0}|${isDkChart?1:0}|${useRawTier?1:0}|${rngSpec.id}:${rngSpec.ms}|${Math.floor(tEnd/1000)}`;
+  for(let i = 0; i < allSeries.length; i++){
+    const s = allSeries[i];
+    if(s.enabled === false) continue;
+    const rawArr = (st.history && Array.isArray(st.history[s.pin])) ? st.history[s.pin] : null;
+    const n = rawArr ? rawArr.length : 0;
+    const last = n ? rawArr[n - 1] : null;
+    const lt = Array.isArray(last) ? last[0] : (last && last.t ? last.t : 0);
+    const lv = Array.isArray(last) ? last[1] : (last && last.v != null ? last.v : (st.pins ? st.pins[s.pin] : ""));
+    const rArr = (useRawTier && st.rawHistory && Array.isArray(st.rawHistory[s.pin])) ? st.rawHistory[s.pin] : null;
+    const rn = rArr ? rArr.length : 0;
+    const rLast = rn ? rArr[rn - 1][0] : 0;
+    dataSig += `|${s.pin}:${s.color}:${resolveChartSeriesType(w, s, i)}:${n}:${lt}:${lv}:r${rn}:${rLast}`;
   }
 
-  const distinctUnits = new Set(activeSeries.map(s => (s.unit || "").toLowerCase()));
-  const useIndependentScale = activeSeries.length > 1 && (w.chartAutoScale !== false) && (distinctUnits.size > 1 || w.chartAutoScale === true);
-  const allVals = activeSeries.flatMap(s => s.pts.map(p=>p[1]));
-  const sharedMinRaw = allVals.length ? Math.min(0, ...allVals) : 0;
-  const sharedMaxRaw = allVals.length ? Math.max(...allVals) : 10;
-  const sharedBounds = calcNiceChartBounds(sharedMinRaw, sharedMaxRaw, 4);
-  const sharedMin = sharedBounds.min;
-  const sharedMax = sharedBounds.max;
-
-  const pad = {t:12, r:12, b:20, l:36};
-  const gw = Math.max(40, W - pad.l - pad.r);
-  const gh = Math.max(32, H - pad.t - pad.b);
-
-  const isDkChart = Boolean(w.chartDarkCanvas) || document.documentElement.classList.contains("theme-dark");
-  const gridCol = isDkChart ? "rgba(148,163,184,0.14)" : "rgba(148,163,184,0.22)";
-  const baseLineCol = isDkChart ? "rgba(148,163,184,0.34)" : "rgba(100,116,139,0.32)";
-  const axisCol = isDkChart ? "#94A3B8" : "#64748B";
-  const crossCol = isDkChart ? "rgba(56,189,248,0.85)" : "rgba(2,132,199,0.72)";
-  const dotBgCol = isDkChart ? "#091324" : "#FFFFFF";
-
-  // Subtle vertical guides (quarter, mid, 3/4)
-  ctx.save();
-  ctx.strokeStyle = isDkChart ? "rgba(148,163,184,0.06)" : "rgba(148,163,184,0.12)";
-  ctx.lineWidth = 1;
-  for(let vi = 1; vi <= 3; vi++){
-    const vx = Math.round(pad.l + gw * (vi / 4)) + 0.5;
-    ctx.beginPath(); ctx.moveTo(vx, pad.t); ctx.lineTo(vx, pad.t + gh); ctx.stroke();
-  }
-  ctx.restore();
-
-  // Horizontal hairline dashed grid & right-aligned tabular Y-axis labels
-  const tickCount = 4;
-  ctx.font = "700 9.5px system-ui,-apple-system,sans-serif";
-  ctx.fillStyle = axisCol;
-  ctx.textAlign = "right";
-  for(let i = 0; i <= tickCount; i++){
-    const y = Math.round(pad.t + (gh * i / tickCount)) + 0.5;
-    ctx.save();
-    ctx.strokeStyle = (i === tickCount) ? baseLineCol : gridCol;
-    ctx.lineWidth = 1;
-    if(i !== tickCount) ctx.setLineDash([2.5, 4.5]);
-    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-    ctx.restore();
-
-    const ratio = 1 - i / tickCount;
-    const axisVal = sharedMin + (sharedMax - sharedMin) * ratio;
-    const lbl = useIndependentScale
-      ? `${Math.round(ratio * 100)}%`
-      : fmtNiceAxisNum(axisVal);
-    ctx.fillText(lbl, pad.l - 6, y + 3);
-  }
-
-  // X-axis time labels (Start, Mid, End)
-  ctx.fillStyle = axisCol;
-  ctx.font = "700 9px system-ui,-apple-system,sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText(fmtChartAxisTime(tStart, rngSpec.id), pad.l, H - 5);
-  ctx.textAlign = "center";
-  ctx.fillText(fmtChartAxisTime(tStart + rngSpec.ms / 2, rngSpec.id), pad.l + gw / 2, H - 5);
-  ctx.textAlign = "right";
-  ctx.fillText(fmtChartAxisTime(tEnd, rngSpec.id), W - pad.r, H - 5);
-  ctx.textAlign = "left";
-
-  const style = w.style || "area";
-  const pxTime = ts => pad.l + Math.max(0, Math.min(1, (ts - tStart) / (rngSpec.ms || 1))) * gw;
-  const py = (v, mx, mn=0) => {
-    const span = (mx - mn) || 1;
-    const clamped = Math.max(mn, Math.min(mx, v));
-    return pad.t + gh - ((clamped - mn) / span) * gh;
-  };
-
-  // Partition active series into Columns (Cột) and Lines (Dòng) — draw Columns first, smooth Lines on top!
-  const barSeries = activeSeries.filter(s => s.effType === "bar");
-  const lineSeries = activeSeries.filter(s => s.effType !== "bar");
-
-  // 1) Draw Modern Rounded-Cap Columns with glossy top rim & vertical gradient
-  if(barSeries.length){
-    const k = barSeries.length;
-    const targetBuckets = Math.min(22, Math.max(8, Math.floor(gw / (k > 2 ? 22 : 16))));
-    const slotW = gw / targetBuckets;
-    const groupW = slotW * (k === 1 ? 0.60 : 0.78);
-    const barGap = k > 1 ? 1.8 : 0;
-    const bw = Math.max(3.2, (groupW - barGap * (k - 1)) / k);
-    const baseY = pad.t + gh;
-
-    barSeries.forEach((s, si) => {
-      const mx = useIndependentScale ? s.maxV : sharedMax;
-      const mn = useIndependentScale ? s.minV : sharedMin;
-      const grad = ctx.createLinearGradient(0, pad.t, 0, baseY);
-      grad.addColorStop(0, hexToRgba(s.color, isDkChart ? 0.96 : 0.90));
-      grad.addColorStop(0.55, hexToRgba(s.color, isDkChart ? 0.62 : 0.54));
-      grad.addColorStop(1, hexToRgba(s.color, isDkChart ? 0.16 : 0.14));
-
-      for(let b = 0; b < targetBuckets; b++){
-        const bStart = tStart + (b / targetBuckets) * rngSpec.ms;
-        const bEnd = tStart + ((b + 1) / targetBuckets) * rngSpec.ms;
-        const inB = s.pts.filter(p => p[0] >= bStart && p[0] <= bEnd);
-        let valB = null;
-        if(inB.length){
-          valB = inB.reduce((a, p) => a + p[1], 0) / inB.length;
-        } else {
-          const prevB = s.pts.filter(p => p[0] < bStart);
-          const nextB = s.pts.find(p => p[0] > bEnd);
-          if(prevB.length && nextB){
-            valB = prevB[prevB.length - 1][1];
+  // Xây dựng & vẽ lại lớp nền Offscreen CHỈ KHI dữ liệu / khung giờ / kích thước thay đổi
+  if(!cache || cache.key !== dataSig){
+    const activeSeries = allSeries
+      .map((s, origIdx) => ({ ...s, effType: resolveChartSeriesType(w, s, origIdx) }))
+      .filter(s => s.enabled !== false)
+      .map(s => {
+        const avgPts = (st.history && Array.isArray(st.history[s.pin])) ? normalizeHistPoints(st.history[s.pin]) : [];
+        const tier1Pts = (useRawTier && st.rawHistory && Array.isArray(st.rawHistory[s.pin])) ? st.rawHistory[s.pin] : null;
+        const rawPts = (tier1Pts && tier1Pts.length) ? mergeRawAndAvgPoints(avgPts, tier1Pts, tStart, tEnd) : avgPts;
+        let pts = rawPts.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
+        if(rawPts.length){
+          const prev = rawPts.filter(pt => pt[0] < tStart);
+          if(prev.length && pts.length){
+            pts = [[tStart, prev[prev.length - 1][1]], ...pts];
+          } else if(!pts.length){
+            const lastPt = rawPts[rawPts.length - 1];
+            pts = [[Math.max(tStart, lastPt[0]), lastPt[1]], [tEnd, lastPt[1]]];
           }
         }
-        if(valB === null) continue;
-        const y = py(valB, mx, mn);
-        const bh = Math.max(0, baseY - y);
-        if(bh < 1) continue;
-        const x = pad.l + b * slotW + (slotW - groupW) / 2 + si * (bw + barGap);
-        const rad = Math.min(5, bw * 0.44);
-
-        ctx.save();
-        drawRoundedTopBar(ctx, x, y, bw, bh, rad);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        // Crisp luminous top cap highlight
-        if(bh >= 4 && bw >= 4){
-          ctx.beginPath();
-          ctx.strokeStyle = hexToRgba(s.color, 1);
-          ctx.lineWidth = 1.6;
-          ctx.lineCap = "round";
-          ctx.moveTo(x + Math.min(rad * 0.7, bw * 0.25), y + 0.9);
-          ctx.lineTo(x + bw - Math.min(rad * 0.7, bw * 0.25), y + 0.9);
-          ctx.stroke();
+        if(!pts.length && st.pins && st.pins[s.pin] !== undefined && st.pins[s.pin] !== null && st.pins[s.pin] !== ""){
+          const nv = Number(st.pins[s.pin]);
+          if(!isNaN(nv) && isFinite(nv)) pts = [[tStart, nv], [tEnd, nv]];
+        } else if(pts.length === 1){
+          pts = [[tStart, pts[0][1]], pts[0]];
         }
-        ctx.restore();
-      }
-    });
-  }
+        const rawMax = pts.length ? Math.max(...pts.map(p=>p[1])) : 10;
+        const rawMin = pts.length ? Math.min(0, ...pts.map(p=>p[1])) : 0;
+        const nb = calcNiceChartBounds(rawMin, rawMax, 4);
+        return { ...s, pts, minV: nb.min, maxV: nb.max };
+      });
 
-  // 2) Draw Modern Smooth Lines with multi-stop luminous area fills & live value badges
-  const liveBadges = [];
-  const drawLineSeries = (s, fillArea, lineW) => {
-    const rawPts = s.pts;
-    if(!rawPts.length) return;
-    const mx = useIndependentScale ? s.maxV : sharedMax;
-    const mn = useIndependentScale ? s.minV : sharedMin;
+    const hasAnyData = activeSeries.some(s => s.pts.length > 0);
+    if(!activeSeries.length || !hasAnyData){
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "700 11px system-ui,-apple-system,sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(trStr("Đang chờ dữ liệu từ chân V đã chọn..."), W / 2, H / 2 + 4);
+      ctx.textAlign = "left";
+      delete chartBaseLayerCache[w.id];
+      return;
+    }
+
+    const distinctUnits = new Set(activeSeries.map(s => (s.unit || "").toLowerCase()));
+    const useIndependentScale = activeSeries.length > 1 && (w.chartAutoScale !== false) && (distinctUnits.size > 1 || w.chartAutoScale === true);
+    const allVals = activeSeries.flatMap(s => s.pts.map(p=>p[1]));
+    const sharedMinRaw = allVals.length ? Math.min(0, ...allVals) : 0;
+    const sharedMaxRaw = allVals.length ? Math.max(...allVals) : 10;
+    const sharedBounds = calcNiceChartBounds(sharedMinRaw, sharedMaxRaw, 4);
+    const sharedMin = sharedBounds.min;
+    const sharedMax = sharedBounds.max;
+
+    // Tràn viền kiểu Blynk SuperChart — tận dụng tối đa 98% bề ngang
+    const pad = { t: 6, r: 4, b: 18, l: 4 };
+    const gw = Math.max(40, W - pad.l - pad.r);
+    const gh = Math.max(36, H - pad.t - pad.b);
+
+    let off = (cache && cache.canvas) ? cache.canvas : document.createElement("canvas");
+    if(off.width !== tw || off.height !== th){ off.width = tw; off.height = th; }
+    const octx = off.getContext("2d");
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    octx.clearRect(0, 0, W, H);
+
+    const gridCol = isDkChart ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.22)";
+    const baseLineCol = isDkChart ? "rgba(148,163,184,0.28)" : "rgba(148,163,184,0.38)";
+    const axisCol = isDkChart ? "#94A3B8" : "#64748B";
+    const yInsetCol = isDkChart ? "rgba(148,163,184,0.58)" : "rgba(100,116,139,0.62)";
+
+    // Lưới ngang mảnh kiểu Blynk + mốc trục Y lồng gọn bên trong mép trái
+    const tickCount = 3;
+    octx.font = "700 8.5px system-ui,-apple-system,sans-serif";
+    octx.textAlign = "left";
+    for(let i = 0; i <= tickCount; i++){
+      const y = Math.round(pad.t + (gh * i / tickCount)) + 0.5;
+      octx.strokeStyle = (i === tickCount) ? baseLineCol : gridCol;
+      octx.lineWidth = 1;
+      octx.beginPath(); octx.moveTo(pad.l, y); octx.lineTo(W - pad.r, y); octx.stroke();
+
+      if(!useIndependentScale && i < tickCount){
+        const ratio = 1 - i / tickCount;
+        const axisVal = sharedMin + (sharedMax - sharedMin) * ratio;
+        octx.fillStyle = yInsetCol;
+        octx.fillText(fmtNiceAxisNum(axisVal), pad.l + 3, y + 9);
+      }
+    }
+
+    // 5 mốc thời gian trục X chia đều giống Blynk (15  16  17  18  19  20  21)
+    const xTicks = W >= 280 ? 5 : 3;
+    octx.fillStyle = axisCol;
+    octx.font = "700 9.5px system-ui,-apple-system,sans-serif";
+    for(let xi = 0; xi < xTicks; xi++){
+      const frac = xTicks === 1 ? 0.5 : xi / (xTicks - 1);
+      const tx = pad.l + frac * gw;
+      const tVal = tStart + frac * rngSpec.ms;
+      octx.textAlign = xi === 0 ? "left" : (xi === xTicks - 1 ? "right" : "center");
+      octx.fillText(fmtChartAxisTime(tVal, rngSpec.id), tx, H - 3);
+    }
+    octx.textAlign = "left";
+
+    const pxTime = ts => pad.l + Math.max(0, Math.min(1, (ts - tStart) / (rngSpec.ms || 1))) * gw;
+    const py = (v, mx, mn=0) => {
+      const span = (mx - mn) || 1;
+      const clamped = Math.max(mn, Math.min(mx, v));
+      return pad.t + gh - ((clamped - mn) / span) * gh;
+    };
+
+    const barSeries = activeSeries.filter(s => s.effType === "bar");
+    const lineSeries = activeSeries.filter(s => s.effType !== "bar");
     const baseY = pad.t + gh;
 
-    const coords = [];
-    const minPxStep = style === "step" ? 0.5 : 3.2;
-    for(let i = 0; i < rawPts.length; i++){
-      const x = pxTime(rawPts[i][0]);
-      const y = py(rawPts[i][1], mx, mn);
-      if(!coords.length){
-        coords.push({ x, y });
-      } else {
-        const last = coords[coords.length - 1];
-        const isLastPt = (i === rawPts.length - 1);
-        if(isLastPt || (x - last.x) >= minPxStep || Math.abs(y - last.y) >= 3.5){
-          if(Math.abs(x - last.x) < 0.25) last.y = y;
-          else coords.push({ x, y });
+    // 1) Vẽ các chân dạng Cột (Bar) bo góc mềm với màu chuyển sắc
+    if(barSeries.length){
+      const k = barSeries.length;
+      const targetBuckets = Math.min(26, Math.max(10, Math.floor(gw / (k > 2 ? 20 : 14))));
+      const slotW = gw / targetBuckets;
+      const groupW = slotW * (k === 1 ? 0.62 : 0.78);
+      const barGap = k > 1 ? 1.5 : 0;
+      const bw = Math.max(3, (groupW - barGap * (k - 1)) / k);
+
+      barSeries.forEach((s, si) => {
+        const mx = useIndependentScale ? s.maxV : sharedMax;
+        const mn = useIndependentScale ? s.minV : sharedMin;
+        const grad = octx.createLinearGradient(0, pad.t, 0, baseY);
+        grad.addColorStop(0, hexToRgba(s.color, isDkChart ? 0.90 : 0.82));
+        grad.addColorStop(0.65, hexToRgba(s.color, isDkChart ? 0.50 : 0.42));
+        grad.addColorStop(1, hexToRgba(s.color, isDkChart ? 0.14 : 0.10));
+
+        for(let b = 0; b < targetBuckets; b++){
+          const bStart = tStart + (b / targetBuckets) * rngSpec.ms;
+          const bEnd = tStart + ((b + 1) / targetBuckets) * rngSpec.ms;
+          const inB = s.pts.filter(p => p[0] >= bStart && p[0] <= bEnd);
+          let valB = null;
+          if(inB.length){
+            valB = inB.reduce((a, p) => a + p[1], 0) / inB.length;
+          } else {
+            const prevB = s.pts.filter(p => p[0] < bStart);
+            const nextB = s.pts.find(p => p[0] > bEnd);
+            if(prevB.length && nextB) valB = prevB[prevB.length - 1][1];
+          }
+          if(valB === null) continue;
+          const y = py(valB, mx, mn);
+          const bh = Math.max(0, baseY - y);
+          if(bh < 1) continue;
+          const x = pad.l + b * slotW + (slotW - groupW) / 2 + si * (bw + barGap);
+          const rad = Math.min(4, bw * 0.42);
+          drawRoundedTopBar(octx, x, y, bw, bh, rad);
+          octx.fillStyle = grad;
+          octx.fill();
         }
-      }
-    }
-    if(!coords.length) return;
-
-    // 3-stop luminous area gradient
-    if(fillArea && coords.length >= 2){
-      ctx.save();
-      ctx.beginPath();
-      if(style === "step"){
-        ctx.moveTo(coords[0].x, coords[0].y);
-        for(let i = 1; i < coords.length; i++){
-          ctx.lineTo(coords[i].x, coords[i - 1].y);
-          ctx.lineTo(coords[i].x, coords[i].y);
-        }
-      } else {
-        drawMonotoneSmoothPath(ctx, coords);
-      }
-      ctx.lineTo(coords[coords.length - 1].x, baseY);
-      ctx.lineTo(coords[0].x, baseY);
-      ctx.closePath();
-      const grad = ctx.createLinearGradient(0, pad.t, 0, baseY);
-      const topAlpha = lineSeries.length > 2 ? (isDkChart ? 0.22 : 0.16) : (lineSeries.length > 1 ? (isDkChart ? 0.28 : 0.22) : (isDkChart ? 0.36 : 0.28));
-      grad.addColorStop(0, hexToRgba(s.color, topAlpha));
-      grad.addColorStop(0.55, hexToRgba(s.color, topAlpha * 0.38));
-      grad.addColorStop(1, hexToRgba(s.color, 0.0));
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.restore();
+      });
     }
 
-    // Crisp anti-aliased main stroke with soft ambient depth
-    ctx.save();
-    ctx.strokeStyle = s.color;
-    ctx.lineWidth = lineW;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.shadowColor = hexToRgba(s.color, isDkChart ? 0.55 : 0.28);
-    ctx.shadowBlur = isDkChart ? 8 : 5;
-    ctx.shadowOffsetY = 2;
-    ctx.beginPath();
-    if(style === "step"){
-      ctx.moveTo(coords[0].x, coords[0].y);
-      for(let i = 1; i < coords.length; i++){
-        ctx.lineTo(coords[i].x, coords[i - 1].y);
-        ctx.lineTo(coords[i].x, coords[i].y);
-      }
-    } else {
-      drawMonotoneSmoothPath(ctx, coords);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Glowing live endpoint beacon
-    const last = coords[coords.length - 1];
-    const lastRawVal = rawPts[rawPts.length - 1][1];
-    ctx.save();
-    ctx.fillStyle = hexToRgba(s.color, isDkChart ? 0.30 : 0.22);
-    ctx.beginPath(); ctx.arc(last.x, last.y, 6.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = dotBgCol;
-    ctx.beginPath(); ctx.arc(last.x, last.y, 3.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = s.color;
-    ctx.beginPath(); ctx.arc(last.x, last.y, 2.4, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    liveBadges.push({
-      x: last.x,
-      y: last.y,
-      color: s.color,
-      text: Number.isInteger(lastRawVal) ? String(lastRawVal) : lastRawVal.toFixed(1)
-    });
-  };
-
-  if(lineSeries.length){
+    // 2) Vẽ các chân dạng Dòng (Line/Area) sắc nét kiểu Blynk — tối ưu GPU 60fps tuyệt đối
     const shouldFill = (style === "area") || (style === "spark") || (style === "combo" && barSeries.length === 0);
-    const strokeW = style === "spark" ? 2.7 : 2.4;
-    lineSeries.forEach(s => drawLineSeries(s, shouldFill, strokeW));
-  }
+    const strokeW = style === "spark" ? 2.1 : 1.75;
 
-  // Draw sleek non-overlapping mini value callout pill near live endpoints when NOT scrubbing (if <= 3 lines & space allows)
-  const scrub = chartScrubState[w.id];
-  if((!scrub || !scrub.active) && liveBadges.length > 0 && liveBadges.length <= 3 && gw >= 150){
-    liveBadges.sort((a, b) => a.y - b.y);
-    const pillH = 14;
-    for(let i = 1; i < liveBadges.length; i++){
-      if(liveBadges[i].y - liveBadges[i - 1].y < pillH + 2){
-        liveBadges[i].y = liveBadges[i - 1].y + pillH + 2;
-      }
-    }
-    ctx.save();
-    ctx.font = "800 8.5px system-ui,-apple-system,sans-serif";
-    ctx.textAlign = "center";
-    liveBadges.forEach(bg => {
-      const twTxt = ctx.measureText(bg.text).width;
-      const pw = Math.max(24, twTxt + 9);
-      const px = Math.min(W - pad.r - pw - 2, Math.max(pad.l + 2, bg.x - pw - 9));
-      const pyBox = Math.max(pad.t + 1, Math.min(pad.t + gh - pillH - 1, bg.y - pillH / 2));
-      ctx.fillStyle = isDkChart ? "rgba(10,20,38,0.86)" : "rgba(255,255,255,0.92)";
-      ctx.strokeStyle = hexToRgba(bg.color, 0.72);
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      if(ctx.roundRect) ctx.roundRect(px, pyBox, pw, pillH, 4.5);
-      else ctx.rect(px, pyBox, pw, pillH);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = bg.color;
-      ctx.fillText(bg.text, px + pw / 2, pyBox + pillH - 3.6);
-    });
-    ctx.restore();
-  }
-
-  // Long-press / Scrub Spotlight Band, Crosshair & Tooltip overlay
-  if(scrub && scrub.active){
-    const cx = Math.max(pad.l, Math.min(W - pad.r, scrub.x));
-    const ratio = (cx - pad.l) / (gw || 1);
-    const targetTs = tStart + ratio * rngSpec.ms;
-
-    // Soft vertical spotlight beam behind crosshair
-    ctx.save();
-    const beamGrad = ctx.createLinearGradient(cx - 12, 0, cx + 12, 0);
-    beamGrad.addColorStop(0, "rgba(14,165,233,0)");
-    beamGrad.addColorStop(0.5, isDkChart ? "rgba(56,189,248,0.14)" : "rgba(14,165,233,0.10)");
-    beamGrad.addColorStop(1, "rgba(14,165,233,0)");
-    ctx.fillStyle = beamGrad;
-    ctx.fillRect(Math.max(pad.l, cx - 12), pad.t, 24, gh);
-
-    ctx.strokeStyle = crossCol;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(cx, pad.t);
-    ctx.lineTo(cx, pad.t + gh);
-    ctx.stroke();
-    ctx.restore();
-
-    let displayTs = targetTs;
-    const ttRows = [];
-    activeSeries.forEach(s => {
-      const pt = findNearestHistPoint(s.pts, targetTs);
-      if(!pt) return;
-      if(ttRows.length === 0) displayTs = pt[0];
+    lineSeries.forEach(s => {
+      const rawPts = s.pts;
+      if(!rawPts.length) return;
       const mx = useIndependentScale ? s.maxV : sharedMax;
       const mn = useIndependentScale ? s.minV : sharedMin;
-      const hx = pxTime(pt[0]);
-      const hy = py(pt[1], mx, mn);
 
-      ctx.save();
-      ctx.fillStyle = hexToRgba(s.color, 0.30);
-      ctx.beginPath(); ctx.arc(hx, hy, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = dotBgCol;
-      ctx.beginPath(); ctx.arc(hx, hy, 4.8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
+      const coords = [];
+      const minPxStep = style === "step" ? 0.5 : 2.2;
+      for(let i = 0; i < rawPts.length; i++){
+        const x = pxTime(rawPts[i][0]);
+        const y = py(rawPts[i][1], mx, mn);
+        if(!coords.length){
+          coords.push({ x, y });
+        } else {
+          const last = coords[coords.length - 1];
+          const isLastPt = (i === rawPts.length - 1);
+          if(isLastPt || (x - last.x) >= minPxStep || Math.abs(y - last.y) >= 2.2){
+            if(Math.abs(x - last.x) < 0.25) last.y = y;
+            else coords.push({ x, y });
+          }
+        }
+      }
+      if(!coords.length) return;
 
-      const vStr = Number.isInteger(pt[1]) ? String(pt[1]) : pt[1].toFixed(1);
-      const mk = s.effType === "bar"
-        ? `<span class="chart-pill-bar" style="background:${esc(s.color)};"></span>`
-        : `<span class="chart-pill-dot" style="background:${esc(s.color)};"></span>`;
-      ttRows.push(`<div class="chart-tt-row"><span class="chart-tt-name">${mk}${esc(s.label||s.pin)}</span><span class="chart-tt-val">${vStr}${s.unit?' '+esc(s.unit):''}</span></div>`);
+      if(shouldFill && coords.length >= 2){
+        octx.beginPath();
+        if(style === "step"){
+          octx.moveTo(coords[0].x, coords[0].y);
+          for(let i = 1; i < coords.length; i++){
+            octx.lineTo(coords[i].x, coords[i - 1].y);
+            octx.lineTo(coords[i].x, coords[i].y);
+          }
+        } else {
+          drawMonotoneSmoothPath(octx, coords);
+        }
+        octx.lineTo(coords[coords.length - 1].x, baseY);
+        octx.lineTo(coords[0].x, baseY);
+        octx.closePath();
+        const grad = octx.createLinearGradient(0, pad.t, 0, baseY);
+        const topAlpha = lineSeries.length > 2 ? (isDkChart ? 0.16 : 0.14) : (lineSeries.length > 1 ? (isDkChart ? 0.22 : 0.18) : (isDkChart ? 0.28 : 0.24));
+        grad.addColorStop(0, hexToRgba(s.color, topAlpha));
+        grad.addColorStop(1, hexToRgba(s.color, 0.01));
+        octx.fillStyle = grad;
+        octx.fill();
+      }
+
+      octx.strokeStyle = s.color;
+      octx.lineWidth = strokeW;
+      octx.lineJoin = "round";
+      octx.lineCap = "round";
+      octx.beginPath();
+      if(style === "step"){
+        octx.moveTo(coords[0].x, coords[0].y);
+        for(let i = 1; i < coords.length; i++){
+          octx.lineTo(coords[i].x, coords[i - 1].y);
+          octx.lineTo(coords[i].x, coords[i].y);
+        }
+      } else {
+        drawMonotoneSmoothPath(octx, coords);
+      }
+      octx.stroke();
     });
 
-    if(ttEl && ttRows.length){
-      ttEl.innerHTML = `<div class="chart-tt-head"><span class="chart-tt-time">🕒 ${fmtChartTooltipTime(displayTs, rngSpec.id)}</span><button type="button" class="chart-tt-close" onclick="event.stopPropagation();closeChartTooltip('${w.id}')">✕</button></div>${ttRows.join("")}`;
-      ttEl.classList.remove("hidden");
-      if(cx > W * 0.55){
-        ttEl.style.left = "8px";
-        ttEl.style.right = "auto";
-      } else {
-        ttEl.style.right = "8px";
-        ttEl.style.left = "auto";
-      }
+    cache = {
+      key: dataSig,
+      canvas: off,
+      activeSeries,
+      sharedMin,
+      sharedMax,
+      useIndependentScale,
+      pad, gw, gh,
+      tStart, tEnd,
+      rngSpec,
+      isDkChart,
+      style
+    };
+    chartBaseLayerCache[w.id] = cache;
+  }
+
+  // Blit tức thì lớp nền đã vẽ sẵn (0.4ms trên GPU điện thoại!)
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, tw, th);
+  ctx.drawImage(cache.canvas, 0, 0);
+
+  // Nếu đang giữ tay soi: chỉ vẽ nhẹ vạch dọc + chấm trên từng đường + nhãn giờ đen kiểu Blynk (60-120fps mượt tuyệt đối!)
+  if(isScrubbing){
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const { pad, gw, gh, tStart: cStart, rngSpec: cSpec, activeSeries, useIndependentScale, sharedMin, sharedMax, isDkChart: dk, style: cStyle } = cache;
+    const cx = Math.max(pad.l, Math.min(W - pad.r, scrub.x));
+    const ratio = (cx - pad.l) / (gw || 1);
+    const targetTs = cStart + ratio * cSpec.ms;
+    const pxTime = ts => pad.l + Math.max(0, Math.min(1, (ts - cStart) / (cSpec.ms || 1))) * gw;
+    const py = (v, mx, mn=0) => {
+      const span = (mx - mn) || 1;
+      const clamped = Math.max(mn, Math.min(mx, v));
+      return pad.t + gh - ((clamped - mn) / span) * gh;
+    };
+
+    // Vạch dọc mảnh sắc nét kiểu Blynk
+    ctx.strokeStyle = dk ? "rgba(226,232,240,0.68)" : "rgba(51,65,85,0.62)";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(cx) + 0.5, pad.t);
+    ctx.lineTo(Math.round(cx) + 0.5, pad.t + gh);
+    ctx.stroke();
+
+    const dotBgCol = dk ? "#0B1628" : "#FFFFFF";
+    let displayTs = targetTs;
+    let firstMatched = false;
+    const scrubValsByPin = {};
+
+    for(let i = 0; i < activeSeries.length; i++){
+      const s = activeSeries[i];
+      const sampleMode = s.effType === "bar" ? "bar" : (cStyle === "step" ? "step" : "line");
+      const smp = sampleHistAtTs(s.pts, targetTs, sampleMode);
+      if(!smp) continue;
+      if(!firstMatched){ displayTs = smp.ts; firstMatched = true; }
+      const mx = useIndependentScale ? s.maxV : sharedMax;
+      const mn = useIndependentScale ? s.minV : sharedMin;
+      const hx = (sampleMode === "bar") ? pxTime(smp.ts) : cx;
+      const hy = py(smp.val, mx, mn);
+
+      ctx.fillStyle = dotBgCol;
+      ctx.beginPath(); ctx.arc(hx, hy, 4.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(hx, hy, 3.4, 0, Math.PI * 2); ctx.stroke();
+
+      scrubValsByPin[s.pin] = smp.val;
     }
-  } else if(ttEl){
-    ttEl.classList.add("hidden");
+
+    // Nhãn thời gian nền đen chữ trắng đặt ngay trên trục dọc (chuẩn Blynk SuperChart!)
+    const timeLbl = fmtChartTooltipTime(displayTs, cSpec.id);
+    ctx.font = "800 10.5px system-ui,-apple-system,sans-serif";
+    const twLbl = ctx.measureText(timeLbl).width;
+    const pillW = Math.ceil(twLbl + 14);
+    const pillH = 20;
+    const pillX = Math.max(pad.l + 2, Math.min(W - pad.r - pillW - 2, cx - pillW / 2));
+    const pillY = Math.round(pad.t + gh * 0.62 - pillH / 2);
+
+    ctx.fillStyle = dk ? "rgba(241,245,249,0.95)" : "rgba(30,41,59,0.92)";
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(pillX, pillY, pillW, pillH, 5);
+    else ctx.rect(pillX, pillY, pillW, pillH);
+    ctx.fill();
+
+    ctx.fillStyle = dk ? "#0F172A" : "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(timeLbl, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    // Cập nhật tức thì hàng số liệu màu trên đầu biểu đồ (chỉ ghi textContent, 0 reflow!)
+    updateChartLegendForScrub(st, w, scrubValsByPin);
   }
 }
 
@@ -18975,6 +19285,14 @@ window.openSettingsModal = function(){
       ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
       ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false"
     },
+    "history": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'"
+    },
+    "history_raw": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
+      ".write": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'"
+    },
     "audit_logs": {
       ".read": "root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'collaborator'",
       ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() !== false",
@@ -19713,7 +20031,7 @@ window.resetAppThemeDefault = function(){
   openThemeModal();
 };
 
-/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.23 — GITHUB PAGES / RELEASES + PCF8575) ---- */
+/* ---- 10C. REMOTE ESP8266 FIRMWARE OTA MANAGER (HARDENED v6.26 — GITHUB PAGES / RELEASES + PCF8575) ---- */
 const DEFAULT_OTA_BASE_URL = "https://nghia432.github.io/KWAIOT/ota/";
 let openOtaCtx = null;
 let otaPollTimer = null;
@@ -19920,7 +20238,7 @@ function applyIncomingOtaState(st, incomingOta, reqStartedAt){
 function buildEspOtaCodeSnippets(st){
   const dbUrl = fbCleanUrl();
   const devId = st.deviceId || "tram_1";
-  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.23 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
+  const safeCode = `// === CODE OTA CHUẨN AN TOÀN v6.26 (TẮT BƠM TRƯỚC KHI NẠP, TIẾT KIỆM ~99% BĂNG THÔNG) ===
 // Thư viện: Firebase_ESP_Client + ESP8266httpUpdate (có sẵn trong core ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266httpUpdate.h>
@@ -20509,7 +20827,7 @@ window.cancelRemoteOta = async function(stId){
   showToast("Đã hủy lệnh chờ nạp OTA!");
 };
 
-/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.23) ---- */
+/* ---- 10D. AI & OFFLINE CODE-TO-UI SMART TAB GENERATOR (v6.26) ---- */
 const GEMINI_KEY_STORAGE = "kwa_iot_gemini_key_v1";
 const CUSTOM_SCAN_RULES_KEY = "kwa_iot_scan_rules_v1";
 const GEMINI_MODELS_CACHE_KEY = "kwa_iot_gemini_models_cache_v2";
@@ -22917,7 +23235,7 @@ async function convertBlynkCodeToFirebaseWithGemini(code, apiKey, st, opts={}){
   const trimmedCode = String(code || "").slice(0, 120000);
 
   const otaReq = includeOta
-    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.23:
+    ? `4. TÍCH HỢP OTA TỪ XA CHUẨN KWA IoT STUDIO v6.26:
    - Dùng #include <ESP8266httpUpdate.h>, #include <WiFiClientSecureBearSSL.h>, #include <LittleFS.h> và extern "C" { #include <user_interface.h> }.
    - Định nghĩa #define FW_VERSION "${nextVer}".
    - Hàm checkRemoteOta() gọi mỗi 5 giây: chỉ đọc số nguyên /devices/${devId}/ota/cmd (~1 byte). Chỉ khi cmd == 1 mới đọc JSON /devices/${devId}/ota (gồm targetDevice, version, url, keepPump).
@@ -23828,6 +24146,7 @@ const REPORT_TIME_PRESETS = [
   { id:"1d",  label:"1 ngày",  ms: 24 * 60 * 60 * 1000 },
   { id:"1w",  label:"1 tuần",  ms: 7 * 24 * 60 * 60 * 1000 },
   { id:"1M",  label:"1 tháng", ms: 30 * 24 * 60 * 60 * 1000 },
+  { id:"3M",  label:"3 tháng", ms: 90 * 24 * 60 * 60 * 1000 },
   { id:"6M",  label:"6 tháng", ms: 180 * 24 * 60 * 60 * 1000 }
 ];
 
@@ -24452,7 +24771,9 @@ window.executeStationReportExport = async function(){
     const timeBuckets = new Map();
 
     chosenPins.forEach(pObj => {
-      const rawArr = (st.history && Array.isArray(st.history[pObj.pin])) ? normalizeHistPoints(st.history[pObj.pin]) : [];
+      const avgArr = (st.history && Array.isArray(st.history[pObj.pin])) ? normalizeHistPoints(st.history[pObj.pin]) : [];
+      const t1Arr = (shouldUseRawTierForWindow(tEnd - tStart, tEnd, "auto") && st.rawHistory && Array.isArray(st.rawHistory[pObj.pin])) ? st.rawHistory[pObj.pin] : null;
+      const rawArr = (t1Arr && t1Arr.length) ? mergeRawAndAvgPoints(avgArr, t1Arr, tStart, tEnd) : avgArr;
       const inRange = rawArr.filter(pt => pt[0] >= tStart && pt[0] <= tEnd + 2000);
       if(inRange.length){
         let minV = Infinity, maxV = -Infinity, sumV = 0;
@@ -24643,7 +24964,7 @@ window.executeStationReportExport = async function(){
   }
 };
 
-/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.23) ==================== */
+/* ==================== GOOGLE SHEETS AUTO-ARCHIVE INTEGRATION (v6.26) ==================== */
 let _sheetsModalState = null;
 
 function parseGoogleSheetsInfo(rawUrl){

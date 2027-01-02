@@ -2206,7 +2206,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);">Đăng nhập hệ thống</h2>
             <div style="font-size:12px;color:var(--muted);">Kết nối trực tiếp Firebase Cloud • ESP8266</div>
           </div>
-          <span class="badge badge-sky">v6.30.1 APK</span>
+          <span class="badge badge-sky">v6.30.2 APK</span>
         </div>
 
         <details style="margin-bottom:12px;">
@@ -2261,7 +2261,7 @@ body.kwa-splash-lock{overflow:hidden!important;}
             <div class="topbar-title topbar-title-click" id="topUserName" onclick="openProfileModal()" title="Chạm để đổi tên &amp; Avatar">Admin</div>
           </div>
           <div class="topbar-esp-row">
-            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.30.1</span>
+            <span class="topbar-ver" id="topAppVer" title="Phiên bản ứng dụng hiện tại">Phiên bản v6.30.2</span>
             <button type="button" class="top-season-pill hidden" id="topSeasonPill" onclick="openThemeModal()" title="Chạm để tùy chỉnh giao diện &amp; mùa lễ hội"></button>
           </div>
         </div>
@@ -4455,7 +4455,7 @@ const I18N_DICT = {
   "Gửi": ["Send", "发送", "Envoyer"],
   "Nhập lệnh kiểm tra...": ["Enter command...", "输入检查指令...", "Saisir une commande..."],
   "Nhập mật khẩu để vận hành": ["Enter password to operate", "输入密码以进行操作", "Saisir le mot de passe pour opérer"],
-  "Phiên bản v6.30.1": ["Version v6.30.1", "版本 v6.30.1", "Version v6.30.1"],
+  "Phiên bản v6.30.2": ["Version v6.30.2", "版本 v6.30.2", "Version v6.30.2"],
   "Đang kết nối": ["Connected", "已连接", "Connecté"],
   "Mất kết nối": ["Offline", "已断开", "Hors ligne"],
   "Cảnh báo trên máy này": ["Alerts on this device", "本机报警通知", "Alertes sur cet appareil"],
@@ -6289,7 +6289,7 @@ function showLoginError(msg){
   card.classList.add("shake");
 }
 
-const APP_VERSION = "6.30.1";
+const APP_VERSION = "6.30.2";
 const AUTO_UPD_GUARD_KEY = "kwa_auto_upd_guard_v1";
 const AUTO_UPD_DONE_KEY = "kwa_just_updated_to_v1";
 let _autoUpdCheckInFlight = false;
@@ -9246,7 +9246,7 @@ function renderPcSidebar(force=false){
     <div class="pc-sb-scroll">${groupsHtml || `<div style="font-size:12px;color:var(--muted);text-align:center;padding:18px 8px;">Không tìm thấy trạm phù hợp</div>`}</div>
     <div class="pc-sb-foot">
       <span>● ${onlineTotal}/${totalStations} Online</span>
-      <span style="font-weight:800;">PC v6.30.1</span>
+      <span style="font-weight:800;">PC v6.30.2</span>
     </div>`;
 
   if(hadFocus){
@@ -13415,8 +13415,276 @@ function mergePinPoints(basePts, extraPts){
 //   - Tầng 1 (RAW từng lần quét, >=95 ngày): /history_raw/{ID}/{YYYY-MM-DD}/{HH} (chỉ tải các GIỜ trong khung <=24h)
 //   - Tầng 2 (1-Phút AVG, >=95 ngày):        /history_1m/{ID}/{YYYY-MM-DD}       (tải cho khung <=7 ngày)
 //   - Tầng 3 (Tổng hợp tháng, 3-6 tháng):    /history/{ID}/{YYYY-MM}             (tải cho khung dài & dữ liệu cũ)
+// ==================== CLOUDFLARE WORKER + D1 HISTORY & STORAGE ENGINE (v6.30.2) ====================
+const KWA_D1_DEFAULT_URL = "https://kwa-tidb-ingest.kwa-iot.workers.dev";
+const KWA_D1_DEFAULT_TOKEN = "kwa_t3_9f8a7b6c5d4e2027";
+const KWA_D1_DEFAULT_DEVICES = new Set(["tram_3_bpt"]);
+
+const d1HistCache = {}; // cache theo deviceId|mode|spanSec|bucketEnd -> fetchedAtMs
+const d1InFlight = {};  // chong goi trung lap khi nguoi dung vuot/keo bieu do
+
+function isStationD1Enabled(st){
+  if(!st || !st.deviceId) return false;
+  if(typeof st.d1Enabled === "boolean") return st.d1Enabled;
+  return KWA_D1_DEFAULT_DEVICES.has(String(st.deviceId).trim());
+}
+
+function getStationD1Config(st){
+  const rawUrl = (st && typeof st.d1Url === "string" && st.d1Url.trim()) ? st.d1Url.trim() : KWA_D1_DEFAULT_URL;
+  const rawTok = (st && typeof st.d1Token === "string" && st.d1Token.trim()) ? st.d1Token.trim() : KWA_D1_DEFAULT_TOKEN;
+  return {
+    baseUrl: rawUrl.replace(/\/+$/, ""),
+    token: rawTok
+  };
+}
+
+function clearStationD1Cache(deviceId){
+  if(!deviceId) return;
+  const prefix = `${deviceId}|`;
+  Object.keys(d1HistCache).forEach(k => { if(k.startsWith(prefix)) delete d1HistCache[k]; });
+}
+
+async function d1FetchJson(url, token, opts={}, timeoutMs=12000){
+  const headers = Object.assign({ "Authorization": `Bearer ${token}` }, (opts && opts.headers) || {});
+  let ctrl = null, timer = null;
+  if(typeof AbortController !== "undefined" && timeoutMs > 0){
+    ctrl = new AbortController();
+    timer = setTimeout(() => { try{ ctrl.abort(); }catch(_){} }, timeoutMs);
+  }
+  try{
+    const reqOpts = Object.assign({}, opts, { headers });
+    if(ctrl) reqOpts.signal = ctrl.signal;
+    const res = await fetch(url, reqOpts);
+    let data = null;
+    try{ data = await res.json(); }catch(_){}
+    if(!res.ok){
+      const errDetail = (data && data.error) ? ` (${data.error})` : "";
+      throw new Error(`D1 HTTP ${res.status}${errDetail}`);
+    }
+    return data;
+  } finally {
+    if(timer) clearTimeout(timer);
+  }
+}
+
+function d1DecodeRawRowsToMap(rows, pinsMap){
+  if(!Array.isArray(rows) || !rows.length) return 0;
+  let added = 0;
+  for(let i = 0; i < rows.length; i++){
+    const r = rows[i];
+    if(!r || !r.pins_csv || !r.payload_raw) continue;
+    let body = String(r.payload_raw).trim();
+    if(!body) continue;
+    // Phong truong hop payload bat dau bang "+dt:" thieu moc tuyet doi
+    if(body.startsWith("+") && r.ts_sec){
+      const colonIdx = body.indexOf(":");
+      if(colonIdx > 0){
+        body = `${Number(r.ts_sec)}:${body.slice(colonIdx + 1)}`;
+      }
+    }
+    appendPackedRawChunkToMap(`${r.pins_csv}|${body}`, pinsMap);
+    added++;
+  }
+  return added;
+}
+
+function d1Decode1mRowsToMap(rows, pinsMap){
+  if(!Array.isArray(rows) || !rows.length) return 0;
+  let added = 0;
+  for(let i = 0; i < rows.length; i++){
+    const r = rows[i];
+    if(!r || !r.kv_summary) continue;
+    const bMin = Number(r.bucket_min);
+    if(!Number.isFinite(bMin) || bMin <= 0) continue;
+    appendCompactKvStringToMap(String(r.kv_summary), bMin * 60000, pinsMap);
+    added++;
+  }
+  return added;
+}
+
+// Tai phan trang day du khoang [fromSec, toSec] vuot qua gioi han 2000 dong/luot cua Worker
+async function d1FetchHistoryPaginated(st, tier, fromSec, toSec, opts={}){
+  const { baseUrl, token } = getStationD1Config(st);
+  const LIMIT = 2000;
+  const maxPages = Math.max(1, Number(opts.maxPages) || 12);
+  const onProgress = typeof opts.onProgress === "function" ? opts.onProgress : null;
+  const phaseLabel = opts.phaseLabel || "";
+  const is1m = tier === "1m";
+
+  const allRows = [];
+  let cursor = Math.max(0, Math.floor(fromSec));
+  const endSec = Math.max(cursor, Math.ceil(toSec));
+
+  for(let page = 1; page <= maxPages && cursor <= endSec; page++){
+    if(onProgress && phaseLabel){
+      onProgress(`⏳ ${phaseLabel} (lô ${page})...`);
+    }
+    const qs = new URLSearchParams({
+      device_id: st.deviceId,
+      tier: is1m ? "1m" : "raw",
+      from_sec: String(cursor),
+      to_sec: String(endSec),
+      limit: String(LIMIT)
+    });
+    const data = await d1FetchJson(`${baseUrl}/history?${qs.toString()}`, token, { method: "GET" }, 14000);
+    const rows = (data && Array.isArray(data.rows)) ? data.rows : [];
+    if(!rows.length) break;
+    allRows.push(...rows);
+    if(rows.length < LIMIT) break;
+
+    const last = rows[rows.length - 1];
+    const nextCursor = is1m
+      ? ((Number(last.bucket_min) + 1) * 60)
+      : (Number(last.ts_sec) + 1);
+    if(!Number.isFinite(nextCursor) || nextCursor <= cursor) break;
+    cursor = nextCursor;
+  }
+  return allRows;
+}
+
+async function d1PullStorageCfg(st){
+  if(!st || !isStationD1Enabled(st) || isPhoneOffline()) return null;
+  const { baseUrl, token } = getStationD1Config(st);
+  const qs = new URLSearchParams({ device_id: st.deviceId });
+  const data = await d1FetchJson(`${baseUrl}/storage_cfg?${qs.toString()}`, token, { method: "GET" }, 6000);
+  return (data && data.ok && data.cfg && typeof data.cfg === "object") ? data.cfg : null;
+}
+
+async function d1PushStorageCfg(st){
+  if(!st || !isStationD1Enabled(st) || isPhoneOffline()) return false;
+  const { baseUrl, token } = getStationD1Config(st);
+  const cfg = getStationStorageCfg(st);
+  const res = await d1FetchJson(`${baseUrl}/storage_cfg`, token, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ device_id: st.deviceId, cfg })
+  }, 6000);
+  return Boolean(res && res.ok);
+}
+
+async function d1LoadStationHistory(st, rngId="1m", force=false, endTs=null, customMs=null){
+  if(!st || !st.deviceId || isPhoneOffline()) return false;
+  const spec = customMs ? { ms: customMs } : getChartRangeSpec(rngId);
+  const now = Date.now();
+  const winEnd = endTs || now;
+  const winStart = winEnd - spec.ms;
+  const fromSec = Math.max(0, Math.floor(winStart / 1000));
+  const toSec = Math.max(fromSec, Math.ceil(winEnd / 1000));
+  const useRaw = shouldUseRawTierForWindow(spec.ms, endTs, "auto");
+
+  const isLive = (now - winEnd) < 30000;
+  const bucketEnd = isLive ? Math.floor(now / 10000) : Math.floor(winEnd / 60000);
+  const cacheKey = `${st.deviceId}|${useRaw ? "raw1m" : "1m"}|${Math.round(spec.ms / 1000)}|${bucketEnd}`;
+  const ttl = isLive ? 10000 : 180000;
+  if(!force && d1HistCache[cacheKey] && (now - d1HistCache[cacheKey]) < ttl) return true;
+  if(d1InFlight[cacheKey]) return d1InFlight[cacheKey];
+
+  const task = (async () => {
+    const rawPinsMap = {};
+    const avg1mPinsMap = {};
+    let hadError = false;
+    let okCount = 0;
+
+    const jobs = [];
+    if(useRaw){
+      // Khung toi da 24h RAW (~7200 chunks -> 4 trang la du, dat maxPages=8 de du phong)
+      jobs.push(
+        d1FetchHistoryPaginated(st, "raw", fromSec, toSec, { maxPages: 8 })
+          .then(rows => { d1DecodeRawRowsToMap(rows, rawPinsMap); okCount++; })
+          .catch(() => { hadError = true; })
+      );
+    }
+    // 1m AVG: toi da ~136800 phut (95 ngay) -> 70 trang la du ca 3 thang
+    const pages1m = Math.min(70, Math.max(4, Math.ceil((toSec - fromSec) / (60 * 1800)) + 1));
+    jobs.push(
+      d1FetchHistoryPaginated(st, "1m", fromSec, toSec, { maxPages: pages1m })
+        .then(rows => { d1Decode1mRowsToMap(rows, avg1mPinsMap); okCount++; })
+        .catch(() => { hadError = true; })
+    );
+    await Promise.all(jobs);
+
+    if(okCount === 0 && hadError){
+      throw new Error("D1 history fetch failed");
+    }
+
+    if(!st.history || typeof st.history !== "object") st.history = {};
+    let anyData = false;
+
+    // 1) Gop Tang 2 (1m AVG) vao st.history (co nen thong minh cho lich su dai)
+    Object.keys(avg1mPinsMap).forEach(pin => {
+      const livePts = normalizeHistPoints(st.history[pin]);
+      st.history[pin] = mergePinPoints(avg1mPinsMap[pin], livePts);
+      anyData = true;
+    });
+
+    // 2) Gop Tang 1 (RAW) vao st.rawHistory (KHONG nen compactHistSeries de giu nguyen dinh/day!)
+    if(useRaw && Object.keys(rawPinsMap).length){
+      if(!st.rawHistory || typeof st.rawHistory !== "object") st.rawHistory = {};
+      const minRawTs = Math.min(winStart - 3600000, now - 48 * 3600000);
+      Object.keys(rawPinsMap).forEach(pin => {
+        const m = new Map();
+        const prevRaw = Array.isArray(st.rawHistory[pin]) ? st.rawHistory[pin] : [];
+        for(let i = 0; i < prevRaw.length; i++){
+          const pt = prevRaw[i];
+          if(pt && pt.length >= 2 && pt[0] >= minRawTs) m.set(pt[0], pt[1]);
+        }
+        const incoming = rawPinsMap[pin];
+        for(let i = 0; i < incoming.length; i++){
+          const pt = incoming[i];
+          if(pt && pt.length >= 2) m.set(pt[0], pt[1]);
+        }
+        st.rawHistory[pin] = Array.from(m.entries()).sort((a, b) => a[0] - b[0]);
+        // Neu st.history[pin] chua co diem nao trong phut gan nhat (cho 1m bucket chot), bo sung nhe vao st.history
+        if(!avg1mPinsMap[pin] || !avg1mPinsMap[pin].length){
+          const livePts = normalizeHistPoints(st.history[pin]);
+          st.history[pin] = mergePinPoints(incoming, livePts);
+        }
+        anyData = true;
+      });
+    }
+
+    if(anyData){
+      scheduleChartCacheSave();
+    }
+    d1HistCache[cacheKey] = Date.now();
+
+    // Ve lai toan bo widget bieu do dang mo dung chuan KWA IoT Studio
+    if((anyData || force) && activeStationId === st.id && !editMode){
+      getVisibleBoardTabs(st).forEach(tab => {
+        if(tab && Array.isArray(tab.widgets)){
+          tab.widgets.filter(w => w.type === "chart").forEach(w => {
+            if(chartScrubState[w.id] && chartScrubState[w.id].active) return;
+            delete chartBaseLayerCache[w.id];
+            const card = document.querySelector(`[data-wid="${w.id}"]`);
+            const leg = card && card.querySelector(".chart-legend");
+            if(leg) leg.innerHTML = renderChartLegendPills(st, w);
+            drawChartCanvas(st, w);
+          });
+        }
+      });
+    }
+    return true;
+  })();
+
+  d1InFlight[cacheKey] = task;
+  try{
+    return await task;
+  } finally {
+    delete d1InFlight[cacheKey];
+  }
+}
+
 async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, customMs=null){
-  if(!st || state.config.mode !== "firebase") return;
+  if(!st) return;
+  if(isStationD1Enabled(st) && !isPhoneOffline()){
+    try{
+      const okD1 = await d1LoadStationHistory(st, rngId, force, endTs, customMs);
+      if(okD1) return;
+    }catch(_){
+      // Fallback sang Firebase ben duoi neu D1 loi ket noi
+    }
+  }
+  if(state.config.mode !== "firebase") return;
   const spec = customMs ? { ms: customMs } : getChartRangeSpec(rngId);
   const now = Date.now();
   const winEnd = endTs || now;
@@ -13594,6 +13862,7 @@ async function fbLoadStationHistory(st, rngId="1m", force=false, endTs=null, cus
 //   - /history:                   > 6 tháng -> giữ 3 tháng mới + tháng hiện tại
 async function fbCleanupStationHistory(st){
   if(!st || state.config.mode !== "firebase" || !canEdit()) return;
+  if(isStationD1Enabled(st)) return; // Cloudflare D1 tu don du lieu qua 90 ngay bang Cron
   if(fbHistCleanedDev[st.deviceId]) return;
   fbHistCleanedDev[st.deviceId] = true;
   const keepDays = getStationRetentionDays(st);
@@ -25333,6 +25602,64 @@ async function fetchReportHistoryRange(st, tStart, tEnd, exportMode, onProgress)
   const days = getDayKeysForWindow(tStart, tEnd, 190);
   const months = getMonthKeysForRange(Math.max(60000, tEnd - tStart), tEnd);
 
+  // Neu tram dang dung Cloudflare D1: tai truc tiep RAW & 1m AVG phan trang tu Worker D1
+  if(isStationD1Enabled(st) && !isPhoneOffline()){
+    const fromSec = Math.max(0, Math.floor(tStart / 1000));
+    const toSec = Math.max(fromSec, Math.ceil(tEnd / 1000));
+    let d1Ok = false;
+    try{
+      if(exportMode === "raw"){
+        const rawPages = Math.min(60, Math.max(4, Math.ceil((toSec - fromSec) / (12 * 1800)) + 2));
+        const rawRows = await d1FetchHistoryPaginated(st, "raw", fromSec, toSec, {
+          maxPages: rawPages,
+          onProgress,
+          phaseLabel: "Đang tải dữ liệu gốc RAW từ Cloudflare D1"
+        });
+        d1DecodeRawRowsToMap(rawRows, rawPinsMap);
+      }
+      const pages1m = Math.min(75, Math.max(4, Math.ceil((toSec - fromSec) / (60 * 1800)) + 2));
+      const mRows = await d1FetchHistoryPaginated(st, "1m", fromSec, toSec, {
+        maxPages: pages1m,
+        onProgress,
+        phaseLabel: "Đang tải dữ liệu TB 1 phút từ Cloudflare D1"
+      });
+      d1Decode1mRowsToMap(mRows, avg1mPinsMap);
+      d1Ok = true;
+    }catch(_){
+      d1Ok = false;
+    }
+
+    if(d1Ok){
+      // Bu them du lieu tong hop thang cu tren Firebase (neu co truoc khi chuyen sang D1)
+      if(state.config.mode === "firebase"){
+        for(let i = 0; i < months.length; i++){
+          const ym = months[i];
+          try{
+            const data = await fbRequest(`/history/${st.deviceId}/${ym}`, "GET", null, "", 8000);
+            if(data && typeof data === "object"){
+              Object.keys(data).forEach(tsKey => {
+                const tsNum = Number(tsKey);
+                if(isNaN(tsNum) || tsNum <= 0) return;
+                const tsMs = tsNum < 10000000000 ? tsNum * 1000 : tsNum;
+                const rec = data[tsKey];
+                if(!rec || typeof rec !== "object") return;
+                Object.keys(rec).forEach(pin => {
+                  const nv = Number(rec[pin]);
+                  if(rec[pin] !== "" && rec[pin] !== null && !isNaN(nv) && isFinite(nv)){
+                    const pu = pin.toUpperCase();
+                    if(!avgMonthPinsMap[pu]) avgMonthPinsMap[pu] = [];
+                    avgMonthPinsMap[pu].push([tsMs, nv]);
+                  }
+                });
+              });
+            }
+          }catch(_){}
+        }
+      }
+      return { rawPinsMap, avg1mPinsMap, avgMonthPinsMap };
+    }
+  }
+
   // Chạy theo từng lô song song nhỏ (BATCH=6) để không nghẽn mạng di động & cập nhật tiến độ mượt
   const runBatched = async (items, worker, phaseLabel) => {
     const BATCH = 6;
@@ -26024,9 +26351,28 @@ function renderStationStorageModalBodyHtml(){
     <div style="background:var(--primary-soft);border:1px solid var(--primary-soft-border);border-radius:11px;padding:8px 10px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <div style="min-width:0;">
         <div style="font-size:13px;font-weight:900;color:var(--text);">${esc(st.name)}</div>
-        <div style="font-size:10.5px;color:var(--muted);font-family:monospace;">Đồng bộ trực tiếp xuống /devices/${esc(st.deviceId)}/storage_cfg</div>
+        <div id="storSyncTargetLbl" style="font-size:10.5px;color:var(--muted);font-family:monospace;">${d.d1Enabled ? `Cloudflare D1 • /storage_cfg (${esc(st.deviceId)})` : `Firebase • /devices/${esc(st.deviceId)}/storage_cfg`}</div>
       </div>
       <span id="storRawBadge" class="badge badge-amber">${rawCnt} RAW</span>
+    </div>
+
+    <div style="background:var(--card-soft,#F8FAFC);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:9px;">
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;margin:0;">
+        <span style="font-size:12px;font-weight:800;color:var(--text);">☁️ Lưu lịch sử &amp; đọc biểu đồ qua Cloudflare D1</span>
+        <input type="checkbox" ${d.d1Enabled ? "checked" : ""} onchange="setStationStorageD1Enabled(this.checked)" style="width:18px;height:18px;accent-color:#059669;cursor:pointer;">
+      </label>
+      ${d.d1Enabled ? `
+      <details style="margin-top:7px;">
+        <summary style="font-size:11px;font-weight:700;color:var(--primary);cursor:pointer;">⚙️ Cấu hình Worker URL &amp; Token D1</summary>
+        <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px;">
+          <input type="text" value="${esc(d.d1Url || KWA_D1_DEFAULT_URL)}" placeholder="https://kwa-tidb-ingest.kwa-iot.workers.dev" oninput="setStationStorageD1Field('d1Url', this.value)" style="width:100%;padding:6px 8px;font-size:11.5px;font-family:monospace;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+          <input type="password" value="${esc(d.d1Token || KWA_D1_DEFAULT_TOKEN)}" placeholder="Bearer Token (INGEST_TOKEN)" oninput="setStationStorageD1Field('d1Token', this.value)" style="width:100%;padding:6px 8px;font-size:11.5px;font-family:monospace;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11px;" onclick="testStationD1Connection()">🔌 Kiểm tra kết nối D1</button>
+            <span id="storD1TestStatus" style="font-size:11px;color:var(--muted);"></span>
+          </div>
+        </div>
+      </details>` : `<div style="font-size:10.5px;color:var(--muted);margin-top:4px;">Đang dùng kho Firebase mặc định cho trạm này.</div>`}
     </div>
 
     <div class="stor-kpi-bar">
@@ -26128,9 +26474,13 @@ window.openStationStorageModal = function(stId){
   const pins = collectStorageConfigPins(st);
   const cfg = getStationStorageCfg(st);
   pins.forEach(p => { if(!cfg[p.pin]) cfg[p.pin] = getDefaultPinStorageMode(p.pin); });
+  const d1Cfg = getStationD1Config(st);
   _storageModalDraft = {
     stId: st.id,
     retentionDays: getStationRetentionDays(st),
+    d1Enabled: isStationD1Enabled(st),
+    d1Url: d1Cfg.baseUrl,
+    d1Token: d1Cfg.token,
     pins,
     cfg
   };
@@ -26141,6 +26491,58 @@ window.openStationStorageModal = function(stId){
     <button type="button" class="btn btn-ghost" onclick="closeModal()">Hủy</button>
     <button type="button" class="btn btn-emerald" onclick="saveStationStorageConfig()">💾 Lưu &amp; Đồng bộ ESP</button>
   `);
+
+  // Tu dong keo cau hinh moi nhat tu Cloudflare D1 (neu tram bat D1)
+  if(_storageModalDraft.d1Enabled && !isPhoneOffline()){
+    const openingStId = st.id;
+    d1PullStorageCfg(st).then(remoteCfg => {
+      if(!remoteCfg || !_storageModalDraft || _storageModalDraft.stId !== openingStId) return;
+      let updated = false;
+      Object.keys(remoteCfg).forEach(k => {
+        const pu = String(k || "").trim().toUpperCase();
+        const mv = String(remoteCfg[k] || "").trim().toLowerCase();
+        if(pu && (mv === "raw" || mv === "avg1m" || mv === "off")){
+          if(_storageModalDraft.cfg[pu] !== mv){
+            _storageModalDraft.cfg[pu] = mv;
+            updated = true;
+          }
+        }
+      });
+      if(updated) refreshStationStorageModal();
+    }).catch(() => {});
+  }
+};
+
+window.setStationStorageD1Enabled = function(checked){
+  if(!_storageModalDraft) return;
+  _storageModalDraft.d1Enabled = Boolean(checked);
+  refreshStationStorageModal();
+};
+
+window.setStationStorageD1Field = function(field, val){
+  if(!_storageModalDraft) return;
+  if(field === "d1Url" || field === "d1Token"){
+    _storageModalDraft[field] = String(val || "").trim();
+  }
+};
+
+window.testStationD1Connection = async function(){
+  if(!_storageModalDraft) return;
+  const info = getStation(_storageModalDraft.stId);
+  if(!info) return;
+  const st = info.station;
+  const el = document.getElementById("storD1TestStatus");
+  const baseUrl = String(_storageModalDraft.d1Url || KWA_D1_DEFAULT_URL).trim().replace(/\/+$/, "");
+  const token = String(_storageModalDraft.d1Token || KWA_D1_DEFAULT_TOKEN).trim();
+  if(el){ el.style.color = "var(--muted)"; el.textContent = "⏳ Đang kiểm tra..."; }
+  try{
+    const qs = new URLSearchParams({ device_id: st.deviceId });
+    const data = await d1FetchJson(`${baseUrl}/storage_cfg?${qs.toString()}`, token, { method: "GET" }, 6000);
+    const cnt = (data && data.cfg && typeof data.cfg === "object") ? Object.keys(data.cfg).length : 0;
+    if(el){ el.style.color = "#059669"; el.textContent = `✅ D1 OK (${cnt} chân trên DB)`; }
+  }catch(err){
+    if(el){ el.style.color = "#DC2626"; el.textContent = `❌ ${err && err.message ? err.message : "Lỗi kết nối"}`; }
+  }
 };
 
 window.setStationStorageRetention = function(val){
@@ -26190,17 +26592,28 @@ window.applyStationStoragePreset = function(preset){
 };
 
 async function pushStorageCfgToDevice(st){
-  if(!st || state.config.mode !== "firebase" || isPhoneOffline()) return false;
-  const payload = Object.assign({}, getStationStorageCfg(st), {
-    _retDays: getStationRetentionDays(st),
-    _updatedAt: Date.now()
-  });
-  try{
-    await fbRequest(`/devices/${st.deviceId}/storage_cfg`, "PUT", payload, "", 6000);
-    return true;
-  }catch(_){
-    return false;
+  if(!st || isPhoneOffline()) return false;
+  let d1Ok = false;
+  let fbOk = false;
+  const useD1 = isStationD1Enabled(st);
+
+  if(useD1){
+    try{ d1Ok = await d1PushStorageCfg(st); }catch(_){ d1Ok = false; }
   }
+
+  if(state.config.mode === "firebase"){
+    const payload = Object.assign({}, getStationStorageCfg(st), {
+      _retDays: getStationRetentionDays(st),
+      _updatedAt: Date.now()
+    });
+    try{
+      await fbRequest(`/devices/${st.deviceId}/storage_cfg`, "PUT", payload, "", 6000);
+      fbOk = true;
+    }catch(_){
+      fbOk = false;
+    }
+  }
+  return useD1 ? d1Ok : fbOk;
 }
 
 window.saveStationStorageConfig = async function(){
@@ -26210,13 +26623,21 @@ window.saveStationStorageConfig = async function(){
   const st = info.station;
   st.storageCfg = Object.assign({}, _storageModalDraft.cfg);
   st.retentionDays = _storageModalDraft.retentionDays;
-  addAudit("Cấu hình lưu lịch sử", `${st.name}: ${getStationStorageSummaryBadge(st)}, giữ ${st.retentionDays} ngày`, st, info.branch);
+  st.d1Enabled = Boolean(_storageModalDraft.d1Enabled);
+  st.d1Url = String(_storageModalDraft.d1Url || KWA_D1_DEFAULT_URL).trim().replace(/\/+$/, "");
+  st.d1Token = String(_storageModalDraft.d1Token || KWA_D1_DEFAULT_TOKEN).trim();
+  clearStationD1Cache(st.deviceId);
+  const storeTag = st.d1Enabled ? "Cloudflare D1" : "Firebase";
+  addAudit("Cấu hình lưu lịch sử", `${st.name} (${storeTag}): ${getStationStorageSummaryBadge(st)}, giữ ${st.retentionDays} ngày`, st, info.branch);
   saveState(true);
   const okDev = await pushStorageCfgToDevice(st);
   closeModal();
   showToast(okDev
-    ? `✅ Đã lưu & gửi cấu hình RAW/1m AVG xuống ${st.name}!`
-    : `✅ Đã lưu cấu hình cho ${st.name} (sẽ tự đồng bộ khi có mạng).`);
+    ? `✅ Đã lưu & đồng bộ (${storeTag}) cho ${st.name}!`
+    : `⚠️ Đã lưu cục bộ cho ${st.name} (chưa đẩy được lên ${storeTag}, kiểm tra mạng/token).`);
+  if(activeStationId === st.id){
+    fbLoadVisibleChartsHistory(st, true);
+  }
 };
 
 window.applyStationStorageToAllStations = async function(){
